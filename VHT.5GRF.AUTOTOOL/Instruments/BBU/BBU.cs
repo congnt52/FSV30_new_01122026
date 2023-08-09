@@ -1,0 +1,258 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _5GAutoTool
+{
+    class BBU
+    {
+        XeonD xeonD;
+        OAM oam;
+        Server sever;
+        string bbuVersion = "0";
+        public Form5GAT mainForm;
+        public BBU(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+            oam = new OAM(mainForm);
+            xeonD = new XeonD(mainForm);
+            sever = new Server(mainForm);
+        }
+
+        public void BBUVersion(string Version_BBU)
+        {
+            bbuVersion = Version_BBU;
+        }
+
+        public void Connection(string IP, string Username, string Password, out bool statusConnection)
+        {
+            statusConnection = false;
+            if (bbuVersion == "XEON D")
+            {
+                xeonD.Connection(IP, Username, Password, out statusConnection);
+            }
+            else
+            {
+                mainForm.LogText("Kiem tra phien ban BBU");
+            }
+
+        }
+        public void Disconnect()
+        {
+            if (bbuVersion == "XEON Gold")
+            {
+                xeonD.Disconnect();
+            }
+            else
+            {
+
+            }
+        }
+        public void Generate_NRTM(string NRTM)
+        {
+            //xeonD.KillHardcode();
+            //xeonD.GenerateNRTM(NRTM);
+            oam.NRTM(NRTM);
+        }
+        public void Generate_TAE()
+        {
+            xeonD.GenerateNRTM("TAE");
+        }
+        public void SW_Start()
+        {
+            if (bbuVersion == "XEON D")
+            {
+                //  xeonD.SwStart();
+            }
+        }
+
+        public void LoadDriver()
+        {
+            if (bbuVersion == "XEON D")
+            {
+                //  xeonD.DriverLoad();
+            }
+        }
+        public void KillHardcode()
+        {
+            if (bbuVersion == "XEON D")
+            {
+                xeonD.KillHardcode();
+            }
+        }
+        public void SwitchPort(string port)
+        {
+            xeonD.SwitchPort(port);
+        }
+
+        #region OAM CLI
+        public void CLICmd(string cmd)
+        {
+            oam.cliCommand(cmd);
+        }
+        public void loginOAM(string IP, int port, out bool flagConnected)
+        {
+            oam.connection(IP, port, out flagConnected);
+        }
+        public void CHG_Freq(string freq)
+        {
+            oam.CHGFREQ(freq);
+        }
+
+        public void RXSENS(out string TP)
+        {
+            oam.NEW_RXSENS(out TP);
+        }
+        public void StopProcess()
+        {
+            oam.STPTRX();
+        }
+        public void Noise(out string[] noise)
+        {
+            oam.RXNOISE(out noise);
+        }
+        public void RRUVER(out string builDate)
+        {
+            oam.RRUVER(out builDate);
+        }
+        public void CHG_RRU_POWER(int power)
+        {
+            oam.CHGRRU_POWER(power);
+        }
+        public void PREPARE_CALIB_RRU(string port, string gainDefault)
+        {
+            oam.PREPARE_CALIB_RRU(port, gainDefault);
+        }
+        public void CALIB_TX(string expectedPower, string measuredPower, out string rruReadingPower, out string gain)
+        {
+            oam.CALIBRRU(expectedPower, measuredPower, out rruReadingPower, out gain);
+        }
+
+        public void writeSerial(string component, int pos, string newSerial)
+        {
+            oam.Write_SN(component, pos, newSerial);
+        }
+
+        public bool SyncCheck(bool Sync)
+        {
+            bool duSync = false, rruSync = false;
+            duSync = oam.DUSynCheck(duSync);
+            rruSync = oam.RRUSynCheck(rruSync);
+            Sync = duSync && rruSync;
+            return Sync;
+        }
+        public bool RruSyncCheck(bool rruSync)
+        {
+            rruSync = oam.RRUSynCheck(rruSync);
+            return rruSync;
+        }
+        public void Switch(string i)
+        {
+            oam.SwitchChip(i);
+        }
+        public void AISGCheck(out bool flag)
+        {
+            oam.AISG(out flag);
+        }
+        public void VSWR(out string[] vswr)
+        {
+            oam.VSWR(out vswr);
+        }
+        public void TAEAVG(int port, out string taeAVG)
+        {
+            oam.TaeAvg(port, out taeAVG);
+        }
+        public void RSTSW()
+        {
+            oam.RSTSW();
+        }
+        public void GetSN(string sn_rru, out string[] sn)
+        {
+            sever.Connect(sn_rru, out sn);
+        }
+        public void ReadSN(string deive, out string sn1, out string sn2)
+        {
+            oam.Show_SN(deive, out sn1, out sn2);
+        }
+        public void StartRXCalib(out bool flag)
+        {
+            oam.START_RX_Calib(out flag);
+        }
+        public void SampleRXCalib(int port, out double rxPowerMean)
+        {
+            oam.Sample_RX_Calib(port, out rxPowerMean);
+        }
+        public void FinishRXCalib(out double rxMinPower)
+        {
+            oam.Finish_RX_Calib(out rxMinPower);
+        }
+        public void RFINFO(out string antPower)
+        {
+            oam.RF_INFO(out antPower);
+        }
+        public void CHGmac(int index, string newMac)
+        {
+            oam.CHG_Mac(index, newMac);
+        }
+        public void SHWmac(out string mac0, out string mac1)
+        {
+            oam.SHW_Mac(out mac0, out mac1);
+        }
+        public void Dispose()
+        {
+            oam.Dispose();
+        }
+
+        // Calib V2
+
+        public void Calib_RRU(string mode)
+        {
+            oam.Calib_RRU(mode);
+        }
+
+        public void SHW_TX_GAIN(string port, out string gain)
+        {
+            oam.SHW_TX_GAIN(port, out gain);
+        }
+
+        public void CHG_TX_GAIN(string port, string gain)
+        {
+            oam.CHG_TX_GAIN(port, gain);
+        }
+
+        public void CHG_RX_GAIN(string port, string gain)
+        {
+            oam.CHG_RX_GAIN(port, gain);
+        }
+
+        public void CAL_RRU_PWR(string port, string mode, string vsaPower)
+        {
+            oam.CAL_RRU_PWR(port, mode, vsaPower);
+        }
+        public void CLB_XADC(string port)
+        {
+            oam.CLB_XADC(port);
+        }
+
+        public void CALIB_RRU(string port, string lowRange, string highRange)
+        {
+            oam.CALIB_RRU(port, lowRange, highRange);
+        }
+        public void TDDMODE(string mode)
+        {
+            oam.TDD_MODE(mode);
+        }
+        public int check_CPRI_SYNC()
+        {
+            int i = oam.SYNC_CPRI();
+            int j = oam.Init_DFE();
+            int x = 0;
+            if (i == 1 || j == 1) 
+            { x = 1; }
+            return x;
+        }
+        #endregion
+    }
+}

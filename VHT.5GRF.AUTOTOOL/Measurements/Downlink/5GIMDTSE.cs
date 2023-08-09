@@ -1,0 +1,50 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+
+namespace _5GAutoTool
+{
+    class _5GIMDTSE
+    {
+        public Form5GAT mainForm;
+        public _5GIMDTSE(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+        }
+        string Mode = "", sameMode = "";
+        string vsgFreq;
+        public void Reset()
+        {
+            sameMode = "";
+        }
+        double[] tmp = new double[6];
+        public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out double [] imdTSE)
+        {
+            imdTSE = tmp;
+            Mode = "TSE_" + setBW + "MHz_TDD";
+            try
+            {
+                if (double.Parse(offSet) > 0)
+                {
+                    vsgFreq = Convert.ToString((double.Parse(setFreq)) + (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
+                }
+                else
+                {
+                    vsgFreq = Convert.ToString((double.Parse(setFreq)) - (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
+                }
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                Thread.Sleep(1);
+                Console.WriteLine("Offset: " + offSet);
+                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                vsa.LoadIMDSetup(offSet, "TSE", setFreq);
+                vsa.IMDTSEMeasurement(setFreq, setAtt, out imdTSE);
+            }
+            catch
+            {
+                Console.WriteLine("SEM Measurement: FAIL");
+            }
+        }
+    }
+}

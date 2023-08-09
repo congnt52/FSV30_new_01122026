@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _5GAutoTool
+{
+    class _5GOBW
+    {
+        public Form5GAT mainForm;
+        public _5GOBW(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+        }
+        string Mode = "", sameMode = "";
+        public void Reset()
+        {
+            sameMode = "";
+        }
+        public void OBWMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out string obwMeas)
+        {
+            obwMeas = "ERROR";
+            Mode = "OBW_" + setBW + "MHz_TDD";
+            try
+            {               
+                if(Mode == sameMode)
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    vsa.AutoScale();
+                    System.Threading.Thread.Sleep(3000);
+                    vsa.SetParameter(setFreq, setAtt);
+                    vsa.AutoScale();
+                    vsa.OBWMeasurement(out obwMeas);
+                }
+                else
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(1);
+                    vsa.LoadMeasurementSetup(Mode, setFreq);
+                    bbu.Generate_NRTM(NRTM);
+                    vsa.SetParameter(setFreq, setAtt);
+                    vsa.AutoScale();
+                    vsa.OBWMeasurement(out obwMeas);
+                    sameMode = Mode;
+                }
+            }
+            catch
+            {
+                obwMeas = "ERROR";
+                Console.WriteLine("OBW Measurement: FAIL");
+            }
+        }
+    }
+}

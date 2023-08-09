@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _5GAutoTool
+{
+    class _5GOutputPower
+    {
+        public Form5GAT mainForm;
+        public _5GOutputPower(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+        }
+        string oldNRTM = "";
+        public void Reset()
+        {
+            oldNRTM = "";
+        }
+        public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string TXPower)
+        {
+            TXPower = "ERROR";
+            try
+            {
+
+                if (NRTM == oldNRTM)
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(3000);
+                    vsa.SetParameter(setFreq, setAtt);
+                    vsa.AutoScale();
+                    vsa.OutputPowerMeasurement(out TXPower);
+                }
+                else
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(1);
+                    vsa.LoadMeasurementSetup(NRTM, setFreq);
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(1);
+                    bbu.Generate_NRTM(NRTM);
+                    Console.WriteLine(setFreq);
+                    vsa.SetParameter(setFreq, setAtt);
+                    vsa.AutoScale();
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(1);
+                    vsa.OutputPowerMeasurement(out TXPower);
+                    oldNRTM = NRTM;
+                }
+            }
+            catch
+            {
+                Console.WriteLine("Channel power Measurement: FAIL");
+            }
+        }
+    }
+}
+

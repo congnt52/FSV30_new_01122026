@@ -1,0 +1,658 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _5GAutoTool
+{
+    class VSA
+    {
+        public FSV3030 fsv3030;
+        public N9020A n9020a;
+        public FSW26 fsw26;
+        string instrumentVSA = "0";
+        public Form5GAT mainForm;
+        public VSA(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+            fsv3030 = new FSV3030(mainForm);
+            n9020a = new N9020A(mainForm);
+            fsw26 = new FSW26(mainForm);
+        }
+        // Lua chon loai may VSA (Bat buoc)
+        /*
+            - fsv3030 : R&S FSV3030
+            - n9030b: Keysight N9030B
+            - n9020a: Keysight N9020A
+            - mimo: Keysight PXI
+        */
+        /*..............................................Connection....................................................................*/
+        public void Instrument(string VSA_Instrument)
+        {
+            instrumentVSA = VSA_Instrument;
+        }
+        public void Instr(out string Instrument)
+        {
+            Instrument = instrumentVSA;
+        }
+        public void RRUinfo(string rruinfo)
+        {
+            if (instrumentVSA == "FSV3030")
+            {
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.RRUinfo(rruinfo);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.RRUinfo(rruinfo);
+            }
+        }
+
+        public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
+        {
+            Manufacturer = "ERROR";
+            Model = "ERROR";
+            Serial = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+            }
+            else
+            {
+                Console.WriteLine("Kiem tra ma loai may VSA");
+            }
+        }
+
+        public void Disconnect()
+        {
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.Disconnect();
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.Disconnect();
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.Disconnect();
+            }
+        }
+
+        public void SendCmd(string Cmd, out string respond)
+        {
+            respond = "";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.SendCmd(Cmd, out respond);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.SendCmd(Cmd, out respond);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.SendCmd(Cmd, out respond);
+            }
+            else
+            {
+
+            }
+        }
+        /*..............................................Setup tham số................................................................*/
+        public void SetParameter(string freq, string att)
+        {
+
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.FreqCent(freq);
+                fsv3030.RLEVOFFS(att);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.SetFreqCent(freq);
+                n9020a.SetAtt(att);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.FreqCent(freq);
+                fsw26.RLEVOFFS(att);
+            }
+            else
+            {
+                Console.WriteLine("VSA Set Frequency: FAIL");
+            }
+        }
+        public void AutoScale()
+        {
+            if (instrumentVSA == "FSV3030")
+            {
+
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.AutoScale();
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.AutoScale();
+            }
+        }
+        /*.............................................Load Setup tham số các bai do...............................................*/
+        public void LoadMeasurementSetup(string selectmeasurement, string Freq)
+        {
+
+            if (instrumentVSA == "FSV3030")
+            {
+                if (selectmeasurement == "NRTM_33")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_33");
+                }
+                else if (selectmeasurement == "NRTM_32")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_32");
+                }
+                else if (selectmeasurement == "NRTM_20")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_20");
+                }
+                else if (selectmeasurement == "NRTM_20a")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_20a");
+                }
+                else if (selectmeasurement == "NRTM_31")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_31");
+                }
+                else if (selectmeasurement == "NRTM_31a")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_31a");
+                }
+                else if (selectmeasurement == "NRTM_11")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_11");
+                }
+                else if (selectmeasurement == "ACLR_100MHz_TDD")
+                {
+                    fsv3030.LoadACLRSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "OBW_100MHz_TDD")
+                {
+                    fsv3030.LoadOBWSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "SEM_100MHz_TDD")
+                {
+                    fsv3030.LoadSEMSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "TSE_100MHz_TDD")
+                {
+                    fsv3030.LoadTSESetup("100", "TDD");
+                }
+                else if (selectmeasurement == "TAE_100MHz_TDD")
+                {
+                    fsv3030.LoadTAESetup("100", "TDD");
+                }
+                else if (selectmeasurement == "OutputPower_100MHz")
+                {
+                    fsv3030.LoadNRTMSetup("NRTM_11");
+                }
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                if (selectmeasurement == "NRTM_33")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_33");
+                }
+                else if (selectmeasurement == "NRTM_32")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_32");
+                }
+                else if (selectmeasurement == "NRTM_20")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_20");
+                }
+                else if (selectmeasurement == "NRTM_20a")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_20a");
+                }
+                else if (selectmeasurement == "NRTM_31")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_31");
+                }
+                else if (selectmeasurement == "NRTM_31a")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_31a");
+                }
+                else if (selectmeasurement == "NRTM_11")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_11");
+                }
+                else if (selectmeasurement == "ACLR")
+                {
+                    fsw26.LoadACLRSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "OBW_100MHz_TDD")
+                {
+                    fsw26.LoadOBWSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "SEM_100MHz_TDD")
+                {
+                    fsw26.LoadSEMSetup("100", "TDD", Freq);
+                }
+                else if (selectmeasurement == "Spur_100MHz_TDD")
+                {
+                    fsw26.LoadSpurSetup(Freq);
+                }
+                else if (selectmeasurement == "TAE_100MHz_TDD")
+                {
+                    fsw26.LoadTAESetup("100", "TDD");
+                }
+                else if (selectmeasurement == "NRTM_11")
+                {
+                    fsw26.LoadNRTMSetup("NRTM_11");
+                }
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                if (selectmeasurement == "NRTM_33")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_33");
+                }
+                else if (selectmeasurement == "NRTM_32")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_32");
+                }
+                else if (selectmeasurement == "NRTM_20")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_20");
+                }
+                else if (selectmeasurement == "NRTM_20a")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_20a");
+                }
+                else if (selectmeasurement == "NRTM_31")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_31");
+                }
+                else if (selectmeasurement == "NRTM_31a")
+                {
+                    n9020a.LoadNRTMSetup("NRTM_31a");
+                }
+                else if (selectmeasurement == "NRTM_11")
+                {
+                    //n9020a.LoadTXPower();
+                    n9020a.LoadNRTMSetup("NRTM_11");
+                }
+                else if (selectmeasurement == "ACLR_100MHz_TDD")
+                {
+                    n9020a.LoadACLRSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "OBW_100MHz_TDD")
+                {
+                    n9020a.LoadOBWSetup("100", "TDD");
+                }
+                else if (selectmeasurement == "SEM_100MHz_TDD")
+                {
+                    n9020a.LoadSEMSetup("100", "TDD");
+                }
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement: FAIL");
+            }
+
+        }
+
+        public void LoadIMDSetup(string offSet, string Mode, string freq)
+        {
+            if (instrumentVSA == "N9020A")
+            {
+                if (Mode == "ACLR")
+                {
+                    n9020a.LoadIMDACLR(offSet);
+                }
+                else if (Mode == "SEM")
+                {
+
+                    n9020a.LoadIMDSEM(offSet);
+                }
+                else if (Mode == "TSE")
+                {
+                //   n9020a.LoadIMDTSE(offSet);
+                }
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                if (Mode == "ACLR")
+                {
+                    fsw26.LoadIMDACLRSetup(offSet, freq);
+                }
+                else if (Mode == "SEM")
+                {
+                    fsw26.LoadIMDSEMSetup(offSet);
+                }
+                else if (Mode == "TSE")
+                {
+                    fsw26.LoadIMDTSESetup(offSet);
+                }
+            }
+        }
+        public void setPort(string Port)
+        {
+            if (instrumentVSA == "N9020A")
+            {
+                n9020a.Port(Port);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.Port(Port);
+            }
+        }
+
+        public void TXPowerMeasurement(string NRTM, string setAtt, string setFreq, out string power)
+        {
+            power = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.OFDMPower(out power);
+
+            }
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.OFDMPower(out power);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.TXPower(out power);
+            }
+        }
+
+        string[] EVM = new string[13];
+        public void EVMFreqErrMeasurement(string NRTM, out string[] evm, out string freqErr)
+        {
+            evm = EVM;
+            freqErr = "";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.EVMFreqErr(out evm, out freqErr);
+            }
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.EVMFreqErr(out evm, out freqErr);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.EVMFreqErr(NRTM, out evm, out freqErr);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
+            }
+        }
+        public void OutputPowerMeasurement(out string power)
+        {
+            power = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.TXPower(out power);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.TXPower(out power);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.TXPower(out power);
+            }
+            else
+            {
+                Console.WriteLine("VSA OutputPowerMeasurement: FAIL");
+            }
+        }
+        public void TotalPowerDR(string setAtt, string setFreq, out string power)
+        {
+            power = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.OFDMPower(out power);
+            }
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.OFDMPower(out power);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.OFDMPower(out power);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement Total Power Dynamic Range: FAIL");
+            }
+        }
+        public void ACLRPowerMeasurement(out string powerMeas, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        {
+            powerMeas = "ERROR";
+            aclrAdjLower = "ERROR";
+            aclrAdjUpper = "ERROR";
+            aclrAlt1Lower = "ERROR";
+            aclrAlt1Upper = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.RLEV("20");
+                fsv3030.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.RLEV("20");
+                fsw26.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+            }
+        }
+        public void OBWMeasurement(out string obwMeas)
+        {
+
+            obwMeas = "ERROR";
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.RLEV("35");
+                fsv3030.OBWMeas(out obwMeas);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.RLEV("35");
+                fsw26.OBWMeas(out obwMeas);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.OBWMeas(out obwMeas);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for OBW: FAIL");
+            }
+        }
+        public void SEMMeasurement(out double absP1, out double absP2, out double absP3, out double semLimit)
+        {
+            semLimit = 1;
+            absP1 = 0;
+            absP2 = 0;
+            absP3 = 0;
+            try
+            {
+                if (instrumentVSA == "FSV3030")
+                {
+                    // fsv3030.SEMMeas(out semLimit);
+                    fsv3030.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                }
+                if (instrumentVSA == "FSW26")
+                {
+                    fsw26.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                }
+                else if (instrumentVSA == "N9020A")
+                {
+                    n9020a.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                }
+                else
+                {
+                    Console.WriteLine("VSA select measurement for SEM: FAIL");
+                }
+            }
+            catch
+            {
+                Console.WriteLine("VSA select measurement for SEM: FAIL");
+            }
+        }
+        double[] tmp = new double[5];
+        public void SpurMeasurement(string setAtt, string setFreq, out double[] spur)
+        {
+
+            spur = tmp;
+            double tmp1 = 0;
+            double tmp2 = 0;
+            double tmp3 = 0;
+            double tmp4 = 0;
+            try
+            {
+                if (instrumentVSA == "FSW26")
+                {
+                    fsw26.RLEVOFFS(setAtt);
+                    AutoScale();
+                    fsw26.SpurMeas(out spur);
+
+                }
+                else if (instrumentVSA == "N9020A")
+                {
+                    n9020a.LoadIMDTSE("DC", setFreq);
+                    n9020a.SetAtt(setAtt);
+                    AutoScale();
+                    n9020a.IMDTSEMMeas("DC", out tmp1, out tmp2, out tmp3);
+                    spur[0] = tmp1;
+                    tmp[1] = tmp2;
+                    n9020a.LoadIMDTSE("AC", setFreq);
+                    n9020a.SetAtt(setAtt);
+                    AutoScale();
+                    n9020a.IMDTSEMMeas("AC", out tmp1, out tmp2, out tmp3);
+                    tmp[2] = tmp1;
+                    spur[1] = Math.Max(tmp[1], tmp[2]);
+                    spur[2] = tmp2;
+                    spur[3] = tmp3;
+                    //spur[4] = tmp4;
+                }
+            }
+            catch
+            {
+                Console.WriteLine("VSA select measurement for SEM: FAIL");
+            }
+        }
+        string[] tae = new string[8];
+        public void TAEMeasurement(string setFreq, out string[] teaMeas)
+        {
+            teaMeas = tae;
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.TAEMeas(out teaMeas);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
+            }
+        }
+        public void IMDACLRMeasurement(string offset, out double imdACLR)
+        {
+            imdACLR = 0;
+            if (instrumentVSA == "FSW26")
+            {
+               // fsw26.RLEVOFFS("2550000000");
+                fsw26.RLEV("20");
+                fsw26.Swetime("500");
+                fsw26.IMDACLR(offset, out imdACLR);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.IMDACLR(offset, out imdACLR);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+            }
+        }
+        public void IMDSEMMeasurement(string setAtt, string setFreq, string offSet, out string semLimit)
+        {
+            semLimit = "ERROR";
+            if (instrumentVSA == "FSW26")
+            {
+                //fsw26.RLEV("20");
+                fsw26.Swetime("500");
+                fsw26.IMDSEMMeas(offSet, out semLimit);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.IMDSEM(offSet, out semLimit);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for SEM: FAIL");
+            }
+        }
+        double[] arr = new double[6];
+        public void IMDTSEMeasurement(string setFreq, string setAtt ,out double [] imdTSE)
+        {
+            imdTSE = tmp;
+            double tmp1 = 0;
+            double tmp2 = 0;
+            double tmp3 = 0;
+            //double tmp4 = 0;
+            try
+            {
+                if (instrumentVSA == "FSW26")
+                {
+                    fsw26.RLEVOFFS(setAtt);
+                    AutoScale();
+                    fsw26.SpurMeas(out imdTSE);
+
+                }
+                else if (instrumentVSA == "N9020A")
+                {
+                    n9020a.LoadIMDTSE("DC", setFreq);
+                    n9020a.SetAtt(setAtt);
+                    AutoScale();
+                    n9020a.IMDTSEMMeas("DC", out tmp1, out tmp2, out tmp3);
+                    imdTSE[0] = tmp1;
+                    tmp[1] = tmp2;
+                    n9020a.LoadIMDTSE("AC", setFreq);
+                    n9020a.SetAtt(setAtt);
+                    AutoScale();
+                    n9020a.IMDTSEMMeas("AC", out tmp1, out tmp2, out tmp3);
+                    tmp[2] = tmp1;
+                    imdTSE[1] = Math.Max(tmp[1], tmp[2]);
+                    imdTSE[2] = tmp2;
+                    imdTSE[3] = tmp3;
+                    //imdTSE[4] = tmp4;
+                }
+            }
+            catch
+            {
+                Console.WriteLine("VSA select measurement for SEM: FAIL");
+            }
+        }
+    }
+}
+

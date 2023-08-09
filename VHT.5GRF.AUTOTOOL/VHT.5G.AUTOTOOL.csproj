@@ -1,0 +1,286 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>_5GAutoTool</RootNamespace>
+    <AssemblyName>5GAutoTool</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Agilent.SA.Vsa.Interfaces, Version=24.20.223.0, Culture=neutral, PublicKeyToken=a25294fa6a616d95, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\Agilent.SA.Vsa.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Ivi.Visa.Interop, Version=5.12.0.0, Culture=neutral, PublicKeyToken=a128c98f1d7717c1, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>C:\Program Files (x86)\IVI Foundation\VISA\VisaCom\Primary Interop Assemblies\Ivi.Visa.Interop.dll</HintPath>
+    </Reference>
+    <Reference Include="Keysight.SignalStudio.N7631, Version=6.2.0.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\Keysight\Signal Studio Pro\5G NR 2020.0730\Keysight.SignalStudio.N7631.dll</HintPath>
+    </Reference>
+    <Reference Include="mcl_pm64">
+      <HintPath>document\mcl_pm64_dll\mcl_pm64.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Interop.Word.15.0.4797.1003\lib\net20\Microsoft.Office.Interop.Word.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Office.Excel.14.0.4760.1000\lib\net20\Office.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Renci.SshNet, Version=2020.0.1.0, Culture=neutral, PublicKeyToken=1cee9f8bde3db106, processorArchitecture=MSIL">
+      <HintPath>..\packages\SSH.NET.2020.0.1\lib\net40\Renci.SshNet.dll</HintPath>
+    </Reference>
+    <Reference Include="Renci.SshNet.Async, Version=1.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Renci.SshNet.Async.1.4.0\lib\net40\Renci.SshNet.Async.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BlockDiagram_Setup\Chapter6_5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_5.Designer.cs">
+      <DependentUpon>Chapter6_5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_1.Designer.cs">
+      <DependentUpon>Chapter6_1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_3.Designer.cs">
+      <DependentUpon>Chapter6_3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BlockDiagram_Setup\Chapter6_4.Designer.cs">
+      <DependentUpon>Chapter6_4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Connection_Interface\CustomHeader.cs" />
+    <Compile Include="Connection_Interface\OamCommunicator.cs" />
+    <Compile Include="Connection_Interface\TcpCommunicator.cs" />
+    <Compile Include="Connection_Interface\UploadFIle.cs" />
+    <Compile Include="Instruments\RRU\RRU.cs" />
+    <Compile Include="Measurements\CalibTool\CalibRx.cs" />
+    <Compile Include="Measurements\Downlink\5GTAE.cs" />
+    <Compile Include="SetupAttenuator.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupAttenuator.Designer.cs">
+      <DependentUpon>SetupAttenuator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form5GAT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form5GAT.Designer.cs">
+      <DependentUpon>Form5GAT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Instruments\BBU\BBU_Version\OAM.cs" />
+    <Compile Include="Instruments\BBU\BBU_Version\XeonD.cs" />
+    <Compile Include="Instruments\Server.cs" />
+    <Compile Include="Instruments\Power Sensor\PowerSensor.cs" />
+    <Compile Include="Instruments\VSA\VSA_Instruments\FSW26.cs" />
+    <Compile Include="Instruments\VSA\VSA_Instruments\N9020A.cs" />
+    <Compile Include="Instruments\VSG\VSG_Instruments\CMW100.cs" />
+    <Compile Include="Measurements\CalibTool\CalibTXPower.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDACLR.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDSEM.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDTSE.cs" />
+    <Compile Include="Measurements\Downlink\5GSEM.cs" />
+    <Compile Include="Measurements\Downlink\5GOutputPower.cs" />
+    <Compile Include="Measurements\Downlink\5GSpur.cs" />
+    <Compile Include="Measurements\Uplink\twoVSG.cs" />
+    <Compile Include="Measurements\Uplink\threeVSG.cs" />
+    <Compile Include="Measurements\Uplink\oneVSG.cs" />
+    <Compile Include="Instruments\VSG\VSG.cs" />
+    <Compile Include="Instruments\VSG\VSG_Instruments\N5182B.cs" />
+    <Compile Include="Measurements\Downlink\5GEVMFreqErr.cs" />
+    <Compile Include="Measurements\Downlink\5GACLR.cs" />
+    <Compile Include="Measurements\Downlink\5GOBW.cs" />
+    <Compile Include="Measurements\Measurements.cs" />
+    <Compile Include="SetupBBU.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupBBU.Designer.cs">
+      <DependentUpon>SetupBBU.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SetupRFSwitch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupRFSwitch.designer.cs">
+      <DependentUpon>SetupRFSwitch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SetupRRU.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupRRU.Designer.cs">
+      <DependentUpon>SetupRRU.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SetupVSA.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupVSA.Designer.cs">
+      <DependentUpon>SetupVSA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Instruments\BBU\BBU.cs" />
+    <Compile Include="Instruments\RFSwitch\RFSwitch.cs" />
+    <Compile Include="Instruments\VSA\VSA.cs" />
+    <Compile Include="Instruments\VSA\VSA_Instruments\FSV3030.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Connection_Interface\Telnet.cs" />
+    <Compile Include="SetupVSG.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SetupVSG.Designer.cs">
+      <DependentUpon>SetupVSG.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_1.resx">
+      <DependentUpon>Chapter6_1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_3.resx">
+      <DependentUpon>Chapter6_3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_4.resx">
+      <DependentUpon>Chapter6_4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_5.resx">
+      <DependentUpon>Chapter6_5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form5GAT.resx">
+      <DependentUpon>Form5GAT.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SetupAttenuator.resx">
+      <DependentUpon>SetupAttenuator.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SetupBBU.resx">
+      <DependentUpon>SetupBBU.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SetupRFSwitch.resx">
+      <DependentUpon>SetupRFSwitch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SetupRRU.resx">
+      <DependentUpon>SetupRRU.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SetupVSA.resx">
+      <DependentUpon>SetupVSA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="SetupVSG.resx">
+      <DependentUpon>SetupVSG.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Views\Shared\Skeleton.Master" />
+    <None Include="Views\Shared\_Skeleton.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

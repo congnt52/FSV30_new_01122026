@@ -1,0 +1,846 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _5GAutoTool
+{
+    class FSW26
+    {
+        public Form5GAT mainForm;
+        public FSW26(Form5GAT mMainForm)
+        {
+            mainForm = mMainForm;
+        }
+        Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
+        Ivi.Visa.Interop.FormattedIO488 fsw = new Ivi.Visa.Interop.FormattedIO488();
+        //Form5GAT MainForm = new Form5GAT();
+        /*...........................................Connection...................................................................................*/
+        string rruinfo = "";
+        public void RRUinfo(string rruSerial)
+        {
+            rruinfo = rruSerial;
+        }
+
+        string port = "";
+        public void Port(string Port)
+        {
+            port = Port;
+        }
+        public void Connection(string IP, string Cmd, out string manufacturer, out string model, out string serial)
+        {
+            manufacturer = "ERROR";
+            model = "ERROR";
+            serial = "ERROR";
+            try
+            {
+                fsw.IO = (Ivi.Visa.Interop.IMessage)rm.Open("TCPIP::" + IP + "::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
+                fsw.IO.Timeout = 2000;
+                fsw.WriteString(Cmd, true);
+                object[] tmp;
+                tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                manufacturer = tmp[0].ToString();
+                model = tmp[1].ToString();
+                serial = tmp[2].ToString();
+                if (tmp[0].ToString() == "Rohde&Schwarz")
+                {
+                    mainForm.LogText("FSW26: connected to " + IP);
+                }           
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 connection fail");
+            }
+        }
+        public void Disconnect()
+        {
+            fsw.IO.Close();
+        }
+        public void SendCmd(string Cmd, out string respond)
+        {
+            respond = null;
+            try
+            {
+                fsw.WriteString(Cmd, true);
+                object[] tmp;
+                tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                for (int i = 0; i < tmp.GetLength(0); i++)
+                {
+                    respond += tmp[i].ToString();
+                }
+            }
+            catch
+            {
+
+            }
+        }
+        /*....................................................Config fsw26................................................................*/
+
+        public void FreqCent(string freq)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString("FREQ:CENT " + freq + "Hz", true);
+                mainForm.LogText("FSW26: select center frequency: " + freq);
+
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 select center frequency fail");
+
+            }
+        }
+
+        public void RLEV(string reflever_dBm)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString("DISP:TRAC:Y:RLEV " + reflever_dBm + " dBm", true);
+                mainForm.LogText("FSW26: ref lever: " + reflever_dBm);
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 ref lever fail");
+            }
+        }
+
+        public void RLEVOFFS(string refLeverOffSetDB)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("DISP:WIND:SUBW:TRAC:Y:SCAL:RLEV:OFFS " + refLeverOffSetDB + " dB", true);
+                mainForm.LogText("FSW26: reference lever Offset: " + refLeverOffSetDB);
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 ref lever Offset fail");
+            }
+        }
+        public void Swetime(string time)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("SENS:SWE:TIME 500ms", true);
+                mainForm.LogText("FSW26: sweep time "+ time + "ms");
+            } 
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 ref lever Offset fail");
+            }
+        }
+        public void PHASECOMP(string ONorOFF)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("CONF:UL:CC1:RFUC:STAT " + ONorOFF, true);
+                mainForm.LogText("FSW26 Phase Compensation: " + ONorOFF);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Phase Compensation: FAIL");
+            }
+        }
+        public void AutoScale()
+        {
+            try
+            {
+                fsw.WriteString(":SENS:ADJ:LEV;*WAI", true); // auto scale window
+                System.Threading.Thread.Sleep(10000);
+            }
+            catch
+            {
+
+            }
+        }
+
+        /*....................................................Hàm thực hiện các bài đo................................................................*/
+
+        public void LoadNRTMSetup(string NRTMxx)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("INST:DEL '5G NR'");
+                // Support Slot S
+                //fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D1S2U/" + NRTMxx + "_7D1S2U" + "'", true);
+                // Unsupport slot S
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D0S2U/" + NRTMxx + "_7D1S2U" + "'", true);
+                mainForm.LogText("FSW26 load NRTM measurement: " + NRTMxx);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load NRTM measurement: FAIL");
+            }
+        }
+        public void OFDMPower(out string power)
+        {
+            power = "ERROR";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:OSTP:AVER?", true);
+                object[] fsw26_Power;
+                fsw26_Power = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                power = fsw26_Power[0].ToString();
+                mainForm.LogText("OFDM Power: " + power);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 OFDM Power Measurement: FAIL");
+            }
+        }
+        public void TXPower(out string power)
+        {
+            power = "ERROR";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:OSTP:AVER?", true);
+                object[] fsw26_Power;
+                fsw26_Power = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                power = fsw26_Power[0].ToString();
+                mainForm.LogText("Output Power " + power);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 TX Power Measurement: FAIL");
+            }
+        }
+        string[] EVM = new string[13];
+        public void EVMFreqErr(out string[] evm, out string freqErr)
+        {
+            evm = EVM;
+            freqErr = "";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+             //   TakePhoto(mode);
+             //   System.Threading.Thread.Sleep(1000);
+                object[] Tmp;
+                //Đọc giá trị EVM QPSK
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:DSQP:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[0] = Tmp[0].ToString();
+                //Đọc giá trị EVM 16QAM
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:DSST:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[1] = Tmp[0].ToString();
+                //Đọc giá trị EVM 64QAM
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:DSSF:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[2] = Tmp[0].ToString();
+                //Đọc giá trị EVM 256QAM
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:DSTS:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[3] = Tmp[0].ToString();
+                //Đọc giá trị EVM All
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:ALL:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[4] = Tmp[0].ToString();
+                //Đọc giá trị EVM of all Physical Channel
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:PCH:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[5] = Tmp[0].ToString();
+                //Đọc giá trị EVM of all Physical Signal
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:PSIG:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[6] = Tmp[0].ToString();
+                //Đọc giá trị I/Q Offset
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:IQOF:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[7] = Tmp[0].ToString();
+                //Đọc giá trị I/Q Gain Imbalance
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:GIMB:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[8] = Tmp[0].ToString();
+                //Đọc giá trị I/Q Quadrature
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:QUAD:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[9] = Tmp[0].ToString();
+                //Đọc giá trị OFDM Symbol Tx Power 
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:OSTP:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[10] = Tmp[0].ToString();
+                //Đọc giá trị Tx Power 
+                fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:POW:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[11] = Tmp[0].ToString();
+                //Đọc giá trị Crest Factor 
+                fsw.WriteString(":FETC:CC1:ISRC:SUMM:CRES:AVER?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                EVM[12] = Tmp[0].ToString();
+                fsw.WriteString("FETC:CC1:FRAM3:SUMM:FERR?", true);
+                Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                freqErr = Tmp[0].ToString();
+                mainForm.LogText("FSW: modulation quality measurement"+"\n"
+                    + "EVM QPSK: " + EVM[0] + "\n"
+                    + "EVM 16QAM: " + EVM[1] + "\n"
+                    + "EVM 64QAM: " + EVM[2] + "\n"
+                    + "EVM 256QAM: " + EVM[3] + "\n"
+                    + "EVM All: " + EVM[4] + "\n"
+                    + "EVM of all Physical Channel: " + EVM[5] + "\n"
+                    + "EVM of all Physical Signal: " + EVM[6] + "\n"
+                    + "I/Q Offset: " + EVM[7] + "\n"
+                    + "I/Q Gain Imbalance: " + EVM[8] + "\n"
+                    + "I/Q Quadrature: " + EVM[9] + "\n"
+                    + "OFDM Symbol Tx Power: " + EVM[10] + "\n"
+                    + "Tx Power: " + EVM[11] + "\n"
+                    + "Crest Factor: " + EVM[12] + "\n"
+                    + "Frequency Error: " + freqErr);
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 EVM Measurement fail");
+            }
+        }
+        public void LoadACLRSetup(string BW, string TDDFDD)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/ACLR/ACLR_" + BW + "Mhz_" + TDDFDD + "'", true);
+                mainForm.LogText("FSW26: Recall state: ACLR_" + BW + "_" + TDDFDD);
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: FSW26 recall state ACLR fail");
+            }
+        }
+
+        public void ACLRPower(out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        {
+            power = "ERROR";
+            aclrAdjLower = "ERROR";
+            aclrAdjUpper = "ERROR";
+            aclrAlt1Lower = "ERROR";
+            aclrAlt1Upper = "ERROR";
+         //   string mode = "ACLR";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+            //    TakePhoto(mode); // luu anh
+
+             //   System.Threading.Thread.Sleep(500);
+                fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
+                object[] fsw26_aclr;
+                fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                power = fsw26_aclr[0].ToString();
+                aclrAdjLower = fsw26_aclr[1].ToString();
+                aclrAdjUpper = fsw26_aclr[2].ToString();
+                aclrAlt1Lower = fsw26_aclr[3].ToString();
+                aclrAlt1Upper = fsw26_aclr[4].ToString();
+                mainForm.LogText("FSW26: ACLR measurement" +"\n" 
+                    + "ADJ lower: "+ aclrAdjLower + "\n"
+                    + "ADJ upper: " + aclrAdjUpper + "\n"
+                    + "ALT lower: " + aclrAlt1Lower + "\n"
+                    + "ALT upper: " + aclrAlt1Upper + "\n");
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL"); 
+            }
+        }
+        /*........................................................OBW mesurement.....................................................................*/
+        public void LoadOBWSetup(string BW, string TDD_or_FDD)
+        {
+            try
+            {
+
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString("INST:DEL '5G NR'");
+                System.Threading.Thread.Sleep(100);              
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/OBW/OBW_" + BW + "MHz_" + TDD_or_FDD + "'", true);
+                mainForm.LogText("FSW26 load OBW measurement: OBW_" + BW + "_" + TDD_or_FDD);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
+            }
+        }
+        public void OBWMeas(out string OBWMeas)
+        {
+            OBWMeas = "ERROR";
+        //    string mode = "OBW";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                fsw.WriteString("CALC:MARK:FUNC:POW:RES? OBW", true);
+                object[] fsw26_obw;
+                fsw26_obw = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                OBWMeas = fsw26_obw[0].ToString();
+                mainForm.LogText(OBWMeas);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 load OBW measurement: FAIL");
+            }
+        }
+        /*..................................................................Transmitter ON/OFF Power.............................................................................*/
+        public void LoadTransONOFFSetup(string BW, string TDD_or_FDD)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1, 'C:/R_S/Instr/user/NR5G/TransONOFF/TransONOFF_" + BW + "MHz_" + TDD_or_FDD + "'", true);
+                mainForm.LogText("FSW26 load TransmitterON/OFF measurement: TransONOFF_" + BW + "_" + TDD_or_FDD);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
+            }
+        }
+
+        public void TransONOFFMeas(out string offPower, out string transPeriod)
+        {
+            offPower = "";
+            transPeriod = "";
+            try
+            {
+                string OFF_Power1 = "";
+                string OFF_Power2 = "";
+                string Falling_Period1 = "";
+                string Rising_Period1 = "";
+                string Falling_Period2 = "";
+                string Rising_Period2 = "";
+                System.Threading.Thread.Sleep(5000);
+                fsw.WriteString("TRAC6:DATA? LIST", true);
+                object[] fsw26_TransONOFF;
+                fsw26_TransONOFF = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                OFF_Power1 = fsw26_TransONOFF[3].ToString();
+                OFF_Power2 = fsw26_TransONOFF[10].ToString();
+                Falling_Period1 = fsw26_TransONOFF[5].ToString();
+                Rising_Period1 = fsw26_TransONOFF[6].ToString();
+                Falling_Period2 = fsw26_TransONOFF[12].ToString();
+                Rising_Period2 = fsw26_TransONOFF[13].ToString();
+                offPower = (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString();
+                string tmp = (Math.Max(double.Parse(Falling_Period1), double.Parse(Rising_Period1))).ToString();
+                string tmp1 = (Math.Max(double.Parse(Falling_Period2), double.Parse(Rising_Period2))).ToString();
+                transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1))).ToString();
+
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 load TransON/OFF measurement: FAIL");
+            }
+        }
+
+        public void LoadTAESetup(string BW, string TDD_or_FDD)
+        {
+            try
+            {
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1, 'C:/R_S/Instr/user/NR5G/TAE/tae_" + BW + "MHz_32t32r" + "'", true);
+                mainForm.LogText("FSW26 load TAE measurement: TAE_" + BW);
+                bool Flag = true;
+                System.Threading.Thread.Sleep(1);
+                while (Flag)
+                {
+                    try
+                    {
+                        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                        System.Threading.Thread.Sleep(1);
+                        fsw.WriteString("FETC:TAER:CC:AP1001:MAX?", true);
+                        object[] fsw26_TAE;
+                        fsw26_TAE = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                        Flag = false;
+                    }
+                    catch
+                    {
+                        Flag = true;
+                        System.Threading.Thread.Sleep(1000);
+                    }
+                }
+            }
+            catch
+            {
+                mainForm.LogText("FSW26: Load TAE Setup: FAIL");
+            }
+
+        }
+
+        string[] teameas = new string[8];
+        public void TAEMeas(out string[] taeMeas)
+        {
+            taeMeas = teameas;
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("FETC:TAER:CC:AP1001:MAX?", true);
+                object[] tmp1;
+                tmp1 = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                taeMeas[0] = tmp1[0].ToString();
+                mainForm.LogText("Time aligement error Port 0 : " + tmp1[0]);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 TAE measurement: FAIL");
+            }
+        }
+
+        /*.................................................................Operating band Unwanted emissions (SEM) ...........................................................................*/
+        public void LoadSEMSetup(string BW, string TDDFDD, string Freq)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/SEM/SEM_" + BW + "MHz_" + TDDFDD + "_" + Freq.Substring(0, 4) + "MHz'", true); //SEM_100MHz_TDD_2550MHz.dfl
+                mainForm.LogText("fsw26 load SEM measurement: SEM_" + BW + "MHz_" + TDDFDD + "_" + Freq.Substring(0, 4) + "MHz'");
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("FSW26: Load SEM setup: fail");
+            }
+        }
+        public void SEMMeas(out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
+        {
+            absPwr1 = 0;
+            absPwr2 = 0;
+            absPwr3 = 0;
+            semLimit = 1;
+            if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+            System.Threading.Thread.Sleep(1);
+            try
+            {
+                System.Threading.Thread.Sleep(4000);
+                fsw.WriteString("TRAC:DATA? LIST", true);
+                object[] fsw26_SEM;
+                fsw26_SEM = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                string limit1 = fsw26_SEM[7].ToString();
+                string limit2 = fsw26_SEM[18].ToString();
+                string limit3 = fsw26_SEM[29].ToString();
+                string limit4 = fsw26_SEM[40].ToString();
+                string limit5 = fsw26_SEM[51].ToString();
+                string limit6 = fsw26_SEM[62].ToString();
+
+                string absPower1 = fsw26_SEM[5].ToString();
+                string absPower2 = fsw26_SEM[16].ToString();
+                string absPower3 = fsw26_SEM[27].ToString();
+                string absPower4 = fsw26_SEM[38].ToString();
+                string absPower5 = fsw26_SEM[49].ToString();
+                string absPower6 = fsw26_SEM[60].ToString();
+
+                double tmp1 = Math.Max(double.Parse(limit1), double.Parse(limit2));
+                double tmp2 = Math.Max(double.Parse(limit3), double.Parse(limit4));
+                double tmp3 = Math.Max(double.Parse(limit5), double.Parse(limit6));
+                double tmp4 = Math.Max(tmp1, tmp2);
+                semLimit = Math.Max(tmp4, tmp3);
+                mainForm.LogText("FSW26 measement: "+ "\n" + "absPower1: " + absPower1 + "\n" + "absPower2: " + absPower2 + "\n" + "absPower3: " + absPower3 + "\n" + "absPower4: " + absPower4 + "\n" + "absPower5: " + absPower5 + "\n" + "absPower6: " + absPower6);
+
+                absPwr1 = Math.Round(Math.Max(double.Parse(absPower3), double.Parse(absPower4)),1);
+                absPwr2 = Math.Round(Math.Max(double.Parse(absPower2), double.Parse(absPower5)),1);
+                absPwr3 = Math.Round(Math.Max(double.Parse(absPower1), double.Parse(absPower6)),1);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26: SEM measurement: FAIL");
+            }
+        }
+        /*...............................................................................................................................................*/
+        public void LoadSpurSetup(string Freq)
+        {
+            string filename = "'C:/R_S/Instr/user/NR5G/TSE/TSE_100MHz_TDD_n41_DL_1C'";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                if (2496000000 <= double.Parse(Freq) && double.Parse(Freq) <= 2690000000)
+                {
+                    filename = "'C:/R_S/Instr/user/NR5G/TSE/TSE_100MHz_TDD_n41_DL_1C'";
+                }
+                else if (3300000000 <= double.Parse(Freq) && double.Parse(Freq) <= 3800000000)
+                {
+                    filename = "'C:/R_S/Instr/user/NR5G/TSE/TSE_100MHz_TDD_n78_DL_1C'";
+                }
+                fsw.WriteString("MMEM:LOAD:STAT 1," + filename, true);
+                mainForm.LogText("fsw26 load Spur measurement: " + filename);
+                //bool Flag = true;
+                //while (Flag)
+                //{
+                //    try
+                //    {
+                //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //        System.Threading.Thread.Sleep(1);
+                //        fsw.WriteString("CALC: PSE:SUBR 1", true);
+                //        //Sets 10 peaks per range to be stored in the list.
+                //        fsw.WriteString("TRAC:DATA? SPUR", true);
+                //        object[] fsw26_TSE;
+                //        fsw26_TSE = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                //        Flag = false;
+                //    }
+                //    catch
+                //    {
+                //        Flag = true;
+                //        fsw.WriteString("MMEM:LOAD:STAT 1," + filename, true);
+                //        System.Threading.Thread.Sleep(1000);
+                //    }
+                //}
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL");
+            }
+        }
+        double[] tmp = new double[5];
+        public void SpurMeas(out double[] spur)
+        {
+            spur = tmp;
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(4000);                
+                fsw.WriteString("CALC:PSE:SUBR 1", true); //Sets 1 peaks per range to be stored in the list.
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INIT:SPUR; *WAI", true); //Performs a spurious emission measurement and waits until the sweep has finished.
+                System.Threading.Thread.Sleep(500);
+                fsw.WriteString("TRAC? SPUR", true);
+                object[] Spur;
+                Spur = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                spur[0] = double.Parse(Spur[1].ToString());
+                spur[1] = double.Parse(Spur[4].ToString());
+                spur[2] = double.Parse(Spur[7].ToString());
+                spur[3] = Math.Max(double.Parse(Spur[10].ToString()), double.Parse(Spur[13].ToString()));
+                spur[4] = double.Parse(Spur[16].ToString());
+
+                mainForm.LogText("Abs Power1:" + spur[0] + "\n" + "Abs Power2:" + spur[1] + "\n" + "Abs Power3:" + spur[2] + "\n" + "Abs Power4:" + spur[3] + "\n" + "Abs Power5:" + spur[4]);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Spurious emission measurement: FAIL");
+            }
+        }
+        //........................................ TX IMD...................................................
+        public void LoadIMDACLRSetup(string offSet, string freq)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/IMD/IMD_ACLR/ACLR_2600_IMD_OFF" + offSet + "MHz" + "'", true);
+                System.Threading.Thread.Sleep(3000);
+                mainForm.LogText("FSW26 load IMD ACLR measurement: Offset " + offSet + "Mhz");
+                fsw.WriteString(":SENS:POW:ACH:SBL1:FREQ:CENT " + freq);
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString(":SENS:POW:ACH:SBL1:CENT:CHAN1 " + freq);
+                System.Threading.Thread.Sleep(1000);
+                //bool Flag = true;
+                //while (Flag)
+                //{
+                //    try
+                //    {
+                //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //        System.Threading.Thread.Sleep(2000);
+                //        fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
+                //        object[] fsw26_freqE;
+                //        fsw26_freqE = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                //        Flag = false;
+                //    }
+                //    catch
+                //    {
+                //        Flag = true;
+                //        System.Threading.Thread.Sleep(1000);
+                //    }
+                //}
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
+            }
+        }
+        string [] tmp1 = new string[2];
+        public void IMDACLR(string offSet, out double IMDACLR)
+        {
+            IMDACLR = 0;
+          
+            string mode = "IMD_ACLR_" + offSet + "Mhz";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+            //    fsw.WriteString(":SENS:ADJ:LEV;*WAI", true);
+                System.Threading.Thread.Sleep(5000);
+
+            //    TakePhoto(mode); // luu anh
+
+            //    System.Threading.Thread.Sleep(500);
+                fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
+                object[] fsw26_aclr;
+                fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                
+                double tmp = Math.Abs(double.Parse(fsw26_aclr[1].ToString())); // doi dau , ep kieu giu lieu sang double
+                double tmp1 = Math.Abs(double.Parse(fsw26_aclr[2].ToString()));
+                IMDACLR = Math.Min(tmp, tmp1);
+                mainForm.LogText("ADJ: "+ tmp + "\n" +"ALT: "+ tmp1);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
+            }
+        }
+
+        public void LoadIMDSEMSetup(string offSet)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INST:DEL '5G NR'");
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/IMD/IMD_SEM/SEM_3750_IMD_OFF" + offSet + "MHz" + "'", true);
+                mainForm.LogText("fsw26 load IMD SEM measurement: SEM " + offSet + "Mhz");
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load SEM Setup: FAIL");
+
+            }       
+        }
+        public void IMDSEMMeas(string offSet, out string semLimit)
+        {
+            semLimit = "ERROR";
+            string mode = "IMD_SEM_" + offSet + "Mhz";
+            if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+            System.Threading.Thread.Sleep(1);
+            try
+            {
+                string[] limit = new string[7];
+                System.Threading.Thread.Sleep(2000);
+                // luu anh 
+             //   TakePhoto(mode);
+                //
+                fsw.WriteString("TRAC:DATA? LIST", true);
+                object[] fsw26_SEM;
+                fsw26_SEM = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                if (offSet == "-25" || offSet == "25")
+                {
+                    limit[0] = fsw26_SEM[7].ToString();
+                    limit[1] = fsw26_SEM[18].ToString();
+                    limit[2] = fsw26_SEM[29].ToString();
+                    limit[3] = fsw26_SEM[40].ToString();
+                    limit[4] = fsw26_SEM[51].ToString();
+                    limit[5] = fsw26_SEM[62].ToString();
+                    limit[6] = fsw26_SEM[73].ToString();
+                    mainForm.LogText("IMD SEM limit: "+ "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5] + "\n" + limit[6]);
+                    double max = -100;
+                    for (int i = 0; i < 7; i++)
+                    {
+                        if (double.Parse(limit[i]) > max)
+                        {
+                            max = double.Parse(limit[i]);
+                            
+                        }
+                    }
+                    semLimit = max.ToString();
+                }
+                else if (offSet == "-15" || offSet == "15")
+                {
+                    limit[0] = fsw26_SEM[7].ToString();
+                    limit[1] = fsw26_SEM[18].ToString();
+                    limit[2] = fsw26_SEM[29].ToString();
+                    limit[3] = fsw26_SEM[40].ToString();
+                    limit[4] = fsw26_SEM[51].ToString();
+                    limit[5] = fsw26_SEM[62].ToString();
+                    mainForm.LogText("ALCR SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5]);
+                    double max = -100;
+                    for (int i = 0; i < 6; i++)
+                    {
+                        if (double.Parse(limit[i]) > max)
+                        {
+                            max = double.Parse(limit[i]);
+                        }                        
+                    }
+                    semLimit = max.ToString();
+                }
+                else if (offSet == "-5" || offSet == "5")
+                {
+                    limit[0] = fsw26_SEM[7].ToString();
+                    limit[1] = fsw26_SEM[18].ToString();
+                    limit[2] = fsw26_SEM[29].ToString();
+                    limit[3] = fsw26_SEM[40].ToString();
+                    limit[4] = fsw26_SEM[51].ToString();
+                    mainForm.LogText("ALCR SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4]);
+                    double max = -100;
+                    for (int i = 0; i < 5; i++)
+                    {
+                        if (double.Parse(limit[i]) > max)
+                        {
+                            max = double.Parse(limit[i]);
+                        }                        
+                    }
+                    semLimit = max.ToString();
+                }
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 IMD SEM measurement: FAIL");
+            }
+}
+
+        public void LoadIMDTSESetup(string offSet)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/IMD/IMD_TSE/IMD_Spurious_2.55Ghz'", true);
+                mainForm.LogText("fsw26 load IMD TSE measurement: TSE " + offSet + "Mhz");
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL");
+
+            }
+        }
+        double[] tmp5 = new double[6];
+        public void IMDTSEMeas(out double[] imdTSE)
+        {
+            imdTSE = tmp5;
+         //   string mode = "TSE";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(4000);
+                fsw.WriteString("CALC:PSE:SUBR 1", true); //Sets 1 peaks per range to be stored in the list.
+                System.Threading.Thread.Sleep(1000);
+                fsw.WriteString("INIT:SPUR; *WAI", true); //Performs a spurious emission measurement and waits until the sweep has finished.
+                System.Threading.Thread.Sleep(500);
+             //   TakePhoto(mode); //LUU ANH
+             //   System.Threading.Thread.Sleep(500);
+                fsw.WriteString("TRAC? SPUR", true);
+                object[] imdSpuriousEmission;
+                imdSpuriousEmission = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                imdTSE[0] = double.Parse(imdSpuriousEmission[1].ToString());
+                imdTSE[1] = double.Parse(imdSpuriousEmission[4].ToString());
+                imdTSE[2] = double.Parse(imdSpuriousEmission[7].ToString());
+                imdTSE[3] = double.Parse(imdSpuriousEmission[10].ToString());
+                imdTSE[4] = double.Parse(imdSpuriousEmission[13].ToString());
+                imdTSE[5] = double.Parse(imdSpuriousEmission[16].ToString());
+                mainForm.LogText(imdTSE[0] + "\n" + imdTSE[1] + "\n" + imdTSE[2] + "\n" + imdTSE[3] + "\n" + imdTSE[4] + "\n" + imdTSE[5] );
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 Spurious emission measurement: FAIL");
+            }
+        }
+    }
+}
+
