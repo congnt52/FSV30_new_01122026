@@ -52,7 +52,7 @@ namespace _5GAutoTool
                 {
                     vsg2.SetCWWaveform(isPower, isFreq);
                 }
-                bbu.RXSENS(out throughput);
+                bbu.NEW_RXSENS(out throughput);
                 tmpArr = throughput.Split(' ');
                 if (setPort < 9)
                 {

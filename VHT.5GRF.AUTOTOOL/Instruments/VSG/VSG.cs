@@ -106,9 +106,10 @@ namespace _5GAutoTool
                 N5182b.MODOnOff(0);
                 N5182b.RFOnOff(0);
                 System.Threading.Thread.Sleep(1000);
-                N5182b.SetFreq(freqSet);
+                //N5182b.SetFreq(freqSet);                
+                N5182b.LoadGFR1A15(freqSet);
                 N5182b.SetPower(powerSet);
-                //N5182b.LoadGFR1A15(freqSet);
+
                 System.Threading.Thread.Sleep(1000);
                 N5182b.MODOnOff(1);
                 N5182b.RFOnOff(1);
@@ -125,15 +126,21 @@ namespace _5GAutoTool
         // Load test vector Dynamic Range
         public void SetDRWaveform(string powerSet, string freqSet)
         {
-            N5182b.MODOnOff(0);
-            N5182b.RFOnOff(0);
-            System.Threading.Thread.Sleep(500);
-            //N5182b.SetAWGNSignal();
-            N5182b.SetFreq(freqSet);
-            N5182b.SetPower(powerSet);
-            System.Threading.Thread.Sleep(500);
-            N5182b.MODOnOff(1);
-            N5182b.RFOnOff(1);
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.LoadGRFA25(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                mainForm.LogText($"CMW100 not supported");
+            }
         }
         // Load test vector In-channel selectivity
         public void SetICSWaveform(string powerSet, string freqSet)

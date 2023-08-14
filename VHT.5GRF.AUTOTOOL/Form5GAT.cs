@@ -2002,9 +2002,9 @@ namespace _5GAutoTool
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
                                     if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("2"); }
-                                    else if (j == 16) { BBU.Switch("3"); }
-                                    else if (j == 24) { BBU.Switch("4"); }
+                                    else if (j == 8) { BBU.Switch("3"); }
+                                    else if (j == 16) { BBU.Switch("4"); }
+                                    else if (j == 24) { BBU.Switch("2"); }
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -2734,11 +2734,11 @@ namespace _5GAutoTool
                 foreach (ListViewItem lvi in lvwResult.Items)
                 {
                     i = 1;
-                    //foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                    foreach (ListViewItem.ListViewSubItemCollection lvs in lvi.SubItems)
+                    foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                    //foreach (ListViewItem.ListViewSubItemCollection lvs in lvi.SubItems)
                     {
-                        //workSheet1.Cells[j, i] = lvs.Text;
-                        workSheet1.Cells[j, i] = lvs.ToString();
+                        workSheet1.Cells[j, i] = lvs.Text;
+                        //workSheet1.Cells[j, i] = lvs.ToString();
                         i++;
                     }
                     j++;

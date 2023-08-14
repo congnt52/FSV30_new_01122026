@@ -21,22 +21,39 @@ namespace _5GAutoTool
         string[] tmpArr = new string[4];
         public void Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
-            string throughput;
+            string throughput = "";
             TP = 0;
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 Thread.Sleep(1);
+                if (setPort == 1)
+                {
+                    if (mode == "SEN")
+                    {
+                        vsg1.SetPsenWaveform(setPower, setFreq);
+                    }
+                    else if (mode == "DR")
+                    {
+                        vsg1.SetDRWaveform(setPower, setFreq);
+                    }
+                }
+                else
+                {
+                    vsg1.SetPower(setPower);
+                }
+
                 if (mode == "SEN")
                 {
-                    vsg1.SetPsenWaveform(setPower, setFreq);
+                    bbu.NEW_RXSENS(out throughput);
                 }
-                else if (mode == "DYN")
+                else if (mode == "DR")
                 {
-                    vsg1.SetDRWaveform(setPower, setFreq);
+                    bbu.NEW_RXDYN(out throughput);
                 }
-                bbu.RXSENS(out throughput);
+
                 tmpArr = throughput.Split(' ');
+
                 if (setPort < 9)
                 {
                     TP = double.Parse(tmpArr[setPort - 1]);
