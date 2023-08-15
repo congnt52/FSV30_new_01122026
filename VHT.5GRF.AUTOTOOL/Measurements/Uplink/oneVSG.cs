@@ -19,6 +19,13 @@ namespace _5GAutoTool
             Mode = "";
         }
         string[] tmpArr = new string[4];
+        //TODO: Define Measurement function for SEN and DYN items
+        // Parameters
+        // vsg1 
+        // bbu
+        // mode: "SEN", "DYN"
+        //
+
         public void Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
             string throughput = "";

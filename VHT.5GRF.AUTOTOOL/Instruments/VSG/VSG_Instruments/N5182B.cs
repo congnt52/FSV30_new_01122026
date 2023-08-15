@@ -468,8 +468,8 @@ namespace _5GAutoTool
             }
         }
 
-        //TODO: Load NR_TM1.1 signal
-        public void FR1_NRTM11_FDD()
+        //TODO: Load NR_TM1.1 signal 100 MHz FDD
+        public void FR1_NRTM11_FDD(string freqSet)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\NRTM11_FDD.scp";
             try
@@ -484,6 +484,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
+                    mainForm.LogText($"LOG: N5182B setups frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
                     mainForm.LogText("LOG: N5182B load file NRTM11_FDD.scp");
                     api.Generate();
                     api.Download();

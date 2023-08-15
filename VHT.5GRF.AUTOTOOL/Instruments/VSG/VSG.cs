@@ -280,8 +280,8 @@ namespace _5GAutoTool
                 N5182b.MODOnOff(0);
                 N5182b.RFOnOff(0);
                 System.Threading.Thread.Sleep(500);
-                N5182b.FR1_NRTM11_FDD();
-                N5182b.SetFreq(freqSet);
+                N5182b.FR1_NRTM11_FDD(freqSet);
+                //N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(1);

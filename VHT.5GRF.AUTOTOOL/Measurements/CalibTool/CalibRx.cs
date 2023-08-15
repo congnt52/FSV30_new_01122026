@@ -13,7 +13,9 @@ namespace _5GAutoTool
         {
             mainForm = mMainForm;
         }
-        public void Calibrx(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string freq, string power, out double rxDeviation, out bool flagrx)
+
+        // TODO: CalibRx function to calibrate Rx gain
+        public void Calibrx(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string freqSet, string power, out double rxDeviation, out bool flagrx)
         {
             double[] RXpower = new double[32];
             string respond = null;
@@ -28,7 +30,7 @@ namespace _5GAutoTool
                 bbu.CHG_RX_GAIN(i.ToString(), "0");
             }
             bbu.StartRXCalib(out flagStart);
-            //vsg1.SetNRTM11FDD("-30", freq);
+            vsg1.SetNRTM11FDD("-30", freqSet);
             while (flag)
             {
                 if (flagStart)
