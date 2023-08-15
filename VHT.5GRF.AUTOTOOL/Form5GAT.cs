@@ -1969,10 +1969,12 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    //if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -2001,10 +2003,14 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -2037,10 +2043,14 @@ namespace _5GAutoTool
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string offset = measClause[i, 11];
@@ -2072,10 +2082,14 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2128,10 +2142,14 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2182,10 +2200,14 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2236,10 +2258,14 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2291,10 +2317,14 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    //if (j == 0) { BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2349,10 +2379,9 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();

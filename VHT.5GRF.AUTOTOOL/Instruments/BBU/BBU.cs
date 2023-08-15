@@ -162,6 +162,29 @@ namespace _5GAutoTool
         {
             oam.SwitchChip(i);
         }
+        public void Switch(int port)
+        {
+            if (port < 8)
+            {
+                oam.SwitchChip("1");
+            }
+            else if ((port >= 8) && (port < 16))
+            {
+                oam.SwitchChip("3");
+            }
+            else if ((port >= 16) && (port < 24))
+            {
+                oam.SwitchChip("4");
+            }
+            else if ((port >= 24) && (port < 32))
+            {
+                oam.SwitchChip("2");
+            }
+            else
+            {
+                mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
+            }
+        }
         public void AISGCheck(out bool flag)
         {
             oam.AISG(out flag);
