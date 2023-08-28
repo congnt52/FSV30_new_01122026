@@ -110,6 +110,8 @@ namespace _5GAutoTool
                 mainForm.LogText("N5182B setup power: Fail");
             }
         }
+
+        // TODO: Load G-FRC-A1-5 reference signal at freqSet Hz
         public void LoadGFR1A15(string freqSet)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A1-5.scp";
@@ -137,7 +139,38 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: N5182B can not load file");
             }
         }
-        // Tín hiệu nhiêu AWGN signal
+
+        // TODO: Load G-FRC-A1-5 reference signal at freqSet Hz and RBOffset
+        public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset)
+        {
+            string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A1-5.scp";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file G-FRC-A1-5.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText($"LOG: N5182B load file FRC at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    mainForm.LogText($"LOG: FRC at RBoffset {NRULSCHRBOffset}");
+                    SetRBOffset(NRULSCHRBOffset);
+                    api.Generate();
+                    api.Download();
+                }
+            }
+            catch
+            {
+                mainForm.LogText("ERROR: N5182B can not load file");
+            }
+        }
+        // TODO: Tín hiệu nhiêu AWGN signal
         public void SetAWGNSignal()
         {
             try
@@ -183,15 +216,46 @@ namespace _5GAutoTool
             }
         }
 
+        public void LoadGRFA25(string freqSet, string NRULSCHRBOffset)
+        {
+            string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A2-5.scp";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file G-FRC-A2-5.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText("LOG: N5182B load file G-FRC-A2-5.scp");
+                    EnableAWGNSignal(true, "10.0", "18360000", "98280000");
+                    mainForm.LogText($"LOG: N5182B set FRC at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    mainForm.LogText($"LOG: FRC at RB Offset {NRULSCHRBOffset}");
+                    SetRBOffset(NRULSCHRBOffset);
+                    api.Generate();
+                    api.Download();
+                }
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: N5182B load file fail");
+            }
+        }
         //TODO: Set RBOffset for 5G NR Signal
-        public void SetRBOffset(int NRULSCHRBOffset)
+        public void SetRBOffset(string NRULSCHRBOffset)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 mainForm.LogText($"LOG: N5182B setup RB offset {NRULSCHRBOffset} for ULSCH channel");
-                api.NR5GWaveformSettings.NRCarriers[0].Uplink.ULSCH[0].RBOffset = NRULSCHRBOffset;
+                api.NR5GWaveformSettings.NRCarriers[0].Uplink.ULSCH[0].RBOffset = int.Parse(NRULSCHRBOffset);
             }
             catch (Exception)
             {
@@ -221,7 +285,7 @@ namespace _5GAutoTool
                 throw;
             }
         }
-        // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
+        // TODO: Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
         public void SetICSInterferenceSignal()
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\ICS_DFT-s-OFDM_50RB.scp";
@@ -248,8 +312,40 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: N5182B load file fail");
             }
         }
+        // TODO: Load ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB at RB Offset
+        public void SetICSInterferenceSignal(string freqSet, string RBOffset)
+        {
+            string positionCmd = "C:\\test3gpp\\waveforms\\ICS_DFT-s-OFDM_50RB.scp";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText("LOG: N5182B load file ICS_DFT-s-OFDM_50RB.scp");
+                    mainForm.LogText($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    mainForm.LogText($"LOG: Intefering signal at RBoffset {RBOffset}");
+                    SetRBOffset(RBOffset);
+                    api.Generate();
+                    api.Download();
+                }
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: N5182B load file fail");
+            }
+        }
 
-        public void SetACSInterferenceSignal()
+        // TODO: Load Intefering signal 5G NR in ACS at freqSet Hz
+        public void SetACSInterferenceSignal(string freqSet)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\ACS_DFT-s-OFDM_100RB.scp";
             try
@@ -266,6 +362,8 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file ACS_DFT-s-OFDM_100RB.scp");
+                    mainForm.LogText($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
                 }
@@ -275,8 +373,8 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: N5182B load file fail");
             }
         }
-        // Inband Blocking signal OFDM 100RB - SCS 15Khz
-        public void InbandBlockingSignal()
+        // TODO: Load Intefering signal In-band blocking OFDM 100RB - SCS 15Khz
+        public void InbandBlockingSignal(string freqSet)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM_100RB.scp";
             try
@@ -293,6 +391,8 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
+                    mainForm.LogText($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
                 }
@@ -303,8 +403,8 @@ namespace _5GAutoTool
             }
         }
 
-        // NarrowBand Blocking Signal Lower edger OFDM 1RB 15kHz QPSK lower edge
-        public void NarrowbandLowerBlockingSignal()
+        // TODO: Load Narrow-band Blocking Signal 
+        public void NarrowbandBlockingSignal(string freqSet, string RBOffset)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\NAB_DFT-s-OFDM_1RB.scp";
             try
@@ -321,9 +421,10 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file NAB_DFT-s-OFDM_1RB.scp");
-                    mainForm.LogText("LOG: Set RB Offset at 99");
-                    // Set RB Offset at 99
-                    SetRBOffset(99);
+                    mainForm.LogText($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    mainForm.LogText($"LOG: Set RB Offset at {RBOffset}");                    
+                    SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
                 }
@@ -353,7 +454,7 @@ namespace _5GAutoTool
                     mainForm.LogText("LOG: N5182B load file NAB_DFT-s-OFDM_1RB.scp");
                     mainForm.LogText("LOG: Set RB Offset at 0");
                     // Set RB Offset at 1
-                    SetRBOffset(0);
+                    SetRBOffset("0");
                     api.Generate();
                     api.Download();
                 }

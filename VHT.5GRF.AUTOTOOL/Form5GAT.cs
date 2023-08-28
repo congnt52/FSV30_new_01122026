@@ -2055,7 +2055,7 @@ namespace _5GAutoTool
                                     string isPower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string offset = measClause[i, 11];
                                     string isFreq = (double.Parse(setFrequency) + double.Parse(offset) * 1000000).ToString();
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, out tp);
                                     if (tp >= 95)
                                     {
                                         PassFail = pass;
@@ -2101,13 +2101,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataACS[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataACS[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataACS[j, 0, 2]) > double.Parse(dataACS[j, 1, 2]))
@@ -2159,13 +2159,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataINB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataINB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataINB[j, 0, 2]) > double.Parse(dataINB[j, 1, 2]))
@@ -2217,13 +2217,13 @@ namespace _5GAutoTool
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataNBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataNBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
@@ -2276,13 +2276,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataOBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataOBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataOBB[j, 0, 2]) > double.Parse(dataOBB[j, 1, 2]))

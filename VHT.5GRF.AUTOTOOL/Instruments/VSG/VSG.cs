@@ -123,7 +123,32 @@ namespace _5GAutoTool
                 cmw100.RFOnOff("ON");
             }
         }
-        // Load test vector Dynamic Range
+
+        public void SetPsenWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(1000);
+                //N5182b.SetFreq(freqSet);                
+                N5182b.LoadGFR1A15(freqSet, RBOffset);
+                N5182b.SetPower(powerSet);
+
+                System.Threading.Thread.Sleep(1000);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                cmw100.LoadGFR1A15(freqSet);
+                cmw100.SetFreq(freqSet);
+                cmw100.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                cmw100.RFOnOff("ON");
+            }
+        }
+        // TODO: Load test vector Dynamic Range
         public void SetDRWaveform(string powerSet, string freqSet)
         {
             if (instrumentVSG == "N5182B")
@@ -142,13 +167,32 @@ namespace _5GAutoTool
                 mainForm.LogText($"CMW100 not supported");
             }
         }
+
+        public void SetDRWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.LoadGRFA25(freqSet, RBOffset);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                mainForm.LogText($"CMW100 not supported");
+            }
+        }
         // Load test vector In-channel selectivity
-        public void SetICSWaveform(string powerSet, string freqSet)
+        public void SetICSWaveform(string powerSet, string freqSet, string RBOffset)
         {
             N5182b.MODOnOff(0);
             N5182b.RFOnOff(0);
             System.Threading.Thread.Sleep(500);
-            N5182b.SetICSInterferenceSignal();
+            N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
             N5182b.SetFreq(freqSet);
             N5182b.SetPower(powerSet);
             System.Threading.Thread.Sleep(500);
@@ -161,8 +205,7 @@ namespace _5GAutoTool
             N5182b.MODOnOff(0);
             N5182b.RFOnOff(0);
             System.Threading.Thread.Sleep(500);
-            N5182b.SetACSInterferenceSignal();
-            N5182b.SetFreq(freqSet);
+            N5182b.SetACSInterferenceSignal(freqSet);
             N5182b.SetPower(powerSet);
             System.Threading.Thread.Sleep(500);
             N5182b.MODOnOff(1);
@@ -174,31 +217,18 @@ namespace _5GAutoTool
             N5182b.MODOnOff(0);
             N5182b.RFOnOff(0);
             System.Threading.Thread.Sleep(500);
-            N5182b.InbandBlockingSignal();
-            N5182b.SetFreq(freqSet);
+            N5182b.InbandBlockingSignal(freqSet);            
             N5182b.SetPower(powerSet);
             System.Threading.Thread.Sleep(500);
             N5182b.MODOnOff(1);
             N5182b.RFOnOff(1);
         }
-        public void SetNBBUpperWaveform(string powerSet, string freqSet)
+        public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset)
         {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
-            N5182b.NarrowbandUpperBlockingSignal();
-            N5182b.SetFreq(freqSet);
-            N5182b.SetPower(powerSet);
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(0);
             System.Threading.Thread.Sleep(500);
-            N5182b.MODOnOff(1);
-            N5182b.RFOnOff(1);
-        }
-        public void SetNBBLowerWaveform(string powerSet, string freqSet)
-        {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
-            N5182b.NarrowbandLowerBlockingSignal();
+            N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
             N5182b.SetFreq(freqSet);
             N5182b.SetPower(powerSet);
             System.Threading.Thread.Sleep(500);
@@ -207,15 +237,15 @@ namespace _5GAutoTool
         }
         public void SetCWWaveform(string powerSet, string freqSet)
         {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(0);
+            System.Threading.Thread.Sleep(500);
             //N5182b.CWSignal();
-            //N5182b.SetFreq(freqSet);
-            //N5182b.SetPower(powerSet);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(1);
+            N5182b.SetFreq(freqSet);
+            N5182b.SetPower(powerSet);
+            System.Threading.Thread.Sleep(500);
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(1);
         }
 
 
