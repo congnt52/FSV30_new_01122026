@@ -2731,31 +2731,34 @@ namespace _5GAutoTool
                     workSheet1.Cells[1, i] = ch.Text;
                     i++;
                 }
-                foreach (ListViewItem lvi in lvwResult.Items)
+                lvwResult.Invoke(new MethodInvoker(delegate ()
                 {
-                    i = 1;
-                    //foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                    foreach (ListViewItem.ListViewSubItemCollection lvs in lvi.SubItems)
+                    foreach (ListViewItem lvi in lvwResult.Items)
                     {
-                        //workSheet1.Cells[j, i] = lvs.Text;
-                        workSheet1.Cells[j, i] = lvs.ToString();
-                        i++;
+                        i = 1;
+                        {
+                            foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                            {
+                                workSheet1.Cells[j, i] = lvs.Text;
+                                i++;
+                            }
+                            j++;
+                        }
                     }
-                    j++;
+                }));
+                    workSheet1.Cells.Select();
+                    workSheet1.Cells.EntireColumn.AutoFit();
+                    xlWorkbook.SaveAs(resultFile);
+                    xlApp.Quit();
+                    Console.WriteLine(resultFile);
+                    //cleanup
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    Marshal.ReleaseComObject(xlRange);
+                    Marshal.ReleaseComObject(workSheet1);
+                    Marshal.ReleaseComObject(xlWorkbook);
+                    Marshal.ReleaseComObject(xlApp);
                 }
-                workSheet1.Cells.Select();
-                workSheet1.Cells.EntireColumn.AutoFit();
-                xlWorkbook.SaveAs(resultFile);
-                xlApp.Quit();
-                Console.WriteLine(resultFile);
-                //cleanup
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                Marshal.ReleaseComObject(xlRange);
-                Marshal.ReleaseComObject(workSheet1);
-                Marshal.ReleaseComObject(xlWorkbook);
-                Marshal.ReleaseComObject(xlApp);
-            }
             catch
             {
                 LogText("Export file fail");
