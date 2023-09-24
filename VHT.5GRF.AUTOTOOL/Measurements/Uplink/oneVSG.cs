@@ -208,15 +208,16 @@ namespace _5GAutoTool
                 while (flagStopProcess)
                 {
                     GetThroughput(bbu, mode, setPort, out TP);
+                    mainForm.LogText($"INFOR: Throughput in {mode} is: {TP}% at {tmpPower} dBm.");
                     if (TP > 0.0)
                     {
                         flagStopProcess = true;
                         tmpPower -= step;
-
                     }   
                     else
                     {
                         // Stop process and change other port
+                        mainForm.LogText($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
                         flagStopProcess = false;
                         break;
                     }
