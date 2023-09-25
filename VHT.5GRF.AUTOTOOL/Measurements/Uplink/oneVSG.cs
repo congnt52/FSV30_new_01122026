@@ -52,10 +52,11 @@ namespace _5GAutoTool
                     vsg1.SetPower(setPower);
                 }
 
+                mainForm.LogText($"DEBUG: Gia tri step = {step} dB.");
                 if (step > 0.0) // Do throughput theo step
                 {
                     GetThroughput(bbu, mode, setPort, out TP);
-                    if (TP > 95.0) // TP > 95% thi giam cong suat
+                    if ((TP >= 95.0) && (TP <= 100.0)) // TP > 95% thi giam cong suat
                     {
                         // Thuc hien giam cong suat WS cho den khi TP < 95%
                         do
@@ -64,14 +65,18 @@ namespace _5GAutoTool
                             vsg1.SetPower(tmpPower.ToString());
                             Thread.Sleep(2000);
                             GetThroughput(bbu, mode, setPort, out TP);
+                            mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower + double.Parse(setAtt)} dBm.");
+                            if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
+                            else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                            mainForm.LogText("========================================");
                         }
-                        while (TP > 95.0);
+                        while (TP >= 95.0);
                         mainForm.LogText($"LOG: Ket thuc qua trinh do REF SEN:");
                         tmpPower += step; // Tang cong suat WS tai diem truoc do
                         GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
 
                     }
-                    else // TP < 95% thi tang cong suat
+                    else if ((TP >= 50.0) && (TP < 95.0))// 50 <= TP < 95% thi tang cong suat
                     {
                         // Thuc hien tang cong suat WS cho den khi TP < 95%
                         do
@@ -183,7 +188,7 @@ namespace _5GAutoTool
         public void InvestigateReciver5GCharacteristic(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
             TP = 0.0;
-            bool flagStopProcess = true;
+            bool flagStopProcess = false;
             double tmpPower = double.Parse(setPower);
             try
             {
@@ -205,22 +210,25 @@ namespace _5GAutoTool
                     vsg1.SetPower(setPower);
                 }
 
-                while (flagStopProcess)
+                while (!flagStopProcess)
                 {
                     GetThroughput(bbu, mode, setPort, out TP);
-                    mainForm.LogText($"INFOR: Throughput in {mode} is: {TP}% at {tmpPower} dBm.");
+                    mainForm.LogText($"INFO: Throughput in {mode} is: {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                    mainForm.LogText("====================================================");
                     if (TP > 0.0)
                     {
-                        flagStopProcess = true;
+                        // flagStopProcess = true;
                         tmpPower -= step;
+                        mainForm.LogText($"INFO: Change power to {tmpPower - double.Parse(setAtt)} dBm with step {step} dB");
+                        vsg1.SetPower(tmpPower.ToString());
                     }   
                     else
                     {
                         // Stop process and change other port
                         mainForm.LogText($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
-                        flagStopProcess = false;
-                        break;
+                        flagStopProcess = true;                        
                     }
+                    mainForm.csvRecord(mode, setPort.ToString(), setFreq, tmpPower.ToString(), null, null, null, null, TP.ToString());                    
                 }
             }
             catch (Exception)
@@ -229,7 +237,5 @@ namespace _5GAutoTool
                 throw;
             }
         }
-
-
     }
 }

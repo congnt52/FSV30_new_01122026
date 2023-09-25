@@ -109,6 +109,11 @@ namespace _5GAutoTool
             meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
+        public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        {
+            meas5GoneVSG.InvestigateReciver5GCharacteristic(vsg1, bbu, mode, step, setAtt, setPort, setPower, setFreq, out TP);
+        }
+
         public void twoVSGMode(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, out double TP)
         {
             meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, out TP);

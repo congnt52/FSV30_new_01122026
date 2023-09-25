@@ -1962,7 +1962,8 @@ namespace _5GAutoTool
                                     dataCalibRx[4] = PassFail;  // 4 Result
                                     ListViewShow("PORT" + (j + 1), measClause[i, 0], measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail);
                                 }
-                                /// cac bai do phia uplink chuong 7 3GPP          
+                                /// cac bai do phia uplink chuong 7 3GPP
+                                // TODO: Reference Sensitivity Level
                                 else if (measClause[i, 0] == "+ Reference Sensitivity Level")
                                 {
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
@@ -2435,6 +2436,38 @@ namespace _5GAutoTool
                                 #endregion
                                 if (measClause[i, 0] != "+ RX Power Calibration")
                                     ListViewShow("PORT" + (j + 1), measClause[i, 0], measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail);
+
+                                #region Characteristic receiver
+                                // TODO: Characterise sensitivity
+                                if (measClause[i, 0] == "+ Characterise sensitivity")
+                                {
+                                    if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
+                                    else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    //if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    double.TryParse(measClause[i, 3], out limitMax);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+                                    string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
+                                    string modeMeas = "SEN";
+                                    double stepdB = double.Parse(measClause[i, 7]);
+                                    
+                                    Measurement.oneVSGModeCharacterise(VSG1, BBU, modeMeas, stepdB, arrAttUL[j], (j + 1), Power, setFrequency, out tp);
+                                    result = measClause[i, 8];
+                                    mode = tp.ToString();
+                                    dataPsen[j, 0] = PassFail;  // 0 Result
+                                    dataPsen[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                    dataPsen[j, 2] = tp.ToString();     // 3 Reading Value
+                                    dataPsen[j, 3] = result;     // 4 Reading Value
+                                }
+                                #endregion Characteristic receiver
                             }
                             int maxValue = (numberMeasClause * numberPortChecked);
                             prgLoad_ValueChange(maxValue, count);
