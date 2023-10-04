@@ -129,6 +129,7 @@
     <Compile Include="Connection_Interface\UploadFIle.cs" />
     <Compile Include="Instruments\RRU\RRU.cs" />
     <Compile Include="Measurements\CalibTool\CalibRx.cs" />
+    <Compile Include="Measurements\Downlink\5GOnOffPower.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />
     <Compile Include="SetupAttenuator.cs">
       <SubType>Form</SubType>

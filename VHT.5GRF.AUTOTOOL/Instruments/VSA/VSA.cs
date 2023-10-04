@@ -201,7 +201,7 @@ namespace _5GAutoTool
                 }
                 else if (selectmeasurement == "TAE_100MHz_TDD")
                 {
-                    fsv3030.LoadTAESetup("100", "TDD");
+                    fsv3030.LoadTAESetup("100");
                 }
                 else if (selectmeasurement == "OutputPower_100MHz")
                 {
@@ -256,7 +256,7 @@ namespace _5GAutoTool
                 }
                 else if (selectmeasurement == "TAE_100MHz_TDD")
                 {
-                    fsw26.LoadTAESetup("100", "TDD");
+                    fsw26.LoadTAESetup("100");
                 }
                 else if (selectmeasurement == "NRTM_11")
                 {
@@ -563,16 +563,40 @@ namespace _5GAutoTool
             }
         }
         string[] tae = new string[8];
-        public void TAEMeasurement(string setFreq, out string[] teaMeas)
+        public void TAEMeasurement(string setFreq, out string taeMeas)
         {
-            teaMeas = tae;
+            taeMeas = "ERROR";
             if (instrumentVSA == "FSV3030")
             {
-                fsv3030.TAEMeas(out teaMeas);
+                fsv3030.TAEMeas(out taeMeas);
+            }
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.TAEMeas(out taeMeas);
+            }
+            if (instrumentVSA == "N9020A")
+            {
             }
             else
             {
-                Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
+                Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
+            }
+        }
+        public void OnOffMeasurement(out string OffPower, out string TransPeriod)
+        {
+            OffPower = "";
+            TransPeriod = "";
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.AutoScale();
+                fsw26.TransONOFFMeas(out OffPower, out TransPeriod);
+            }
+            else if (instrumentVSA == "N9020A")
+            { }
+            else if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.AutoScale();
+                fsv3030.TransONOFFMeas(out OffPower, out TransPeriod);
             }
         }
         public void IMDACLRMeasurement(string offset, out double imdACLR)

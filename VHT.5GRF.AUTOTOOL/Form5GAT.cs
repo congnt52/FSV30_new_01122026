@@ -95,6 +95,7 @@ namespace _5GAutoTool
         string[] arrAttDL = new string[32];
         string[] arrAttUL = new string[32];
         string attIMD = "", attIMD1 = "";
+        string attOnOff = "";
         string testingMode = "TX";
 
 
@@ -121,6 +122,9 @@ namespace _5GAutoTool
         string[,,] dataFreqErr = new string[32, 6, 3];
         string[,] dataTotalDR = new string[32, 3];
         string[,] dataTXSUPR = new string[32, 7]; // 8 port || 0 Result, 1 testing time, 2 read value 1, 3 read value 2, 4 read value 3, 5 read value 4, 6 read value 5
+        string[,] dataOnOffPower = new string[32, 3];
+        string[,] dataTransient = new string[32, 3];
+        string[,] dataTAE = new string[32, 3];
         // data uplink
         string[] dataCalibRx = new string[5];
         string[,] dataPsen = new string[32, 4];     // 8 port || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
@@ -531,6 +535,7 @@ namespace _5GAutoTool
                     LogText("ATT Port" + (i + 25) + ": " + arrAttDL[i + 24]);
                     attIMD = xlRange.Cells[2, 14 + 8].Value.ToString();
                     attIMD1 = xlRange.Cells[2, 14 + 9].Value.ToString();
+                    attOnOff = xlRange.Cells[2, 14 + 10].Value.ToString();
                 }
 
                 if (filename.Contains("UL"))
@@ -761,6 +766,7 @@ namespace _5GAutoTool
             double[] imdSEM = new double[6];
             double[,] imdTSE = new double[6, 6];
             string[,] OFDM = new string[32, 6];
+            string[,] Transient = new string[32, 6];
             string[] noise = new string[32];
             string respond = "";
             int loopTime = 3;
@@ -1670,7 +1676,110 @@ namespace _5GAutoTool
                                     result = Math.Round(RS, 1).ToString();
                                     dataTXSUPR[j, 0] = PassFail;  // Result
                                     dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-                                    Console.WriteLine("Ket qua cuôi cùng  " + RS);
+                                    Console.WriteLine("Ket qua cuoi cung  " + RS);
+                                }
+                                else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
+                                {
+                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText("Test time: " + (timeout + 1));
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    mode = "NRTM_11";
+                                    Measurement.OnOffPower5G(VSA, BBU, mode, attOnOff, setFrequency, out Result[0], out Result[1]);
+                                    Transient[j, 1] = Result[1];
+                                    bool isSuccess = double.TryParse(Result[0], out RS);
+                                    if (isSuccess)
+                                    {
+                                        RS = Math.Round(RS, 1);
+                                        if (RS < limitMin)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+
+                                            PassFail = pass;
+
+                                        }
+                                        result = RS.ToString();
+                                    }
+                                    else
+                                    {
+                                        result = error;
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    dataOnOffPower[j, 0] = PassFail;  // 4 Result
+                                    dataOnOffPower[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataOnOffPower[j, 2] = result;     // 1 Reading Value
+                                }
+                                else if (measClause[i, 0] == "+ Transmitter ON/OFF Transient")
+                                {
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    RS = double.Parse(Transient[j, 1]);
+                                    if (RS <= limitMax)
+                                    {
+                                        PassFail = pass;
+                                    }
+                                    else
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    result = RS.ToString();
+                                    dataTransient[j, 0] = PassFail;  // 4 Result
+                                    dataTransient[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataTransient[j, 2] = result;     // 1 Reading Value
+                                }
+                                else if (measClause[i, 0] == "+ Time Alignment Error")
+                                {
+                                    if (j == 0)
+                                    {
+                                        Result[0] = "0";
+                                    }
+                                    else
+                                    {
+                                        MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+                                        lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                        LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                        LogText("Test time: " + (timeout + 1));
+                                        limitMin = double.Parse(measClause[i, 2]);
+                                        limitMax = double.Parse(measClause[i, 3]);
+                                        mode = "TAE";
+                                        Measurement.TAEMeasurement(VSA, BBU, mode, null, setFrequency, out Result[0]);
+                                    }
+                                    bool isSuccess = double.TryParse(Result[0], out RS);
+                                    if (isSuccess)
+                                    {
+                                        RS = Math.Round(RS, 1);
+                                        if (limitMin > RS || RS > limitMax)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                        }
+                                        result = RS.ToString();
+                                    }
+                                    else
+                                    {
+                                        result = error;
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    dataTAE[j, 0] = PassFail;  // 4 Result
+                                    dataTAE[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataTAE[j, 2] = result;     // 1 Reading Value
                                 }
                                 #region IMD
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (ACLR)")

@@ -21,7 +21,8 @@ namespace _5GAutoTool
             meas5GIMDSEM = new _5GIMDSEM(mainForm);
             meas5GIMDTSE = new _5GIMDTSE(mainForm);
             meas5GSpur = new _5GSpur(mainForm);
-
+            meas5GOnOff = new _5GOnOffPower(mainForm);
+            meas5GTAE = new _5GTAE(mainForm);
 
             meas5GoneVSG = new oneVSG(mainForm);
             meas5GtwoVSG = new twoVSG(mainForm);
@@ -37,6 +38,8 @@ namespace _5GAutoTool
         _5GSEM meas5GSEM;
         _5GSpur meas5GSpur;
         _5GOutputPower meas5GOutputPower;
+        _5GOnOffPower meas5GOnOff;
+        _5GTAE meas5GTAE;
         _5GIMDACLR meas5GIMDACLR;
         _5GIMDSEM meas5GIMDSEM;
         _5GIMDTSE meas5GIMDTSE;
@@ -86,7 +89,14 @@ namespace _5GAutoTool
         {
             meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
         }
-
+        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
+        {
+            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, setAtt, setFreq, out OnOffPower, out TransPeriod);
+        }
+        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string Att, string setFreq, out string TAE)
+        {
+            meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
+        }
         public void Reset()
         {
             meas5GACRLPower.Reset();

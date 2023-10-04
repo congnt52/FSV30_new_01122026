@@ -439,14 +439,14 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26 load TransON/OFF measurement: FAIL");
             }
         }
-
-        public void LoadTAESetup(string BW, string TDD_or_FDD)
+        #region TAE
+        public void LoadTAESetup(string BW)
         {
             try
             {
                 fsw.WriteString("INST:DEL '5G NR'");
                 fsw.WriteString("MMEM:LOAD:STAT 1, 'C:/R_S/Instr/user/NR5G/TAE/tae_" + BW + "MHz_32t32r" + "'", true);
-                mainForm.LogText("FSW26 load TAE measurement: TAE_" + BW);
+                mainForm.LogText("FSW26 load TAE measurement: TAE_" + BW + "MHz_32t32r");
                 bool Flag = true;
                 System.Threading.Thread.Sleep(1);
                 while (Flag)
@@ -473,27 +473,26 @@ namespace _5GAutoTool
             }
 
         }
-
-        string[] teameas = new string[8];
-        public void TAEMeas(out string[] taeMeas)
+        public void TAEMeas(out string taeMeas)
         {
-            taeMeas = teameas;
+            taeMeas = "ERROR";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 fsw.WriteString("FETC:TAER:CC:AP1001:MAX?", true);
-                object[] tmp1;
-                tmp1 = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                taeMeas[0] = tmp1[0].ToString();
-                mainForm.LogText("Time aligement error Port 0 : " + tmp1[0]);
+                object[] tmp;
+                //object[] tmp2;
+                tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                taeMeas = (double.Parse(tmp[0].ToString()) * 1000000000).ToString();
+                mainForm.LogText("Time aligement error: " + taeMeas);
             }
             catch
             {
                 mainForm.LogText("FSW26 TAE measurement: FAIL");
             }
         }
-
+        #endregion
         /*.................................................................Operating band Unwanted emissions (SEM) ...........................................................................*/
         public void LoadSEMSetup(string BW, string TDDFDD, string Freq)
         {

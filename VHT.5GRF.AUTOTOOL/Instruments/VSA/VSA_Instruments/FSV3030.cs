@@ -108,6 +108,18 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: FSV3030 ref lever fail");
             }
         }
+        public void AutoScale()
+        {
+            try
+            {
+                fsv.WriteString(":SENS:ADJ:LEV;*WAI", true); // auto scale window
+                System.Threading.Thread.Sleep(10000);
+            }
+            catch
+            {
+
+            }
+        }
 
         public void RLEVOFFS(string refLeverOffSetDB)
         {
@@ -369,12 +381,20 @@ namespace _5GAutoTool
             }
         }
         /*..................................................................Transmitter ON/OFF Power.............................................................................*/
-        public void LoadTransONOFFSetup(string BW, string TDD_or_FDD)
+        public void LoadTransONOFFSetup(string BW, string SB)
         {
-            fsv.WriteString("INST:DEL '5G NR'");
-            fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/TransONOFF/TransONOFF_" + BW + "MHz_" + TDD_or_FDD + "'", true);
-            mainForm.LogText("FSV3030 load TransmitterON/OFF measurement: TransONOFF_" + BW + "_" + TDD_or_FDD);
-            bool Flag = true;
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                fsv.WriteString("INST:DEL '5G NR'");
+                fsv.WriteString("MMEM:LOAD:STAT 1, 'C:/R_S/Instr/user/NR5G/ONOFF POWER/TransONOFF_" + BW + "MHz_" + SB + "'", true);
+                mainForm.LogText("FSV3030 load Transmitter ON/OFF measurement: TransONOFF_" + BW + "_" + SB);
+            }
+            catch
+            {
+                mainForm.LogText("FSV3030 Load ON/OFF Power setup: FAIL");
+            }
         }
 
         public void TransONOFFMeas(out string offPower, out string transPeriod)
@@ -402,7 +422,9 @@ namespace _5GAutoTool
                 offPower = (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString();
                 string tmp = (Math.Max(double.Parse(Falling_Period1), double.Parse(Rising_Period1))).ToString();
                 string tmp1 = (Math.Max(double.Parse(Falling_Period2), double.Parse(Rising_Period2))).ToString();
-                transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1))).ToString();
+                transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1)) * 1000000).ToString();
+                mainForm.LogText("Transmitter ON/OFF Power: " + offPower + " dBm/MHz");
+                mainForm.LogText("Transmitter ON/OFF Transient: " + transPeriod + " us");
             }
             catch
             {
@@ -410,36 +432,50 @@ namespace _5GAutoTool
             }
         }
 
-        public void LoadTAESetup(string BW, string TDD_or_FDD)
+        public void LoadTAESetup(string BW)
         {
-            fsv.WriteString("INST:DEL '5G NR'");
-            fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/TAE/TAE_" + BW + "MHz_" + TDD_or_FDD + "'", true);
-            mainForm.LogText("FSV3030 load TAE measurement: TAE_" + BW + "_" + TDD_or_FDD);
-
+            try
+            {
+                fsv.WriteString("INST:DEL '5G NR'");
+                fsv.WriteString("MMEM:LOAD:STAT 1, 'C:/R_S/Instr/user/NR5G/TAE/tae_" + BW + "MHz_32t32r" + "'", true);
+                mainForm.LogText("FSV3030 load TAE measurement: TAE_" + BW + "MHz_32t32r");
+                bool Flag = true;
+                System.Threading.Thread.Sleep(1);
+                while (Flag)
+                {
+                    try
+                    {
+                        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                        System.Threading.Thread.Sleep(1);
+                        fsv.WriteString("FETC:TAER:CC:AP1001:MAX?", true);
+                        object[] fsw26_TAE;
+                        fsw26_TAE = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                        Flag = false;
+                    }
+                    catch
+                    {
+                        Flag = true;
+                        System.Threading.Thread.Sleep(1000);
+                    }
+                }
+            }
+            catch
+            {
+                mainForm.LogText("FSV3030: Load TAE Setup: FAIL");
+            }
         }
-
-        string[] teameas = new string[8];
-        public void TAEMeas(out string[] taeMeas)
+        public void TAEMeas(out string taeMeas)
         {
-            taeMeas = teameas;
+            taeMeas = "ERROR";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 fsv.WriteString("FETC:TAER:CC:AP1001:MAX?", true);
-                object[] tmp1, tmp2, tmp3;
-                tmp1 = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                taeMeas[0] = tmp1[0].ToString();
-
-                fsv.WriteString("FETC:TAER:CC:AP1002:MAX?", true);
-                tmp2 = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                taeMeas[1] = tmp2[0].ToString();
-
-                fsv.WriteString("FETC:TAER:CC:AP1003:MAX?", true);
-                tmp3 = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                taeMeas[2] = tmp3[0].ToString();
-                mainForm.LogText("Time aligement error Port 1 : " + tmp1[0] + "Port 2 : " + tmp2[0] + "Port 3:" + tmp3[0]);
-
+                object[] tmp;
+                tmp = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                taeMeas = (double.Parse(tmp[0].ToString()) * 1000000000).ToString();
+                mainForm.LogText("Time aligement error: " + taeMeas);
             }
             catch
             {
