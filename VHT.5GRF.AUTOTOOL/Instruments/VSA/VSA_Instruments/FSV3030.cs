@@ -397,10 +397,12 @@ namespace _5GAutoTool
             }
         }
 
-        public void TransONOFFMeas(out string offPower, out string transPeriod)
+        public void TransONOFFMeas(out string offPower, out string transPeriod, int port)
         {
             offPower = "";
             transPeriod = "";
+            string[] header = new string[] {"ONOFF POWER", "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
+                                            "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period"};
             try
             {
                 string OFF_Power1 = "";
@@ -423,8 +425,7 @@ namespace _5GAutoTool
                 string tmp = (Math.Max(double.Parse(Falling_Period1), double.Parse(Rising_Period1))).ToString();
                 string tmp1 = (Math.Max(double.Parse(Falling_Period2), double.Parse(Rising_Period2))).ToString();
                 transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1)) * 1000000).ToString();
-                mainForm.LogText("Transmitter ON/OFF Power: " + offPower + " dBm/MHz");
-                mainForm.LogText("Transmitter ON/OFF Transient: " + transPeriod + " us");
+                mainForm.DLCsvRecord(header, fsv3030_TransONOFF, 16, port);
             }
             catch
             {

@@ -1680,7 +1680,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
                                 {
-                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
@@ -1688,7 +1688,9 @@ namespace _5GAutoTool
                                     LogText("Test time: " + (timeout + 1));
                                     limitMax = double.Parse(measClause[i, 3]);
                                     mode = "NRTM_11";
-                                    Measurement.OnOffPower5G(VSA, BBU, mode, attOnOff, setFrequency, out Result[0], out Result[1]);
+                                    Measurement.OnOffPower5G(VSA, BBU, mode, j, attOnOff, setFrequency, out Result[0], out Result[1]);
+                                    LogText("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
+                                    LogText("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
                                     Transient[j, 1] = Result[1];
                                     bool isSuccess = double.TryParse(Result[0], out RS);
                                     if (isSuccess)
@@ -2902,18 +2904,21 @@ namespace _5GAutoTool
                     workSheet1.Cells[1, i] = ch.Text;
                     i++;
                 }
-                foreach (ListViewItem lvi in lvwResult.Items)
+                lvwResult.Invoke(new MethodInvoker(delegate ()
                 {
-                    i = 1;
-                    foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                    //foreach (ListViewItem.ListViewSubItemCollection lvs in lvi.SubItems)
+                    foreach (ListViewItem lvi in lvwResult.Items)
                     {
-                        workSheet1.Cells[j, i] = lvs.Text;
-                        //workSheet1.Cells[j, i] = lvs.ToString();
-                        i++;
+                        i = 1;
+                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        //foreach (ListViewItem.ListViewSubItemCollection lvs in lvi.SubItems)
+                        {
+                            workSheet1.Cells[j, i] = lvs.Text;
+                            //workSheet1.Cells[j, i] = lvs.ToString();
+                            i++;
+                        }
+                        j++;
                     }
-                    j++;
-                }
+                }));
                 workSheet1.Cells.Select();
                 workSheet1.Cells.EntireColumn.AutoFit();
                 xlWorkbook.SaveAs(resultFile);
@@ -2946,6 +2951,45 @@ namespace _5GAutoTool
             sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + ": " + text);
             sWriter.Flush();
             fs.Close();
+        }
+        public void DLCsvRecord(string[] header, object[] value, int n, int port)
+        {
+            string time = DateTime.Now.ToString("ddMMyyyy");
+            string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\" + time;
+            DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            directory.Create();
+            string filepath = directoryPath + "\\" + "_" + rruSerial + "_" +header[0] + ".csv";
+            bool fileExists = File.Exists(filepath);
+
+            using (StreamWriter sw = new StreamWriter(filepath, true))
+            {
+                if (!fileExists)
+                {
+                    // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
+                    sw.WriteLine(header[0]);
+                    for (int i = 1; i < n; i++)
+                    {
+                        sw.Write(header[i] + ",");
+                    }
+                }
+                // Ghi dòng dữ liệu mới vào tệp
+                try
+                {
+                    sw.Write("\n Port" + (port+1).ToString());
+                    sw.WriteLine("\n" + DateTime.Now.ToString("HH:mm:ss"));
+                    //sw.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + ",");
+                    //sw.WriteLine(DateTime.Now.ToString("HH:mm:ss") + ",");
+                    for (int i = 0; i < n; i++)
+                    {                      
+                        sw.Write(value[i].ToString() + ",");
+                    }
+                }
+                catch(Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+                //sw.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + "," + DateTime.Now.ToString("hh:mm:ss") + "," + "8T8R" + "," + setBandwidth + "," + mode + "," + "Port" + port + "," + wsFreq + "," + wsPower + "," + isFreq + "," + isPower + "," + cwFreq + "," + cwPower + "," + throughput);
+            }
         }
 
         private void ToolStripMenuItem1_Click(object sender, EventArgs e)

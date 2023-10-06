@@ -89,9 +89,9 @@ namespace _5GAutoTool
         {
             meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
         }
-        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
+        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
         {
-            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, setAtt, setFreq, out OnOffPower, out TransPeriod);
+            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, out OnOffPower, out TransPeriod);
         }
         public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string Att, string setFreq, out string TAE)
         {

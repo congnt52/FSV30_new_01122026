@@ -19,11 +19,11 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double[] tmp = new double [14];
-        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, out string OffPower, out string TransPeriod)
+        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port,string setAtt, string setFreq, out string OffPower, out string TransPeriod)
         {
             OffPower = "ERROR";
             TransPeriod = "ERROR";
-            Mode = "ONOFFPower_100Mhz_3D";
+            Mode = "ONOFFPower_100MHz_3D";
             try
             {
                 if (Mode == sameMode)
@@ -32,7 +32,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OnOffMeasurement(out OffPower, out TransPeriod);
+                    vsa.OnOffMeasurement(out OffPower, out TransPeriod, port);
 
                 }
                 else
@@ -43,7 +43,7 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OnOffMeasurement(out OffPower, out TransPeriod);
+                    vsa.OnOffMeasurement(out OffPower, out TransPeriod, port);
                     sameMode = Mode;
                 }
             }

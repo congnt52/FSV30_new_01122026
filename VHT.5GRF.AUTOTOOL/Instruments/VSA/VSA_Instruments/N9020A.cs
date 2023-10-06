@@ -289,6 +289,12 @@ namespace _5GAutoTool
                 mainForm.LogText("N9020A load NRTM measurement: FAIL");
             }
         }
+
+        internal void LoadTransONOFFSetup(string v1, string v2)
+        {
+            throw new NotImplementedException();
+        }
+
         public void TXPower(out string power)
         {
             power = "ERROR";

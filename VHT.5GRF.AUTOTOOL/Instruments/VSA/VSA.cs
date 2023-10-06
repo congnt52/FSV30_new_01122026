@@ -207,6 +207,10 @@ namespace _5GAutoTool
                 {
                     fsv3030.LoadNRTMSetup("NRTM_11");
                 }
+                else if (selectmeasurement == "ONOFFPower_100Mhz_3D")
+                {
+                    fsv3030.LoadTransONOFFSetup("100", "3D");
+                }
             }
             else if (instrumentVSA == "FSW26")
             {
@@ -258,9 +262,9 @@ namespace _5GAutoTool
                 {
                     fsw26.LoadTAESetup("100");
                 }
-                else if (selectmeasurement == "NRTM_11")
+                else if (selectmeasurement == "ONOFFPower_100Mhz_3D")
                 {
-                    fsw26.LoadNRTMSetup("NRTM_11");
+                    fsw26.LoadTransONOFFSetup("100", "3D");
                 }
             }
             else if (instrumentVSA == "N9020A")
@@ -306,6 +310,10 @@ namespace _5GAutoTool
                 {
                     n9020a.LoadSEMSetup("100", "TDD");
                 }
+                else if (selectmeasurement == "ONOFFPower_100Mhz_3D")
+                {
+                    n9020a.LoadTransONOFFSetup("100", "3D");
+                }
             }
             else
             {
@@ -329,7 +337,7 @@ namespace _5GAutoTool
                 }
                 else if (Mode == "TSE")
                 {
-                //   n9020a.LoadIMDTSE(offSet);
+                    //   n9020a.LoadIMDTSE(offSet);
                 }
             }
             else if (instrumentVSA == "FSW26")
@@ -582,21 +590,21 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
             }
         }
-        public void OnOffMeasurement(out string OffPower, out string TransPeriod)
+        public void OnOffMeasurement(out string OffPower, out string TransPeriod, int port)
         {
             OffPower = "";
             TransPeriod = "";
             if (instrumentVSA == "FSW26")
             {
                 fsw26.AutoScale();
-                fsw26.TransONOFFMeas(out OffPower, out TransPeriod);
+                fsw26.TransONOFFMeas(out OffPower, out TransPeriod, port);
             }
             else if (instrumentVSA == "N9020A")
             { }
             else if (instrumentVSA == "FSV3030")
             {
                 fsv3030.AutoScale();
-                fsv3030.TransONOFFMeas(out OffPower, out TransPeriod);
+                fsv3030.TransONOFFMeas(out OffPower, out TransPeriod, port);
             }
         }
         public void IMDACLRMeasurement(string offset, out double imdACLR)
@@ -604,7 +612,7 @@ namespace _5GAutoTool
             imdACLR = 0;
             if (instrumentVSA == "FSW26")
             {
-               // fsw26.RLEVOFFS("2550000000");
+                // fsw26.RLEVOFFS("2550000000");
                 fsw26.RLEV("20");
                 fsw26.Swetime("500");
                 fsw26.IMDACLR(offset, out imdACLR);
@@ -637,7 +645,7 @@ namespace _5GAutoTool
             }
         }
         double[] arr = new double[6];
-        public void IMDTSEMeasurement(string setFreq, string setAtt ,out double [] imdTSE)
+        public void IMDTSEMeasurement(string setFreq, string setAtt, out double[] imdTSE)
         {
             imdTSE = tmp;
             double tmp1 = 0;
