@@ -1680,7 +1680,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
                                 {
-                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
@@ -1688,7 +1688,7 @@ namespace _5GAutoTool
                                     LogText("Test time: " + (timeout + 1));
                                     limitMax = double.Parse(measClause[i, 3]);
                                     mode = "NRTM_11";
-                                    Measurement.OnOffPower5G(VSA, BBU, mode, j, attOnOff, setFrequency, out Result[0], out Result[1]);
+                                    Measurement.OnOffPower5G(VSA, BBU, mode, j + 1, attOnOff, setFrequency, out Result[0], out Result[1]);
                                     LogText("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
                                     LogText("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
                                     Transient[j, 1] = Result[1];
@@ -2952,7 +2952,7 @@ namespace _5GAutoTool
             sWriter.Flush();
             fs.Close();
         }
-        public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int n, int port)
+        public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int nvalue, int nresult, int port)
         {
             string time = DateTime.Now.ToString("ddMMyyyy");
             string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\" + time;
@@ -2967,27 +2967,35 @@ namespace _5GAutoTool
                 {
                     // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
                     string[] header = new string[8] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "MODE", "PORT", "TEST MODEL" };
-                    sw.WriteLine(header);
-                    for (int i = 1; i < n; i++)
+                    
+                    for (int i = 0; i < 8; i++)
                     {
-
-                        sw.Write(data[i] + ",");
+                        sw.Write(header[i] + ",");
+                        
                     }
+                    for (int i = 0; i < (nvalue + nresult); i++)
+                    {
+                       sw.Write(data[i] + ",");
+                    }       
                 }
                 // Ghi dòng dữ liệu mới vào tệp
                 try
                 {
-                    for (int i = 0; i < n; i++)
+                    sw.Write("\n" + DateTime.Now.ToString("ddMMyyyy") + ",");
+                    sw.Write(DateTime.Now.ToString("HH:mm:ss") + ",");
+                    sw.Write("Pluto" + ",");
+                    sw.Write(txtPower.Text + ",");
+                    sw.Write(txtFrequency.Text + ",");
+                    sw.Write(mode + ",");
+                    sw.Write(port.ToString() + ",");
+                    sw.Write(TM + ",");
+                    for (int i = 0; i < nvalue; i++)
                     {
-                        sw.Write("\n" + DateTime.Now.ToString("ddMMyyyy") + ",");
-                        sw.Write(DateTime.Now.ToString("HH:mm:ss") + ",");
-                        sw.Write("Pluto" + ",");
-                        sw.Write(txtPower.Text + ",");
-                        sw.Write(txtFrequency.Text + ",");
-                        sw.Write(mode + ",");
-                        sw.Write(port.ToString() + ",");
-                        sw.Write(TM + ",");
                         sw.Write(value[i].ToString() + ",");
+                        
+                    }
+                    for (int i = 0; i < nresult;i ++)
+                    {
                         sw.Write(result[i].ToString() + ",");
                     }
                 }
@@ -2995,7 +3003,6 @@ namespace _5GAutoTool
                 {
                     Console.WriteLine(e.Message);
                 }
-                //sw.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + "," + DateTime.Now.ToString("hh:mm:ss") + "," + "8T8R" + "," + setBandwidth + "," + mode + "," + "Port" + port + "," + wsFreq + "," + wsPower + "," + isFreq + "," + isPower + "," + cwFreq + "," + cwPower + "," + throughput);
             }
         }
 

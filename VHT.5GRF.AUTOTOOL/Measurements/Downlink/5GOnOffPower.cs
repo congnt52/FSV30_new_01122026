@@ -32,7 +32,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OnOffMeasurement(out OffPower, out TransPeriod, port);
+                    vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
 
                 }
                 else
@@ -43,7 +43,7 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OnOffMeasurement(out OffPower, out TransPeriod, port);
+                    vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
                     sameMode = Mode;
                 }
             }

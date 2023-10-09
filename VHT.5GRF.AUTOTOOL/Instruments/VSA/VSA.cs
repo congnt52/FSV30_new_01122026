@@ -590,21 +590,21 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
             }
         }
-        public void OnOffMeasurement(out string OffPower, out string TransPeriod, int port)
+        public void OnOffMeasurement(string mode, string TM, out string OffPower, out string TransPeriod, int port)
         {
             OffPower = "";
             TransPeriod = "";
             if (instrumentVSA == "FSW26")
             {
                 fsw26.AutoScale();
-                fsw26.TransONOFFMeas(out OffPower, out TransPeriod, port);
+                fsw26.TransONOFFMeas(mode, TM, out OffPower, out TransPeriod, port);
             }
             else if (instrumentVSA == "N9020A")
             { }
             else if (instrumentVSA == "FSV3030")
             {
                 fsv3030.AutoScale();
-                fsv3030.TransONOFFMeas(out OffPower, out TransPeriod, port);
+                fsv3030.TransONOFFMeas(mode, TM, out OffPower, out TransPeriod, port);
             }
         }
         public void IMDACLRMeasurement(string offset, out double imdACLR)
