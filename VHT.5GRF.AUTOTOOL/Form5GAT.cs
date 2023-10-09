@@ -1680,7 +1680,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
                                 {
-                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
@@ -2952,13 +2952,13 @@ namespace _5GAutoTool
             sWriter.Flush();
             fs.Close();
         }
-        public void DLCsvRecord(string[] header, object[] value, int n, int port)
+        public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int n, int port)
         {
             string time = DateTime.Now.ToString("ddMMyyyy");
             string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
-            string filepath = directoryPath + "\\" + "_" + rruSerial + "_" +header[0] + ".csv";
+            string filepath = directoryPath + "\\" + "_" + rruSerial + "_" + mode + ".csv";
             bool fileExists = File.Exists(filepath);
 
             using (StreamWriter sw = new StreamWriter(filepath, true))
@@ -2966,22 +2966,29 @@ namespace _5GAutoTool
                 if (!fileExists)
                 {
                     // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
-                    sw.WriteLine(header[0]);
+                    string[] header = new string[8] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "MODE", "PORT", "TEST MODEL" };
+                    sw.WriteLine(header);
                     for (int i = 1; i < n; i++)
                     {
-                        sw.Write(header[i] + ",");
+
+                        sw.Write(data[i] + ",");
                     }
                 }
                 // Ghi dòng dữ liệu mới vào tệp
                 try
                 {
-                    sw.Write("\n Port" + (port+1).ToString());
-                    sw.WriteLine("\n" + DateTime.Now.ToString("HH:mm:ss"));
-                    //sw.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + ",");
-                    //sw.WriteLine(DateTime.Now.ToString("HH:mm:ss") + ",");
                     for (int i = 0; i < n; i++)
-                    {                      
+                    {
+                        sw.Write("\n" + DateTime.Now.ToString("ddMMyyyy") + ",");
+                        sw.Write(DateTime.Now.ToString("HH:mm:ss") + ",");
+                        sw.Write("Pluto" + ",");
+                        sw.Write(txtPower.Text + ",");
+                        sw.Write(txtFrequency.Text + ",");
+                        sw.Write(mode + ",");
+                        sw.Write(port.ToString() + ",");
+                        sw.Write(TM + ",");
                         sw.Write(value[i].ToString() + ",");
+                        sw.Write(result[i].ToString() + ",");
                     }
                 }
                 catch(Exception e)
