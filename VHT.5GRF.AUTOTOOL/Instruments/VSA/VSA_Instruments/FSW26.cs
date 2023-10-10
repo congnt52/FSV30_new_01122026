@@ -46,7 +46,7 @@ namespace _5GAutoTool
                 if (tmp[0].ToString() == "Rohde&Schwarz")
                 {
                     mainForm.LogText("FSW26: connected to " + IP);
-                }           
+                }
             }
             catch
             {
@@ -128,8 +128,8 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 fsw.WriteString("SENS:SWE:TIME 500ms", true);
-                mainForm.LogText("FSW26: sweep time "+ time + "ms");
-            } 
+                mainForm.LogText("FSW26: sweep time " + time + "ms");
+            }
             catch
             {
                 mainForm.LogText("ERROR: FSW26 ref lever Offset fail");
@@ -225,8 +225,8 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-             //   TakePhoto(mode);
-             //   System.Threading.Thread.Sleep(1000);
+                //   TakePhoto(mode);
+                //   System.Threading.Thread.Sleep(1000);
                 object[] Tmp;
                 //Đọc giá trị EVM QPSK
                 fsw.WriteString(":FETC:CC1:ISRC:FRAM:SUMM:EVM:DSQP:AVER?", true);
@@ -283,7 +283,7 @@ namespace _5GAutoTool
                 fsw.WriteString("FETC:CC1:FRAM3:SUMM:FERR?", true);
                 Tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 freqErr = Tmp[0].ToString();
-                mainForm.LogText("FSW: modulation quality measurement"+"\n"
+                mainForm.LogText("FSW: modulation quality measurement" + "\n"
                     + "EVM QPSK: " + EVM[0] + "\n"
                     + "EVM 16QAM: " + EVM[1] + "\n"
                     + "EVM 64QAM: " + EVM[2] + "\n"
@@ -327,14 +327,14 @@ namespace _5GAutoTool
             aclrAdjUpper = "ERROR";
             aclrAlt1Lower = "ERROR";
             aclrAlt1Upper = "ERROR";
-         //   string mode = "ACLR";
+            //   string mode = "ACLR";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-            //    TakePhoto(mode); // luu anh
+                //    TakePhoto(mode); // luu anh
 
-             //   System.Threading.Thread.Sleep(500);
+                //   System.Threading.Thread.Sleep(500);
                 fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
                 object[] fsw26_aclr;
                 fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
@@ -343,15 +343,15 @@ namespace _5GAutoTool
                 aclrAdjUpper = fsw26_aclr[2].ToString();
                 aclrAlt1Lower = fsw26_aclr[3].ToString();
                 aclrAlt1Upper = fsw26_aclr[4].ToString();
-                mainForm.LogText("FSW26: ACLR measurement" +"\n" 
-                    + "ADJ lower: "+ aclrAdjLower + "\n"
+                mainForm.LogText("FSW26: ACLR measurement" + "\n"
+                    + "ADJ lower: " + aclrAdjLower + "\n"
                     + "ADJ upper: " + aclrAdjUpper + "\n"
                     + "ALT lower: " + aclrAlt1Lower + "\n"
                     + "ALT upper: " + aclrAlt1Upper + "\n");
             }
             catch
             {
-                mainForm.LogText("FSW26 ACLR Measurement: FAIL"); 
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
             }
         }
         /*........................................................OBW mesurement.....................................................................*/
@@ -362,7 +362,7 @@ namespace _5GAutoTool
 
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 fsw.WriteString("INST:DEL '5G NR'");
-                System.Threading.Thread.Sleep(100);              
+                System.Threading.Thread.Sleep(100);
                 fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/OBW/OBW_" + BW + "MHz_" + TDD_or_FDD + "'", true);
                 mainForm.LogText("FSW26 load OBW measurement: OBW_" + BW + "_" + TDD_or_FDD);
             }
@@ -374,7 +374,7 @@ namespace _5GAutoTool
         public void OBWMeas(out string OBWMeas)
         {
             OBWMeas = "ERROR";
-        //    string mode = "OBW";
+            //    string mode = "OBW";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -412,8 +412,8 @@ namespace _5GAutoTool
             transPeriod = "";
             string[] data = new string[] {"Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
                                           "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
-                                          "Worst OFF Power", "Worst Trans Period"};
-            
+                                          "Worst Trans Period", "Worst OFF Power"};
+
             try
             {
                 string OFF_Power1 = "";
@@ -435,16 +435,17 @@ namespace _5GAutoTool
                 offPower = (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString();
                 string tmp = (Math.Max(double.Parse(Falling_Period1), double.Parse(Rising_Period1))).ToString();
                 string tmp1 = (Math.Max(double.Parse(Falling_Period2), double.Parse(Rising_Period2))).ToString();
-                transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1))*1000000).ToString();
+                transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1)) * 1000000).ToString();
                 string[] result = new string[] { transPeriod, (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString() };
 
-                mainForm.DLCsvRecord(data, fsw26_TransONOFF, result, mode, TM, 14,2, port);
+                mainForm.DLCsvRecord(data, fsw26_TransONOFF, result, mode, TM, 14, 2, port);
             }
             catch
             {
                 mainForm.LogText("FSW26 TransON/OFF measurement: FAIL");
             }
         }
+
         #region TAE
         public void LoadTAESetup(string BW)
         {
@@ -477,7 +478,6 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("FSW26: Load TAE Setup: FAIL");
             }
-
         }
         public void TAEMeas(out string taeMeas)
         {
@@ -492,6 +492,39 @@ namespace _5GAutoTool
                 tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 taeMeas = (double.Parse(tmp[0].ToString()) * 1000000000).ToString();
                 mainForm.LogText("Time aligement error: " + taeMeas);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 TAE measurement: FAIL");
+            }
+        }
+        public void newTAEMeas(string mode, string testmodel, int port, ref string taeref, ref string[] tae)
+        {
+            object[] froffsettmp = new object[] { 0 };
+            //taeref = "0";
+            string taeport;
+            try
+            {
+                string[] data = new string[] { "Frame start offset (ms)", "TAE (us)" };
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString(":FETC:CC1:ISRC:SUMM:TFR?", true);
+                if(port == 1)
+                {
+                    froffsettmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
+                    taeref = (froffsettmp[0]).ToString();
+                    tae = new string[] { taeref };
+                }
+                else
+                {
+                    froffsettmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
+                    taeport = froffsettmp[0].ToString();
+                    //tae[port] = (double.Parse(taeport) - double.Parse(taeref)).ToString();
+                    tae  = new string[] { ((double.Parse(taeport) - double.Parse(taeref))*1000).ToString() };
+                }
+                string froffstart = (froffsettmp[0]).ToString();
+                mainForm.LogText("Frame start offset: " + froffstart + "ms");
+                mainForm.DLCsvRecord(data, froffsettmp, tae, mode, testmodel, data.Length - 1, 1, port);
             }
             catch
             {
@@ -548,11 +581,11 @@ namespace _5GAutoTool
                 double tmp3 = Math.Max(double.Parse(limit5), double.Parse(limit6));
                 double tmp4 = Math.Max(tmp1, tmp2);
                 semLimit = Math.Max(tmp4, tmp3);
-                mainForm.LogText("FSW26 measement: "+ "\n" + "absPower1: " + absPower1 + "\n" + "absPower2: " + absPower2 + "\n" + "absPower3: " + absPower3 + "\n" + "absPower4: " + absPower4 + "\n" + "absPower5: " + absPower5 + "\n" + "absPower6: " + absPower6);
+                mainForm.LogText("FSW26 measement: " + "\n" + "absPower1: " + absPower1 + "\n" + "absPower2: " + absPower2 + "\n" + "absPower3: " + absPower3 + "\n" + "absPower4: " + absPower4 + "\n" + "absPower5: " + absPower5 + "\n" + "absPower6: " + absPower6);
 
-                absPwr1 = Math.Round(Math.Max(double.Parse(absPower3), double.Parse(absPower4)),1);
-                absPwr2 = Math.Round(Math.Max(double.Parse(absPower2), double.Parse(absPower5)),1);
-                absPwr3 = Math.Round(Math.Max(double.Parse(absPower1), double.Parse(absPower6)),1);
+                absPwr1 = Math.Round(Math.Max(double.Parse(absPower3), double.Parse(absPower4)), 1);
+                absPwr2 = Math.Round(Math.Max(double.Parse(absPower2), double.Parse(absPower5)), 1);
+                absPwr3 = Math.Round(Math.Max(double.Parse(absPower1), double.Parse(absPower6)), 1);
             }
             catch
             {
@@ -612,7 +645,7 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(4000);                
+                System.Threading.Thread.Sleep(4000);
                 fsw.WriteString("CALC:PSE:SUBR 1", true); //Sets 1 peaks per range to be stored in the list.
                 System.Threading.Thread.Sleep(1000);
                 fsw.WriteString("INIT:SPUR; *WAI", true); //Performs a spurious emission measurement and waits until the sweep has finished.
@@ -672,30 +705,30 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
             }
         }
-        string [] tmp1 = new string[2];
+        string[] tmp1 = new string[2];
         public void IMDACLR(string offSet, out double IMDACLR)
         {
             IMDACLR = 0;
-          
+
             string mode = "IMD_ACLR_" + offSet + "Mhz";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-            //    fsw.WriteString(":SENS:ADJ:LEV;*WAI", true);
+                //    fsw.WriteString(":SENS:ADJ:LEV;*WAI", true);
                 System.Threading.Thread.Sleep(5000);
 
-            //    TakePhoto(mode); // luu anh
+                //    TakePhoto(mode); // luu anh
 
-            //    System.Threading.Thread.Sleep(500);
+                //    System.Threading.Thread.Sleep(500);
                 fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
                 object[] fsw26_aclr;
                 fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                
+
                 double tmp = Math.Abs(double.Parse(fsw26_aclr[1].ToString())); // doi dau , ep kieu giu lieu sang double
                 double tmp1 = Math.Abs(double.Parse(fsw26_aclr[2].ToString()));
                 IMDACLR = Math.Min(tmp, tmp1);
-                mainForm.LogText("ADJ: "+ tmp + "\n" +"ALT: "+ tmp1);
+                mainForm.LogText("ADJ: " + tmp + "\n" + "ALT: " + tmp1);
             }
             catch
             {
@@ -717,7 +750,7 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("FSW26 Load SEM Setup: FAIL");
 
-            }       
+            }
         }
         public void IMDSEMMeas(string offSet, out string semLimit)
         {
@@ -730,7 +763,7 @@ namespace _5GAutoTool
                 string[] limit = new string[7];
                 System.Threading.Thread.Sleep(2000);
                 // luu anh 
-             //   TakePhoto(mode);
+                //   TakePhoto(mode);
                 //
                 fsw.WriteString("TRAC:DATA? LIST", true);
                 object[] fsw26_SEM;
@@ -744,14 +777,14 @@ namespace _5GAutoTool
                     limit[4] = fsw26_SEM[51].ToString();
                     limit[5] = fsw26_SEM[62].ToString();
                     limit[6] = fsw26_SEM[73].ToString();
-                    mainForm.LogText("IMD SEM limit: "+ "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5] + "\n" + limit[6]);
+                    mainForm.LogText("IMD SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5] + "\n" + limit[6]);
                     double max = -100;
                     for (int i = 0; i < 7; i++)
                     {
                         if (double.Parse(limit[i]) > max)
                         {
                             max = double.Parse(limit[i]);
-                            
+
                         }
                     }
                     semLimit = max.ToString();
@@ -771,7 +804,7 @@ namespace _5GAutoTool
                         if (double.Parse(limit[i]) > max)
                         {
                             max = double.Parse(limit[i]);
-                        }                        
+                        }
                     }
                     semLimit = max.ToString();
                 }
@@ -789,7 +822,7 @@ namespace _5GAutoTool
                         if (double.Parse(limit[i]) > max)
                         {
                             max = double.Parse(limit[i]);
-                        }                        
+                        }
                     }
                     semLimit = max.ToString();
                 }
@@ -798,7 +831,7 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("FSW26 IMD SEM measurement: FAIL");
             }
-}
+        }
 
         public void LoadIMDTSESetup(string offSet)
         {
@@ -819,7 +852,7 @@ namespace _5GAutoTool
         public void IMDTSEMeas(out double[] imdTSE)
         {
             imdTSE = tmp5;
-         //   string mode = "TSE";
+            //   string mode = "TSE";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -828,8 +861,8 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1000);
                 fsw.WriteString("INIT:SPUR; *WAI", true); //Performs a spurious emission measurement and waits until the sweep has finished.
                 System.Threading.Thread.Sleep(500);
-             //   TakePhoto(mode); //LUU ANH
-             //   System.Threading.Thread.Sleep(500);
+                //   TakePhoto(mode); //LUU ANH
+                //   System.Threading.Thread.Sleep(500);
                 fsw.WriteString("TRAC? SPUR", true);
                 object[] imdSpuriousEmission;
                 imdSpuriousEmission = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
@@ -839,7 +872,7 @@ namespace _5GAutoTool
                 imdTSE[3] = double.Parse(imdSpuriousEmission[10].ToString());
                 imdTSE[4] = double.Parse(imdSpuriousEmission[13].ToString());
                 imdTSE[5] = double.Parse(imdSpuriousEmission[16].ToString());
-                mainForm.LogText(imdTSE[0] + "\n" + imdTSE[1] + "\n" + imdTSE[2] + "\n" + imdTSE[3] + "\n" + imdTSE[4] + "\n" + imdTSE[5] );
+                mainForm.LogText(imdTSE[0] + "\n" + imdTSE[1] + "\n" + imdTSE[2] + "\n" + imdTSE[3] + "\n" + imdTSE[4] + "\n" + imdTSE[5]);
             }
             catch
             {

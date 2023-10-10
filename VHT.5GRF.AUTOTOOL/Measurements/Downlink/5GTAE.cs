@@ -50,5 +50,38 @@ namespace _5GAutoTool
                 Console.WriteLine("TAE Measurement: FAIL");
             }
         }
+
+        public void NewTAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string att, string setFreq, ref string taeref, ref string[] tae)
+        {
+            //taeref = "0";
+            tae = new string[] { };
+            Mode = "new_Time Aligment Error";
+            try
+            {
+                if (Mode == sameMode)
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(3000);
+                    vsa.SetParameter(setFreq, att);
+                    vsa.AutoScale();
+                    vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
+                }
+                else
+                {
+                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    System.Threading.Thread.Sleep(1);
+                    vsa.LoadMeasurementSetup(NRTM, setFreq);
+                    bbu.Generate_NRTM(NRTM);
+                    vsa.SetParameter(setFreq, att);
+                    vsa.AutoScale();
+                    vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
+                    sameMode = Mode;
+                }
+            }
+            catch
+            {
+                Console.WriteLine("TAE Measurement: FAIL");
+            }
+        }
     }
 }

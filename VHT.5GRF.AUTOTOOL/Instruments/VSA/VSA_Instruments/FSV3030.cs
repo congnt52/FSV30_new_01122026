@@ -401,8 +401,9 @@ namespace _5GAutoTool
         {
             offPower = "";
             transPeriod = "";
-            string[] data = new string[] {"ONOFF POWER", "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
-                                            "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period"};
+            string[] data = new string[] {"Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
+                                          "Start OFF", "Stop OFF", "Time at delta", "OFF Power Abs","OFF Power delta", "Falling Trans Period", "Rising Trans Period",
+                                          "Worst Trans Period", "Worst OFF Power"};
             try
             {
                 string OFF_Power1 = "";
@@ -434,6 +435,40 @@ namespace _5GAutoTool
             }
         }
 
+        public void newTAEMeas(string mode, string testmodel, int port, ref string taeref, ref string[] tae)
+        {
+            // Array rfoffsettmp: mang ket qua tu VSA tra ve
+            // Array tae: Do lech tae giua cac port
+            object[] froffsettmp = new object[] { 0 };
+            string taeport;
+            try
+            {
+                string[] data = new string[] { "Frame start offset (ms)", "TAE (us)" };
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsv.WriteString(":FETC:CC1:ISRC:SUMM:TFR?", true);
+                if (port == 1)
+                {
+                    froffsettmp = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
+                    taeref = (froffsettmp[0]).ToString();
+                    tae = new string[] { taeref };
+                }
+                else
+                {
+                    froffsettmp = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
+                    taeport = froffsettmp[0].ToString();
+                    //tae[port] = (double.Parse(taeport) - double.Parse(taeref)).ToString();
+                    tae = new string[] { ((double.Parse(taeport) - double.Parse(taeref)) * 1000).ToString() };
+                }
+                string froffstart = (froffsettmp[0]).ToString();
+                mainForm.LogText("Frame start offset: " + froffstart + "ms");
+                mainForm.DLCsvRecord(data, froffsettmp, tae, mode, testmodel, data.Length - 1, 1, port);
+            }
+            catch
+            {
+                mainForm.LogText("FSV3030 TAE measurement: FAIL");
+            }
+        }
         public void LoadTAESetup(string BW)
         {
             try

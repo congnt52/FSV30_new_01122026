@@ -93,9 +93,10 @@ namespace _5GAutoTool
         {
             meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, out OnOffPower, out TransPeriod);
         }
-        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string Att, string setFreq, out string TAE)
+        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string Att, string setFreq, ref string taeref, ref string[] TAE)
         {
-            meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
+            meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, ref taeref, ref TAE);
+            //meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
         }
         public void Reset()
         {

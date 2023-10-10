@@ -81,6 +81,7 @@ namespace _5GAutoTool
         string pass = "PASS";
         string fail = "FAIL";
         string error = "ERROR";
+        string taetmp = "ERROR";
 
         //INSTRUMENT
         string statusVSA = "";
@@ -740,7 +741,7 @@ namespace _5GAutoTool
         {
             // in put
             string PassFail = fail;
-            string[] Result = new string[5];
+            string[] Result = new string[] {};
             double[] dbRS = new double[3];
             double limitMin = 0;
             double limitMax = 0;
@@ -1680,7 +1681,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
                                 {
-                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
@@ -1741,23 +1742,19 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Time Alignment Error")
                                 {
-                                    if (j == 0)
-                                    {
-                                        Result[0] = "0";
-                                    }
-                                    else
-                                    {
-                                        MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
-                                        if (measurementBackgroundWorker.CancellationPending) return;
-                                        System.Threading.Thread.Sleep(1);
-                                        lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                        LogText(measClause[i, 0] + " :Port " + (j + 1));
-                                        LogText("Test time: " + (timeout + 1));
-                                        limitMin = double.Parse(measClause[i, 2]);
-                                        limitMax = double.Parse(measClause[i, 3]);
-                                        mode = "TAE";
-                                        Measurement.TAEMeasurement(VSA, BBU, mode, null, setFrequency, out Result[0]);
-                                    }
+                                    
+                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText("Test time: " + (timeout + 1));
+                                    limitMin = double.Parse(measClause[i, 2]);
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    mode = "NRTM_11";                                    
+                                    string taeref = taetmp ;
+                                    Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
+                                    taetmp = taeref;
                                     bool isSuccess = double.TryParse(Result[0], out RS);
                                     if (isSuccess)
                                     {
@@ -2569,7 +2566,7 @@ namespace _5GAutoTool
                                     string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string modeMeas = "SEN";
                                     double stepdB = double.Parse(measClause[i, 7]);
-                                    
+
                                     Measurement.oneVSGModeCharacterise(VSG1, BBU, modeMeas, stepdB, arrAttUL[j], (j + 1), Power, setFrequency, out tp);
                                     result = measClause[i, 8];
                                     mode = tp.ToString();
@@ -2954,6 +2951,12 @@ namespace _5GAutoTool
         }
         public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int nvalue, int nresult, int port)
         {
+            // data[]: la mang HEADER cua log VSA
+            // value[]: la mang ket qua cua VSA tra ve
+            // result[]: mang ket qua so sanh gia tri xau nhat
+            // nvalue: so luong ket qua may do tra ve tuy moi bai do
+            // nresult: so luong ket qua tuy moi bai do
+
             string time = DateTime.Now.ToString("ddMMyyyy");
             string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
@@ -2967,16 +2970,16 @@ namespace _5GAutoTool
                 {
                     // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
                     string[] header = new string[8] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "MODE", "PORT", "TEST MODEL" };
-                    
+
                     for (int i = 0; i < 8; i++)
                     {
                         sw.Write(header[i] + ",");
-                        
+
                     }
                     for (int i = 0; i < (nvalue + nresult); i++)
                     {
-                       sw.Write(data[i] + ",");
-                    }       
+                        sw.Write(data[i] + ",");
+                    }
                 }
                 // Ghi dòng dữ liệu mới vào tệp
                 try
@@ -2992,14 +2995,14 @@ namespace _5GAutoTool
                     for (int i = 0; i < nvalue; i++)
                     {
                         sw.Write(value[i].ToString() + ",");
-                        
+
                     }
-                    for (int i = 0; i < nresult;i ++)
+                    for (int i = 0; i < nresult; i++)
                     {
                         sw.Write(result[i].ToString() + ",");
                     }
                 }
-                catch(Exception e)
+                catch (Exception e)
                 {
                     Console.WriteLine(e.Message);
                 }

@@ -590,6 +590,26 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
             }
         }
+        public void NewTAEMeasurement(string mode, string TM, int port, ref string taeref, ref string[] tae)
+        {
+            //taeref = "ERROR";
+            tae = new string[] { };
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.newTAEMeas(mode, TM, port, ref taeref, out tae);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.newTAEMeas(mode, TM, port, ref taeref, ref tae);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+            }
+            else 
+            {
+                Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
+            }
+        }
         public void OnOffMeasurement(string mode, string TM, out string OffPower, out string TransPeriod, int port)
         {
             OffPower = "";
