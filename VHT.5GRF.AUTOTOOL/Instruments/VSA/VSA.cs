@@ -596,7 +596,7 @@ namespace _5GAutoTool
             tae = new string[] { };
             if (instrumentVSA == "FSV3030")
             {
-                fsv3030.newTAEMeas(mode, TM, port, ref taeref, out tae);
+                fsv3030.newTAEMeas(mode, TM, port, ref taeref, ref tae);
             }
             else if (instrumentVSA == "FSW26")
             {

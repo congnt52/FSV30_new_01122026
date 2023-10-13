@@ -115,9 +115,9 @@ namespace _5GAutoTool
             calibTXPower.Reset();
         }
         //uplink
-        public void oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
-            meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
+             return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
         public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)

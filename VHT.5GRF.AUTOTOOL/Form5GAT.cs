@@ -144,6 +144,7 @@ namespace _5GAutoTool
         string directionPathTemplate = @"C:\test3gpp\OQC\32T32R10W\templates\";
         string directionPathLogs = @"C:\test3gpp\OQC\32T32R10W\logs\";
         string directionPathResults = @"C:\test3gpp\OQC\32T32R10W\results\";
+        string csvATTpathfile = @"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
         #region button event cick
         string ruIP = "192.168.120.3";
         string ruUser = "root";
@@ -522,36 +523,36 @@ namespace _5GAutoTool
             }
 
 
-            for (int i = 0; i < 8; i++)
-            {
-                if (filename.Contains("DL"))
-                {
-                    arrAttDL[i] = xlRange.Cells[2, 14 + i].Value.ToString();
-                    arrAttDL[i + 8] = xlRange.Cells[4, 14 + i].Value.ToString();
-                    arrAttDL[i + 16] = xlRange.Cells[6, 14 + i].Value.ToString();
-                    arrAttDL[i + 24] = xlRange.Cells[8, 14 + i].Value.ToString();
-                    LogText("ATT Port" + (i + 1) + ": " + arrAttDL[i]);
-                    LogText("ATT Port" + (i + 9) + ": " + arrAttDL[i + 8]);
-                    LogText("ATT Port" + (i + 17) + ": " + arrAttDL[i + 16]);
-                    LogText("ATT Port" + (i + 25) + ": " + arrAttDL[i + 24]);
-                    attIMD = xlRange.Cells[2, 14 + 8].Value.ToString();
-                    attIMD1 = xlRange.Cells[2, 14 + 9].Value.ToString();
-                    attOnOff = xlRange.Cells[2, 14 + 10].Value.ToString();
-                }
+            //for (int i = 0; i < 8; i++)
+            //{
+            //    if (filename.Contains("DL"))
+            //    {
+            //        arrAttDL[i] = xlRange.Cells[2, 14 + i].Value.ToString();
+            //        arrAttDL[i + 8] = xlRange.Cells[4, 14 + i].Value.ToString();
+            //        arrAttDL[i + 16] = xlRange.Cells[6, 14 + i].Value.ToString();
+            //        arrAttDL[i + 24] = xlRange.Cells[8, 14 + i].Value.ToString();
+            //        LogText("ATT Port" + (i + 1) + ": " + arrAttDL[i]);
+            //        LogText("ATT Port" + (i + 9) + ": " + arrAttDL[i + 8]);
+            //        LogText("ATT Port" + (i + 17) + ": " + arrAttDL[i + 16]);
+            //        LogText("ATT Port" + (i + 25) + ": " + arrAttDL[i + 24]);
+            //        attIMD = xlRange.Cells[2, 14 + 8].Value.ToString();
+            //        attIMD1 = xlRange.Cells[2, 14 + 9].Value.ToString();
+            //        attOnOff = xlRange.Cells[2, 14 + 10].Value.ToString();
+            //    }
 
-                if (filename.Contains("UL"))
-                {
-                    arrAttUL[i] = xlRange.Cells[2, 15 + i].Value.ToString();
-                    arrAttUL[i + 8] = xlRange.Cells[4, 15 + i].Value.ToString();
-                    arrAttUL[i + 16] = xlRange.Cells[6, 15 + i].Value.ToString();
-                    arrAttUL[i + 24] = xlRange.Cells[8, 15 + i].Value.ToString();
-                    LogText("ATT Port" + (i + 1) + ": " + arrAttUL[i]);
-                    LogText("ATT Port" + (i + 9) + ": " + arrAttUL[i + 8]);
-                    LogText("ATT Port" + (i + 17) + ": " + arrAttUL[i + 16]);
-                    LogText("ATT Port" + (i + 25) + ": " + arrAttUL[i + 24]);
-                }
-            }
-            frmAttenuator.attSetup(arrAttDL, arrAttUL, attIMD, attIMD1);
+            //    if (filename.Contains("UL"))
+            //    {
+            //        arrAttUL[i] = xlRange.Cells[2, 15 + i].Value.ToString();
+            //        arrAttUL[i + 8] = xlRange.Cells[4, 15 + i].Value.ToString();
+            //        arrAttUL[i + 16] = xlRange.Cells[6, 15 + i].Value.ToString();
+            //        arrAttUL[i + 24] = xlRange.Cells[8, 15 + i].Value.ToString();
+            //        LogText("ATT Port" + (i + 1) + ": " + arrAttUL[i]);
+            //        LogText("ATT Port" + (i + 9) + ": " + arrAttUL[i + 8]);
+            //        LogText("ATT Port" + (i + 17) + ": " + arrAttUL[i + 16]);
+            //        LogText("ATT Port" + (i + 25) + ": " + arrAttUL[i + 24]);
+            //    }
+            //}
+            //frmAttenuator.attSetup(arrAttDL, arrAttUL, attIMD, attIMD1);
             // Xu ly noi dung tren Treeview
             trvTestCases.Nodes.Clear();
             string file_contents = content;
@@ -830,6 +831,17 @@ namespace _5GAutoTool
                     //}
                     #endregion
                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
+                    //Load attenuator value from CSV file
+                    string path = @"E:\Minhnt59\Projects\Pluto\A1_A8.CSV";
+                    LogText("==========================================");
+                    LogText($"Reading Downlink attenuator from CSV file. Path = {path}");
+                    ReadAttennuatorRRUportsfromCSV(path, setFrequency, out arrAttDL);
+                    for (int k =0; k < arrAttDL.Length; k++)
+                    {
+                        LogText($"ATT_Port{k+1} = {arrAttDL[k]}");
+                    }
+                    LogText("==========================================");
+
                     for (int j = 0; j < setPort.Length; j++)
                     {
                         while (timeout < loopTime)
@@ -2089,17 +2101,18 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
-                                    Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
-                                    if (tp >= 95)
+
+                                    double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
+                                    if ((tp >= 95) && (ReferenceSensitivityThreshold < -95.6))
                                     {
                                         PassFail = pass;
                                     }
                                     else
                                     {
                                         PassFail = fail;
-                                        reTest = true;
+                                        //reTest = true;
                                     }
-                                    result = measClause[i, 8];
+                                    result = ReferenceSensitivityThreshold.ToString();
                                     mode = tp.ToString();
                                     dataPsen[j, 0] = PassFail;  // 0 Result
                                     dataPsen[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time

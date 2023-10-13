@@ -128,6 +128,8 @@
     <Compile Include="Connection_Interface\TcpCommunicator.cs" />
     <Compile Include="Connection_Interface\UploadFIle.cs" />
     <Compile Include="Instruments\RRU\RRU.cs" />
+    <Compile Include="Instruments\VSG\VSG_Instruments\SGS100A.cs" />
+    <Compile Include="Instruments\VSG\VSG_Instruments\SMW200A.cs" />
     <Compile Include="Measurements\CalibTool\CalibRx.cs" />
     <Compile Include="Measurements\Downlink\5GOnOffPower.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />

@@ -10,6 +10,8 @@ namespace _5GAutoTool
     {
         public N5182B N5182b;
         public CMW100 cmw100;
+        private SMW200A smw200a;
+        private SGS100A sgs100a;
         string instrumentVSG = "0";
         public Form5GAT mainForm;
         public VSG(Form5GAT mMainForm)
@@ -17,6 +19,8 @@ namespace _5GAutoTool
             mainForm = mMainForm;
             N5182b = new N5182B(mainForm);
             cmw100 = new CMW100(mainForm);
+            sgs100a = new SGS100A(mainForm);
+            smw200a = new SMW200A(mainForm);
         }
         // Lua chon loai may VSG (Bat buoc)
         /*
@@ -43,6 +47,14 @@ namespace _5GAutoTool
             {
                 cmw100.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+            }
             else
             {
 
@@ -58,6 +70,14 @@ namespace _5GAutoTool
             {
                 cmw100.Disconnect();
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.Disconnect();
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.Disconnect();
+            }
         }
         public void SendCmd(string Cmd, out string respond)
         {
@@ -70,6 +90,14 @@ namespace _5GAutoTool
             {
                 cmw100.SendCmd(Cmd, out respond);
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SendCmd(Cmd, out respond);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SendCmd(Cmd, out respond);
+            }
         }
         public void SetFreq(string freqSet)
         {
@@ -80,6 +108,15 @@ namespace _5GAutoTool
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.SetFreq(freqSet);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetFreq(1, freqSet);
+                smw200a.SetFreq(2, freqSet);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SetFreq(freqSet);
             }
         }
         public void SetPower(string powerSet)
@@ -92,6 +129,59 @@ namespace _5GAutoTool
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.SetPower(powerSet);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetPower(1, powerSet);
+                smw200a.SetPower(1, powerSet);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SetPower(powerSet);
+            }
+        }
+
+        public void setParameter(string powerSet, string freqSet)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                cmw100.RFOnOff("OFF");
+                System.Threading.Thread.Sleep(500);
+                cmw100.SetFreq(freqSet);
+                cmw100.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                cmw100.RFOnOff("ON");
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(1, 0);
+                smw200a.RFOnOff(1, 0);
+                System.Threading.Thread.Sleep(500);
+                smw200a.SetPower(1, freqSet);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.IQOnOff(1, 1);
+                smw200a.RFOnOff(1, 1);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                sgs100a.SetFreq(freqSet);
+                sgs100a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                sgs100a.RFOnOff(1);
             }
         }
         /// <summary>
@@ -122,6 +212,16 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(500);
                 cmw100.RFOnOff("ON");
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
+            }
         }
 
         public void SetPsenWaveform(string powerSet, string freqSet, string RBOffset)
@@ -147,6 +247,16 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(500);
                 cmw100.RFOnOff("ON");
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
+            }
         }
         // TODO: Load test vector Dynamic Range
         public void SetDRWaveform(string powerSet, string freqSet)
@@ -165,6 +275,16 @@ namespace _5GAutoTool
             else if (instrumentVSG == "CMW100")
             {
                 mainForm.LogText($"CMW100 not supported");
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A25(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
             }
         }
 
@@ -338,5 +458,28 @@ namespace _5GAutoTool
             N5182b.MODOnOff(1);
             N5182b.RFOnOff(1);
         }
+        public void OnOffSignal(int OnOff)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(OnOff);
+                N5182b.RFOnOff(OnOff);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(1, OnOff);
+                smw200a.IQOnOff(2, OnOff);
+                smw200a.RFOnOff(1, OnOff);
+                smw200a.RFOnOff(2, OnOff);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.RFOnOff(OnOff);
+            }
+        }
+
     }
 }

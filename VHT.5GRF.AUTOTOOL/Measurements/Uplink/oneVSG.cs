@@ -26,13 +26,13 @@ namespace _5GAutoTool
         // mode: "SEN", "DYN"
         //
 
-        public void Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {                      
             TP = 0;
-            double tmpPower = double.Parse(setPower);
+            double tmpPowerThreshold = double.Parse(setPower);
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 Thread.Sleep(1);
 
                 // Phat tin hieu mong muon tai vsg
@@ -53,60 +53,93 @@ namespace _5GAutoTool
                 }
 
                 mainForm.LogText($"DEBUG: Gia tri step = {step} dB.");
+                mainForm.LogText($"LOG: Gia tri cong suat khoi tao: {tmpPowerThreshold - double.Parse(setAtt)} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
-                    GetThroughput(bbu, mode, setPort, out TP);
-                    if ((TP >= 95.0) && (TP <= 100.0)) // TP > 95% thi giam cong suat
-                    {
-                        // Thuc hien giam cong suat WS cho den khi TP < 95%
-                        do
-                        {
-                            tmpPower -= step;
-                            vsg1.SetPower(tmpPower.ToString());
-                            Thread.Sleep(2000);
-                            GetThroughput(bbu, mode, setPort, out TP);
-                            mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower + double.Parse(setAtt)} dBm.");
-                            if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                            else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
-                            mainForm.LogText("========================================");
-                        }
-                        while (TP >= 95.0);
-                        mainForm.LogText($"LOG: Ket thuc qua trinh do REF SEN:");
-                        tmpPower += step; // Tang cong suat WS tai diem truoc do
-                        GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
-
-                    }
-                    else if ((TP >= 50.0) && (TP < 95.0))// 50 <= TP < 95% thi tang cong suat
-                    {
-                        // Thuc hien tang cong suat WS cho den khi TP < 95%
-                        do
-                        {
-                            tmpPower += step;
-                            vsg1.SetPower(tmpPower.ToString());
-                            Thread.Sleep(2000);
-                            GetThroughput(bbu, mode, setPort, out TP);
-                        }
-                        while (TP < 95.0);
-                        mainForm.LogText($"LOG: Ket thuc qua trinh do REF SEN:");
-                        tmpPower -= step; // Giam cong suat WS tai diem truoc do
-                        GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
-                    }
+                    mainForm.LogText($"DEBUG: Nhay vao vong lap tim kiem threshold");
+                    tmpPowerThreshold =  FindThresholdLevel(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
                 }
                 else // Do throughput tai 1 diem dat
                 {
+                    mainForm.LogText($"DEBUG: Nhay vao phep do 1 diem");
                     GetThroughput(bbu, mode, setPort, out TP);
-                }
-                string tmp1 = (tmpPower - double.Parse(setAtt)).ToString();
-                mainForm.LogText("LOG: Thoughtput = " + TP + "%" + " Power =" + tmp1);
-                if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
-                mainForm.LogText("========================================");
-                mainForm.csvRecord(mode, setPort.ToString(), setFreq, tmp1, null, null, null, null, TP.ToString());
+                }               
+                mainForm.csvRecord(mode, setPort.ToString(), setFreq, (tmpPowerThreshold - double.Parse(setAtt)).ToString(), null, null, null, null, TP.ToString());               
             }
             catch( Exception ex)
             {
-                mainForm.LogText(ex.Message );
+                mainForm.LogText($"ERROR: Can't geth throughtput {ex.Message}");
             }
+            return tmpPowerThreshold;
+        }
+
+        // TODO: Find threshold of Ref Sen
+        public double FindThresholdLevel(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        {
+            TP = 0.0;
+            double tmpPower = double.Parse(setPower);
+            GetThroughput(bbu, mode, setPort, out TP);
+            if ((TP >= 95.0) && (TP <= 100.0)) // TP > 95% thi giam cong suat
+            {
+                // Thuc hien giam cong suat WS cho den khi TP < 95%
+                // Cong suat WS khong the nho hon -100 dBm
+                // Neu giam den < -100 dBm, thoat khoi chuong trinh
+                do
+                {
+                    tmpPower -= step;
+                    vsg1.SetPower(tmpPower.ToString());
+                    Thread.Sleep(2000);
+                    GetThroughput(bbu, mode, setPort, out TP);
+                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                    if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
+                    else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
+                    mainForm.LogText("===========================================");
+                    // if power lower than -100, stop the loop
+                    if (tmpPower <= -100.0)
+                    {
+                        mainForm.LogText($"ERROR: REF SEN is lower than -100 dBm");
+                        mainForm.LogText("ERROR: Can't find the threshold leverl");
+                        break;
+                    }
+                }
+                while (TP >= 95.0);
+                mainForm.LogText($"LOG: Ket thuc qua trinh tim kiem REF SEN:");                
+                tmpPower += (step + 0.1); // Tang cong suat WS tai diem truoc do
+                mainForm.LogText($"INFO: Threshold of {mode}: {tmpPower - double.Parse(setAtt)} dBm.");
+                vsg1.SetPower(tmpPower.ToString());
+                GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
+
+            }
+            else if ((TP >= 0.0) && (TP < 95.0))// 0.0 <= TP < 95% thi tang cong suat
+            {
+                // Thuc hien tang cong suat WS cho den khi TP < 95%
+                // Cong suat WS khong the lon hon -95.6 dBm
+                // Neu tang cong suat den -95.6 dBm ma TP < 95% thi thoat chuong trinh
+                do
+                {
+                    tmpPower += step;
+                    vsg1.SetPower(tmpPower.ToString());
+                    Thread.Sleep(2000);
+                    GetThroughput(bbu, mode, setPort, out TP);
+                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                    if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
+                    else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
+                    mainForm.LogText("========================================");
+                    
+                    // if power higher than limit, stop the loop
+                    if (tmpPower > -95.6)
+                    {
+                        mainForm.LogText($"ERROR: REF SEN is higher than -95.6 dBm");
+                        mainForm.LogText("ERROR: Can't find the threshold level.");
+                        break;
+                    }
+                }
+                while (TP < 95.0);
+                mainForm.LogText($"LOG: Ket thuc qua trinh tim kiem REF SEN:");
+                //tmpPower -= step; // Giam cong suat WS tai diem truoc do
+                GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
+            }
+            return tmpPower;
         }
 
         // TODO: GetThroughput 
@@ -143,7 +176,10 @@ namespace _5GAutoTool
                 else
                 {
                     TP = double.Parse(tmpArr[setPort - 25]);
-                }
+                }                
+                //if (TP < 95) mainForm.LogText($"LOG: Throughput {TP}% < 95% => FAILED!");
+                //else mainForm.LogText($"LOG: Throughput {TP}% > 95% => PASSED!");
+                //mainForm.LogText("========================================");                
             }
             catch (Exception ex)
             {
@@ -156,17 +192,16 @@ namespace _5GAutoTool
         public void GetThroughputNtime(BBU bbu, string mode, int setPort, int repeatNumber, out double TP)
         {
             TP = 0;
-            double tmpTP, minTP = 100.0; // 100%
-            int iCount = 0;
+            double tmpTP, minTP = 100.0; // 100%            
             try
             {
                 mainForm.LogText($"LOG: Get throughput in {repeatNumber} times");
-                for(;iCount < repeatNumber; iCount++)
+                for(int iCount = 0; iCount < repeatNumber; iCount++)
                 {
-                    GetThroughput(bbu, mode, setPort, out tmpTP);
-                    mainForm.LogText($"Throughput in {iCount + 1} times: {tmpTP}%");
+                    mainForm.LogText($"Get throughput in {iCount + 1} times.");
+                    GetThroughput(bbu, mode, setPort, out tmpTP);                    
                     // Find the lowest throughput in N times
-                    if (minTP > tmpTP) 
+                    if (tmpTP < minTP) 
                     { 
                         minTP = tmpTP;
                     }
@@ -190,6 +225,7 @@ namespace _5GAutoTool
             TP = 0.0;
             bool flagStopProcess = false;
             double tmpPower = double.Parse(setPower);
+            int gainRx = 5000;
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -209,31 +245,36 @@ namespace _5GAutoTool
                 {
                     vsg1.SetPower(setPower);
                 }
-
-                while (!flagStopProcess)
+                do
                 {
-                    GetThroughput(bbu, mode, setPort, out TP);
-                    mainForm.LogText($"INFO: Throughput in {mode} is: {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
-                    mainForm.LogText("====================================================");
-                    if (TP > 0.0)
+                    mainForm.LogText($"Setting gain Rx to {gainRx} dB");
+                    while (!flagStopProcess)
                     {
-                        // flagStopProcess = true;
-                        tmpPower -= step;
-                        mainForm.LogText($"INFO: Change power to {tmpPower - double.Parse(setAtt)} dBm with step {step} dB");
-                        vsg1.SetPower(tmpPower.ToString());
-                    }   
-                    else
-                    {
-                        // Stop process and change other port
-                        mainForm.LogText($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
-                        flagStopProcess = true;                        
+                        GetThroughput(bbu, mode, setPort, out TP);
+                        mainForm.LogText($"INFO: Throughput in {mode} is: {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                        mainForm.LogText("====================================================");
+                        if (TP > 0.0)
+                        {
+                            // flagStopProcess = true;
+                            tmpPower -= step;
+                            mainForm.LogText($"INFO: Change power to {tmpPower - double.Parse(setAtt)} dBm with step {step} dB");
+                            vsg1.SetPower(tmpPower.ToString());
+                        }
+                        else
+                        {
+                            // Stop process and change other port
+                            mainForm.LogText($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
+                            flagStopProcess = true;
+                        }
+                        mainForm.csvRecord(mode, setPort.ToString(), setFreq, (tmpPower - double.Parse(setAtt)).ToString(), null, null, null, null, TP.ToString());
                     }
-                    mainForm.csvRecord(mode, setPort.ToString(), setFreq, tmpPower.ToString(), null, null, null, null, TP.ToString());                    
-                }
+
+                    // Increase gainRx with step 1000 mdB (1 dB)
+                    gainRx += 3000;
+                } while (gainRx <= 20000);
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
