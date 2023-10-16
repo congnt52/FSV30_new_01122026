@@ -773,7 +773,10 @@ namespace _5GAutoTool
             string respond = "";
             int loopTime = 3;
             int timeout = 0;
-            //BBU.CHG_Freq(setFrequency);
+
+            // Set frequency for RRU
+            LogText($"LOG: Set frequency to RRU: {setFrequency} MHz");
+            BBU.CHG_Freq(setFrequency);
             //BBU.TDD_MODE("CALIB");
             for (int i = 0; i < numberMeasClause; i++) //    measClause.GetLength(0)    
             {
@@ -832,15 +835,15 @@ namespace _5GAutoTool
                     #endregion
                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
                     //Load attenuator value from CSV file
-                    string path = @"E:\Minhnt59\Projects\Pluto\A1_A8.CSV";
-                    LogText("==========================================");
-                    LogText($"Reading Downlink attenuator from CSV file. Path = {path}");
-                    ReadAttennuatorRRUportsfromCSV(path, setFrequency, out arrAttDL);
-                    for (int k =0; k < arrAttDL.Length; k++)
-                    {
-                        LogText($"ATT_Port{k+1} = {arrAttDL[k]}");
-                    }
-                    LogText("==========================================");
+                    //string path = @"E:\Minhnt59\Projects\Pluto\A1_A8.CSV";
+                    //LogText("==========================================");
+                    //LogText($"Reading Downlink attenuator from CSV file. Path = {path}");
+                    //ReadAttennuatorRRUportsfromCSV(path, setFrequency, out arrAttDL);
+                    //for (int k = 0; k < arrAttDL.Length; k++)
+                    //{
+                    //    LogText($"ATT_Port{k + 1} = {arrAttDL[k]}");
+                    //}
+                    //LogText("==========================================");
 
                     for (int j = 0; j < setPort.Length; j++)
                     {

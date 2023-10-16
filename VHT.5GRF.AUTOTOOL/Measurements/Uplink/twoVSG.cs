@@ -27,32 +27,44 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                vsg1.SetPsenWaveform(wsPower, wsFreq);
+                if (setPort == 1)
+                {
+                    // Generate wanted signal in vsg1
+                    vsg1.SetPsenWaveform(wsPower, wsFreq);
+                    // Generate interfering signal in vsg2
+                    if (mode == "ACS")
+                    {
+                        vsg2.SetACSWaveform(isPower, isFreq);
+                    }
+                    else if (mode == "ICS")
+                    {
+                        vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
+                    }
+                    else if (mode == "INB")
+                    {
+                        vsg2.SetIBBWaveform(isPower, isFreq);
+                    }
+                    else if (mode == "NBB" && double.Parse(isFreq) > double.Parse(wsFreq))
+                    {
+                        vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                    }
+                    else if (mode == "NBB" && double.Parse(isFreq) < double.Parse(wsFreq))
+                    {
+                        vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                    }
+                    else if (mode == "OOBB")
+                    {
+                        vsg2.SetCWWaveform(isPower, isFreq);
+                    }
+                }
+                else
+                {
+                    // Set power to vsg1
+                    vsg1.SetPower(wsPower);
+                    // Set power to vsg2
+                    vsg2.SetPower(isPower);
+                }
 
-                if (mode == "ACS")
-                {
-                    vsg2.SetACSWaveform(isPower, isFreq);
-                }
-                else if (mode == "ICS")
-                {
-                    vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
-                }
-                else if (mode == "INB")
-                {
-                    vsg2.SetIBBWaveform(isPower, isFreq);
-                }
-                else if (mode == "NBB" && double.Parse(isFreq) > double.Parse(wsFreq))
-                {
-                    vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
-                }
-                else if (mode == "NBB" && double.Parse(isFreq) < double.Parse(wsFreq))
-                {
-                    vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
-                }
-                else if (mode == "OOBB")
-                {
-                    vsg2.SetCWWaveform(isPower, isFreq);
-                }
                 bbu.NEW_RXSENS(out throughput);
                 tmpArr = throughput.Split(' ');
                 if (setPort < 9)

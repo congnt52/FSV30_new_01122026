@@ -106,6 +106,11 @@ namespace _5GAutoTool
             oam.NEW_RXSENS(out TP);
         }
 
+        public void NEW_RXSENS(string RbOffset, out string TP)
+        {
+            oam.NEW_RXSENS(RbOffset, out TP);
+        }
+
         public void RXDYN(int port, out string TP)
         {
             oam.RXDYN(port, out TP);
@@ -114,6 +119,11 @@ namespace _5GAutoTool
         public void NEW_RXDYN (out string TP)
         {
             oam.NEW_RXDYN(out TP);
+        }
+
+        public void NEW_RXDYN(string RbOffset, out string TP)
+        {
+            oam.NEW_RXDYN(RbOffset, out TP);
         }
         public void StopProcess()
         {

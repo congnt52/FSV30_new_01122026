@@ -50,6 +50,7 @@ namespace _5GAutoTool
             try
             {
                 api.Close();
+                N5182b.IO.Close();
             }
             catch (Exception e)
             {

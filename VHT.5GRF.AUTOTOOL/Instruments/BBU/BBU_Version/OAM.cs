@@ -604,6 +604,36 @@ namespace _5GAutoTool
             }
         }
 
+        public void NEW_RXSENS(string RBOffset, out string TP)
+        {
+            TP = "";
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    oam.Send($"TST RXSENS: DUId=1, NumberSlot=8000; RBOffset={RBOffset}");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("command RXSENS: FAIL");
+                    }
+                    Console.WriteLine(TP);
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText("OAM Exception: " + e.Message);
+            }
+        }
         public void NEW_RXDYN(out string TP)
         {
             TP = "";
@@ -612,6 +642,37 @@ namespace _5GAutoTool
                 if (oam.IsConnected)
                 {
                     oam.Send("TST RXDYN: DUId=1, NumberSlot=8000;");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("command RXSENS: FAIL");
+                    }
+                    Console.WriteLine(TP);
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText("OAM Exception: " + e.Message);
+            }
+        }
+
+        public void NEW_RXDYN(string RbOffset, out string TP)
+        {
+            TP = "";
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    oam.Send($"TST RXDYN: DUId=1, NumberSlot=8000; RBOffset={RbOffset}");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);

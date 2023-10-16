@@ -25,7 +25,6 @@ namespace _5GAutoTool
         // bbu
         // mode: "SEN", "DYN"
         //
-
         public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {                      
             TP = 0;
@@ -98,7 +97,7 @@ namespace _5GAutoTool
                     if (tmpPower <= -100.0)
                     {
                         mainForm.LogText($"ERROR: REF SEN is lower than -100 dBm");
-                        mainForm.LogText("ERROR: Can't find the threshold leverl");
+                        mainForm.LogText("ERROR: Can't find the threshold level");
                         break;
                     }
                 }
@@ -142,7 +141,7 @@ namespace _5GAutoTool
             return tmpPower;
         }
 
-        // TODO: GetThroughput 
+        // TODO: GetThroughput without RBOffset
         public void GetThroughput(BBU bbu, string mode, int setPort, out double TP)
         {
             string throughput = "";
@@ -188,7 +187,52 @@ namespace _5GAutoTool
             }
         }
 
-        // TODO: Get throughput many times
+        // TODO: GetThroughput with RBOffset
+        public void GetThroughput(BBU bbu, string mode, string RBoffset, int setPort, out double TP)
+        {
+            string throughput = "";
+            TP = 0;
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                if (mode == "SEN")
+                {
+                    bbu.NEW_RXSENS(RBoffset, out throughput);
+                }
+                else if (mode == "DR")
+                {
+                    bbu.NEW_RXDYN(RBoffset, out throughput);
+                }
+
+                tmpArr = throughput.Split(' ');
+
+                if (setPort < 9)
+                {
+                    TP = double.Parse(tmpArr[setPort - 1]);
+                }
+                else if (setPort >= 9 && setPort < 17)
+                {
+                    TP = double.Parse(tmpArr[setPort - 9]);
+                }
+                else if (setPort >= 17 && setPort < 25)
+                {
+                    TP = double.Parse(tmpArr[setPort - 17]);
+                }
+                else
+                {
+                    TP = double.Parse(tmpArr[setPort - 25]);
+                }
+                //if (TP < 95) mainForm.LogText($"LOG: Throughput {TP}% < 95% => FAILED!");
+                //else mainForm.LogText($"LOG: Throughput {TP}% > 95% => PASSED!");
+                //mainForm.LogText("========================================");                
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}");
+                throw;
+            }
+        }
+        // TODO: Get throughput many times without RBOffset
         public void GetThroughputNtime(BBU bbu, string mode, int setPort, int repeatNumber, out double TP)
         {
             TP = 0;
@@ -216,6 +260,33 @@ namespace _5GAutoTool
             }
         }
 
+        // TODO: Get throughput many times with RBOffset
+        public void GetThroughputNtime(BBU bbu, string mode, string RBoffset, int setPort, int repeatNumber, out double TP)
+        {
+            TP = 0;
+            double tmpTP, minTP = 100.0; // 100%            
+            try
+            {
+                mainForm.LogText($"LOG: Get throughput in {repeatNumber} times");
+                for (int iCount = 0; iCount < repeatNumber; iCount++)
+                {
+                    mainForm.LogText($"Get throughput in {iCount + 1} times.");
+                    GetThroughput(bbu, mode, RBoffset, setPort, out tmpTP);
+                    // Find the lowest throughput in N times
+                    if (tmpTP < minTP)
+                    {
+                        minTP = tmpTP;
+                    }
+                }
+                mainForm.LogText($"LOG: Minimum throughput in {repeatNumber} times: {minTP}%");
+                TP = minTP;
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}");
+                throw;
+            }
+        }
         // TODO: Khao sat dac tinh do nhay SEN/DYN tuyen thu
         // Cong suat đặt bằng PowerSpecification = -95.6 dBm (SEN), -69.1 dBm (DYN)
         // Voi step = 0.1 dB, doc gia tri thong luong
