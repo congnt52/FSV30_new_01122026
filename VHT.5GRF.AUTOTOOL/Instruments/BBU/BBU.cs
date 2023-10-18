@@ -106,6 +106,15 @@ namespace _5GAutoTool
             oam.NEW_RXSENS(out TP);
         }
 
+        public void RXSENS_V2(out string TP)
+        {
+            oam.RXSENS_V2(out TP);
+        }
+        public bool STR_RXSENS_V2(int AntPort)
+        {
+            return oam.STR_RXSENS_V2(AntPort);
+        }
+
         public void NEW_RXSENS(string RbOffset, out string TP)
         {
             oam.NEW_RXSENS(RbOffset, out TP);
@@ -235,6 +244,16 @@ namespace _5GAutoTool
         {
             oam.RF_INFO(out antPower);
         }
+        public bool VALIDATEFILEOUT_RXSENS_V2()
+        {
+            return oam.VALIDATEFILEOUT_RXSENS_V2();
+        }
+
+        public void STOP_L1TESTMAC()
+        {
+            oam.STOP_L1TESTMAC();
+        }
+
         public void CHGmac(int index, string newMac)
         {
             oam.CHG_Mac(index, newMac);
@@ -247,6 +266,7 @@ namespace _5GAutoTool
         {
             oam.Dispose();
         }
+
 
         // Calib V2
 

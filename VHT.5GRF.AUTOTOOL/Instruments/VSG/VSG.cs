@@ -481,5 +481,13 @@ namespace _5GAutoTool
             }
         }
 
+        public void LoadUserCorrDataSGS100A(string ucorrPath)
+        {
+            if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.LoadUserCorrectionSettingFile(ucorrPath);
+            }
+        }
+
     }
 }

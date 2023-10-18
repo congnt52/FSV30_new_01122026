@@ -1608,5 +1608,139 @@ namespace _5GAutoTool
             }
             return i;
         }
+
+        public void RXSENS_V2(out string TP)
+        {
+            TP = "";
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    string cli = "SHW RXSENS_V2: DUId=1;";
+                    oam.Send(cli);
+                    mainForm.LogText("Send command: " + cli);
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    string json1 = JsonConvert.SerializeObject(json);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                        }
+                    }
+                    else
+                    {
+                        mainForm.LogText("command RXSENS_V2: FAIL");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText("OAM Exception: " + e.Message);
+            }
+        }
+
+        public bool STR_RXSENS_V2(int AntPort)
+        {
+            bool isSuccess = false;
+
+            try
+            {
+                int ConvertPort;
+                if (oam.IsConnected)
+                {
+                    if (AntPort < 5)
+                    {
+                        ConvertPort = AntPort;
+                    }
+                    else
+                    {
+                        ConvertPort = AntPort - 4;
+                    }
+
+                    string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + ";";
+                    oam.Send(cli);
+                    mainForm.LogText($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort};");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    string json1 = JsonConvert.SerializeObject(json);
+                    if (json.status == 0)
+                    {
+                        mainForm.LogText("command STR_RXSENS_V2: PASS");
+                        isSuccess = true;
+                    }
+                    else
+                    {
+                        mainForm.LogText("command STR_RXSENS_V2: FAIL");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText("<STR_RXSENS_V2> OAM Exception: " + e.Message);
+            }
+
+            return isSuccess;
+        }
+
+        //Kiem tra xem RxSens_V2 da co File out ra chua?
+        public bool VALIDATEFILEOUT_RXSENS_V2()
+        {
+            bool isExist = false;
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    string cli = "SHW RXSENS_V2: DUId=1;";
+                    oam.Send(cli);
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    string json1 = JsonConvert.SerializeObject(json);
+                    if (json.status == 0)
+                    {
+                        isExist=true;
+                    }
+                    else
+                    {
+                        isExist=false;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+
+            }
+            return isExist;
+        }
+
+        public void STOP_L1TESTMAC()
+        {
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    oam.Send("STP RXSENS_V2: DUId = 1;");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        Console.WriteLine("STOP_L1_TESTMAC: Done!");
+                    }
+                    else
+                    {
+                        Console.WriteLine("STOP_L1_TESTMAC: Fail!");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("STOP_L1_TESTMAC: Fail! " + ex.Message);
+            }
+        }
     }
 }
