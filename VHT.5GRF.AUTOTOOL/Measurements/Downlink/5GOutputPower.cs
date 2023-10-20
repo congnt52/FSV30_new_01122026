@@ -18,7 +18,7 @@ namespace _5GAutoTool
         {
             oldNRTM = "";
         }
-        public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string TXPower)
+        public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string TXPower)
         {
             TXPower = "ERROR";
             try
@@ -30,7 +30,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OutputPowerMeasurement(out TXPower);
+                    vsa.OutputPowerMeasurement(port, out TXPower);
                 }
                 else
                 {
@@ -45,7 +45,7 @@ namespace _5GAutoTool
                     vsa.AutoScale();
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
-                    vsa.OutputPowerMeasurement(out TXPower);
+                    vsa.OutputPowerMeasurement(port, out TXPower);
                     oldNRTM = NRTM;
                 }
             }

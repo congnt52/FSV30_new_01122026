@@ -267,7 +267,7 @@ namespace _5GAutoTool
             string tmp;
             vsa.AutoScale();
             System.Threading.Thread.Sleep(3000);
-            vsa.OutputPowerMeasurement(out tmp);
+            vsa.OutputPowerMeasurement(int.Parse(port), out tmp);
             double.TryParse(tmp, out power);
             power = Math.Round(power,1) * 1000;
             Console.WriteLine(power);
@@ -278,7 +278,7 @@ namespace _5GAutoTool
             bbu.CLB_XADC(port);
             bbu.CALIB_RRU(port, lowRange, highRange);
             vsa.AutoScale();
-            vsa.OutputPowerMeasurement(out powerMeas);
+            vsa.OutputPowerMeasurement(int.Parse(port), out powerMeas);
         }
     }
 }

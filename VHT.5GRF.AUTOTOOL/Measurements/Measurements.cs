@@ -46,9 +46,9 @@ namespace _5GAutoTool
         oneVSG meas5GoneVSG;
         twoVSG meas5GtwoVSG;
         threeVSG meas5GthreeVSG;
-        public void Output5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string Power)
+        public void Output5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string Power)
         {
-            meas5GOutputPower.OutputPowerMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setPower, setBW, out Power);
+            meas5GOutputPower.OutputPowerMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out Power);
 
         }
         public void EVMFreqErr5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string[] evm, out string freqErr)

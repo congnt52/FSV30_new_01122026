@@ -199,8 +199,9 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26 OFDM Power Measurement: FAIL");
             }
         }
-        public void TXPower(out string power)
+        public void TXPower(int port, out string power)
         {
+            string[] data = new string[] { "OUTPUT POWER" };
             power = "ERROR";
             try
             {
@@ -209,6 +210,8 @@ namespace _5GAutoTool
                 object[] fsw26_Power;
                 fsw26_Power = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 power = fsw26_Power[0].ToString();
+                string[] powerresult = new string[] { power };
+                mainForm.DLCsvRecord(data, powerresult, null, "POWER" ,"NRTM1.1", 1, 0, port);
                 mainForm.LogText("Output Power " + power);
             }
             catch

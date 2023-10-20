@@ -295,7 +295,7 @@ namespace _5GAutoTool
             throw new NotImplementedException();
         }
 
-        public void TXPower(out string power)
+        public void TXPower(int port, out string power)
         {
             power = "ERROR";
             try

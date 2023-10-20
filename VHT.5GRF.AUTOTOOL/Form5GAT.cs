@@ -928,7 +928,7 @@ namespace _5GAutoTool
                                     limitMax = tmp1 + 2;
                                     limitMin = tmp1 - 2;
                                     mode = "NRTM_11";
-                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out Result[0]);
+                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out Result[0]);
                                     bool isSuccess = double.TryParse(Result[0], out RS);
                                     if (isSuccess)
                                     {
@@ -2604,6 +2604,7 @@ namespace _5GAutoTool
             endingTime = lblRuntime.Text;
             lblStatusProgress_TextChanged("Đang lưu File kết quả");
             timerProcess.Stop();
+            ExporttoHtml();
             ExportListView();
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             txtSerial_TextChanged("");
@@ -2615,12 +2616,72 @@ namespace _5GAutoTool
         }
 
         #region Testing log
+        //Export result to HTML file
+        public void ExporttoHtml()
+        {
+            try
+            {
+                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\results\htmlfile";
+                if (testingMode == "TX")
+                {
+                    directoryPath = directionPathResults + "Downlink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
+                }
+                else
+                {
+                    directoryPath = directionPathResults + "Uplink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
+                }
+                string filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                string resultFile = System.IO.Path.Combine(directoryPath, filename);
+                resultFile = resultFile + ".html";
+                StringBuilder strHTMLBuilder = new StringBuilder();
+                strHTMLBuilder.Append("<html >");
+                strHTMLBuilder.Append("<head >");
+                strHTMLBuilder.Append("<body >");
+                strHTMLBuilder.Append("<table border='1px' cellpadding='1' cellspacing='1' bgcolor='lightyellow' style='font-family:Garamond; font-size:smaller'>");
+                strHTMLBuilder.Append("<tr >");
+                lvwResult.Invoke(new MethodInvoker(delegate ()
+                {
+                    foreach (ColumnHeader ch in lvwResult.Columns)
+                    {
+                        strHTMLBuilder.Append("<td >");
+                        strHTMLBuilder.Append(ch.Text);
+                        strHTMLBuilder.Append("</td>");
+                    }
+                    foreach (ListViewItem lvi in lvwResult.Items)
+                    {
+                        strHTMLBuilder.Append("<tr >");
+                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        {
+
+                            strHTMLBuilder.Append("<td >");
+                            strHTMLBuilder.Append(lvs.Text);
+                            strHTMLBuilder.Append("</td>");
+                        }
+                        strHTMLBuilder.Append("</tr>");
+                    }
+                }));
+                strHTMLBuilder.Append("</tr>");
+                strHTMLBuilder.Append("</table>");
+                strHTMLBuilder.Append("</body>");
+                strHTMLBuilder.Append("</head>");
+                strHTMLBuilder.Append("</html>");
+                string htmltext = strHTMLBuilder.ToString();
+                System.IO.File.WriteAllText(resultFile, htmltext);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+
+            }
+        }
         public void ExportReport()
         {
             try
             {
                 string flagPassFail = pass;
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < 32; i++)
                 {
                     if (dataPout[i, 0] == fail) { flagPassFail = fail; };
                     if (dataOBW[i, 0] == fail) { flagPassFail = fail; };
@@ -2650,175 +2711,138 @@ namespace _5GAutoTool
                 string resultFile = "";
                 string filename = "";
                 string time = DateTime.Now.ToString("ddMMyyyy");
-                string directoryPath = @"C:\test3gpp\results\Downlink";
-                DirectoryInfo directory;
-                if (testingMode == "TX")
+                //string directoryPath = @"C:\test3gpp\results\Downlink";
+                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\Report";
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
+                resultFile = System.IO.Path.Combine(directoryPath, filename);
+                resultFile = resultFile + ".xlsx";
+                if (!File.Exists(resultFile))
                 {
-                    filename = rruSerial.Trim() + "_PERFORMANCE-TX-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
-                    directoryPath = @"C:\Data OQC\32T32R\results\Downlink";
-                    directory = new DirectoryInfo(directoryPath);
-                    directory.Create();
-                    resultFile = System.IO.Path.Combine(directoryPath, filename);
-                    resultFile = resultFile + ".xlsx";
-                    if (!File.Exists(resultFile))
-                    {
-                        System.IO.File.Copy(@"C:\Data OQC\32T32R\Templates\OQC_Downlink_Report.xlsx", resultFile);
-                    }
-                }
-                else if (testingMode == "RX")
-                {
-                    filename = rruSerial.Trim() + "_PERFORMANCE-RX-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
-                    directoryPath = @"C:\Data OQC\32T32R\results\Uplink";
-                    directory = new DirectoryInfo(directoryPath);
-                    directory.Create();
-                    resultFile = System.IO.Path.Combine(directoryPath, filename);
-                    resultFile = resultFile + ".xlsx";
-                    if (!File.Exists(resultFile))
-                    {
-                        System.IO.File.Copy(@"C:\Data OQC\32T32R\Templates\OQC_Uplink_Report.xlsx", resultFile);
-                    }
+                    System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1_update.xlsx", resultFile);
                 }
                 // Set curor as hoursglass
                 Cursor.Current = Cursors.WaitCursor;
                 Excel.Application xlApp = new Excel.Application();
                 Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(resultFile);
-                Excel._Worksheet workSheet1 = xlWorkbook.Sheets[1];
-                Excel.Range xlRange = workSheet1.UsedRange;
+                Excel._Worksheet worksheetx = xlWorkbook.Sheets[1];
+                Excel.Range xlRange = worksheetx.UsedRange;
                 xlApp.Visible = false;
                 xlApp.UserControl = false;
-
-                workSheet1.Cells[1, 2] = "";    // Factory's Name
-                workSheet1.Cells[2, 2] = txtStation.Text;    //Station Name
-                workSheet1.Cells[3, 2] = txtLine.Text;    // Line Number
-                workSheet1.Cells[4, 2] = txtTestName.Text;    // Tester's name
-                workSheet1.Cells[5, 2] = txtTestID.Text;    // Tester's ID
-                workSheet1.Cells[6, 2] = txtRRUSerial.Text;  //  Serial Number
-                workSheet1.Cells[7, 2] = "";        // MAc address
-                workSheet1.Cells[8, 2] = DateTime.Now.ToString("dd/MM/yyyy:hh:mm");      // Date
-                workSheet1.Cells[9, 2] = endingTime;    // Time
-
                 if (testingMode == "TX")
                 {
-                    for (int i = 0; i < 8; i++)
+                    for (int i = 0; i < 32; i++)
                     {
-                        // data Pout colum 13
-                        workSheet1.Cells[13 + i, 4] = dataPout[i, 2];
-                        workSheet1.Cells[13 + i, 6] = dataPout[i, 1];
-                        workSheet1.Cells[13 + i, 7] = dataPout[i, 0]; // Pass Fail Value
-                                                                      // data OBW colum 22
-                        workSheet1.Cells[22 + i, 4] = dataOBW[i, 2];
-                        workSheet1.Cells[22 + i, 6] = dataOBW[i, 1];
-                        workSheet1.Cells[22 + i, 7] = dataOBW[i, 0]; // Pass Fail Value
-                                                                     // data ACLR NRTM1.1 colum 97
-                        workSheet1.Cells[97 + i, 4] = dataACLR[i, 0, 2];
-                        workSheet1.Cells[97 + i, 6] = dataACLR[i, 0, 1];
-                        workSheet1.Cells[97 + i, 7] = dataACLR[i, 0, 0]; // Pass Fail Value
-                                                                         // data ACLR NRTM1.2 colum 106
-                        workSheet1.Cells[106 + i, 4] = dataACLR[i, 1, 2];
-                        workSheet1.Cells[106 + i, 6] = dataACLR[i, 1, 1];
-                        workSheet1.Cells[106 + i, 7] = dataACLR[i, 1, 0]; // Pass Fail Value
-                                                                          // data EVM 2.0 colum 115
-                        workSheet1.Cells[115 + i, 4] = dataEVM[i, 0, 2];
-                        workSheet1.Cells[115 + i, 6] = dataEVM[i, 0, 1];
-                        workSheet1.Cells[115 + i, 7] = dataEVM[i, 0, 0];    // Pass Fail Value
-                                                                            // data EVM 2.0a colum 124
-                        workSheet1.Cells[124 + i, 4] = dataEVM[i, 1, 2];
-                        workSheet1.Cells[124 + i, 6] = dataEVM[i, 1, 1];
-                        workSheet1.Cells[114 + i, 7] = dataEVM[i, 1, 0];
-                        // data EVM 3.1 colum 133
-                        workSheet1.Cells[133 + i, 4] = dataEVM[i, 2, 2];
-                        workSheet1.Cells[133 + i, 6] = dataEVM[i, 2, 1];
-                        workSheet1.Cells[133 + i, 7] = dataEVM[i, 2, 0];
-                        // data EVM 3.1a colum 142
-                        workSheet1.Cells[142 + i, 4] = dataEVM[i, 3, 2];
-                        workSheet1.Cells[142 + i, 6] = dataEVM[i, 3, 1];
-                        workSheet1.Cells[142 + i, 7] = dataEVM[i, 3, 0];
-                        // data EVM 3.2 colum 151
-                        workSheet1.Cells[151 + i, 4] = dataEVM[i, 4, 2];
-                        workSheet1.Cells[151 + i, 6] = dataEVM[i, 4, 1];
-                        workSheet1.Cells[151 + i, 7] = dataEVM[i, 4, 0];
-                        // data EVM 3.3 colum 160
-                        workSheet1.Cells[160 + i, 4] = dataEVM[i, 5, 2];
-                        workSheet1.Cells[160 + i, 6] = dataEVM[i, 5, 1];
-                        workSheet1.Cells[160 + i, 7] = dataEVM[i, 5, 0];
-
-                        // data Freq Error 2.0 colum 168
-                        workSheet1.Cells[168 + i, 4] = dataFreqErr[i, 0, 2];
-                        workSheet1.Cells[168 + i, 6] = dataFreqErr[i, 0, 1];
-                        workSheet1.Cells[168 + i, 7] = dataFreqErr[i, 0, 0];
-                        // data Freq Error 2.0a colum 176
-                        workSheet1.Cells[176 + i, 4] = dataFreqErr[i, 1, 2];
-                        workSheet1.Cells[176 + i, 6] = dataFreqErr[i, 1, 1];
-                        workSheet1.Cells[176 + i, 7] = dataFreqErr[i, 1, 0];
-                        // data Freq Error 3.1 colum 184
-                        workSheet1.Cells[184 + i, 4] = dataFreqErr[i, 2, 2];
-                        workSheet1.Cells[184 + i, 6] = dataFreqErr[i, 2, 1];
-                        workSheet1.Cells[184 + i, 7] = dataFreqErr[i, 2, 0];
-                        // data Freq Error 3.1a colum 192
-                        workSheet1.Cells[192 + i, 4] = dataFreqErr[i, 3, 2];
-                        workSheet1.Cells[192 + i, 6] = dataFreqErr[i, 3, 1];
-                        workSheet1.Cells[192 + i, 7] = dataFreqErr[i, 3, 0];
-                        // data Freq Error 3.2 colum 200
-                        workSheet1.Cells[200 + i, 4] = dataFreqErr[i, 4, 2];
-                        workSheet1.Cells[200 + i, 6] = dataFreqErr[i, 4, 1];
-                        workSheet1.Cells[200 + i, 7] = dataFreqErr[i, 4, 0];
-                        // data Freq Error 3.2 colum 208
-                        workSheet1.Cells[208 + i, 4] = dataFreqErr[i, 5, 2];
-                        workSheet1.Cells[208 + i, 6] = dataFreqErr[i, 5, 1];
-                        workSheet1.Cells[208 + i, 7] = dataFreqErr[i, 5, 0];
-                        // data Total Dynamic Power colum 217
-                        workSheet1.Cells[217 + i, 4] = dataTotalDR[i, 2];
-                        workSheet1.Cells[217 + i, 6] = dataTotalDR[i, 1];
-                        workSheet1.Cells[217 + i, 7] = dataTotalDR[i, 0];
-
-                        for (int j = 0; j < 3; j++)
+                        // data port 1 - 8 -> workSheet2
+                        if (i >= 0 && i < 8)
                         {
-                            // Data SEM NRTM1.1 colum 32
-                            workSheet1.Cells[(32 + j) + (i * 4), 4] = dataSEM[i, 0, (2 + j)];
-                            workSheet1.Cells[(32 + j) + (i * 4), 6] = dataSEM[i, 0, 1];
-                            workSheet1.Cells[(32 + j) + (i * 4), 7] = dataSEM[i, 0, 0];
-
-                            // Data SEM NRTM1.2 colum 65
-                            workSheet1.Cells[(65 + j) + (i * 4), 4] = dataSEM[i, 1, (2 + j)];
-                            workSheet1.Cells[(65 + j) + (i * 4), 6] = dataSEM[i, 1, 1];
-                            workSheet1.Cells[(65 + j) + (i * 4), 7] = dataSEM[i, 1, 0];
+                            worksheetx = xlWorkbook.Sheets[2];
                         }
-
-                        for (int j = 0; j < 5; j++)
+                        else if (i >= 8 && i < 16)
                         {
-                            // Data Spur colum 254
-                            workSheet1.Cells[(254 + j) + (i * 6), 4] = dataTXSUPR[i, (2 + j)];
-                            workSheet1.Cells[(254 + j) + (i * 6), 6] = dataTXSUPR[i, 1];
-                            workSheet1.Cells[(254 + j) + (i * 6), 7] = dataTXSUPR[i, 0];
+                            worksheetx = xlWorkbook.Sheets[3];
                         }
+                        else if (i >= 16 && i < 24)
+                        {
+                            worksheetx = xlWorkbook.Sheets[4];
+                        }
+                        else if (i >= 24 && i < 32)
+                        {
+                            worksheetx = xlWorkbook.Sheets[4];
+                        }
+                        worksheetx.Cells[i + 16, 11] = dataPout[i, 2]; //dataPout
+                        worksheetx.Cells[i + 25, 11] = dataTotalDR[i, 2]; //dataTotalDR
+                        worksheetx.Cells[i + 34, 11] = dataOnOffPower[i, 2]; // dataOnoffPw
+                        worksheetx.Cells[i + 42, 11] = dataTransient[i, 2];
+                        //dataFreqError
+                        worksheetx.Cells[i + 51, 11] = dataFreqErr[i, 0, 2];
+                        for (int j = 0; j < 6; j++)
+                        {
+
+                            worksheetx.Cells[i + 51, 11] = Math.Abs(double.Parse(worksheetx.Cells[i + 54, 11])) < Math.Abs(double.Parse(dataFreqErr[i, (j + 1), 2])) ?
+                                                           dataFreqErr[i, j + 1, 2] : dataFreqErr[i, j, 2];
+                        }
+                        //dataEVM
+                        worksheetx.Cells[i + 59, 11] = dataEVM[i, 5, 2]; //dataEVM3.3
+                        worksheetx.Cells[i + 67, 11] = dataEVM[i, 4, 2]; //dataEVM3.2
+                        worksheetx.Cells[i + 75, 11] = dataEVM[i, 0, 2]; //dataEVM2.0
+                        worksheetx.Cells[i + 83, 11] = dataEVM[i, 1, 2]; //dataEVM2.0a
+                        worksheetx.Cells[i + 91, 11] = dataEVM[i, 2, 2]; //dataEVM3.1
+                        worksheetx.Cells[i + 99, 11] = dataEVM[i, 3, 2]; //dataEVM3.1a
+
+                        //dataTAE
+                        worksheetx.Cells[i + 107, 11] = dataTAE[i, 2];
+
+                        // dataOBW
+                        worksheetx.Cells[i + 116, 11] = dataOBW[i, 2];
+
+                        //dataACLR
+                        worksheetx.Cells[i + 124, 11] = (Math.Max(double.Parse(dataACLR[i, 0, 2]), double.Parse(dataACLR[i, 1, 2]))).ToString();
+
+                        //dataOBUE                       
+                        worksheetx.Cells[i + 132, 11] = (Math.Max(double.Parse(dataSEM[i, 0, 2]), double.Parse(dataSEM[i, 1, 2]))).ToString();
+                        worksheetx.Cells[i + 140, 11] = (Math.Max(double.Parse(dataSEM[i, 0, 3]), double.Parse(dataSEM[i, 1, 3]))).ToString();
+                        worksheetx.Cells[i + 148, 11] = (Math.Max(double.Parse(dataSEM[i, 0, 4]), double.Parse(dataSEM[i, 1, 4]))).ToString();
+
+                        //dataSpur
+                        worksheetx.Cells[i + 156, 11] = dataTXSUPR[i, 2];
+                        worksheetx.Cells[i + 162, 11] = dataTXSUPR[i, 3];
+                        worksheetx.Cells[i + 170, 11] = dataTXSUPR[i, 4];
+                        worksheetx.Cells[i + 178, 11] = dataTXSUPR[i, 5];
+                        worksheetx.Cells[i + 186, 11] = dataTXSUPR[i, 6];
+
+                        //dataIMD
                     }
-                }
+                    }
+                
                 else if (testingMode == "RX")
                 {
-                    for (int i = 0; i < 8; i++)
-                    {
-                        for (int j = 0; j < 4; j++)
+                        for (int i = 0; i < 32; i++)
                         {
-                            // Data Psen colum 13
-                            workSheet1.Cells[13 + i, 7 - j] = dataPsen[i, j];
-                            // Data Dynamic range colum 22
-                            workSheet1.Cells[22 + i, 7 - j] = dataDR[i, j];
-                            // Data ACS colum 31
-                            workSheet1.Cells[31 + i, 7 - j] = dataACS[i, 0, j];
-                            // Data In band blocking colum 40
-                            workSheet1.Cells[40 + i, 7 - j] = dataINB[i, 0, j];
-                            // Data Narrow band blocking colum 49
-                            workSheet1.Cells[49 + i, 7 - j] = dataNBB[i, 0, j];
-                            // Data out of band blocking colum 58
-                            workSheet1.Cells[58 + i, 7 - j] = dataOBB[i, 0, j];
-                            // Data out of band blocking colum 67
-                            workSheet1.Cells[67 + i, 7 - j] = dataICS[i, j];
+                            // data port 1 - 8 -> workSheet2
+                            if (i >= 0 && i < 8)
+                            {
+                                worksheetx = xlWorkbook.Sheets[2];
+                            }
+                            else if (i >= 8 && i < 16)
+                            {
+                                worksheetx = xlWorkbook.Sheets[3];
+                            }
+                            else if (i >= 16 && i < 24)
+                            {
+                                worksheetx = xlWorkbook.Sheets[4];
+                            }
+                            else if (i >= 24 && i < 32)
+                            {
+                                worksheetx = xlWorkbook.Sheets[4];
+                            }
+                            // Data Psen
+                            worksheetx.Cells[i + 272, 11] = dataPsen[i, 3];
+                        worksheetx.Cells[i + 272, 14] = dataPsen[i, 2];
+                        // Data Dynamic range colum 22
+                        worksheetx.Cells[i + 280, 11] = dataDR[i, 3];
+                        worksheetx.Cells[i + 280, 14] = dataDR[i, 2];
+                        // Data ACS colum 31
+                        worksheetx.Cells[i + 288, 11] = dataACS[i, 0, 3];
+                        worksheetx.Cells[i + 288, 14] = dataACS[i, 0, 2];
+                        // Data In band blocking colum 40
+                        worksheetx.Cells[i + 296, 11] = dataINB[i, 0, 3];
+                        worksheetx.Cells[i + 296, 14] = dataINB[i, 0, 2];
+                        // Data Narrow band blocking colum 49
+                        worksheetx.Cells[i + 304, 11] = dataNBB[i, 0, 3];
+                        worksheetx.Cells[i + 304, 14] = dataNBB[i, 0, 2];
+                        // Data out of band blocking colum 58
+                        worksheetx.Cells[i + 312, 11] = dataOBB[i, 0, 3];
+                        worksheetx.Cells[i + 312, 14] = dataOBB[i, 0, 2];
+                        // Data out of band blocking colum 67
+                        //worksheetx.Cells[67 + i, 7 - j] = dataICS[i, j];
                             // Data Gen IMD colum 76
-                            workSheet1.Cells[76 + i, 7 - j] = dataRXIMD[0, i, 0, j];
+                           // worksheetx.Cells[76 + i, 7 - j] = dataRXIMD[0, i, 0, j];
                             // Data Narrowband IMD colum 85
-                            workSheet1.Cells[85 + i, 7 - j] = dataRXIMD[1, i, 0, j];
+                            //worksheetx.Cells[85 + i, 7 - j] = dataRXIMD[1, i, 0, j];
 
-                        }
+                        
                     }
                 }
 
@@ -2832,7 +2856,7 @@ namespace _5GAutoTool
 
                 // release com object to fully kill excel process running in the backgound
                 Marshal.ReleaseComObject(xlRange);
-                Marshal.ReleaseComObject(workSheet1);
+                Marshal.ReleaseComObject(worksheetx);
 
                 //close and release
                 xlWorkbook.Close();

@@ -368,7 +368,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void TXPowerMeasurement(string NRTM, string setAtt, string setFreq, out string power)
+        public void TXPowerMeasurement(string NRTM, string setAtt, int port, string setFreq, out string power)
         {
             power = "ERROR";
             if (instrumentVSA == "FSV3030")
@@ -382,7 +382,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.TXPower(out power);
+                n9020a.TXPower(port, out power);
             }
         }
 
@@ -408,20 +408,20 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
             }
         }
-        public void OutputPowerMeasurement(out string power)
+        public void OutputPowerMeasurement(int port, out string power)
         {
             power = "ERROR";
             if (instrumentVSA == "FSV3030")
             {
-                fsv3030.TXPower(out power);
+                fsv3030.TXPower(port, out power);
             }
             else if (instrumentVSA == "FSW26")
             {
-                fsw26.TXPower(out power);
+                fsw26.TXPower(port, out power);
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.TXPower(out power);
+                n9020a.TXPower(port, out power);
             }
             else
             {
@@ -596,7 +596,7 @@ namespace _5GAutoTool
             tae = new string[] { };
             if (instrumentVSA == "FSV3030")
             {
-                fsv3030.newTAEMeas(mode, TM, port, ref taeref, out tae);
+                fsv3030.newTAEMeas(mode, TM, port, ref taeref, ref tae);
             }
             else if (instrumentVSA == "FSW26")
             {
