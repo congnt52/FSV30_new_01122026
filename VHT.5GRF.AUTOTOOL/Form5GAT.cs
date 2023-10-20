@@ -2820,22 +2820,22 @@ namespace _5GAutoTool
                             // Data Psen
                             worksheetx.Cells[i + 272, 11] = dataPsen[i, 3];
                         worksheetx.Cells[i + 272, 14] = dataPsen[i, 2];
-                        // Data Dynamic range colum 22
+                        // Data Dynamic range 
                         worksheetx.Cells[i + 280, 11] = dataDR[i, 3];
                         worksheetx.Cells[i + 280, 14] = dataDR[i, 2];
-                        // Data ACS colum 31
+                        // Data ACS 
                         worksheetx.Cells[i + 288, 11] = dataACS[i, 0, 3];
                         worksheetx.Cells[i + 288, 14] = dataACS[i, 0, 2];
-                        // Data In band blocking colum 40
+                        // Data In band blocking
                         worksheetx.Cells[i + 296, 11] = dataINB[i, 0, 3];
                         worksheetx.Cells[i + 296, 14] = dataINB[i, 0, 2];
-                        // Data Narrow band blocking colum 49
+                        // Data Narrow band blocking 
                         worksheetx.Cells[i + 304, 11] = dataNBB[i, 0, 3];
                         worksheetx.Cells[i + 304, 14] = dataNBB[i, 0, 2];
-                        // Data out of band blocking colum 58
+                        // Data out of band blocking
                         worksheetx.Cells[i + 312, 11] = dataOBB[i, 0, 3];
                         worksheetx.Cells[i + 312, 14] = dataOBB[i, 0, 2];
-                        // Data out of band blocking colum 67
+                        // Data Receiver S
                         //worksheetx.Cells[67 + i, 7 - j] = dataICS[i, j];
                             // Data Gen IMD colum 76
                            // worksheetx.Cells[76 + i, 7 - j] = dataRXIMD[0, i, 0, j];
