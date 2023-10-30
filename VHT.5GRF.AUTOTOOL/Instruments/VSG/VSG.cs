@@ -1,13 +1,34 @@
-﻿using System;
+﻿using CsvHelper.Configuration;
+using CsvHelper;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace _5GAutoTool
 {
     class VSG
     {
+        //TODO: MINHNT59 - define VSG's Properties
+        public string Name;
+        public string IPaddress;
+        public string Model;
+        public int Port;
+        public string Manufacturer;
+        public string Serial;
+        public bool IsConnected;
+        public string Status;
+        public double SetFrequencyValue;
+        public double SetPowerValue;
+        public string VSGConfigurationPath;
+        public string AttenuatorCSVpath;
+        public double VSGAttenuatorValue;
+
+
         public N5182B N5182b;
         public CMW100 cmw100;
         private SMW200A smw200a;
@@ -34,37 +55,45 @@ namespace _5GAutoTool
         {
             instrument = instrumentVSG;
         }
-        public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
-        {
-            Manufacturer = "ERROR";
-            Model = "ERROR";
-            Serial = "ERROR";
+        public void Connection(string ip, string cmd, out string manufacturer, out string model, out string serial)
+        {                       
+            manufacturer = "ERROR";
+            model = "ERROR";
+            serial = "ERROR";          
+
             if (instrumentVSG == "N5182B")
             {
-                N5182b.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                N5182b.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "N5182B";
             }
             else if (instrumentVSG == "CMW100")
             {
-                cmw100.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                cmw100.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "CMW100";
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                smw200a.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "SMW200A";
             }
             else if (instrumentVSG == "SGS100A")
             {
-                sgs100a.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                sgs100a.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "SGS100A";
             }
-            else
-            {
+            //TODO: Minhnt59 - VSG Connection 
+            IPaddress=ip;
+            Manufacturer=manufacturer;
+            Model=model;
+            Serial=serial;
+            Status="Connected";
 
-            }
         }
         public void Disconnect()
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.Disconnect();
+                N5182b.Disconnect();                
             }
             else if (instrumentVSG == "CMW100")
             {
@@ -78,6 +107,8 @@ namespace _5GAutoTool
             {
                 sgs100a.Disconnect();
             }
+            //TODO: Minhnt59 - VSG Disconnect
+            Status = "No connection";
         }
         public void SendCmd(string Cmd, out string respond)
         {
@@ -100,7 +131,7 @@ namespace _5GAutoTool
             }
         }
         public void SetFreq(string freqSet)
-        {
+        {            
             if (instrumentVSG == "N5182B")
             {
                 N5182b.SetFreq(freqSet);
@@ -118,7 +149,11 @@ namespace _5GAutoTool
             {
                 sgs100a.SetFreq(freqSet);
             }
+            //TODO: Minhnt59 - setfrequency
+            double.TryParse(freqSet,out SetFrequencyValue);
         }
+
+        
         public void SetPower(string powerSet)
         {
 
@@ -140,6 +175,7 @@ namespace _5GAutoTool
                 sgs100a.SetPower(powerSet);
             }
         }
+
 
         public void setParameter(string powerSet, string freqSet)
         {
@@ -487,6 +523,58 @@ namespace _5GAutoTool
             {
                 sgs100a.LoadUserCorrectionSettingFile(ucorrPath);
             }
+        }
+
+        //TODO: MINHNT59 - Read ATT from CSV file
+        public void ReadAttennuatorVSGfromCSV()
+        {
+            try
+            {
+                var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+                {
+                    HasHeaderRecord = true,
+                    Comment = '#',
+                    AllowComments = true,
+                    Delimiter = ",",
+                };
+                var streamReader = new StreamReader(VSGConfigurationPath, Encoding.UTF8);
+                var CSV = new CsvReader(streamReader, csvConfig);
+                double min = 1.0, tmp = 10.0;
+
+                for (int i = 0; i < 2; i++)
+                {
+                    if (!CSV.Read()) break;
+                }
+
+                while (CSV.Read())
+                {
+                    double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                    tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
+                    if (tmp < min)
+                    {
+                        VSGAttenuatorValue=double.Parse(CSV.GetField(1));
+                    }
+                }
+                CSV.Dispose();
+
+                //print result
+                Log($"{Name}(IP:{IPaddress}) set Attenuator = {VSGAttenuatorValue}");
+                Log($"path: {AttenuatorCSVpath}");
+            }
+            catch (Exception ex)
+            {
+                Error(ex, $"[VSG ReadAttennuatorVSGfromCSV] {Model}, IP={IPaddress} Read ATT from CSVFile got error!");
+            }
+        }
+
+        //TODO: MINHNT59 - Format Log and Error message
+        private void Log(string message)
+        {
+            mainForm.LogText(message);
+        }
+        private void Error(Exception ex, string message = "")
+        {
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
 
     }

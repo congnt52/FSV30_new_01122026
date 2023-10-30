@@ -24,12 +24,17 @@ namespace _5GAutoTool
         // vsg1 
         // bbu
         // mode: "SEN", "DYN"
-        //
+        //chu y: setpower la gia tri cong suat theo 3gpp
         public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {                      
             TP = 0;
-            double tmpPowerThreshold = double.Parse(setPower);
-            try
+            //doc gia tri suy hao cua VSG
+            vsg1.ReadAttennuatorVSGfromCSV();
+
+            // double tmpPowerThreshold = double.Parse(setPower);  //code cu
+            double.TryParse(setPower, out double wantedSignalLevel);
+            double tmpPowerThreshold = wantedSignalLevel + vsg1.VSGAttenuatorValue;  //check laij xem la cong hay tru
+            try 
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 Thread.Sleep(1);
@@ -39,20 +44,20 @@ namespace _5GAutoTool
                 {
                     if (mode == "SEN")
                     {
-                        vsg1.SetPsenWaveform(setPower, setFreq);
+                        vsg1.SetPsenWaveform(tmpPowerThreshold.ToString(), setFreq);
                     }
                     else if (mode == "DR")
                     {
-                        vsg1.SetDRWaveform(setPower, setFreq);
+                        vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq);
                     }
                 }
                 else
                 {
-                    vsg1.SetPower(setPower);
+                    vsg1.SetPower(tmpPowerThreshold.ToString());
                 }
 
                 mainForm.LogText($"DEBUG: Gia tri step = {step} dB.");
-                mainForm.LogText($"LOG: Gia tri cong suat khoi tao: {tmpPowerThreshold - double.Parse(setAtt)} dBm");
+                mainForm.LogText($"LOG: Gia tri cong suat khoi tao: {wantedSignalLevel} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
                     mainForm.LogText($"DEBUG: Nhay vao vong lap tim kiem threshold");
@@ -63,7 +68,7 @@ namespace _5GAutoTool
                     mainForm.LogText($"DEBUG: Nhay vao phep do 1 diem");
                     GetThroughput(bbu, mode, setPort, out TP);
                 }               
-                mainForm.csvRecord(mode, setPort.ToString(), setFreq, (tmpPowerThreshold - double.Parse(setAtt)).ToString(), null, null, null, null, TP.ToString());               
+                mainForm.csvRecord(mode, setPort.ToString(), setFreq, wantedSignalLevel.ToString(), null, null, null, null, TP.ToString());               
             }
             catch( Exception ex)
             {

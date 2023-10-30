@@ -1,19 +1,79 @@
-﻿using System;
+﻿using Keysight.SignalStudio.N7631;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SSH = Renci.SshNet;
+using CsvHelper;
+using CsvHelper.Configuration;
 
 namespace _5GAutoTool
 {
+    //TODO: MINHNT59 - define RRU's Properties
+    public enum RRUType
+    {
+        RRU8T8R40W,
+        RRU32T32R10W
+    }
+    public enum RFChannels
+    {
+        BOT,    //bottom
+        MID,    //middle
+        TOP,    //top
+        SET,    //User set
+    }
+    public enum TestModel
+    {
+        NRTM11,
+        NRTM12,
+        NRTM2,
+        NRTM2a,
+        NRTM31,
+        NRTM31a,
+        NRTM32,
+        NRTM33,
+    }
+    public enum TestCase
+    {
+        Downlink,
+        Uplink,
+    }
+    public enum DownlinkSpec
+    {
+
+    }
+
+    public enum UplinkSpec
+    {
+
+    }
+
 
     class RRU
     {
-
         private Form5GAT mainForm;
 
+        public RRUType Type=RRUType.RRU32T32R10W;
+        public string IPaddress="192.168.120.2";
+        public string Serial="MRUxxxxxx";
+        public string Status="No connection";
+        public string User = "root";
+        public string Password = "root";
+        public string Version="";
+
+        public double SetPowerValue;
+        public RFChannels SetRFChannel;
+        public double SetFrequencyValue;
+        public TestCase Testcase;
+        public TestModel TestModel;
+        public string CurrentTestingSpec;  
+
+        public string AttenuatorCSVpath;
+        public List<double> RRUAttennuators = new List<double>();
         public RRU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -25,18 +85,23 @@ namespace _5GAutoTool
         {
         }
 
-        public void Connection(string IP, string Username, string Password, out bool flag)
+        public void Connection(string ip, string user, string password, out bool flag)
         {
+            //Minhnt59-test
+            IPaddress=ip;
+            User=user;
+            Password=password;
+
             flag = false;
             try
             {
-                evt1 = new SSH.SshClient(IP, Username, Password);
+                evt1 = new SSH.SshClient(IPaddress, User, Password);
                 evt1.Connect();
                 evt1.ConnectionInfo.Timeout = TimeSpan.FromSeconds(2);
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText("RRU 32T32R: Connected: " + IP);
+                    mainForm.LogText("RRU 32T32R: Connected: " + IPaddress);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -46,6 +111,7 @@ namespace _5GAutoTool
                     Cmd.Execute();
                     data = Cmd.Result;
                     Console.WriteLine(data);
+                    Status = "Connected";
                 }
                 else
                 {
@@ -57,6 +123,42 @@ namespace _5GAutoTool
                 mainForm.LogText("RRU connection fail");
             }
         }
+        //==========================================
+        //TODO: MINHNT59 - rewrite RRU connection
+        public void Connection(out bool flag)
+        {
+            flag = false;
+            try
+            {
+                evt1 = new SSH.SshClient(IPaddress, User, Password);
+                evt1.Connect();
+                evt1.ConnectionInfo.Timeout = TimeSpan.FromSeconds(2);
+                flag = evt1.IsConnected;
+                if (flag)
+                {
+                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IPaddress} is connected successfully");
+                    var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
+                    Cmd.Execute();
+                    string data = Cmd.Result;
+                    Console.WriteLine(data);
+
+                    Cmd = evt1.CreateCommand(path + "&&" + "rftool freq");
+                    Cmd.Execute();
+                    data = Cmd.Result;
+                    Console.WriteLine(data);
+                    Status = "Connected";
+                }
+                else
+                {
+                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IPaddress} connection fail");
+                }
+            }
+            catch(Exception ex)
+            {
+                Error(ex,"[RRU.Connection] RRU connection error!");
+            }
+        }
+        //=====================================================================
         public void DownlinkConfig()
         {
             string Command = string.Format("cd /nr_sw/rru/running/scripts;" + "./fronthaul_reset_nocom;" + "./fpgaconfig_nocom;" + "./switch_calib.sh");
@@ -69,17 +171,21 @@ namespace _5GAutoTool
             var RunConfig = evt1.CreateCommand(Command);
             RunConfig.Execute();
         }
-        public void Setfreq(string FREQ)
+        public void Setfreq(string freq)
         {
+            //Minhnt59-test
+            SetFrequencyValue = double.Parse(freq);
             try
             {
                 if (evt1.IsConnected)
                 {
-                    var Cmd = evt1.CreateCommand(path + "&&" + "rftool freq " + FREQ);
-                    mainForm.LogText("rftool freq " + FREQ);
+                    var Cmd = evt1.CreateCommand(path + "&&" + "rftool freq " + SetFrequencyValue);
+                    mainForm.LogText("rftool freq " + SetFrequencyValue);
                     Cmd.Execute();
                     string data = Cmd.Result;
                     mainForm.LogText(data);
+                    //doc lai gia tri ATT khi thay doi tan so
+                    ReadAttennuatorRRUportsfromCSV();
                 }
                 else
                 {
@@ -91,7 +197,82 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: RRU set frequency fail");
             }
         }
+        //===================================
+        ////TODO: MINHNT59 - rewrite RRU SetFreq
+        public void Setfreq()
+        {
+            try
+            {
+                if (evt1.IsConnected)
+                {
+                    var Cmd = evt1.CreateCommand(path + "&&" + "rftool freq " + SetFrequencyValue.ToString());
+                    mainForm.LogText("rftool freq " + SetFrequencyValue.ToString());
+                    Cmd.Execute();
+                    string data = Cmd.Result;
+                    mainForm.LogText(data);                    
 
+                }
+                else
+                {
+                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IPaddress} {Status}");
+                }
+            }
+            catch(Exception ex)
+            {
+                Error(ex, "[RRU.Setfreq] RRU Set frequency error!");
+            }
+        }
+        //=====================================
+        //===================================
+        //TODO: MINHNT59 - Read Attenuator from CSV File
+        public void ReadAttennuatorRRUportsfromCSV()
+        {
+            try
+            {
+                var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+                {
+                    HasHeaderRecord = true,
+                    Comment = '#',
+                    AllowComments = true,
+                    Delimiter = ",",
+                };
+                var streamReader = new StreamReader(AttenuatorCSVpath, Encoding.UTF8);
+                var CSV = new CsvReader(streamReader, csvConfig);
+                double min = 1.0, tmp = 10.0;
+
+                for (int i = 0; i < 2; i++)
+                {
+                    if (!CSV.Read()) break;
+                }
+
+                while (CSV.Read())
+                {
+                    double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                    tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
+                    if (tmp < min)
+                    {
+                        for (int i = 0; i <CSV.ColumnCount; i++)
+                        {
+                            RRUAttennuators.Add(double.Parse(CSV.GetField(i+1)));
+                        }
+                        break;
+                    }
+                }
+                CSV.Dispose();
+
+                //print result - for debuging
+                Log($"RRU S/N:{Serial}(IP={IPaddress}) has been set Attenuator from {AttenuatorCSVpath}");
+                for (int j = 1; j < RRUAttennuators.Count; j++)
+                {
+                    Log($"ATT_Port[{j+1}] = {RRUAttennuators[j+1]}");
+                }
+            }
+            catch(Exception ex)
+            {
+                Error(ex, "[RRU ReadAttennuatorRRUportsfromCSV] Read ATT from CSVFile got error!");
+            }
+        }
+        //=====================================
         public void SetGainTX(string port, double gain)
         {
             try
@@ -159,6 +340,16 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("ERROR: RRU calib Fail");
             }
+        }
+
+        //TODO: MINHNT59 - Format Log & error message
+        private void Log (string message)
+        {
+            mainForm.LogText(message);
+        }
+        private void Error(Exception ex, string message="")
+        {
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
 
     }

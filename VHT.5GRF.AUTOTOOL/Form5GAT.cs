@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Agilent.SA.VsaImplementation;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -786,6 +787,20 @@ namespace _5GAutoTool
             LogText($"LOG: Set frequency to RRU: {setFrequency} MHz");
             BBU.CHG_Freq(setFrequency);
             //BBU.TDD_MODE("CALIB");
+
+            //TODO: MINHNT59
+            //Nhap du lieu cho properties cua RRU
+            double.TryParse(setFrequency, out RRU.SetFrequencyValue);
+            RRU.Serial = rruSerial;
+            double.TryParse(setPower, out RRU.SetPowerValue);
+            RRU.AttenuatorCSVpath = @"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+
+            //Nhap du lieu VSG
+            VSG1.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+            VSG2.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+            VSG3.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+
+
 
             //start time 
             LogText("-----------------------------------------------------------");
@@ -2117,7 +2132,9 @@ namespace _5GAutoTool
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
+                                    //TODO:Minhnt59 - sua lai code
+                                    //string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString(); 
+                                    string Power = measClause[i, 8]; //gia tri cong suat theo 3gpp
 
                                     double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
                                     if ((tp >= 95) && (ReferenceSensitivityThreshold < -95.6))
