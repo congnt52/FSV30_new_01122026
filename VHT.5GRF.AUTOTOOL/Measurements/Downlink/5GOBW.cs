@@ -18,7 +18,7 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        public void OBWMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out string obwMeas)
+        public void OBWMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out string obwMeas)
         {
             obwMeas = "ERROR";
             Mode = "OBW_" + setBW + "MHz_TDD";
@@ -28,20 +28,20 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     vsa.AutoScale();
-                    System.Threading.Thread.Sleep(3000);
+                    System.Threading.Thread.Sleep(5000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OBWMeasurement(out obwMeas);
+                    vsa.OBWMeasurement(port, out obwMeas);
                 }
                 else
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
+                    System.Threading.Thread.Sleep(1000);
                     vsa.LoadMeasurementSetup(Mode, setFreq);
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.OBWMeasurement(out obwMeas);
+                    vsa.OBWMeasurement(port, out obwMeas);
                     sameMode = Mode;
                 }
             }

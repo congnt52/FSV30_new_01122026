@@ -368,7 +368,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void TXPowerMeasurement(string NRTM, string setAtt, int port, string setFreq, out string power)
+        public void TXPowerMeasurement(string NRTM, string setAtt, int port, BBU bbu, string setFreq, out string power)
         {
             power = "ERROR";
             if (instrumentVSA == "FSV3030")
@@ -382,7 +382,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.TXPower(port, out power);
+                n9020a.TXPower(port, bbu, out power);
             }
         }
 
@@ -408,20 +408,20 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
             }
         }
-        public void OutputPowerMeasurement(int port, out string power)
+        public void OutputPowerMeasurement(int port, BBU bbu, out string power)
         {
             power = "ERROR";
             if (instrumentVSA == "FSV3030")
             {
-                fsv3030.TXPower(port, out power);
+                fsv3030.TXPower(port, bbu, out power);
             }
             else if (instrumentVSA == "FSW26")
             {
-                fsw26.TXPower(port, out power);
+                fsw26.TXPower(port, bbu, out power);
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.TXPower(port, out power);
+                n9020a.TXPower(port, bbu, out power);
             }
             else
             {
@@ -448,7 +448,7 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement Total Power Dynamic Range: FAIL");
             }
         }
-        public void ACLRPowerMeasurement(out string powerMeas, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        public void ACLRPowerMeasurement(int port, string TM, out string powerMeas, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
             powerMeas = "ERROR";
             aclrAdjLower = "ERROR";
@@ -458,46 +458,46 @@ namespace _5GAutoTool
             if (instrumentVSA == "FSV3030")
             {
                 fsv3030.RLEV("20");
-                fsv3030.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                fsv3030.ACLRPower(port, TM, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
             }
             else if (instrumentVSA == "FSW26")
             {
                 fsw26.RLEV("20");
-                fsw26.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                fsw26.ACLRPower(port, TM, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.ACLRPower(out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                n9020a.ACLRPower(port,TM, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
             }
             else
             {
                 Console.WriteLine("VSA select measurement for ACRL: FAIL");
             }
         }
-        public void OBWMeasurement(out string obwMeas)
+        public void OBWMeasurement(int port, out string obwMeas)
         {
 
             obwMeas = "ERROR";
             if (instrumentVSA == "FSV3030")
             {
                 fsv3030.RLEV("35");
-                fsv3030.OBWMeas(out obwMeas);
+                fsv3030.OBWMeas(port, out obwMeas);
             }
             else if (instrumentVSA == "FSW26")
             {
                 fsw26.RLEV("35");
-                fsw26.OBWMeas(out obwMeas);
+                fsw26.OBWMeas(port, out obwMeas);
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.OBWMeas(out obwMeas);
+                n9020a.OBWMeas(port, out obwMeas);
             }
             else
             {
                 Console.WriteLine("VSA select measurement for OBW: FAIL");
             }
         }
-        public void SEMMeasurement(out double absP1, out double absP2, out double absP3, out double semLimit)
+        public void SEMMeasurement(int port, string TM, out double absP1, out double absP2, out double absP3, out double semLimit)
         {
             semLimit = 1;
             absP1 = 0;
@@ -508,15 +508,15 @@ namespace _5GAutoTool
                 if (instrumentVSA == "FSV3030")
                 {
                     // fsv3030.SEMMeas(out semLimit);
-                    fsv3030.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                    fsv3030.SEMMeas(port, out absP1, out absP2, out absP3, out semLimit);
                 }
                 if (instrumentVSA == "FSW26")
                 {
-                    fsw26.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                    fsw26.SEMMeas(port, TM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 else if (instrumentVSA == "N9020A")
                 {
-                    n9020a.SEMMeas(out absP1, out absP2, out absP3, out semLimit);
+                    n9020a.SEMMeas(port, out absP1, out absP2, out absP3, out semLimit);
                 }
                 else
                 {

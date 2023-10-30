@@ -56,20 +56,20 @@ namespace _5GAutoTool
             meas5GEVMFreqErr.EVMFreqErrMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setPower, setBW, out evm, out freqErr);
         }
 
-        public void ACLRPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string powerMeas,
+        public void ACLRPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string powerMeas,
             out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
-            meas5GACRLPower.ACLRMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setPower, setBW, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+            meas5GACRLPower.ACLRMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
         }
 
-        public void OBW5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out string obwMeas)
+        public void OBW5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out string obwMeas)
         {
-            meas5GOBW.OBWMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setBW, out obwMeas);
+            meas5GOBW.OBWMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setBW, out obwMeas);
         }
 
-        public void SEM5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out double absP1, out double absP2, out double absP3, out double semLimit)
+        public void SEM5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out double absP1, out double absP2, out double absP3, out double semLimit)
         {
-            meas5GSEM.SEMMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setPower, setBW, out absP1, out absP2, out absP3, out semLimit);
+            meas5GSEM.SEMMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out absP1, out absP2, out absP3, out semLimit);
         }
         public void Spur5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out double[] spur)
         {

@@ -245,9 +245,10 @@ namespace _5GAutoTool
             oam.Calib_RRU(mode);
         }
 
-        public void SHW_TX_GAIN(string port, out string gain)
+        public string SHW_TX_GAIN(string port, out string gain)
         {
             oam.SHW_TX_GAIN(port, out gain);
+            return gain;
         }
 
         public void CHG_TX_GAIN(string port, string gain)

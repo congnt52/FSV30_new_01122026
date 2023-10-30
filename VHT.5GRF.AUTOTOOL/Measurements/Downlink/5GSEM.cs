@@ -18,7 +18,7 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        public void SEMMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out double absP1, out double absP2, out double absP3, out double semLimit)
+        public void SEMMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out double absP1, out double absP2, out double absP3, out double semLimit)
         {
             semLimit = 1;
             absP1 = 0;
@@ -34,7 +34,7 @@ namespace _5GAutoTool
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     System.Threading.Thread.Sleep(2000);
-                    vsa.SEMMeasurement(out absP1, out absP2, out absP3, out semLimit);
+                    vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 else
                 {
@@ -44,7 +44,7 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.SEMMeasurement(out absP1, out absP2, out absP3, out semLimit);
+                    vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                     sameMode = Mode;
                 }    
                 

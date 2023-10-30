@@ -18,7 +18,7 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        public void ACLRMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string outpMeas,
+        public void ACLRMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string outpMeas,
             out string aclrAdjLower, out string aclrAdjUpper,out string aclrAlt1Lower , out string aclrAlt1Upper)
         {
             aclrAdjLower = "ERROR";
@@ -36,7 +36,7 @@ namespace _5GAutoTool
                     vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.ACLRPowerMeasurement(out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                    vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
 
                 }
                 else
@@ -48,7 +48,7 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.ACLRPowerMeasurement(out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                    vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                     sameMode = Mode;
                 }
             }

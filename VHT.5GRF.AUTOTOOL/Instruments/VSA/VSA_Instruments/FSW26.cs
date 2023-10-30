@@ -8,6 +8,7 @@ namespace _5GAutoTool
 {
     class FSW26
     {
+        
         public Form5GAT mainForm;
         public FSW26(Form5GAT mMainForm)
         {
@@ -199,9 +200,10 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26 OFDM Power Measurement: FAIL");
             }
         }
-        public void TXPower(int port, out string power)
+        public void TXPower(int port, BBU bbu, out string power)
         {
-            string[] data = new string[] { "OUTPUT POWER" };
+            string[] data = new string[] { "OUTPUT POWER" , "GAIN" };
+            string gain = "";
             power = "ERROR";
             try
             {
@@ -210,8 +212,9 @@ namespace _5GAutoTool
                 object[] fsw26_Power;
                 fsw26_Power = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 power = fsw26_Power[0].ToString();
-                string[] powerresult = new string[] { power };
-                mainForm.DLCsvRecord(data, powerresult, null, "POWER" ,"NRTM1.1", 1, 0, port);
+                //bbu.SHW_TX_GAIN(port.ToString(), out gain);
+                string[] powerresult = new string[] { power, bbu.SHW_TX_GAIN(port.ToString(), out gain) };
+                mainForm.DLCsvRecord(data, powerresult, null, "POWER" ,"NRTM1.1", powerresult.Length, 0, port);
                 mainForm.LogText("Output Power " + power);
             }
             catch
@@ -323,14 +326,14 @@ namespace _5GAutoTool
             }
         }
 
-        public void ACLRPower(out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ","LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT","ACLR","Worst Abs Power" };
             power = "ERROR";
             aclrAdjLower = "ERROR";
             aclrAdjUpper = "ERROR";
             aclrAlt1Lower = "ERROR";
             aclrAlt1Upper = "ERROR";
-            //   string mode = "ACLR";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -338,19 +341,30 @@ namespace _5GAutoTool
                 //    TakePhoto(mode); // luu anh
 
                 //   System.Threading.Thread.Sleep(500);
-                fsw.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
+                fsw.WriteString("CALC:MARK:FUNC:POW:RES:DET? ACP", true);
                 object[] fsw26_aclr;
                 fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                
                 power = fsw26_aclr[0].ToString();
-                aclrAdjLower = fsw26_aclr[1].ToString();
-                aclrAdjUpper = fsw26_aclr[2].ToString();
-                aclrAlt1Lower = fsw26_aclr[3].ToString();
-                aclrAlt1Upper = fsw26_aclr[4].ToString();
+                string aclrAdjabsLower = fsw26_aclr[1].ToString();
+                string aclrAdjabsUpper = fsw26_aclr[2].ToString();
+                string aclrAdtabsLower = fsw26_aclr[5].ToString();
+                string aclrAdtabsUpper = fsw26_aclr[6].ToString();
+                aclrAdjLower = fsw26_aclr[3].ToString();
+                aclrAdjUpper = fsw26_aclr[4].ToString();
+                aclrAlt1Lower = fsw26_aclr[7].ToString();
+                aclrAlt1Upper = fsw26_aclr[8].ToString();
                 mainForm.LogText("FSW26: ACLR measurement" + "\n"
                     + "ADJ lower: " + aclrAdjLower + "\n"
                     + "ADJ upper: " + aclrAdjUpper + "\n"
                     + "ALT lower: " + aclrAlt1Lower + "\n"
                     + "ALT upper: " + aclrAlt1Upper + "\n");
+                double tmp1 = Math.Max(double.Parse(aclrAdjLower),double.Parse(aclrAdjUpper));
+                double tmp2 = Math.Max(double.Parse(aclrAlt1Lower), double.Parse(aclrAlt1Upper));
+                double tmp3 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                double tmp4 = Math.Max(double.Parse(aclrAdtabsLower), double.Parse(aclrAdtabsUpper));
+                string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3,tmp4).ToString() };
+                mainForm.DLCsvRecord(data, fsw26_aclr, result, "ACLR", TM, fsw26_aclr.Length, result.Length, port );
             }
             catch
             {
@@ -362,7 +376,6 @@ namespace _5GAutoTool
         {
             try
             {
-
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 fsw.WriteString("INST:DEL '5G NR'");
                 System.Threading.Thread.Sleep(100);
@@ -371,12 +384,13 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
+                mainForm.LogText("FSW26 Load OBW Setup: FAIL");
             }
         }
-        public void OBWMeas(out string OBWMeas)
+        public void OBWMeas(int port, out string OBWMeas)
         {
             OBWMeas = "ERROR";
+            string[] data = new string[] { "Occupied Bandwidth" };
             //    string mode = "OBW";
             try
             {
@@ -384,8 +398,9 @@ namespace _5GAutoTool
                 fsw.WriteString("CALC:MARK:FUNC:POW:RES? OBW", true);
                 object[] fsw26_obw;
                 fsw26_obw = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                OBWMeas = fsw26_obw[0].ToString();
+                OBWMeas = fsw26_obw[0].ToString();               
                 mainForm.LogText(OBWMeas);
+                mainForm.DLCsvRecord(data, fsw26_obw, null, "OBW", "TM1.1", fsw26_obw.Length, 0, port);
             }
             catch
             {
@@ -441,7 +456,7 @@ namespace _5GAutoTool
                 transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1)) * 1000000).ToString();
                 string[] result = new string[] { transPeriod, (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString() };
 
-                mainForm.DLCsvRecord(data, fsw26_TransONOFF, result, mode, TM, 14, 2, port);
+                mainForm.DLCsvRecord(data, fsw26_TransONOFF, result, mode, TM, fsw26_TransONOFF.Length, result.Length, port);
             }
             catch
             {
@@ -551,12 +566,13 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26: Load SEM setup: fail");
             }
         }
-        public void SEMMeas(out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
+        public void SEMMeas(int port, string TM, out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
         {
             absPwr1 = 0;
             absPwr2 = 0;
             absPwr3 = 0;
             semLimit = 1;
+            string[] data = new string[] { "RANGE", "START FREQ", "STOP FREQ", "RBW", "FREQ FAIL", "ABS POWER", "RELATIVE POWER", "DELTA LIMIT","","","", "WORST POWER","WORST LIMIT","FREQUENCY"};
             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
             System.Threading.Thread.Sleep(1);
             try
@@ -589,6 +605,9 @@ namespace _5GAutoTool
                 absPwr1 = Math.Round(Math.Max(double.Parse(absPower3), double.Parse(absPower4)), 1);
                 absPwr2 = Math.Round(Math.Max(double.Parse(absPower2), double.Parse(absPower5)), 1);
                 absPwr3 = Math.Round(Math.Max(double.Parse(absPower1), double.Parse(absPower6)), 1);
+
+                string[] result = new string[] { };
+                mainForm.DLCsvRecord(data, fsw26_SEM, result, "SEM", TM, fsw26_SEM.Length, result.Length, port);
             }
             catch
             {

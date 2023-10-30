@@ -199,7 +199,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void TXPower(int port, out string power)
+        public void TXPower(int port, BBU bbu, out string power)
         {
             power = "ERROR";
             try
@@ -325,8 +325,9 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: FSV3030 recall state ACLR fail");
             }
         }
-        public void ACLRPower(out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
             power = "ERROR";
             aclrAdjLower = "ERROR";
             aclrAdjUpper = "ERROR";
@@ -335,20 +336,34 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(5000);
-                fsv.WriteString("CALC:MARK:FUNC:POW:RES? ACP", true);
+                System.Threading.Thread.Sleep(1);
+                //    TakePhoto(mode); // luu anh
+
+                //   System.Threading.Thread.Sleep(500);
+                fsv.WriteString("CALC:MARK:FUNC:POW:RES:DET? ACP", true);
                 object[] fsv3030_aclr;
                 fsv3030_aclr = (object[])fsv.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+
                 power = fsv3030_aclr[0].ToString();
-                aclrAdjLower = fsv3030_aclr[1].ToString();
-                aclrAdjUpper = fsv3030_aclr[2].ToString();
-                aclrAlt1Lower = fsv3030_aclr[3].ToString();
-                aclrAlt1Upper = fsv3030_aclr[4].ToString();
+                string aclrAdjabsLower = fsv3030_aclr[1].ToString();
+                string aclrAdjabsUpper = fsv3030_aclr[2].ToString();
+                string aclrAdtabsLower = fsv3030_aclr[5].ToString();
+                string aclrAdtabsUpper = fsv3030_aclr[6].ToString();
+                aclrAdjLower = fsv3030_aclr[3].ToString();
+                aclrAdjUpper = fsv3030_aclr[4].ToString();
+                aclrAlt1Lower = fsv3030_aclr[7].ToString();
+                aclrAlt1Upper = fsv3030_aclr[8].ToString();
                 mainForm.LogText("FSV3030: ACLR measurement" + "\n"
                     + "ADJ lower: " + aclrAdjLower + "\n"
                     + "ADJ upper: " + aclrAdjUpper + "\n"
                     + "ALT lower: " + aclrAlt1Lower + "\n"
                     + "ALT upper: " + aclrAlt1Upper + "\n");
+                double tmp1 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                double tmp2 = Math.Max(double.Parse(aclrAdtabsLower), double.Parse(aclrAdtabsUpper));
+                double tmp3 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                double tmp4 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3, tmp4).ToString() };
+                mainForm.DLCsvRecord(data, fsv3030_aclr, result, "ACLR", TM, fsv3030_aclr.Length, result.Length, port);
             }
             catch
             {
@@ -362,7 +377,7 @@ namespace _5GAutoTool
             fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/OBW/OBW_" + BW + "MHz_" + TDD_or_FDD + "'", true);
             mainForm.LogText("FSV3030 load OBW measurement: OBW_" + BW + "_" + TDD_or_FDD);
         }
-        public void OBWMeas(out string OBWMeas)
+        public void OBWMeas(int port, out string OBWMeas)
         {
             OBWMeas = "ERROR";
             try
@@ -427,7 +442,7 @@ namespace _5GAutoTool
                 string tmp1 = (Math.Max(double.Parse(Falling_Period2), double.Parse(Rising_Period2))).ToString();
                 transPeriod = (Math.Max(double.Parse(tmp), double.Parse(tmp1)) * 1000000).ToString();
                 string[] result = new string[] { transPeriod, (Math.Max(double.Parse(OFF_Power1), double.Parse(OFF_Power2))).ToString() };
-                mainForm.DLCsvRecord(data, fsv3030_TransONOFF, result, mode, TM, 14,2, port);
+                mainForm.DLCsvRecord(data, fsv3030_TransONOFF, result, mode, TM, fsv3030_TransONOFF.Length, result.Length, port);
             }
             catch
             {
@@ -527,7 +542,7 @@ namespace _5GAutoTool
             fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/SEM/SEM_" + BW + "MHz_" + TDDFDD + "'", true);
             mainForm.LogText("FSV3030 load SEM measurement: SEM_" + BW + "_" + TDDFDD);
         }
-        public void SEMMeas(out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
+        public void SEMMeas(int port, out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
         {
             //semLimit = "ERROR";
             //if (mainForm.measurementBackgroundWorker.CancellationPending) return;

@@ -136,8 +136,9 @@ namespace _5GAutoTool
                 mainForm.LogText("N9020A Load ACLR Setup: FAIL");
             }
         }
-        public void ACLRPower(out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
+        public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
             power = "ERROR";
             aclrAdjLower = "ERROR";
             aclrAdjUpper = "ERROR";
@@ -150,11 +151,27 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(2000);
                 object[] aclr;
                 aclr = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                power = aclr[0].ToString();
+                power = aclr[1].ToString();
                 aclrAdjLower = aclr[4].ToString();
                 aclrAdjUpper = aclr[6].ToString();
                 aclrAlt1Lower = aclr[8].ToString();
                 aclrAlt1Upper = aclr[10].ToString();
+                string aclrAdjabsLower = aclr[5].ToString();
+                string aclrAdjabsUpper = aclr[7].ToString();
+                string aclrAdtabsLower = aclr[9].ToString();
+                string aclrAdtabsUpper = aclr[11].ToString();
+                mainForm.LogText("N9020A: ACLR measurement" + "\n"
+                                + "ADJ lower: " + aclrAdjLower + "\n"
+                                + "ADJ upper: " + aclrAdjUpper + "\n"
+                                + "ALT lower: " + aclrAlt1Lower + "\n"
+                                + "ALT upper: " + aclrAlt1Upper + "\n");
+                double tmp1 = Math.Max(double.Parse(aclrAdjLower), double.Parse(aclrAdjUpper));
+                double tmp2 = Math.Max(double.Parse(aclrAlt1Lower), double.Parse(aclrAlt1Upper));
+                double tmp3 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                double tmp4 = Math.Max(double.Parse(aclrAdtabsLower), double.Parse(aclrAdtabsUpper));
+                string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3, tmp4).ToString() };
+                object[] n9020a_aclr = new object[] { aclr[1], aclr[5], aclr[7], aclr[4], aclr[6], aclr[9], aclr[11], aclr[8], aclr[10] };
+                mainForm.DLCsvRecord(data, n9020a_aclr, result, "ACLR", TM, n9020a_aclr.Length, result.Length, port);
                 mainForm.LogText(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
             }
             catch 
@@ -177,17 +194,20 @@ namespace _5GAutoTool
                 mainForm.LogText("N9020A Load OBW Setup: FAIL");
             }
         }
-        public void OBWMeas(out string OBWMeas)
+        public void OBWMeas(int port, out string OBWMeas)
         {
             OBWMeas = "ERROR";
+            string[] data = new string[] { "Occupied Bandwidth" };
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(2000);
                 n9020a.WriteString("READ:OBW?", true);
-                object[] n9020b_obw;
-                n9020b_obw = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                OBWMeas = n9020b_obw[0].ToString();
+                object[] obw;
+                obw = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                OBWMeas = obw[0].ToString();
+                object[] n9020b_obw = new object[] { obw[0] };
+                mainForm.DLCsvRecord(data, n9020b_obw, null, "OBW", "TM1.1", n9020b_obw.Length, 0, port);
                 mainForm.LogText(OBWMeas);
             }
             catch
@@ -295,8 +315,10 @@ namespace _5GAutoTool
             throw new NotImplementedException();
         }
 
-        public void TXPower(int port, out string power)
+        public void TXPower(int port, BBU bbu, out string power)
         {
+            string[] data = new string[] { "OUTPUT POWER", "GAIN" };
+            string gain = "";
             power = "ERROR";
             try
             {
@@ -307,6 +329,8 @@ namespace _5GAutoTool
                 object[] n9020A_Power;
                 n9020A_Power = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 power = n9020A_Power[22].ToString();
+                string[] powerresult = new string[] { power, bbu.SHW_TX_GAIN(port.ToString(), out gain) };
+                mainForm.DLCsvRecord(data, powerresult, null, "POWER", "NRTM1.1", powerresult.Length, 0, port);
                 mainForm.LogText("OFDM Power: " + power);
             }
             catch
@@ -329,12 +353,13 @@ namespace _5GAutoTool
 
             }
         }
-        public void SEMMeas(out double absPwr1, out double absPwr2, out double absPwr3 , out double semLimit)
+        public void SEMMeas(int port, out double absPwr1, out double absPwr2, out double absPwr3 , out double semLimit)
         {
             absPwr1 = 0;
             absPwr2 = 0;
             absPwr3 = 0;
             semLimit = 1;
+            string[] data = new string[] { "Start Freq", "Stop Freq", "Integ BW", "Lower Power (dBm)", "delta Limit(dB)", "Freq (Hz)", "Upper Power (dBm)", "delta Limit(dB)", "Freq (Hz)", "Worst Power", "Worst delta", "Freq (Hz)" };
             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
             System.Threading.Thread.Sleep(1);
             try
