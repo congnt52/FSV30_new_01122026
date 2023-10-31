@@ -21,6 +21,7 @@ namespace _5GAutoTool
         public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string TXPower)
         {
             TXPower = "ERROR";
+            Console.WriteLine("Executing OutputPowerMeasurement function");  //for debuging
             try
             {
 
@@ -47,6 +48,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(1);
                     vsa.OutputPowerMeasurement(out TXPower);
                     oldNRTM = NRTM;
+                    Console.WriteLine("Executed OutputPowerMeasurement function");  //for debuging
                 }
             }
             catch
