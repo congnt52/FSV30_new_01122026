@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using SSH = Renci.SshNet;
 using CsvHelper;
 using CsvHelper.Configuration;
+using Agilent.SA.Vsa;
 
 namespace _5GAutoTool
 {
@@ -39,8 +40,8 @@ namespace _5GAutoTool
     }
     public enum TestCase
     {
-        Downlink,
-        Uplink,
+        TX,
+        RX,
     }
     public enum DownlinkSpec
     {
@@ -71,9 +72,13 @@ namespace _5GAutoTool
         public TestCase Testcase;
         public TestModel TestModel;
         public string CurrentTestingSpec;  
+        public string CurrentTestingPort;
+        public double SetAttValue;
 
         public string AttenuatorCSVpath;
-        public List<double> RRUAttennuators = new List<double>();
+        //public List<double> AttennuatorsTX = new List<double>();
+        //public List<double> AttennuatorsRX = new List<double>();
+        public List<double> Attennuators = new List<double>();
         public RRU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -174,18 +179,19 @@ namespace _5GAutoTool
         public void Setfreq(string freq)
         {
             //Minhnt59-test
-            SetFrequencyValue = double.Parse(freq);
+            //double.TryParse(freq, out double freqSet);
+            //SetFrequencyValue = double.Parse(freq);
             try
             {
                 if (evt1.IsConnected)
                 {
-                    var Cmd = evt1.CreateCommand(path + "&&" + "rftool freq " + SetFrequencyValue);
-                    mainForm.LogText("rftool freq " + SetFrequencyValue);
+                    var Cmd = evt1.CreateCommand(path + "&&" + "rftool freq " + freq);
+                    mainForm.LogText("rftool freq " + freq);
                     Cmd.Execute();
                     string data = Cmd.Result;
                     mainForm.LogText(data);
-                    //doc lai gia tri ATT khi thay doi tan so
-                    ReadAttennuatorRRUportsfromCSV();
+
+                    SetFrequencyValue=double.Parse(freq);
                 }
                 else
                 {
@@ -224,53 +230,160 @@ namespace _5GAutoTool
         }
         //=====================================
         //===================================
-        //TODO: MINHNT59 - Read Attenuator from CSV File
-        public void ReadAttennuatorRRUportsfromCSV()
+        //TODO: MINHNT59 - Read Attenuator from CSV File (summaryfile)
+        //public void ReadAttennuatorRRUportsfromCSV()
+        //{
+        //    try
+        //    {
+        //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+        //        {
+        //            HasHeaderRecord = true,
+        //            Comment = '#',
+        //            AllowComments = true,
+        //            Delimiter = ",",
+        //        };
+        //        var streamReader = new StreamReader(AttenuatorCSVpath, Encoding.UTF8);
+        //        var CSV = new CsvReader(streamReader, csvConfig);
+        //        double min = 1.0, tmp = 10.0;
+
+        //        for (int i = 0; i < 2; i++)
+        //        {
+        //            if (!CSV.Read()) break;
+        //        }
+
+        //        while (CSV.Read())
+        //        {
+        //            double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+        //            tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
+        //            if (tmp < min)
+        //            {
+        //                for (int i = 0; i <CSV.ColumnCount; i++)
+        //                {
+        //                    RRUAttennuators.Add(double.Parse(CSV.GetField(i+1)));
+        //                }
+        //                break;
+        //            }
+        //        }
+        //        CSV.Dispose();
+
+        //        //print result - for debuging
+        //        Log($"RRU S/N:{Serial}(IP={IPaddress}) has been set Attenuator from {AttenuatorCSVpath}");
+        //        for (int j = 1; j < RRUAttennuators.Count; j++)
+        //        {
+        //            Log($"ATT_Port[{j+1}] = {RRUAttennuators[j+1]}");
+        //        }
+        //    }
+        //    catch(Exception ex)
+        //    {
+        //        Error(ex, "[RRU ReadAttennuatorRRUportsfromCSV] Read ATT from CSVFile got error!");
+        //    }
+        //}
+        //=====================================
+        //===================================
+        //TODO: MINHNT59 - Read Attenuator from CSV File (separated CSVfile)
+        public void ReadAttennuatorRRUportsfromCSV(string dir,TestCase tc, double FindFreq)
         {
-            try
+            var list = Directory.GetFiles(dir,"*.csv");
+            for (int j = 1; j <= list.Count(); j++)
             {
-                var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
-                {
-                    HasHeaderRecord = true,
-                    Comment = '#',
-                    AllowComments = true,
-                    Delimiter = ",",
-                };
-                var streamReader = new StreamReader(AttenuatorCSVpath, Encoding.UTF8);
-                var CSV = new CsvReader(streamReader, csvConfig);
-                double min = 1.0, tmp = 10.0;
+                string path = $@"{dir}\{tc}{j}.csv";
+                //if (tc==TestCase.TX)
+                //{
+                //    AttennuatorsTX.Add(ReadATTValuefromCSVFile(path, FindFreq));
+                //    Log($"Read RRU ATT_port{j}(TX)={AttennuatorsTX[j-1]} from {path}");
+                //}
+                //if (tc==TestCase.RX) 
+                //{
+                //    AttennuatorsRX.Add(ReadATTValuefromCSVFile(path, FindFreq));
+                //    Log($"Read RRU ATT_port{j}(RX)={AttennuatorsRX[j-1]} from {path}");
+                //} 
+                Attennuators.Add(ReadATTValuefromCSVFile(path, FindFreq));
+                Log($"Read RRU ATT_port{j}({tc})={Attennuators[j-1]} from {path}");
 
-                for (int i = 0; i < 2; i++)
-                {
-                    if (!CSV.Read()) break;
-                }
+                //if(File.Exists(path))
+                //{
+                //    try
+                //    {
+                //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+                //        {
+                //            HasHeaderRecord = true,
+                //            Comment = '#',
+                //            AllowComments = true,
+                //            Delimiter = ",",
+                //        };
+                //        var streamReader = new StreamReader(path, Encoding.UTF8);
+                //        var CSV = new CsvReader(streamReader, csvConfig);
+                //        double min = 1.0, tmp = 10.0;
 
-                while (CSV.Read())
+                //        for (int i = 0; i < 3; i++)
+                //        {
+                //            if (!CSV.Read()) break;
+                //        }
+
+                //        while (CSV.Read())
+                //        {
+                //            double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                //            tmp = Math.Abs((FindFreq - freq) / 1000000);
+                //            if (tmp < min)
+                //            {
+                //                if(tc==TestCase.TX) AttennuatorsTX.Add(double.Parse(CSV.GetField(1)));
+                //                if (tc==TestCase.RX) AttennuatorsRX.Add(double.Parse(CSV.GetField(1)));
+                //            }
+                //        }
+                //        CSV.Dispose();
+                //    }
+                //    catch (Exception ex)
+                //    {
+                //        Error(ex, "[RRU ReadATTValuefromCSVFile] Read ATT from CSVFile got error!");
+                //    }
+                //}
+
+            }
+        }
+        //=====================================
+        //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
+        public double ReadATTValuefromCSVFile(string path, double FindFreq)
+        {
+            double tempVal = 0.0;
+            if (File.Exists(path))
+            {                
+                try
                 {
-                    double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
-                    tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
-                    if (tmp < min)
+                    var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
                     {
-                        for (int i = 0; i <CSV.ColumnCount; i++)
-                        {
-                            RRUAttennuators.Add(double.Parse(CSV.GetField(i+1)));
-                        }
-                        break;
-                    }
-                }
-                CSV.Dispose();
+                        HasHeaderRecord = true,
+                        Comment = '#',
+                        AllowComments = true,
+                        Delimiter = ",",
+                    };
+                    var streamReader = new StreamReader(path, Encoding.UTF8);
+                    var CSV = new CsvReader(streamReader, csvConfig);
+                    double min = 1.0, tmp = 10.0;
 
-                //print result - for debuging
-                Log($"RRU S/N:{Serial}(IP={IPaddress}) has been set Attenuator from {AttenuatorCSVpath}");
-                for (int j = 1; j < RRUAttennuators.Count; j++)
+                    for (int i = 0; i < 3; i++)
+                    {
+                        if (!CSV.Read()) break;
+                    }
+
+                    while (CSV.Read())
+                    {
+                        double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                        tmp = Math.Abs((FindFreq - freq) / 1000000);
+                        if (tmp < min)
+                        {
+                            double.TryParse(CSV.GetField(1), out tempVal);
+                        }
+                    }
+                    CSV.Dispose();
+                }
+                catch (Exception ex)
                 {
-                    Log($"ATT_Port[{j+1}] = {RRUAttennuators[j+1]}");
+                    Error(ex, $"[RRU ReadATTValuefromCSVFile] Read ATT from CSVFile:{path} got error!");
                 }
             }
-            catch(Exception ex)
-            {
-                Error(ex, "[RRU ReadAttennuatorRRUportsfromCSV] Read ATT from CSVFile got error!");
-            }
+            else Log($"[RRU ReadATTValuefromCSVFile] CSVFile:{path} not exist!");
+
+            return tempVal;
         }
         //=====================================
         public void SetGainTX(string port, double gain)

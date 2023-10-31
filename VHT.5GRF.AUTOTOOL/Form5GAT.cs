@@ -793,7 +793,7 @@ namespace _5GAutoTool
             double.TryParse(setFrequency, out RRU.SetFrequencyValue);
             RRU.Serial = rruSerial;
             double.TryParse(setPower, out RRU.SetPowerValue);
-            RRU.AttenuatorCSVpath = @"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+            string RRUattenuatorDirectory = @"C:\test3gpp\OQC\32T32R10W\templates\Calib_result";
 
             //Nhap du lieu VSG
             VSG1.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";

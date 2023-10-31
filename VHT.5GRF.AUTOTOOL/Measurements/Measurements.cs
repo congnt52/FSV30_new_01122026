@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Keysight.SignalStudio.N7631;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -114,6 +116,22 @@ namespace _5GAutoTool
             meas5GthreeVSG.Reset();
             calibTXPower.Reset();
         }
+
+        #region Properties
+        //Devices properties
+        [CategoryAttribute("RRU Properties")]
+        private RRUType rruType=RRUType.RRU32T32R10W;
+        public RRUType RRUType { get { return rruType; } set { rruType = value; } }
+
+
+        //Input Properties
+
+        //Result properties
+
+        #endregion
+
+
+        #region Methods
         //uplink
         public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
@@ -144,5 +162,6 @@ namespace _5GAutoTool
         {
             calibrx.Calibrx(bbu, sw1, sw2, sw3, vsg1, setFreq, power, out rxDeviation, out flag);
         }
+        #endregion
     }
 }
