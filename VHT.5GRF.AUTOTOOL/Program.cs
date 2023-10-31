@@ -16,7 +16,8 @@ namespace _5GAutoTool
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form5GAT());   
+            Application.Run(new Form5GAT());
+            Console.WriteLine("Starting tool....");
         }
     }
 }

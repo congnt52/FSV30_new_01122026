@@ -72,7 +72,7 @@ namespace _5GAutoTool
         public TestCase Testcase;
         public TestModel TestModel;
         public string CurrentTestingSpec;  
-        public string CurrentTestingPort;
+        public int CurrentTestingPort;
         public double SetAttValue;
 
         public string AttenuatorCSVpath;
@@ -281,64 +281,27 @@ namespace _5GAutoTool
         //=====================================
         //===================================
         //TODO: MINHNT59 - Read Attenuator from CSV File (separated CSVfile)
-        public void ReadAttennuatorRRUportsfromCSV(string dir,TestCase tc, double FindFreq)
+        public bool ReadAttennuatorRRUportsfromCSV(string dir,TestCase tc, double FindFreq)
         {
-            var list = Directory.GetFiles(dir,"*.csv");
-            for (int j = 1; j <= list.Count(); j++)
+            if (AttenuatorCSVpath != dir || SetFrequencyValue != FindFreq || Testcase != tc)
             {
-                string path = $@"{dir}\{tc}{j}.csv";
-                //if (tc==TestCase.TX)
-                //{
-                //    AttennuatorsTX.Add(ReadATTValuefromCSVFile(path, FindFreq));
-                //    Log($"Read RRU ATT_port{j}(TX)={AttennuatorsTX[j-1]} from {path}");
-                //}
-                //if (tc==TestCase.RX) 
-                //{
-                //    AttennuatorsRX.Add(ReadATTValuefromCSVFile(path, FindFreq));
-                //    Log($"Read RRU ATT_port{j}(RX)={AttennuatorsRX[j-1]} from {path}");
-                //} 
-                Attennuators.Add(ReadATTValuefromCSVFile(path, FindFreq));
-                Log($"Read RRU ATT_port{j}({tc})={Attennuators[j-1]} from {path}");
-
-                //if(File.Exists(path))
-                //{
-                //    try
-                //    {
-                //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
-                //        {
-                //            HasHeaderRecord = true,
-                //            Comment = '#',
-                //            AllowComments = true,
-                //            Delimiter = ",",
-                //        };
-                //        var streamReader = new StreamReader(path, Encoding.UTF8);
-                //        var CSV = new CsvReader(streamReader, csvConfig);
-                //        double min = 1.0, tmp = 10.0;
-
-                //        for (int i = 0; i < 3; i++)
-                //        {
-                //            if (!CSV.Read()) break;
-                //        }
-
-                //        while (CSV.Read())
-                //        {
-                //            double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
-                //            tmp = Math.Abs((FindFreq - freq) / 1000000);
-                //            if (tmp < min)
-                //            {
-                //                if(tc==TestCase.TX) AttennuatorsTX.Add(double.Parse(CSV.GetField(1)));
-                //                if (tc==TestCase.RX) AttennuatorsRX.Add(double.Parse(CSV.GetField(1)));
-                //            }
-                //        }
-                //        CSV.Dispose();
-                //    }
-                //    catch (Exception ex)
-                //    {
-                //        Error(ex, "[RRU ReadATTValuefromCSVFile] Read ATT from CSVFile got error!");
-                //    }
-                //}
-
+                LogDashedLine($"RRU ATTENUATORS({tc})");
+                Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
+                var list = Directory.GetFiles(dir, "*.csv");
+                for (int j = 1; j <= list.Count(); j++)
+                {
+                    string path = $@"{dir}\{tc}{j}.csv";
+                    Attennuators.Add(ReadATTValuefromCSVFile(path, FindFreq));
+                    Log($"RRU ATT_port{j}({tc})={Attennuators[j - 1]}");
+                }
+                LogDashedLine();
+                //update properties
+                AttenuatorCSVpath = dir;
+                Testcase = tc;
+                SetFrequencyValue = FindFreq;
+                return true;
             }
+            else return false;
         }
         //=====================================
         //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
@@ -372,6 +335,7 @@ namespace _5GAutoTool
                         if (tmp < min)
                         {
                             double.TryParse(CSV.GetField(1), out tempVal);
+                            tempVal = Math.Round(tempVal, 3);
                         }
                     }
                     CSV.Dispose();
@@ -459,6 +423,10 @@ namespace _5GAutoTool
         private void Log (string message)
         {
             mainForm.LogText(message);
+        }
+        private void LogDashedLine(string message="")
+        {
+            mainForm.LogTextDashedLine(message);
         }
         private void Error(Exception ex, string message="")
         {

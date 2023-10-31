@@ -751,7 +751,7 @@ namespace _5GAutoTool
         {
             // in put
             string PassFail = fail;
-            string[] Result = new string[] {};
+            string[] Result = new string[] { };
             double[] dbRS = new double[3];
             double limitMin = 0;
             double limitMax = 0;
@@ -793,12 +793,12 @@ namespace _5GAutoTool
             double.TryParse(setFrequency, out RRU.SetFrequencyValue);
             RRU.Serial = rruSerial;
             double.TryParse(setPower, out RRU.SetPowerValue);
-            string RRUattenuatorDirectory = @"C:\test3gpp\OQC\32T32R10W\templates\Calib_result";
+            string RRUattenuatorDirectory = @"C:\test3gpp\OQC\32T32R10W\templates\ATT_CSV\RRU";
 
             //Nhap du lieu VSG
-            VSG1.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
-            VSG2.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
-            VSG3.AttenuatorCSVpath=@"C:\test3gpp\OQC\32T32R10W\templates\A1_A8.CSV";
+            VSG1.AttenuatorCSVpath = @"C:\test3gpp\OQC\32T32R10W\templates\ATT_CSV\VSG1.CSV";
+            VSG2.AttenuatorCSVpath = @"C:\test3gpp\OQC\32T32R10W\templates\ATT_CSV\VSG2.CSV";
+            VSG3.AttenuatorCSVpath = @"C:\test3gpp\OQC\32T32R10W\templates\ATT_CSV\VSG3.CSV";
 
 
 
@@ -863,16 +863,6 @@ namespace _5GAutoTool
                     //}
                     #endregion
                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
-                    //Load attenuator value from CSV file
-                    //string path = @"E:\Minhnt59\Projects\Pluto\A1_A8.CSV";
-                    //LogText("==========================================");
-                    //LogText($"Reading Downlink attenuator from CSV file. Path = {path}");
-                    //ReadAttennuatorRRUportsfromCSV(path, setFrequency, out arrAttDL);
-                    //for (int k = 0; k < arrAttDL.Length; k++)
-                    //{
-                    //    LogText($"ATT_Port{k + 1} = {arrAttDL[k]}");
-                    //}
-                    //LogText("==========================================");
 
                     for (int j = 0; j < setPort.Length; j++)
                     {
@@ -896,6 +886,7 @@ namespace _5GAutoTool
                                 }
                                 if (measClause[i, 0] == "+ TX Calibration")
                                 {
+
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     if (j < 16)
@@ -954,6 +945,14 @@ namespace _5GAutoTool
                                 #region Downlink 
                                 if (measClause[i, 0] == "+ Base station output power")
                                 {
+                                    //TODO:Minhnt59-Set properties
+                                    //RRU properties
+                                    RRU.CurrentTestingPort = j;
+                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
+                                    bool isUpdated = RRU.ReadAttennuatorRRUportsfromCSV(RRUattenuatorDirectory, TestCase.TX, double.Parse(setFrequency));
+                                    if (isUpdated) UpdateATTarray();
+
+
                                     BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1002,6 +1001,10 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Occupied bandwidth (NRTM1.1)")
                                 {
+                                    //read att
+                                    RRU.Testcase = TestCase.TX;
+                                    RRU.ReadAttennuatorRRUportsfromCSV(RRUattenuatorDirectory, TestCase.TX, double.Parse(setFrequency));
+
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
@@ -1786,7 +1789,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Time Alignment Error")
                                 {
-                                    
+
                                     //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1795,8 +1798,8 @@ namespace _5GAutoTool
                                     LogText("Test time: " + (timeout + 1));
                                     limitMin = double.Parse(measClause[i, 2]);
                                     limitMax = double.Parse(measClause[i, 3]);
-                                    mode = "NRTM_11";                                    
-                                    string taeref = taetmp ;
+                                    mode = "NRTM_11";
+                                    string taeref = taetmp;
                                     Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
                                     taetmp = taeref;
                                     bool isSuccess = double.TryParse(Result[0], out RS);
@@ -2118,6 +2121,7 @@ namespace _5GAutoTool
                                 // TODO: Reference Sensitivity Level
                                 else if (measClause[i, 0] == "+ Reference Sensitivity Level")
                                 {
+                                    RRU.ReadAttennuatorRRUportsfromCSV(RRUattenuatorDirectory, TestCase.RX, double.Parse(setFrequency));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -2211,7 +2215,7 @@ namespace _5GAutoTool
                                     string isPower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string offset = measClause[i, 11];
                                     string isFreq = (double.Parse(setFrequency) + double.Parse(offset) * 1000000).ToString();
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
                                     if (tp >= 95)
                                     {
                                         PassFail = pass;
@@ -2257,7 +2261,7 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
                                     dataACS[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -2315,13 +2319,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
                                     dataINB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
                                     dataINB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataINB[j, 0, 2]) > double.Parse(dataINB[j, 1, 2]))
@@ -2373,13 +2377,13 @@ namespace _5GAutoTool
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
                                     dataNBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower,null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
                                     dataNBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
@@ -2440,13 +2444,13 @@ namespace _5GAutoTool
 
                                     if (chkOOB3.Checked)
                                     {
-                                        deltaFoobValue = double.Parse(deltaFoob.Text)*1000000; //in Hz
-                                        LogText($"Set CW Signal delta_Foob = {deltaFoobValue/1000000} MHz");
+                                        deltaFoobValue = double.Parse(deltaFoob.Text) * 1000000; //in Hz
+                                        LogText($"Set CW Signal delta_Foob = {deltaFoobValue / 1000000} MHz");
 
                                         double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
                                         double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
-                                        string isFreqLowerSpec = Convert.ToString(tmpLowerFreq*1000000);
-                                        string isFreqUpperSpec = Convert.ToString(tmpUpperFreq*1000000);
+                                        string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1000000);
+                                        string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1000000);
                                         LogText($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
 
                                         Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB2", measClause[i, 6], measClause[i, 2], stepOOBB, arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
@@ -3022,6 +3026,20 @@ namespace _5GAutoTool
             sWriter.Flush();
             fs.Close();
         }
+        public void LogTextDashedLine(string title = "")
+        {
+            string tmpTitle = $"-----------------------{title}-----------------------";
+            Console.WriteLine(tmpTitle);
+            string directoryPath = directionPathTemplate + "logs" + "\\" + time;
+            DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            directory.Create();
+            string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
+            FileStream fs = new FileStream(filepath, FileMode.Append);
+            StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+            sWriter.WriteLine(tmpTitle);
+            sWriter.Flush();
+            fs.Close();
+        }
         public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int nvalue, int nresult, int port)
         {
             // data[]: la mang HEADER cua log VSA
@@ -3532,6 +3550,30 @@ namespace _5GAutoTool
         public void RRUConnection(string IP, string Username, string Password, out bool flagCon)
         {
             RRU.Connection(IP, Username, Password, out flagCon);
+        }
+        private void UpdateATTarray() 
+        {
+            switch(RRU.Testcase) 
+            {
+                case TestCase.TX:
+                    for(int i = 0; i <RRU.Attennuators.Count; i++)
+                    {
+                        arrAttDL[i] = RRU.Attennuators[i].ToString();
+                        //frmAttenuator.Controls["lbDLPort" + (i + 1).ToString()].Text = RRU.Attennuators[i].ToString(format:"%.2f");
+                    }
+                    break;
+                case TestCase.RX:
+                    for (int i = 0; i < RRU.Attennuators.Count; i++)
+                    {
+                        arrAttUL[i] = RRU.Attennuators[i].ToString();
+                        //frmAttenuator.Controls["lbULPort" + (i + 1).ToString()].Text = RRU.Attennuators[i].ToString(format: "%.2f");
+                    }
+                    break;
+                default:
+                    break;
+
+            }
+            frmAttenuator.attSetup(arrAttDL, arrAttUL, attIMD, attIMD1);
         }
     }
 }
