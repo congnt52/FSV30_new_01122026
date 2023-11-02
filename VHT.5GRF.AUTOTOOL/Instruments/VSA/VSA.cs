@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,6 +9,15 @@ namespace _5GAutoTool
 {
     public class VSA
     {
+        public string Name;
+        public string Serial;
+        public string IpAddress;
+        public string Port;
+        public string Manufacturer;
+        public string Model;
+        public string Status;
+        public string CurrentRecallFile;
+
         public FSV3030 fsv3030;
         public N9020A n9020a;
         public FSW26 fsw26;
@@ -704,6 +714,29 @@ namespace _5GAutoTool
             {
                 Console.WriteLine("VSA select measurement for SEM: FAIL");
             }
+        }
+
+        public void ShowInfoCommand()
+        {
+            Log("VSA information:");
+            Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
+            Log($"IP:{IpAddress}\tStatus:{Status}");
+            Log($"Current Setting File: {CurrentRecallFile}");
+        }
+
+
+        //TODO: MINHNT59 - Format Log & error message
+        private void Log(string message)
+        {
+            mainForm.LogText(message);
+        }
+        private void LogDashedLine(string message = "")
+        {
+            mainForm.LogTextDashedLine(message);
+        }
+        private void Error(Exception ex, string message = "")
+        {
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
     }
 }

@@ -8,14 +8,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Net;
 
 namespace _5GAutoTool
 {
     public class VSG
     {
         //TODO: MINHNT59 - define VSG's Properties
-        public string Name;
-        public string IPaddress;
+        public string Name;  //Wanted Signal, Interference Signal, CW Signal
+        public string IpAddress;
         public string Model;
         public int Port;
         public string Manufacturer;
@@ -27,6 +28,7 @@ namespace _5GAutoTool
         public string VSGConfigurationPath;
         public string AttenuatorCSVpath;
         public double VSGAttenuatorValue;
+        public string TypeOfSignal;
 
 
         public N5182B N5182b;
@@ -82,7 +84,7 @@ namespace _5GAutoTool
                 Model = "SGS100A";
             }
             //TODO: Minhnt59 - VSG Connection 
-            IPaddress=ip;
+            IpAddress=ip;
             Manufacturer=manufacturer;
             Model=model;
             Serial=serial;
@@ -558,19 +560,33 @@ namespace _5GAutoTool
                 CSV.Dispose();
 
                 //print result
-                Log($"{Name}(IP:{IPaddress}) set Attenuator = {VSGAttenuatorValue}");
+                Log($"{Name}(IP:{IpAddress}) set Attenuator = {VSGAttenuatorValue}");
                 Log($"path: {AttenuatorCSVpath}");
             }
             catch (Exception ex)
             {
-                Error(ex, $"[VSG ReadAttennuatorVSGfromCSV] {Model}, IP={IPaddress} Read ATT from CSVFile got error!");
+                Error(ex, $"[VSG ReadAttennuatorVSGfromCSV] {Model}, IP={IpAddress} Read ATT from CSVFile got error!");
             }
         }
 
-        //TODO: MINHNT59 - Format Log and Error message
+        public void ShowInfoCommand()
+        {
+            Log($"VSG information: {Name}");
+            Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
+            Log($"IP:{IpAddress}\tStatus:{Status}");
+            Log($"Set Power Level:{SetPowerValue}\tSet Frequency:{SetFrequencyValue/1000000}\tType of Signal:{TypeOfSignal}");
+            Log($"RF Loss (Attenuator):{VSGAttenuatorValue}");
+            Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
+        }
+
+        //TODO: MINHNT59 - Format Log & error message
         private void Log(string message)
         {
             mainForm.LogText(message);
+        }
+        private void LogDashedLine(string message = "")
+        {
+            mainForm.LogTextDashedLine(message);
         }
         private void Error(Exception ex, string message = "")
         {

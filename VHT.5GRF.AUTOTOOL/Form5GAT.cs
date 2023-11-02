@@ -499,7 +499,7 @@ namespace _5GAutoTool
         private void tsmUL_Click(object sender, EventArgs e)
         {
             string filename = directionPathTemplate + "OQC_UL_SETUP_3GPP.xlsx";
-            clTmp.Text = "ThoughPut";
+            clTmp.Text = "ThroughPut";
             testingMode = "RX";
             OpenFileData(filename);
         }
@@ -3863,10 +3863,26 @@ namespace _5GAutoTool
         {
             //dashline header
             LogTextDashedLine(RRU.CurrentTestingSpec + "Information");
+            if (RRU.Testcase==TestCase.TX) VSA.ShowInfoCommand();
+            if (RRU.Testcase==TestCase.RX) 
+            {
+                if (VSG1!=null) VSG1.ShowInfoCommand();
+                if (VSG2!=null) VSG2.ShowInfoCommand();
+                if (VSG3!=null) VSG3.ShowInfoCommand();
+            }
+            if (rfSwitch1!=null) rfSwitch1.ShowInfoCommand();
+            if (rfSwitch2!=null) rfSwitch2.ShowInfoCommand();
+            if (rfSwitch3!=null) rfSwitch3.ShowInfoCommand();
+
             RRU.ShowInfoCommand();
 
             //dashline footer
             LogTextDashedLine();
+
+        }
+
+        private void MainFormChangeNotification()
+        {
 
         }
     }

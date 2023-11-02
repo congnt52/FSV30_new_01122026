@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,54 +9,94 @@ namespace _5GAutoTool
 {
     public class RFSwitch
     {
+        public string Name;
+        public string IpAddress;
+        public int Port;
+        public string Serial;
+        public string Model;
+        public string Manufacturer="MiniCircuit";
+        public string Status;
+        public string CurrentNodeA;
+        public string CurrentNodeN;
         Telnet rfs;
         private Form5GAT mainForm;
         public RFSwitch(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
         }
-        public void Connection(string IP, int Port, out bool flagcon)
-        {
+        public void Connection(string ip, int port, out bool flagcon)
+        {            
+            Status = "No Connection";
             int connReturn = 0; // initial
             flagcon = false;
             try
             {
-                rfs = new Telnet(IP, Port);
+                rfs = new Telnet(ip, port);
                 rfs.WriteLine(":MN?");
-                string s = rfs.Read();
+                string s = rfs.Read();              
                 connReturn = s.IndexOf("MN=ZTVX-16-18-S") + s.IndexOf("MN=ZTVX-8-18-S");
                 if (connReturn > 0)
                 {
                     flagcon = true;
-                    mainForm.LogText("RFSwitch: Connection to IP: " + IP);
+                    Log($"[RFSwitch] IP:{ip} is connected successfully");
+
+                    Status = "Connected";
+                    IpAddress = ip;
+                    Port = port;
+                    Model = s.IndexOf("MN=ZTVX-16-18-S")>0 ? "ZTVX-16-18-S" : Model;
+                    Model = s.IndexOf("MN=ZTVX-8-18-S")>0 ? "ZTVX-8-18-S" : Model;
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: RFSwitch Connect fail");
+                    Log($"[RFSwitch] IP:{ip} is no connection");
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                mainForm.LogText("ERROR: RFSwitch Connect fail");
+                Error(ex,$"[RFSwitch] IP:{ip} connection.");
             }
         }
 
         public void SetSwitch(string portA, string portN, out string Respond)
-        {
+        {            
             Respond = "No Connection";
             try
             {
-                if(rfs!=null)
+                if (rfs!=null)
                 {
                     rfs.WriteLine(":PATH:" + portA + ":" + portN);
                     Respond = rfs.Read().Trim();
-                    mainForm.LogText("RFSwitch: switch port: " + portA + " :" + portN);
+                    Log($"[RFSwitch]: switched port  {portA} : {portN}");
+                    CurrentNodeA = portA;
+                    CurrentNodeN = portN;
                 }                  
             }
-            catch
+            catch(Exception ex)
             {
-                mainForm.LogText("ERROR: RFSwitch switch port fail");
+                Error(ex, $"[RFSwitch]IP:{IpAddress} switch port fail");
             }
+        }
+
+        public void ShowInfoCommand()
+        {
+            Log($"RF Switch information: {Name}");
+            Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
+            Log($"IP:{IpAddress}\tStatus:{Status}");
+            Log($"Current Path: {CurrentNodeA} - {CurrentNodeN}");
+        }
+
+        //TODO: MINHNT59 - Format Log & error message
+        private void Log(string message)
+        {
+            mainForm.LogText(message);
+        }
+        private void LogDashedLine(string message = "")
+        {
+            mainForm.LogTextDashedLine(message);
+        }
+        private void Error(Exception ex, string message = "")
+        {
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
     }
 }

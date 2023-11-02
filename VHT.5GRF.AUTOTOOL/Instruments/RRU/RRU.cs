@@ -11,6 +11,7 @@ using SSH = Renci.SshNet;
 using CsvHelper;
 using CsvHelper.Configuration;
 using Agilent.SA.Vsa;
+using System.Net;
 
 namespace _5GAutoTool
 {
@@ -59,7 +60,7 @@ namespace _5GAutoTool
         private Form5GAT mainForm;
 
         public RRUType Type=RRUType.Pluto;
-        public string IPaddress="192.168.120.2";
+        public string IpAddress = "192.168.120.2";
         public string Serial="MRUxxxxxx";
         public string Status="No connection";
         public string User = "root";
@@ -95,20 +96,20 @@ namespace _5GAutoTool
         public void Connection(string ip, string user, string password, out bool flag)
         {
             //Minhnt59-test
-            IPaddress=ip;
+            IpAddress=ip;
             User=user;
             Password=password;
 
             flag = false;
             try
             {
-                evt1 = new SSH.SshClient(IPaddress, User, Password);
+                evt1 = new SSH.SshClient(IpAddress, User, Password);
                 evt1.Connect();
                 evt1.ConnectionInfo.Timeout = TimeSpan.FromSeconds(2);
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText("RRU 32T32R: Connected: " + IPaddress);
+                    mainForm.LogText("RRU 32T32R: Connected: " + IpAddress);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -137,13 +138,13 @@ namespace _5GAutoTool
             flag = false;
             try
             {
-                evt1 = new SSH.SshClient(IPaddress, User, Password);
+                evt1 = new SSH.SshClient(IpAddress, User, Password);
                 evt1.Connect();
                 evt1.ConnectionInfo.Timeout = TimeSpan.FromSeconds(2);
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IPaddress} is connected successfully");
+                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully");
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -157,7 +158,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IPaddress} connection fail");
+                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IpAddress} connection fail");
                 }
             }
             catch(Exception ex)
@@ -222,7 +223,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IPaddress} {Status}");
+                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IpAddress} {Status}");
                 }
             }
             catch(Exception ex)
@@ -425,7 +426,7 @@ namespace _5GAutoTool
         {
             Log("RRU information:");
             Log($"S/N:{Serial}\tType:{Type}\tVersion:{Version}");
-            Log($"IP:{IPaddress}\tStatus:{Status}");
+            Log($"IP:{IpAddress}\tStatus:{Status}");
             Log($"Set Power Level:{SetPowerValue}\tSet Frequency:{SetFrequencyValue/1000000}\tChannel BW:{ChannelBWBottom/1000000} - {ChannelBWTop/1000000}MHz");
             Log($"Current Testing Specification: {CurrentTestingSpec}");
             Log($"RF Port: {CurrentTestingPort}\tRF Loss (Attenuator):{SetAttValue}");
