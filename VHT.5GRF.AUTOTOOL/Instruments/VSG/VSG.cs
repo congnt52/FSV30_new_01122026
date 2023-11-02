@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace _5GAutoTool
 {
-    class VSG
+    public class VSG
     {
         //TODO: MINHNT59 - define VSG's Properties
         public string Name;

@@ -119,9 +119,9 @@ namespace _5GAutoTool
 
         #region Properties
         //Devices properties
-        [CategoryAttribute("RRU Properties")]
-        private RRUType rruType=RRUType.RRU32T32R10W;
-        public RRUType RRUType { get { return rruType; } set { rruType = value; } }
+        //[CategoryAttribute("RRU Properties")]
+        //private RRUType rruType=RRUType.RRU32T32R10W;
+        //public RRUType RRUType { get { return rruType; } set { rruType = value; } }
 
 
         //Input Properties

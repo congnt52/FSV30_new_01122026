@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class BBU
+    public class BBU
     {
         XeonD xeonD;
         OAM oam;

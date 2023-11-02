@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class N9020A
+    public class N9020A
     {
         public Form5GAT mainForm;
         public N9020A(Form5GAT mMainForm)

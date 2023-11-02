@@ -17,8 +17,8 @@ namespace _5GAutoTool
     //TODO: MINHNT59 - define RRU's Properties
     public enum RRUType
     {
-        RRU8T8R40W,
-        RRU32T32R10W
+        Hera,
+        Pluto
     }
     public enum RFChannels
     {
@@ -54,11 +54,11 @@ namespace _5GAutoTool
     }
 
 
-    class RRU
+    public class RRU
     {
         private Form5GAT mainForm;
 
-        public RRUType Type=RRUType.RRU32T32R10W;
+        public RRUType Type=RRUType.Pluto;
         public string IPaddress="192.168.120.2";
         public string Serial="MRUxxxxxx";
         public string Status="No connection";
@@ -68,6 +68,8 @@ namespace _5GAutoTool
 
         public double SetPowerValue;
         public RFChannels SetRFChannel;
+        public double ChannelBWBottom;
+        public double ChannelBWTop;
         public double SetFrequencyValue;
         public TestCase Testcase;
         public TestModel TestModel;
@@ -335,7 +337,7 @@ namespace _5GAutoTool
                         if (tmp < min)
                         {
                             double.TryParse(CSV.GetField(1), out tempVal);
-                            tempVal = Math.Round(tempVal, 3);
+                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
                         }
                     }
                     CSV.Dispose();
@@ -417,6 +419,18 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("ERROR: RRU calib Fail");
             }
+        }
+
+        public void ShowInfoCommand()
+        {
+            Log("RRU information:");
+            Log($"S/N:{Serial}\tType:{Type}\tVersion:{Version}");
+            Log($"IP:{IPaddress}\tStatus:{Status}");
+            Log($"Set Power Level:{SetPowerValue}\tSet Frequency:{SetFrequencyValue/1000000}\tChannel BW:{ChannelBWBottom/1000000} - {ChannelBWTop/1000000}MHz");
+            Log($"Current Testing Specification: {CurrentTestingSpec}");
+            Log($"RF Port: {CurrentTestingPort}\tRF Loss (Attenuator):{SetAttValue}");
+            Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
+
         }
 
         //TODO: MINHNT59 - Format Log & error message

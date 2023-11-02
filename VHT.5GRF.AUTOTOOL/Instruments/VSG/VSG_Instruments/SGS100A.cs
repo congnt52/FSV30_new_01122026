@@ -10,7 +10,7 @@ using Newtonsoft.Json.Linq;
 
 namespace _5GAutoTool
 {
-    class SGS100A
+    public class SGS100A
     {
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 sgs100a = new Ivi.Visa.Interop.FormattedIO488();

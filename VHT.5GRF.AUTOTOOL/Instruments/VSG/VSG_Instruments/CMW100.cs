@@ -6,7 +6,7 @@ using System.Threading;
 
 namespace _5GAutoTool
 {
-    class CMW100
+    public class CMW100
     {
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 cmw100 = new Ivi.Visa.Interop.FormattedIO488();

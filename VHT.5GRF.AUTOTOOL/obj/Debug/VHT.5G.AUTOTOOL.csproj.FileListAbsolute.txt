@@ -119,7 +119,6 @@ D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memo
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
@@ -137,3 +136,4 @@ D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTO
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache

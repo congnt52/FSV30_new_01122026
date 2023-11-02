@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class VSA
+    public class VSA
     {
         public FSV3030 fsv3030;
         public N9020A n9020a;

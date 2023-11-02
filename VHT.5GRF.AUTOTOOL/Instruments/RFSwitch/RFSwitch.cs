@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class RFSwitch
+    public class RFSwitch
     {
         Telnet rfs;
         private Form5GAT mainForm;

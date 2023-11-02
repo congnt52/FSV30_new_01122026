@@ -7,7 +7,7 @@ using Keysight.SignalStudio.N7631;
 
 namespace _5GAutoTool
 {
-    class N5182B
+    public class N5182B
     {
         public Form5GAT mainForm;
         public N5182B(Form5GAT mMainForm)
