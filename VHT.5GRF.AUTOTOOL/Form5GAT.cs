@@ -178,7 +178,6 @@ namespace _5GAutoTool
                             clearFlag = false;
                         }
                         rruSerial = txtRRUSerial.Text;
-
                         if (measurementBackgroundWorker.IsBusy)
                         {
                             measurementBackgroundWorker.CancelAsync();
@@ -190,7 +189,6 @@ namespace _5GAutoTool
 
                         }
                         timerProcess.Start();
-                        //btnStart.Enabled = false;
                         btnStop.Enabled = true;
                         prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
                     }
@@ -733,7 +731,7 @@ namespace _5GAutoTool
             // in put
             string PassFail = fail;
             string[] Result = new string[5];
-            double[] dbRS = new double[3];
+            double[] dbRS = new double[4];
             double limitMin = 0;
             double limitMax = 0;
             string result = "";
@@ -1063,7 +1061,7 @@ namespace _5GAutoTool
                                     RS = Math.Round(dbRS[0], 1);
                                     if (RS > limitMax)
                                     {
-                                        getresult.passfail = false;
+                                        //getresult.passfail = false;
                                         PassFail = fail;
                                         reTest = true;
                                     }
@@ -1115,7 +1113,7 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     mode = "NRTM_20";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 0, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
                                     if (isSuccess)
@@ -1180,7 +1178,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_20a";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     OFDM[j, 0] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 1, 0] = Result[0];
                                     limitMax = double.Parse(measClause[i, 3]);
@@ -1246,7 +1244,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_31";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 2, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 64QAM
                                     if (isSuccess)
@@ -1310,7 +1308,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_31a";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1),setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     OFDM[j, 1] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 3, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[3], out RS); //evm[3] giá trị EVM 256QAM
@@ -1375,7 +1373,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_32";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 4, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[1], out RS); //giá trị EVM 16QAM
                                     if (isSuccess)
@@ -1439,7 +1437,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_33";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 5, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[0], out RS); //giá trị EVM QPSK
                                     if (isSuccess)

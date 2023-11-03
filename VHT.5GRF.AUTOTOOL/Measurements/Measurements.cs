@@ -51,9 +51,9 @@ namespace _5GAutoTool
             meas5GOutputPower.OutputPowerMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out Power);
 
         }
-        public void EVMFreqErr5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string[] evm, out string freqErr)
+        public void EVMFreqErr5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string[] evm, out string freqErr)
         {
-            meas5GEVMFreqErr.EVMFreqErrMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setPower, setBW, out evm, out freqErr);
+            meas5GEVMFreqErr.EVMFreqErrMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out evm, out freqErr);
         }
 
         public void ACLRPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string powerMeas,

@@ -19,7 +19,7 @@ namespace _5GAutoTool
         {
             oldNRTM = "";
         }
-        public void EVMFreqErrMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, out string [] evm , out string freqErrMeas)
+        public void EVMFreqErrMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string [] evm , out string freqErrMeas)
         {
             freqErrMeas = "ERROR";
             EVM[0] = "ERROR";
@@ -44,7 +44,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.EVMFreqErrMeasurement(NRTM, out evm , out freqErrMeas); //Setup VSA do EVM
+                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm , out freqErrMeas); //Setup VSA do EVM
                 }
                 else
                 {
@@ -54,7 +54,7 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
-                    vsa.EVMFreqErrMeasurement(NRTM, out evm, out freqErrMeas ); //Setup VSA do EVM                    
+                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas ); //Setup VSA do EVM                    
                     oldNRTM = NRTM;
                 }               
             }

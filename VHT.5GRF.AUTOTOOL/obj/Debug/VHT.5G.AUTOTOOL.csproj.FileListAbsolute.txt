@@ -2910,7 +2910,6 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
 D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
 D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
 D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
@@ -2945,3 +2944,4 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache

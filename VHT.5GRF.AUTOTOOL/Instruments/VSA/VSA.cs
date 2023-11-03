@@ -387,7 +387,7 @@ namespace _5GAutoTool
         }
 
         string[] EVM = new string[13];
-        public void EVMFreqErrMeasurement(string NRTM, out string[] evm, out string freqErr)
+        public void EVMFreqErrMeasurement(int port, string NRTM, out string[] evm, out string freqErr)
         {
             evm = EVM;
             freqErr = "";
@@ -401,7 +401,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.EVMFreqErr(NRTM, out evm, out freqErr);
+                n9020a.EVMFreqErr(port, NRTM, out evm, out freqErr);
             }
             else
             {
@@ -508,7 +508,7 @@ namespace _5GAutoTool
                 if (instrumentVSA == "FSV3030")
                 {
                     // fsv3030.SEMMeas(out semLimit);
-                    fsv3030.SEMMeas(port, out absP1, out absP2, out absP3, out semLimit);
+                    fsv3030.SEMMeas(port, TM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 if (instrumentVSA == "FSW26")
                 {
@@ -516,7 +516,7 @@ namespace _5GAutoTool
                 }
                 else if (instrumentVSA == "N9020A")
                 {
-                    n9020a.SEMMeas(port, out absP1, out absP2, out absP3, out semLimit);
+                    n9020a.SEMMeas(port, TM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 else
                 {

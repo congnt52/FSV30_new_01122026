@@ -542,7 +542,7 @@ namespace _5GAutoTool
             fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/SEM/SEM_" + BW + "MHz_" + TDDFDD + "'", true);
             mainForm.LogText("FSV3030 load SEM measurement: SEM_" + BW + "_" + TDDFDD);
         }
-        public void SEMMeas(int port, out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
+        public void SEMMeas(int port, string TM, out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
         {
             //semLimit = "ERROR";
             //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
