@@ -33,7 +33,7 @@ namespace _5GAutoTool
 
             // double tmpPowerThreshold = double.Parse(setPower);  //code cu
             double.TryParse(setPower, out double wantedSignalLevel);
-            double tmpPowerThreshold = wantedSignalLevel + vsg1.AttenuatorLevel;  //check laij xem la cong hay tru
+            double tmpPowerThreshold = wantedSignalLevel + vsg1.Attennuators[setPort - 1];  //check laij xem la cong hay tru
             try 
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -74,7 +74,7 @@ namespace _5GAutoTool
             {
                 mainForm.LogText($"ERROR: Can't geth throughtput {ex.Message}");
             }
-            return tmpPowerThreshold;
+            return tmpPowerThreshold - vsg1.Attennuators[setPort - 1];
         }
 
         // TODO: Find threshold of Ref Sen
