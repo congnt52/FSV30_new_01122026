@@ -48,10 +48,14 @@ namespace _5GAutoTool
             double _isLowerFreq = double.Parse(isLowerFreqRange);
             double _isUpperFreq = double.Parse(isUpperFreqRange);
             double _setAtt = double.Parse(setAtt);
-            double _wsPower = double.Parse(wsPower);
+            double _wsPower = double.Parse(wsPower); 
             double _isPower = double.Parse(isPower);
-            double wsPwr = _wsPower - _setAtt; //công suất WS tới cổng antenna của RRU
-            double isPwr = _isPower - _setAtt; //công suất IS tới cổng antenna của RRU
+            //doc gia tri suy hao cua VSGs
+            //vsg1.ReadATTfromCSVdir();
+            //vsg2.ReadAttennuatorVSGfromCSV();
+
+            double wsPwr = _wsPower + vsg1.AttenuatorLevel; //công suất tai cong output cua VSG1 WS
+            double isPwr = _isPower + vsg2.AttenuatorLevel; //công suất tai cong output cua VSG2 IS
             bool L1TestMacStart = false;
 
             string isType = null;

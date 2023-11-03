@@ -528,6 +528,8 @@ namespace _5GAutoTool
                         foreach (Root item in json.data)
                         {
                             TP = Math.Round(double.Parse((item.TP).Substring(1, 5)), 1);
+                            //TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
+
                         }
                     }
                     else
@@ -559,7 +561,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP = Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString();
+                            //TP = Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString();
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else
@@ -588,7 +591,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else
@@ -619,7 +623,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else
@@ -649,7 +654,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else
@@ -680,7 +686,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else
@@ -1627,7 +1634,8 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
                         }
                     }
                     else

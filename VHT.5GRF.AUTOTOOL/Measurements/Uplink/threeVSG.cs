@@ -28,6 +28,9 @@ namespace _5GAutoTool
                 int port = 1;
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
+                //doc gia tri suy hao cua VSGs
+
+
                 vsg1.SetPsenWaveform(wsPower, wsFreq);
                 if (mode == "GenIMD")
                 {

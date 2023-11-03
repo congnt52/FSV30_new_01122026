@@ -29,11 +29,11 @@ namespace _5GAutoTool
         {                      
             TP = 0;
             //doc gia tri suy hao cua VSG
-            vsg1.ReadAttennuatorVSGfromCSV();
+
 
             // double tmpPowerThreshold = double.Parse(setPower);  //code cu
             double.TryParse(setPower, out double wantedSignalLevel);
-            double tmpPowerThreshold = wantedSignalLevel + vsg1.VSGAttenuatorValue;  //check laij xem la cong hay tru
+            double tmpPowerThreshold = wantedSignalLevel + vsg1.AttenuatorLevel;  //check laij xem la cong hay tru
             try 
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -94,7 +94,7 @@ namespace _5GAutoTool
                     vsg1.SetPower(tmpPower.ToString());
                     Thread.Sleep(2000);
                     GetThroughput(bbu, mode, setPort, out TP);
-                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - vsg1.AttenuatorLevel} dBm.");
                     if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
                     else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
                     mainForm.LogText("===========================================");
@@ -109,7 +109,7 @@ namespace _5GAutoTool
                 while (TP >= 95.0);
                 mainForm.LogText($"LOG: Ket thuc qua trinh tim kiem REF SEN:");                
                 tmpPower += (step + 0.1); // Tang cong suat WS tai diem truoc do
-                mainForm.LogText($"INFO: Threshold of {mode}: {tmpPower - double.Parse(setAtt)} dBm.");
+                mainForm.LogText($"INFO: Threshold of {mode}: {tmpPower - vsg1.AttenuatorLevel} dBm.");
                 vsg1.SetPower(tmpPower.ToString());
                 GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
 
@@ -125,7 +125,7 @@ namespace _5GAutoTool
                     vsg1.SetPower(tmpPower.ToString());
                     Thread.Sleep(2000);
                     GetThroughput(bbu, mode, setPort, out TP);
-                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+                    mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - vsg1.AttenuatorLevel} dBm.");
                     if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
                     else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
                     mainForm.LogText("========================================");
@@ -164,6 +164,8 @@ namespace _5GAutoTool
                 }
 
                 tmpArr = throughput.Split(' ');
+
+
 
                 if (setPort < 9)
                 {

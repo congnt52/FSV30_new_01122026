@@ -9,12 +9,12 @@ namespace _5GAutoTool
 {
     public class RFSwitch
     {
-        public string Name;
+        public string Name= "ZTVX";
         public string IpAddress;
-        public int Port;
+        public int Port=23;
         public string Serial;
         public string Model;
-        public string Manufacturer="MiniCircuit";
+        public string Manufacturer="Mini-Circuits";
         public string Status;
         public string CurrentNodeA;
         public string CurrentNodeN;
