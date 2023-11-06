@@ -375,7 +375,7 @@ namespace _5GAutoTool
         public void ShowInfoCommand()
         {
             Log("RRU information:");
-            Log($"S/N:{Serial}\tType:{Type}\tVersion:{Version}");
+            Log($"S/N:{Serial}\t| Type:{Type}\t | Version:{Version}");
             Log($"IP:{IpAddress}\tStatus:{Status}");
             Log($"Set Power Level:{SetPowerLevel}\tSet Frequency:{SetFrequencyValue/1000000}\tChannel BW:{ChannelBWBottom/1000000} - {ChannelBWTop/1000000}MHz");
             if(Testcase == TestCase.TX) Log($"Test Model: {TestModel}");

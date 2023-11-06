@@ -906,7 +906,7 @@ namespace _5GAutoTool
                                 //}
                                 if (measClause[i, 0] == "+ TX Calibration")
                                 {
-                                    RFSwitchRRUPort("TX",j+1);
+                                    RFSwitchRRUPort("TX",j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j+1;
@@ -978,7 +978,7 @@ namespace _5GAutoTool
                                 if (measClause[i, 0] == "+ Base station output power")
                                 {
                                     //TODO:Minhnt59-Set properties
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1090,7 +1090,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Occupied bandwidth (NRTM1.2)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1143,7 +1143,7 @@ namespace _5GAutoTool
                                 else if (measClause[i, 0] == "+ Adjacent channel leakage power (NRTM1.1)")
                                 {
                                     //RRU properties
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1203,7 +1203,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Adjacent channel leakage power (NRTM1.2)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1262,7 +1262,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.1)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1299,7 +1299,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.2)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1335,7 +1335,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1379,7 +1379,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Frequency error (NRTM2.0)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1414,7 +1414,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0a)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1461,7 +1461,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Frequency error (NRTM2.0a)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1496,7 +1496,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1540,7 +1540,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Frequency error (NRTM3.1)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1576,7 +1576,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1a)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1621,7 +1621,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Frequency error (NRTM3.1a)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1656,7 +1656,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM3.2)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1700,7 +1700,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Frequency error (NRTM3.2)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1735,7 +1735,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Modulation quality (NRTM3.3)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1813,7 +1813,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Total power dynamic range")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1841,7 +1841,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter spurious emissions")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1911,7 +1911,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Power")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1960,7 +1960,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter ON/OFF Transient")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -1987,7 +1987,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Time Alignment Error")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -2035,7 +2035,7 @@ namespace _5GAutoTool
                                 #region IMD
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (ACLR)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -2108,7 +2108,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (SEM)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -2178,7 +2178,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (SPUR)")
                                 {
-                                    RFSwitchRRUPort("TX", j + 1);
+                                    RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
@@ -3376,7 +3376,7 @@ namespace _5GAutoTool
             sWriter.Flush();
             fs.Close();
         }
-        public void LogTextDashedLine(string title = "")
+        public void LogTextDashedLine(string title="")
         {
             string tmpTitle = $"-----------------------{title}-----------------------";
             Console.WriteLine(tmpTitle);
@@ -3387,6 +3387,19 @@ namespace _5GAutoTool
             FileStream fs = new FileStream(filepath, FileMode.Append);
             StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
             sWriter.WriteLine(tmpTitle);
+            sWriter.Flush();
+            fs.Close();
+        }
+        public void LogTextWithoutTime(string message )
+        {
+            Console.WriteLine(message);
+            string directoryPath = directionPathTemplate + "logs" + "\\" + time;
+            DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            directory.Create();
+            string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
+            FileStream fs = new FileStream(filepath, FileMode.Append);
+            StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+            sWriter.WriteLine(message);
             sWriter.Flush();
             fs.Close();
         }
@@ -3928,8 +3941,9 @@ namespace _5GAutoTool
 
         private void RFSwitchRRUPort(string testcase,int port)
         {
+            //Quy uoc port bat dau = 0
             int station = port / 16; //station = 0,1
-            int node = port % 16; //node = 1~16
+            int node = port % 16 + 1; //node = 1~16
             string response;
             string nodeA="";
             if (testcase == "TX") nodeA = "A1";
@@ -3953,7 +3967,7 @@ namespace _5GAutoTool
         private void ShowTestcaseParametersInfo()
         {
             //dashline header
-            LogTextDashedLine(RRU.CurrentTestingSpec + "Information");
+            LogTextDashedLine(RRU.CurrentTestingSpec + " Info");
             if (RRU.Testcase==TestCase.TX) VSA.ShowInfoCommand();
             if (RRU.Testcase==TestCase.RX) 
             {
@@ -3979,7 +3993,7 @@ namespace _5GAutoTool
 
             RRU.CurrentTestingSpec = measClause[tcIndex, 0];
             RRU.CurrentTestingPort = port;
-            //RRU.CurrentTestingSpec = measClause[tcIndex, 0].Replace("+ ", "");
+            BBU.Switch(port);
             //set parameters
             switch (RRU.CurrentTestingSpec)
             {
