@@ -1168,7 +1168,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM2.0")
+                                else if (measClause[i, 0] == "+ Modulation quality TM2.0a")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));

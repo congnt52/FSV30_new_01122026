@@ -523,7 +523,7 @@ namespace _5GAutoTool
             string taeport;
             try
             {
-                string[] data = new string[] { "Frame start offset (ms)", "TAE (us)" };
+                string[] data = new string[] { "Frame start offset (s)", "TAE (ns)" };
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 fsw.WriteString(":FETC:CC1:ISRC:SUMM:TFR?", true);
@@ -531,6 +531,7 @@ namespace _5GAutoTool
                 {
                     froffsettmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
                     taeref = (froffsettmp[0]).ToString();
+                    //taeref = "0"; // Gia tri frameoffset cua tung port
                     tae = new string[] { taeref };
                 }
                 else
@@ -538,10 +539,10 @@ namespace _5GAutoTool
                     froffsettmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any);
                     taeport = froffsettmp[0].ToString();
                     //tae[port] = (double.Parse(taeport) - double.Parse(taeref)).ToString();
-                    tae  = new string[] { ((double.Parse(taeport) - double.Parse(taeref))*1000).ToString() };
+                    tae  = new string[] { ((double.Parse(taeport) - double.Parse(taeref))*1000000000).ToString() };
                 }
                 string froffstart = (froffsettmp[0]).ToString();
-                mainForm.LogText("Frame start offset: " + froffstart + "ms");
+                mainForm.LogText("Frame start offset: " + froffstart + " s");
                 mainForm.DLCsvRecord(data, froffsettmp, tae, mode, testmodel, data.Length - 1, 1, port);
             }
             catch
