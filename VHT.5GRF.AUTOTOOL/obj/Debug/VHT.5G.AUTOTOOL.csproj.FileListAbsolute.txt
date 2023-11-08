@@ -1,139 +1,45 @@
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.SuggestedBindingRedirects.cache
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
-D:\00. Project\5g nr\3. auto tools\4. 32T32R10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
-D:\MinhNT59-Viettel\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.SuggestedBindingRedirects.cache
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
-E:\Minhnt59\Projects\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-D:\03.Projects\01. 5GNR\32T32R 10W\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb

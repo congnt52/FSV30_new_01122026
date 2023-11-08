@@ -820,6 +820,7 @@ namespace _5GAutoTool
 
 
 
+
             //start time 
             LogText("-----------------------------------------------------------");
             LogText("MEASUREMENT START: " + DateTime.Now.ToString("f"));
@@ -2313,11 +2314,11 @@ namespace _5GAutoTool
                                 {
                                     //RRU properties
 
-                                    RFSwitchRRUPort("RX", j + 1);
+                                    RFSwitchRRUPort("RX", j);
 
                                     RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
 
                                     bool flagrx = true;
@@ -2359,34 +2360,31 @@ namespace _5GAutoTool
                                 // TODO: Reference Sensitivity Level
                                 else if (measClause[i, 0] == "+ Reference Sensitivity Level")
                                 {
-                                    //RRU properties
-                                    //RRU properties
-                                    RFSwitchRRUPort("RX", j + 1);
-
-                                    RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
-
-
-                                    //if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
-                                    //else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    //if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
-                                    //else if (j == 8) { BBU.Switch("3"); }
-                                    //else if (j == 16) { BBU.Switch("4"); }
-                                    //else if (j == 24) { BBU.Switch("2"); }
-                                    //TODO: Switch chip based on port number
-                                    BBU.Switch(j);
+                                    
+                                    RRU.Testcase = TestCase.RX;
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogTextDashedLine($"{RRU.CurrentTestingSpec}: Port {j + 1}");
+                                    RFSwitchRRUPort("RX", j);
+                                    BBU.Switch(j);
+                                    LogText($"{VSG1.Name}: Set ATT Level={VSG1.Attennuators[j]} dB @f={VSG1.SetFrequencyValue / 1000000} MHz");
+                                    LogText($"{VSG1.Name}: CSV Path:{VSG1.VSGConfigurationPath}");
+                                    //LogText($"{VSG2.Name}: Set ATT Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFreq}");
+                                    //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);                                    
+                                    
+                                    
+                                    //LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
                                     string Power = measClause[i, 8]; //gia tri cong suat theo 3gpp
                                     
-                                    ShowTestcaseParametersInfo();
+                                    //ShowTestcaseParametersInfo();
 
                                     double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
                                     if ((tp >= 95) && (ReferenceSensitivityThreshold < -95.6))
@@ -2407,28 +2405,23 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Dynamic Range")
                                 {
-                                    RFSwitchRRUPort("RX", j + 1);
-                                    //RRU properties
-                                    //RRU properties
-                                    RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
+
+                                    RRU.Testcase = TestCase.RX;
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogTextDashedLine($"{RRU.CurrentTestingSpec}: Port {j + 1}");
+                                    RFSwitchRRUPort("RX", j);
+                                    BBU.Switch(j);
+                                    LogText($"{VSG1.Name}: Set ATT Level={VSG1.Attennuators[j]} dBm at f={VSG1.SetFrequencyValue}");
+                                    LogText($"{VSG1.Name}: CSV Path:{VSG1.VSGConfigurationPath}");
+                                    //LogText($"{VSG2.Name}: Set ATT Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFreq}");
+                                    //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    //if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
-                                    //else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    //if (j == 0) { BBU.Switch("1"); }
-                                    //else if (j == 8) { BBU.Switch("3"); }
-                                    //else if (j == 16) { BBU.Switch("4"); }
-                                    //else if (j == 24) { BBU.Switch("2"); }
 
-                                    //TODO: Switch chip based on port number
-                                    BBU.Switch(j);
-
-                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
@@ -2452,39 +2445,42 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ In-Channel Selectivity (ICS)")
                                 {
-                                    RFSwitchRRUPort("RX", j + 1);
                                     //RRU properties
-                                    //RRU properties
-                                    RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
+
+                                    RRU.Testcase = TestCase.RX;
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];                                    
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogTextDashedLine($"{RRU.CurrentTestingSpec}: Port {j + 1}");
+                                    RFSwitchRRUPort("RX", j);
+                                    BBU.Switch(j);
+                                    LogText($"{VSG1.Name}: Set ATT Level={VSG1.Attennuators[j]} dB at f={VSG1.SetFrequencyValue}");
+                                    LogText($"{VSG1.Name}: CSV Path:{VSG1.VSGConfigurationPath}");
                                     
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     //if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     //else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    //if (j == 0) { BBU.Switch("1"); }
-                                    //else if (j == 8) { BBU.Switch("3"); }
-                                    //else if (j == 16) { BBU.Switch("4"); }
-                                    //else if (j == 24) { BBU.Switch("2"); }
-                                    //TODO: Switch chip based on port number
-                                    BBU.Switch(j);
-
-                                    //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
-                                    //string isPower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
 
                                     string offset = measClause[i, 11];
-                                    string isFreq = (double.Parse(setFrequency) + double.Parse(offset) * 1000000).ToString();
-                                    if (VSG2 != null) VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreq));
+                                    string isFreq="";
+
+                                    if (VSG2 != null)
+                                    {
+                                        VSG2.SetFrequencyValue = double.Parse(setFrequency) + double.Parse(offset) * 1000000;
+                                        isFreq = VSG2.SetFrequencyValue.ToString();
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dB at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                    }
+
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
                                     if (tp >= 95)
                                     {
@@ -2504,28 +2500,21 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Adjacent Channel Selectivity (ACS)")
                                 {
-                                    RFSwitchRRUPort("RX", j + 1);
-                                    //RRU properties
-                                    RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
 
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    //if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
-                                    //else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    RRU.Testcase = TestCase.RX;
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-
-                                    //if (j == 0) { BBU.Switch("1"); }
-                                    //else if (j == 8) { BBU.Switch("3"); }
-                                    //else if (j == 16) { BBU.Switch("4"); }
-                                    //else if (j == 24) { BBU.Switch("2"); }
-                                    //TODO: Switch chip based on port number
+                                    LogTextDashedLine($"{RRU.CurrentTestingSpec}: Port {j + 1}");
+                                    RFSwitchRRUPort("RX", j);
                                     BBU.Switch(j);
+                                    LogText($"{VSG1.Name}: Set ATT Level={VSG1.Attennuators[j]} dBm at f={VSG1.SetFrequencyValue/1000000} MHz");
+                                    LogText($"{VSG1.Name}: CSV Path:{VSG1.VSGConfigurationPath}");
+                                    LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
                                     //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
@@ -2542,7 +2531,15 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    if (VSG2 != null) VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                    
+                                    if (VSG2 != null) 
+                                    {
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                    } 
+                                    
 
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
                                     dataACS[j, 0, 2] = tp.ToString();
@@ -2550,7 +2547,10 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                     if (VSG2 != null) VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
+                                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                    LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
 
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
                                     dataACS[j, 1, 2] = tp.ToString();
@@ -2581,26 +2581,19 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Inband Blocking")
                                 {
-                                    RFSwitchRRUPort("RX", j + 1);
-                                    //RRU properties
-                                    RRU.Testcase = TestCase.RX;
-                                    RRU.CurrentTestingPort = j;
-                                    RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     if (VSG1 != null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", double.Parse(setFrequency));
 
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+
+                                    RRU.Testcase = TestCase.RX;
+                                    RRU.CurrentTestingPort = j + 1;
+                                    RRU.CurrentTestingSpec = measClause[i, 0];
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogTextDashedLine($"{RRU.CurrentTestingSpec}: Port {j + 1}");
+                                    RFSwitchRRUPort("RX", j);
+                                    BBU.Switch(j);
+
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    //if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
-                                    //else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-
-                                    //if (j == 0) { BBU.Switch("1"); }
-                                    //else if (j == 8) { BBU.Switch("3"); }
-                                    //else if (j == 16) { BBU.Switch("4"); }
-                                    //else if (j == 24) { BBU.Switch("2"); }
-                                    //TODO: Switch chip based on port number
-                                    BBU.Switch(j);
 
                                     //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
@@ -2616,7 +2609,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 2], out limitMin);
 
 
-                                    if (VSG2 != null) VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                    if (VSG2 != null)
+                                    {
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                    }
 
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
                                     dataINB[j, 0, 2] = tp.ToString();
@@ -2624,7 +2623,13 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    if (VSG2 != null) VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
+                                    if (VSG2 != null)
+                                    {
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                    }
 
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
                                     dataINB[j, 1, 2] = tp.ToString();
@@ -3378,7 +3383,7 @@ namespace _5GAutoTool
         }
         public void LogTextDashedLine(string title="")
         {
-            string tmpTitle = $"-----------------------{title}-----------------------";
+            string tmpTitle = $"----------{title}----------";
             Console.WriteLine(tmpTitle);
             string directoryPath = directionPathTemplate + "logs" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
@@ -3922,14 +3927,12 @@ namespace _5GAutoTool
                     for(int i = 0; i <RRU.Attennuators.Count; i++)
                     {
                         arrAttDL[i] = RRU.Attennuators[i].ToString();
-                        //frmAttenuator.Controls["lbDLPort" + (i + 1).ToString()].Text = RRU.Attennuators[i].ToString(format:"%.2f");
                     }
                     break;
                 case TestCase.RX:
                     for (int i = 0; i < RRU.Attennuators.Count; i++)
                     {
                         arrAttUL[i] = RRU.Attennuators[i].ToString();
-                        //frmAttenuator.Controls["lbULPort" + (i + 1).ToString()].Text = RRU.Attennuators[i].ToString(format: "%.2f");
                     }
                     break;
                 default:
@@ -3943,7 +3946,7 @@ namespace _5GAutoTool
         {
             //Quy uoc port bat dau = 0
             int station = port / 16; //station = 0,1
-            int node = port % 16 + 1; //node = 1~16
+            int node = port % 16+1; //node = 1~16
             string response;
             string nodeA="";
             if (testcase == "TX") nodeA = "A1";

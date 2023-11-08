@@ -269,7 +269,7 @@ namespace _5GAutoTool
                         HasHeaderRecord = true,
                         Comment = '#',
                         AllowComments = true,
-                        Delimiter = ",",
+                        Delimiter = ", ",
                     };
                     var streamReader = new StreamReader(path, Encoding.UTF8);
                     var CSV = new CsvReader(streamReader, csvConfig);

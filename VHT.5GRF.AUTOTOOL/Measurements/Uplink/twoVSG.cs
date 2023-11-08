@@ -40,22 +40,25 @@ namespace _5GAutoTool
         /// <param name="isPower"> INTERFERING SIGNAL POWER VALUE </param> 
         /// <param name="isFreq"> INTERFERING SIGNAL FREQUENCY VALUE /param> 
         /// <param name="TP"> THROUGHPUT </param>       
-        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
-        {
+        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
+        {           
             TP = 0;
             string throughput = null;
 
-            double _isLowerFreq = double.Parse(isLowerFreqRange);
-            double _isUpperFreq = double.Parse(isUpperFreqRange);
-            double _setAtt = double.Parse(setAtt);
-            double _wsPower = double.Parse(wsPower); 
-            double _isPower = double.Parse(isPower);
+            //double _setAtt = double.Parse(setAtt);
+            double _wsPower = double.Parse(wsPowerStr); 
+            double _isPower = double.Parse(isPowerStr);
+            double _wsATT = vsg1.Attennuators[setPort - 1];
+            double _isATT = vsg2.Attennuators[setPort - 1];
+
+            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm\tATT Level={_wsATT}");
+            mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm\tATT Level={_isATT}");
             //doc gia tri suy hao cua VSGs
             //vsg1.ReadATTfromCSVdir();
             //vsg2.ReadAttennuatorVSGfromCSV();
 
-            double wsPwr = _wsPower + vsg1.AttenuatorLevel; //công suất tai cong output cua VSG1 WS
-            double isPwr = _isPower + vsg2.AttenuatorLevel; //công suất tai cong output cua VSG2 IS
+            string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
+            string isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
             bool L1TestMacStart = false;
 
             string isType = null;
@@ -75,31 +78,31 @@ namespace _5GAutoTool
                         vsg2.SetACSWaveform(isPower, isFreq);
                         isType = "DFT-s-OFDM_100RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPwr.ToString(), isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
                         break;
                     case "ICS":
                         vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
                         isType = "DFT-s-OFDM_50RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPwr.ToString(), isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
                         break;
                     case "INB":
                         vsg2.SetIBBWaveform(isPower, isFreq);
                         isType = "DFT-s-OFDM_100RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPwr.ToString(), isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
                         break;
                     case "NBB" when double.Parse(isFreq) > double.Parse(wsFreq):
                         vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                         isType = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPwr.ToString(), isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
                         break;
                     case "NBB" when double.Parse(isFreq) < double.Parse(wsFreq):
                         vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                         isType = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPwr.ToString(), isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
                         break;
                     case "OOB2":
                         isType = "CW";
@@ -110,6 +113,8 @@ namespace _5GAutoTool
                         string ucorrPath = @"/var/user/RxBlocking";
                         vsg2.LoadUserCorrDataSGS100A(ucorrPath);
                         //check IS start frequency and power on IS
+                        double.TryParse(isLowerFreqRange, out double _isLowerFreq);
+                        double.TryParse(isUpperFreqRange, out double _isUpperFreq);
                         if (_isLowerFreq > _isFreqLimitLeft & _isLowerFreq < _isFreqLimitRight)
                         {
                             if (_isUpperFreq <_isFreqLimitRight)
@@ -198,7 +203,7 @@ namespace _5GAutoTool
                                     //Console.WriteLine("Get throughput at: " + DateTime.Now.ToString()); //for debugging
 
                                     //ghi vao file CSV
-                                    writeCSVThroughputValue(mode, setPort, wsFreq, wsPwr.ToString(), isFreq, isPower.ToString(), isType, throughput, out TP);
+                                    writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
                                     //luu lại giá trị TP nhỏ nhất
                                     if (minTP >= TP)
                                     {
@@ -271,8 +276,9 @@ namespace _5GAutoTool
         }
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string isFreq, string isPower, string isType, string throughput, out double TP)
         {
-            double.TryParse(throughput, out TP);
-            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, isType, null, null, null, TP.ToString());
+            int index = (port-1) % 8;
+            double.TryParse(throughput.Split(' ')[index], out TP);
+            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, isType, null, null, null, throughput.Split(' ')[index]);
             if (TP < 95)
             {
                 mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");
