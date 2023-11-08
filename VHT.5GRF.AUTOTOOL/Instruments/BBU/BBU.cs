@@ -101,9 +101,19 @@ namespace _5GAutoTool
             oam.CHGFREQ(freq);
         }
 
-        public void RXSENS(out string TP)
+        public void NEW_RXSENS(out string TP)
         {
             oam.NEW_RXSENS(out TP);
+        }
+
+        public void RXDYN(int port, out string TP)
+        {
+            oam.RXDYN(port, out TP);
+        }
+
+        public void NEW_RXDYN (out string TP)
+        {
+            oam.NEW_RXDYN(out TP);
         }
         public void StopProcess()
         {
@@ -151,6 +161,29 @@ namespace _5GAutoTool
         public void Switch(string i)
         {
             oam.SwitchChip(i);
+        }
+        public void Switch(int port)
+        {
+            if (port < 8)
+            {
+                oam.SwitchChip("1");
+            }
+            else if ((port >= 8) && (port < 16))
+            {
+                oam.SwitchChip("3");
+            }
+            else if ((port >= 16) && (port < 24))
+            {
+                oam.SwitchChip("4");
+            }
+            else if ((port >= 24) && (port < 32))
+            {
+                oam.SwitchChip("2");
+            }
+            else
+            {
+                mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
+            }
         }
         public void AISGCheck(out bool flag)
         {
@@ -212,9 +245,10 @@ namespace _5GAutoTool
             oam.Calib_RRU(mode);
         }
 
-        public void SHW_TX_GAIN(string port, out string gain)
+        public string SHW_TX_GAIN(string port, out string gain)
         {
             oam.SHW_TX_GAIN(port, out gain);
+            return gain;
         }
 
         public void CHG_TX_GAIN(string port, string gain)

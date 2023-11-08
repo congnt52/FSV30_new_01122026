@@ -19,7 +19,7 @@ namespace _5GAutoTool
             Mode = "";
         }
         string[] tmpArr = new string[4];
-        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, out double TP)
         {
             TP = 0;
             string throughput;
@@ -28,13 +28,14 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 vsg1.SetPsenWaveform(wsPower, wsFreq);
+
                 if (mode == "ACS")
                 {
                     vsg2.SetACSWaveform(isPower, isFreq);
                 }
                 else if (mode == "ICS")
                 {
-                    vsg2.SetICSWaveform(isPower, isFreq);
+                    vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
                 }
                 else if (mode == "INB")
                 {
@@ -42,17 +43,17 @@ namespace _5GAutoTool
                 }
                 else if (mode == "NBB" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetNBBUpperWaveform(isPower, isFreq);
+                    vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                 }
                 else if (mode == "NBB" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetNBBLowerWaveform(isPower, isFreq);
+                    vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                 }
                 else if (mode == "OOBB")
                 {
                     vsg2.SetCWWaveform(isPower, isFreq);
                 }
-                bbu.RXSENS(out throughput);
+                bbu.NEW_RXSENS(out throughput);
                 tmpArr = throughput.Split(' ');
                 if (setPort < 9)
                 {

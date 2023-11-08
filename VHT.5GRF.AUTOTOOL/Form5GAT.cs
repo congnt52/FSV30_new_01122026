@@ -77,10 +77,11 @@ namespace _5GAutoTool
 
         string[] getSN = new string[6];
         string[] readSN = new string[6];
-
+        Result getresult;
         string pass = "PASS";
         string fail = "FAIL";
         string error = "ERROR";
+        string taetmp = "ERROR";
 
         //INSTRUMENT
         string statusVSA = "";
@@ -90,11 +91,11 @@ namespace _5GAutoTool
         string statusRFS = "";
         string statusRRU = "";
         string statusBBU = "";
-
         string ipVSA, ipRFS1, ipRFS2, ipRFS3, ipRRU, ipVSG1, ipVSG2, ipVSG3;
         string[] arrAttDL = new string[32];
         string[] arrAttUL = new string[32];
         string attIMD = "", attIMD1 = "";
+        string attOnOff = "";
         string testingMode = "TX";
 
 
@@ -106,7 +107,6 @@ namespace _5GAutoTool
         int numberMeasClause = 0; // số bài đo đã chọn
         int numberPortChecked = 0; // số Port đã chọn
         int count = 0; // số mục đã đo;
-
         int time = 0;
         //string beginningTime = "";
         string endingTime = "";
@@ -121,6 +121,9 @@ namespace _5GAutoTool
         string[,,] dataFreqErr = new string[32, 6, 3];
         string[,] dataTotalDR = new string[32, 3];
         string[,] dataTXSUPR = new string[32, 7]; // 8 port || 0 Result, 1 testing time, 2 read value 1, 3 read value 2, 4 read value 3, 5 read value 4, 6 read value 5
+        string[,] dataOnOffPower = new string[32, 3];
+        string[,] dataTransient = new string[32, 3];
+        string[,] dataTAE = new string[32, 3];
         // data uplink
         string[] dataCalibRx = new string[5];
         string[,] dataPsen = new string[32, 4];     // 8 port || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
@@ -175,7 +178,6 @@ namespace _5GAutoTool
                             clearFlag = false;
                         }
                         rruSerial = txtRRUSerial.Text;
-
                         if (measurementBackgroundWorker.IsBusy)
                         {
                             measurementBackgroundWorker.CancelAsync();
@@ -187,7 +189,6 @@ namespace _5GAutoTool
 
                         }
                         timerProcess.Start();
-                        //btnStart.Enabled = false;
                         btnStop.Enabled = true;
                         prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
                     }
@@ -241,13 +242,6 @@ namespace _5GAutoTool
             {
                 LogText("Connection refuse: Please run !!" + "\n" + "/nr_sw/running/scripts/sw_start.sh)");
             }
-            // frmRFSwitch.info(out ipRFS, out portRFS);
-            //if (!rfsFlagconnect)
-            //{
-            //RFSwitchConnection1(ipRFS, portRFS, out rfsFlagconnect);
-            //if (rfsFlagconnect) { frmRFSwitch.statusConnection(); }
-            //}
-
             if (testingMode == "TX")
             {
                 frmVSA.info(out instrVSA, out ipVSA);
@@ -531,6 +525,7 @@ namespace _5GAutoTool
                     LogText("ATT Port" + (i + 25) + ": " + arrAttDL[i + 24]);
                     attIMD = xlRange.Cells[2, 14 + 8].Value.ToString();
                     attIMD1 = xlRange.Cells[2, 14 + 9].Value.ToString();
+                    attOnOff = xlRange.Cells[2, 14 + 10].Value.ToString();
                 }
 
                 if (filename.Contains("UL"))
@@ -736,7 +731,7 @@ namespace _5GAutoTool
             // in put
             string PassFail = fail;
             string[] Result = new string[5];
-            double[] dbRS = new double[3];
+            double[] dbRS = new double[4];
             double limitMin = 0;
             double limitMax = 0;
             string result = "";
@@ -746,6 +741,7 @@ namespace _5GAutoTool
             bool flag = true;
             bool flagsetuprx = false;
             string mode = "";
+            string note = "";
             string loadBlock = "1";
             // out put
             string[] transPeriod = new string[32];
@@ -761,6 +757,7 @@ namespace _5GAutoTool
             double[] imdSEM = new double[6];
             double[,] imdTSE = new double[6, 6];
             string[,] OFDM = new string[32, 6];
+            string[,] Transient = new string[32, 6];
             string[] noise = new string[32];
             string respond = "";
             int loopTime = 3;
@@ -773,56 +770,6 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 if (measClause[i, 0] != null)
                 {
-                    #region LoadBlock
-                    //if (measClause[i, 5] == "1")
-                    //{
-                    //    if (loadBlock != "Chapter6_1")
-                    //    {
-                    //        Chapter6_1 chapter6_1Form = new Chapter6_1();
-                    //        chapter6_1Form.ShowDialog();
-                    //        loadBlock = "Chapter6_1";
-
-                    //    }
-
-                    //}
-                    //else if (measClause[i, 5] == "2")
-                    //{
-                    //    if (loadBlock != "Chapter6_2")
-                    //    {
-                    //        Chapter6_3 chapter6_2Form = new Chapter6_3();
-                    //        chapter6_2Form.ShowDialog();
-                    //        loadBlock = "Chapter6_2";
-                    //    }
-                    //}
-                    //else if (measClause[i, 5] == "3")
-                    //{
-                    //    if (loadBlock != "Chapter6_3")
-                    //    {
-                    //        Chapter6_3 chapter6_3Form = new Chapter6_3();
-                    //        chapter6_3Form.ShowDialog();
-                    //        loadBlock = "Chapter6_3";
-                    //    }
-                    //}
-                    //else if (measClause[i, 5] == "4")
-                    //{
-                    //    if (loadBlock != "Chapter6_4")
-                    //    {
-                    //        Chapter6_4 chapter6_4Form = new Chapter6_4();
-                    //        chapter6_4Form.ShowDialog();
-                    //        loadBlock = "Chapter6_4";
-                    //    }
-                    //}
-                    //else if (measClause[i, 5] == "5")
-                    //{
-                    //    if (loadBlock != "Chapter6_5")
-                    //    {
-                    //        Chapter6_5 chapter6_5Form = new Chapter6_5();
-                    //        chapter6_5Form.ShowDialog();
-                    //        loadBlock = "Chapter6_5";
-                    //    }
-                    //}
-                    #endregion
-                    //BBU.CHG_RRU_POWER(int.Parse(setPower));
                     for (int j = 0; j < setPort.Length; j++)
                     {
                         while (timeout < loopTime)
@@ -921,7 +868,7 @@ namespace _5GAutoTool
                                     limitMax = tmp1 + 2;
                                     limitMin = tmp1 - 2;
                                     mode = "NRTM_11";
-                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out Result[0]);
+                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out Result[0]);
                                     bool isSuccess = double.TryParse(Result[0], out RS);
                                     if (isSuccess)
                                     {
@@ -949,7 +896,7 @@ namespace _5GAutoTool
                                     dataPout[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataPout[j, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Occupied bandwidth (NRTM1.1)")
+                                else if (measClause[i, 0] == "+ Occupied bandwidth")
                                 {
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -966,7 +913,7 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     limitMin = 0;
                                     mode = "NRTM_11";
-                                    Measurement.OBW5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setBandwidth, out Result[0]);
+                                    Measurement.OBW5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setBandwidth, out Result[0]);
                                     double tmp;
                                     bool isSuccess = double.TryParse(Result[0], out tmp);
                                     if (isSuccess)
@@ -996,51 +943,7 @@ namespace _5GAutoTool
                                     dataOBW[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataOBW[j, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Occupied bandwidth (NRTM1.2)")
-                                {
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
-                                    if (j < 16)
-                                    {
-                                        rfSwitch1.SetSwitch(rfs1Ax, "N1", out respond);
-                                    }
-                                    else
-                                    {
-                                        rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond);
-                                    }
-                                    double.TryParse(measClause[i, 3], out limitMax);
-                                    limitMin = 0;
-                                    mode = "NRTM_12";
-                                    Measurement.OBW5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setBandwidth, out Result[0]);
-                                    double tmp;
-                                    bool isSuccess = double.TryParse(Result[0], out tmp);
-                                    if (isSuccess)
-                                    {
-                                        RS = Math.Abs(tmp / 1000000);
-                                        RS = Math.Round(RS, 1);
-                                        if (RS > limitMax)
-                                        {
-                                            PassFail = fail;
-                                            reTest = true;
-                                        }
-                                        else
-                                        {
-
-                                            PassFail = pass;
-
-                                        }
-                                        result = RS.ToString();
-                                    }
-                                    else
-                                    {
-                                        result = error;
-                                        PassFail = fail;
-                                        reTest = true;
-                                    }
-                                }
-                                else if (measClause[i, 0] == "+ Adjacent channel leakage power (NRTM1.1)")
+                                else if (measClause[i, 0] == "+ Adjacent channel leakage power TM1.1")
                                 {
                                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1057,7 +960,7 @@ namespace _5GAutoTool
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     mode = "NRTM_11";
-                                    Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                                    Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j +1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                                     double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
                                     bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
                                     if (isSuccess)
@@ -1092,7 +995,7 @@ namespace _5GAutoTool
                                     dataACLR[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataACLR[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Adjacent channel leakage power (NRTM1.2)")
+                                else if (measClause[i, 0] == "+ Adjacent channel leakage power TM1.2")
                                 {
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1108,7 +1011,7 @@ namespace _5GAutoTool
                                     }
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     mode = "NRTM_12";
-                                    Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                                    Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j +1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                                     double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
                                     bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
                                     if (isSuccess)
@@ -1143,7 +1046,7 @@ namespace _5GAutoTool
                                     dataACLR[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataACLR[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.1)")
+                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions TM1.1")
                                 {
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1154,10 +1057,11 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     mode = "NRTM_11";
-                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
                                     RS = Math.Round(dbRS[0], 1);
                                     if (RS > limitMax)
                                     {
+                                        //getresult.passfail = false;
                                         PassFail = fail;
                                         reTest = true;
                                     }
@@ -1172,7 +1076,7 @@ namespace _5GAutoTool
                                     dataSEM[j, 0, 3] = Math.Round(dbRS[2], 1).ToString();
                                     dataSEM[j, 0, 4] = Math.Round(dbRS[3], 1).ToString();
                                 }
-                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.2)")
+                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions TM1.2")
                                 {
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1182,7 +1086,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     mode = "NRTM_12";
-                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
                                     RS = Math.Round(dbRS[0], 1);
                                     if (RS > limitMax)
                                     {
@@ -1200,7 +1104,7 @@ namespace _5GAutoTool
                                     dataSEM[j, 1, 3] = dbRS[2].ToString();
                                     dataSEM[j, 1, 4] = dbRS[3].ToString();
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM2.0")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1209,7 +1113,7 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     mode = "NRTM_20";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 0, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
                                     if (isSuccess)
@@ -1236,7 +1140,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM2.0)")
+                                else if (measClause[i, 0] == "+ Frequency error TM2.0")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 0, 0], out RS);
@@ -1264,7 +1168,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0a)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM2.0a")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1274,7 +1178,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_20a";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     OFDM[j, 0] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 1, 0] = Result[0];
                                     limitMax = double.Parse(measClause[i, 3]);
@@ -1303,7 +1207,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM2.0a)")
+                                else if (measClause[i, 0] == "+ Frequency error TM2.0a")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 1, 0], out RS);
@@ -1331,7 +1235,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM3.1")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1340,7 +1244,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_31";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 2, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 64QAM
                                     if (isSuccess)
@@ -1367,7 +1271,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 2, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.1)")
+                                else if (measClause[i, 0] == "+ Frequency error TM3.1")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 3, 0], out RS);
@@ -1395,7 +1299,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 2, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1a)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM3.1a")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1404,7 +1308,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_31a";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1),setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     OFDM[j, 1] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 3, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[3], out RS); //evm[3] giá trị EVM 256QAM
@@ -1432,7 +1336,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 3, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.1a)")
+                                else if (measClause[i, 0] == "+ Frequency error TM3.1a")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 3, 0], out RS);
@@ -1460,7 +1364,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 3, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.2)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM3.2")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1469,7 +1373,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_32";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 4, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[1], out RS); //giá trị EVM 16QAM
                                     if (isSuccess)
@@ -1496,7 +1400,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 4, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.2)")
+                                else if (measClause[i, 0] == "+ Frequency error TM3.2")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 4, 0], out RS);
@@ -1524,7 +1428,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 4, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.3)")
+                                else if (measClause[i, 0] == "+ Modulation quality TM3.3")
                                 {
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
@@ -1533,7 +1437,7 @@ namespace _5GAutoTool
                                     else { rfSwitch1.SetSwitch(rfs1Ax, "N2", out respond); }
                                     mode = "NRTM_33";
                                     double.TryParse(measClause[i, 3], out limitMax);
-                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, out evm, out Result[0]);
+                                    Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     dataFreqErr[j, 5, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[0], out RS); //giá trị EVM QPSK
                                     if (isSuccess)
@@ -1560,7 +1464,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 5, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.3)")
+                                else if (measClause[i, 0] == "+ Frequency error TM3.3")
                                 {
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 5, 0], out RS);
@@ -1593,7 +1497,7 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     limitMin = double.Parse(measClause[i, 2]);
-                                    RS = Math.Abs(double.Parse(OFDM[j, 1]) - double.Parse(OFDM[j, 0]) + 0.5);
+                                    RS = Math.Abs(double.Parse(OFDM[j, 1]) - double.Parse(OFDM[j, 0]));
                                     RS = Math.Round(RS, 1);
                                     if (RS >= limitMin)
                                     {
@@ -1670,7 +1574,108 @@ namespace _5GAutoTool
                                     result = Math.Round(RS, 1).ToString();
                                     dataTXSUPR[j, 0] = PassFail;  // Result
                                     dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-                                    Console.WriteLine("Ket qua cuôi cùng  " + RS);
+                                    Console.WriteLine("Ket qua cuoi cung  " + RS);
+                                }
+                                else if (measClause[i, 0] == "+ Transmitter OFF Power")
+                                {
+                                    MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText("Test time: " + (timeout + 1));
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    mode = "TM1.1";
+                                    Measurement.OnOffPower5G(VSA, BBU, mode, j + 1, attOnOff, setFrequency, out Result[0], out Result[1]);
+                                    LogText("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
+                                    LogText("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
+                                    Transient[j, 1] = Result[1];
+                                    bool isSuccess = double.TryParse(Result[0], out RS);
+                                    if (isSuccess)
+                                    {
+                                        RS = Math.Round(RS, 1);
+                                        if (RS < limitMin)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+
+                                            PassFail = pass;
+
+                                        }
+                                        result = RS.ToString();
+                                    }
+                                    else
+                                    {
+                                        result = error;
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    dataOnOffPower[j, 0] = PassFail;  // 4 Result
+                                    dataOnOffPower[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataOnOffPower[j, 2] = result;     // 1 Reading Value
+                                }
+                                else if (measClause[i, 0] == "+ Transmitter transient period")
+                                {
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    RS = double.Parse(Transient[j, 1]);
+                                    if (RS <= limitMax)
+                                    {
+                                        PassFail = pass;
+                                    }
+                                    else
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    result = RS.ToString();
+                                    dataTransient[j, 0] = PassFail;  // 4 Result
+                                    dataTransient[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataTransient[j, 2] = result;     // 1 Reading Value
+                                }
+                                else if (measClause[i, 0] == "+ Time alignment error")
+                                {
+                                    
+                                    //MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText("Test time: " + (timeout + 1));
+                                    limitMin = double.Parse(measClause[i, 2]);
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    mode = "NRTM_11";                                    
+                                    string taeref = taetmp ;
+                                    Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
+                                    taetmp = taeref;
+                                    bool isSuccess = double.TryParse(Result[0], out RS);
+                                    if (isSuccess)
+                                    {
+                                        RS = Math.Round(RS, 1);
+                                        if (limitMin > RS || RS > limitMax)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                        }
+                                        result = RS.ToString();
+                                    }
+                                    else
+                                    {
+                                        result = error;
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    dataTAE[j, 0] = PassFail;  // 4 Result
+                                    dataTAE[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                    dataTAE[j, 2] = result;     // 1 Reading Value
                                 }
                                 #region IMD
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (ACLR)")
@@ -1925,7 +1930,7 @@ namespace _5GAutoTool
                                 #endregion
                                 #endregion
                                 #region uplink
-                                else if (measClause[i, 0] == "+ RX Power Calibration" && j == 0)
+                                else if (measClause[i, 0] == "RX Power Calibration" && j == 0)
                                 {
                                     bool flagrx = true;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1960,19 +1965,22 @@ namespace _5GAutoTool
                                     dataCalibRx[2] = measClause[i, 3]; // 2 Max limit
                                     dataCalibRx[3] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataCalibRx[4] = PassFail;  // 4 Result
-                                    ListViewShow("PORT" + (j + 1), measClause[i, 0], measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail);
+                                    ListViewShow("PORT" + (j + 1), measClause[i, 0].Remove(0, 2), measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail, note);
                                 }
-                                /// cac bai do phia uplink chuong 7 3GPP          
+                                /// cac bai do phia uplink chuong 7 3GPP
+                                // TODO: Reference Sensitivity Level
                                 else if (measClause[i, 0] == "+ Reference Sensitivity Level")
                                 {
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    //if (j == 0) { VSG2.OffSignal(); BBU.Switch("1"); }
+                                    //else if (j == 8) { BBU.Switch("3"); }
+                                    //else if (j == 16) { BBU.Switch("4"); }
+                                    //else if (j == 24) { BBU.Switch("2"); }
+                                    //TODO: Switch chip based on port number
+                                    BBU.Switch(j);
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -2001,10 +2009,8 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("2"); }
-                                    else if (j == 16) { BBU.Switch("3"); }
-                                    else if (j == 24) { BBU.Switch("4"); }
+                                    BBU.Switch(j);
+
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -2037,15 +2043,13 @@ namespace _5GAutoTool
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string offset = measClause[i, 11];
                                     string isFreq = (double.Parse(setFrequency) + double.Parse(offset) * 1000000).ToString();
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, out tp);
                                     if (tp >= 95)
                                     {
                                         PassFail = pass;
@@ -2072,10 +2076,8 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2087,13 +2089,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataACS[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataACS[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataACS[j, 0, 2]) > double.Parse(dataACS[j, 1, 2]))
@@ -2128,10 +2130,8 @@ namespace _5GAutoTool
                                     System.Threading.Thread.Sleep(1);
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2141,13 +2141,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataINB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataINB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataINB[j, 0, 2]) > double.Parse(dataINB[j, 1, 2]))
@@ -2182,10 +2182,8 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2195,13 +2193,13 @@ namespace _5GAutoTool
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataNBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataNBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
@@ -2236,10 +2234,8 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2250,13 +2246,13 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, out tp);
                                     dataOBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOBB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, out tp);
                                     dataOBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataOBB[j, 0, 2]) > double.Parse(dataOBB[j, 1, 2]))
@@ -2291,10 +2287,8 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2349,10 +2343,9 @@ namespace _5GAutoTool
                                     lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
                                     if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
                                     else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
-                                    if (j == 0) { BBU.Switch("1"); }
-                                    else if (j == 8) { BBU.Switch("3"); }
-                                    else if (j == 16) { BBU.Switch("4"); }
-                                    else if (j == 24) { BBU.Switch("2"); }
+
+                                    BBU.Switch(j);
+
                                     string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
@@ -2405,7 +2398,34 @@ namespace _5GAutoTool
                                 }
                                 #endregion
                                 if (measClause[i, 0] != "+ RX Power Calibration")
-                                    ListViewShow("PORT" + (j + 1), measClause[i, 0], measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail);
+                                    ListViewShow("PORT" + (j + 1), measClause[i, 0].Remove(0, 2), measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail, note) ;
+
+                                #region Characteristic receiver
+                                // TODO: Characterise sensitivity
+                                if (measClause[i, 0] == "+ Characterise sensitivity")
+                                {
+                                    if (j < 16) { rfSwitch1.SetSwitch("A2", "N1", out respond); }
+                                    else { rfSwitch1.SetSwitch("A2", "N2", out respond); }
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    BBU.Switch(j);
+                                    lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
+                                    LogText(measClause[i, 0] + " :Port " + (j + 1));
+                                    double.TryParse(measClause[i, 3], out limitMax);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+                                    string Power = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
+                                    string modeMeas = "SEN";
+                                    double stepdB = double.Parse(measClause[i, 7]);
+
+                                    Measurement.oneVSGModeCharacterise(VSG1, BBU, modeMeas, stepdB, arrAttUL[j], (j + 1), Power, setFrequency, out tp);
+                                    result = measClause[i, 8];
+                                    mode = tp.ToString();
+                                    dataPsen[j, 0] = PassFail;  // 0 Result
+                                    dataPsen[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                    dataPsen[j, 2] = tp.ToString();     // 3 Reading Value
+                                    dataPsen[j, 3] = result;     // 4 Reading Value
+                                }
+                                #endregion Characteristic receiver
                             }
                             int maxValue = (numberMeasClause * numberPortChecked);
                             prgLoad_ValueChange(maxValue, count);
@@ -2434,6 +2454,7 @@ namespace _5GAutoTool
             endingTime = lblRuntime.Text;
             lblStatusProgress_TextChanged("Đang lưu File kết quả");
             timerProcess.Stop();
+            ExporttoHtml();
             ExportListView();
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             txtSerial_TextChanged("");
@@ -2445,12 +2466,71 @@ namespace _5GAutoTool
         }
 
         #region Testing log
+        //Export result to HTML file
+        public void ExporttoHtml()
+        {
+            try
+            {
+                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\results\htmlfile";
+                if (testingMode == "TX")
+                {
+                    directoryPath = directionPathResults + "Downlink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
+                }
+                else
+                {
+                    directoryPath = directionPathResults + "Uplink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
+                }
+                string filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                string resultFile = System.IO.Path.Combine(directoryPath, filename);
+                resultFile = resultFile + ".html";
+                StringBuilder strHTMLBuilder = new StringBuilder();
+                strHTMLBuilder.Append("<html >");
+                strHTMLBuilder.Append("<head >");
+                strHTMLBuilder.Append("<body >");
+                strHTMLBuilder.Append("<table border='1px' cellpadding='1' cellspacing='1' bgcolor='lightyellow' style='font-family:Garamond; font-size:smaller'>");
+                strHTMLBuilder.Append("<tr >");
+                lvwResult.Invoke(new MethodInvoker(delegate ()
+                {
+                    foreach (ColumnHeader ch in lvwResult.Columns)
+                    {
+                        strHTMLBuilder.Append("<td >");
+                        strHTMLBuilder.Append(ch.Text);
+                        strHTMLBuilder.Append("</td>");
+                    }
+                    foreach (ListViewItem lvi in lvwResult.Items)
+                    {
+                        strHTMLBuilder.Append("<tr >");
+                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        {
+                            strHTMLBuilder.Append("<td >");
+                            strHTMLBuilder.Append(lvs.Text);
+                            strHTMLBuilder.Append("</td>");
+                        }
+                        strHTMLBuilder.Append("</tr>");
+                    }
+                }));
+                strHTMLBuilder.Append("</tr>");
+                strHTMLBuilder.Append("</table>");
+                strHTMLBuilder.Append("</body>");
+                strHTMLBuilder.Append("</head>");
+                strHTMLBuilder.Append("</html>");
+                string htmltext = strHTMLBuilder.ToString();
+                System.IO.File.WriteAllText(resultFile, htmltext);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+
+            }
+        }
         public void ExportReport()
         {
             try
             {
                 string flagPassFail = pass;
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < 32; i++)
                 {
                     if (dataPout[i, 0] == fail) { flagPassFail = fail; };
                     if (dataOBW[i, 0] == fail) { flagPassFail = fail; };
@@ -2480,175 +2560,133 @@ namespace _5GAutoTool
                 string resultFile = "";
                 string filename = "";
                 string time = DateTime.Now.ToString("ddMMyyyy");
-                string directoryPath = @"C:\test3gpp\results\Downlink";
-                DirectoryInfo directory;
-                if (testingMode == "TX")
+                //string directoryPath = @"C:\test3gpp\results\Downlink";
+                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\Report";
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
+                resultFile = System.IO.Path.Combine(directoryPath, filename);
+                resultFile = resultFile + ".xlsx";
+                if (!File.Exists(resultFile))
                 {
-                    filename = rruSerial.Trim() + "_PERFORMANCE-TX-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
-                    directoryPath = @"C:\Data OQC\32T32R\results\Downlink";
-                    directory = new DirectoryInfo(directoryPath);
-                    directory.Create();
-                    resultFile = System.IO.Path.Combine(directoryPath, filename);
-                    resultFile = resultFile + ".xlsx";
-                    if (!File.Exists(resultFile))
-                    {
-                        System.IO.File.Copy(@"C:\Data OQC\32T32R\Templates\OQC_Downlink_Report.xlsx", resultFile);
-                    }
-                }
-                else if (testingMode == "RX")
-                {
-                    filename = rruSerial.Trim() + "_PERFORMANCE-RX-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
-                    directoryPath = @"C:\Data OQC\32T32R\results\Uplink";
-                    directory = new DirectoryInfo(directoryPath);
-                    directory.Create();
-                    resultFile = System.IO.Path.Combine(directoryPath, filename);
-                    resultFile = resultFile + ".xlsx";
-                    if (!File.Exists(resultFile))
-                    {
-                        System.IO.File.Copy(@"C:\Data OQC\32T32R\Templates\OQC_Uplink_Report.xlsx", resultFile);
-                    }
+                    System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1_update.xlsx", resultFile);
                 }
                 // Set curor as hoursglass
                 Cursor.Current = Cursors.WaitCursor;
                 Excel.Application xlApp = new Excel.Application();
                 Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(resultFile);
-                Excel._Worksheet workSheet1 = xlWorkbook.Sheets[1];
-                Excel.Range xlRange = workSheet1.UsedRange;
+                Excel._Worksheet worksheet5 = xlWorkbook.Sheets[5]; //worksheet TXRESULT
+                Excel._Worksheet worksheet6 = xlWorkbook.Sheets[6]; //worksheet RXRESULT
+                Excel.Range xlRange = worksheet5.UsedRange;
                 xlApp.Visible = false;
                 xlApp.UserControl = false;
-
-                workSheet1.Cells[1, 2] = "";    // Factory's Name
-                workSheet1.Cells[2, 2] = txtStation.Text;    //Station Name
-                workSheet1.Cells[3, 2] = txtLine.Text;    // Line Number
-                workSheet1.Cells[4, 2] = txtTestName.Text;    // Tester's name
-                workSheet1.Cells[5, 2] = txtTestID.Text;    // Tester's ID
-                workSheet1.Cells[6, 2] = txtRRUSerial.Text;  //  Serial Number
-                workSheet1.Cells[7, 2] = "";        // MAc address
-                workSheet1.Cells[8, 2] = DateTime.Now.ToString("dd/MM/yyyy:hh:mm");      // Date
-                workSheet1.Cells[9, 2] = endingTime;    // Time
-
                 if (testingMode == "TX")
                 {
-                    for (int i = 0; i < 8; i++)
+                    for (int i = 0; i < 32; i++)
                     {
-                        // data Pout colum 13
-                        workSheet1.Cells[13 + i, 4] = dataPout[i, 2];
-                        workSheet1.Cells[13 + i, 6] = dataPout[i, 1];
-                        workSheet1.Cells[13 + i, 7] = dataPout[i, 0]; // Pass Fail Value
-                                                                      // data OBW colum 22
-                        workSheet1.Cells[22 + i, 4] = dataOBW[i, 2];
-                        workSheet1.Cells[22 + i, 6] = dataOBW[i, 1];
-                        workSheet1.Cells[22 + i, 7] = dataOBW[i, 0]; // Pass Fail Value
-                                                                     // data ACLR NRTM1.1 colum 97
-                        workSheet1.Cells[97 + i, 4] = dataACLR[i, 0, 2];
-                        workSheet1.Cells[97 + i, 6] = dataACLR[i, 0, 1];
-                        workSheet1.Cells[97 + i, 7] = dataACLR[i, 0, 0]; // Pass Fail Value
-                                                                         // data ACLR NRTM1.2 colum 106
-                        workSheet1.Cells[106 + i, 4] = dataACLR[i, 1, 2];
-                        workSheet1.Cells[106 + i, 6] = dataACLR[i, 1, 1];
-                        workSheet1.Cells[106 + i, 7] = dataACLR[i, 1, 0]; // Pass Fail Value
-                                                                          // data EVM 2.0 colum 115
-                        workSheet1.Cells[115 + i, 4] = dataEVM[i, 0, 2];
-                        workSheet1.Cells[115 + i, 6] = dataEVM[i, 0, 1];
-                        workSheet1.Cells[115 + i, 7] = dataEVM[i, 0, 0];    // Pass Fail Value
-                                                                            // data EVM 2.0a colum 124
-                        workSheet1.Cells[124 + i, 4] = dataEVM[i, 1, 2];
-                        workSheet1.Cells[124 + i, 6] = dataEVM[i, 1, 1];
-                        workSheet1.Cells[114 + i, 7] = dataEVM[i, 1, 0];
-                        // data EVM 3.1 colum 133
-                        workSheet1.Cells[133 + i, 4] = dataEVM[i, 2, 2];
-                        workSheet1.Cells[133 + i, 6] = dataEVM[i, 2, 1];
-                        workSheet1.Cells[133 + i, 7] = dataEVM[i, 2, 0];
-                        // data EVM 3.1a colum 142
-                        workSheet1.Cells[142 + i, 4] = dataEVM[i, 3, 2];
-                        workSheet1.Cells[142 + i, 6] = dataEVM[i, 3, 1];
-                        workSheet1.Cells[142 + i, 7] = dataEVM[i, 3, 0];
-                        // data EVM 3.2 colum 151
-                        workSheet1.Cells[151 + i, 4] = dataEVM[i, 4, 2];
-                        workSheet1.Cells[151 + i, 6] = dataEVM[i, 4, 1];
-                        workSheet1.Cells[151 + i, 7] = dataEVM[i, 4, 0];
-                        // data EVM 3.3 colum 160
-                        workSheet1.Cells[160 + i, 4] = dataEVM[i, 5, 2];
-                        workSheet1.Cells[160 + i, 6] = dataEVM[i, 5, 1];
-                        workSheet1.Cells[160 + i, 7] = dataEVM[i, 5, 0];
+                        // Mang data[i,j]
+                        // switch(j)
+                        // j = 0 PASS/FAIL
+                        // j = 1 Time
+                        //j = 2 Result
+                        //dataPout
+                        worksheet5.Cells[i + 1, 5] = dataPout[i, 2];
+                        worksheet5.Cells[i + 1, 8] = dataPout[i, 1]; 
+                        worksheet5.Cells[i + 1, 9] = dataPout[i, 0]; 
 
-                        // data Freq Error 2.0 colum 168
-                        workSheet1.Cells[168 + i, 4] = dataFreqErr[i, 0, 2];
-                        workSheet1.Cells[168 + i, 6] = dataFreqErr[i, 0, 1];
-                        workSheet1.Cells[168 + i, 7] = dataFreqErr[i, 0, 0];
-                        // data Freq Error 2.0a colum 176
-                        workSheet1.Cells[176 + i, 4] = dataFreqErr[i, 1, 2];
-                        workSheet1.Cells[176 + i, 6] = dataFreqErr[i, 1, 1];
-                        workSheet1.Cells[176 + i, 7] = dataFreqErr[i, 1, 0];
-                        // data Freq Error 3.1 colum 184
-                        workSheet1.Cells[184 + i, 4] = dataFreqErr[i, 2, 2];
-                        workSheet1.Cells[184 + i, 6] = dataFreqErr[i, 2, 1];
-                        workSheet1.Cells[184 + i, 7] = dataFreqErr[i, 2, 0];
-                        // data Freq Error 3.1a colum 192
-                        workSheet1.Cells[192 + i, 4] = dataFreqErr[i, 3, 2];
-                        workSheet1.Cells[192 + i, 6] = dataFreqErr[i, 3, 1];
-                        workSheet1.Cells[192 + i, 7] = dataFreqErr[i, 3, 0];
-                        // data Freq Error 3.2 colum 200
-                        workSheet1.Cells[200 + i, 4] = dataFreqErr[i, 4, 2];
-                        workSheet1.Cells[200 + i, 6] = dataFreqErr[i, 4, 1];
-                        workSheet1.Cells[200 + i, 7] = dataFreqErr[i, 4, 0];
-                        // data Freq Error 3.2 colum 208
-                        workSheet1.Cells[208 + i, 4] = dataFreqErr[i, 5, 2];
-                        workSheet1.Cells[208 + i, 6] = dataFreqErr[i, 5, 1];
-                        workSheet1.Cells[208 + i, 7] = dataFreqErr[i, 5, 0];
-                        // data Total Dynamic Power colum 217
-                        workSheet1.Cells[217 + i, 4] = dataTotalDR[i, 2];
-                        workSheet1.Cells[217 + i, 6] = dataTotalDR[i, 1];
-                        workSheet1.Cells[217 + i, 7] = dataTotalDR[i, 0];
+                        //dataOBW
+                        worksheet5.Cells[i + 33, 5] = dataOBW[i, 2];                        
+                        worksheet5.Cells[i + 33, 8] = dataOBW[i, 1]; 
+                        worksheet5.Cells[i + 33, 9] = dataOBW[i, 0];
 
-                        for (int j = 0; j < 3; j++)
+                        //dataACLR
+                        worksheet5.Cells[i + 65, 5] = dataACLR[i, 0, 2];
+                        worksheet5.Cells[i + 65, 8] = dataACLR[i, 0, 1];
+                        worksheet5.Cells[i + 65, 9] = dataACLR[i, 0, 0];
+
+                        worksheet5.Cells[i + 97, 5] = dataACLR[i, 1, 2];
+                        worksheet5.Cells[i + 97, 8] = dataACLR[i, 1, 1];
+                        worksheet5.Cells[i + 97, 9] = dataACLR[i, 1, 0];
+
+                        //dataOBUE
+                        worksheet5.Cells[i + 129, 5] = dataSEM[i, 0, 2];
+                        worksheet5.Cells[i + 129, 8] = dataSEM[i, 0, 1];
+                        worksheet5.Cells[i + 129, 9] = dataSEM[i, 0, 0];
+
+                        worksheet5.Cells[i + 161, 5] = dataSEM[i, 1, 2];
+                        worksheet5.Cells[i + 161, 8] = dataSEM[i, 1, 1];
+                        worksheet5.Cells[i + 161, 9] = dataSEM[i, 1, 0];
+
+                        //dataEVM
+                        for(int j = 0; j < 6; j++)
                         {
-                            // Data SEM NRTM1.1 colum 32
-                            workSheet1.Cells[(32 + j) + (i * 4), 4] = dataSEM[i, 0, (2 + j)];
-                            workSheet1.Cells[(32 + j) + (i * 4), 6] = dataSEM[i, 0, 1];
-                            workSheet1.Cells[(32 + j) + (i * 4), 7] = dataSEM[i, 0, 0];
-
-                            // Data SEM NRTM1.2 colum 65
-                            workSheet1.Cells[(65 + j) + (i * 4), 4] = dataSEM[i, 1, (2 + j)];
-                            workSheet1.Cells[(65 + j) + (i * 4), 6] = dataSEM[i, 1, 1];
-                            workSheet1.Cells[(65 + j) + (i * 4), 7] = dataSEM[i, 1, 0];
+                            worksheet5.Cells[i + 193 +32*j, 5] = dataEVM[i, j, 2];
+                            worksheet5.Cells[i + 193 + 32*j, 8] = dataEVM[i, j, 1];
+                            worksheet5.Cells[i + 193 + 32*j, 9] = dataEVM[i, j, 0];
                         }
 
-                        for (int j = 0; j < 5; j++)
+                        //dataFreqError
+                        for(int j = 0; j < 6; j++)
                         {
-                            // Data Spur colum 254
-                            workSheet1.Cells[(254 + j) + (i * 6), 4] = dataTXSUPR[i, (2 + j)];
-                            workSheet1.Cells[(254 + j) + (i * 6), 6] = dataTXSUPR[i, 1];
-                            workSheet1.Cells[(254 + j) + (i * 6), 7] = dataTXSUPR[i, 0];
+                            worksheet5.Cells[i + 385 + 32 * j, 5] = dataFreqErr[i, j, 2];
+                            worksheet5.Cells[i + 385 + 32 * j, 8] = dataFreqErr[i, j, 1];
+                            worksheet5.Cells[i + 385 + 32 * j, 9] = dataFreqErr[i, j, 0];
                         }
+
+                        //DataDynamic
+                        worksheet5.Cells[i + 577, 5] = dataTotalDR[i, 2];
+                        worksheet5.Cells[i + 577, 8] = dataTotalDR[i, 1];
+                        worksheet5.Cells[i + 577, 9] = dataTotalDR[i, 0];
+
+                        //DataOnOffPower
+                        worksheet5.Cells[i + 609, 5] = dataOnOffPower[i, 2];
+                        worksheet5.Cells[i + 609, 8] = dataOnOffPower[i, 1];
+                        worksheet5.Cells[i + 609, 9] = dataOnOffPower[i, 0];
+
+                        //DataOnOffTransient
+                        worksheet5.Cells[i + 641, 5] = dataTransient[i, 2];
+                        worksheet5.Cells[i + 641, 8] = dataTransient[i, 1];
+                        worksheet5.Cells[i + 641, 9] = dataTransient[i, 0];
+
+                        //DataTAE
+                        worksheet5.Cells[i + 673, 5] = dataTAE[i, 2];
+                        worksheet5.Cells[i + 673, 8] = dataTAE[i, 1];
+                        worksheet5.Cells[i + 673, 9] = dataTAE[i, 0];
+                        //DataSpurious
+                        //DataIMD
                     }
-                }
+                    }
+                
                 else if (testingMode == "RX")
                 {
-                    for (int i = 0; i < 8; i++)
-                    {
-                        for (int j = 0; j < 4; j++)
+                        for (int i = 0; i < 32; i++)
                         {
-                            // Data Psen colum 13
-                            workSheet1.Cells[13 + i, 7 - j] = dataPsen[i, j];
-                            // Data Dynamic range colum 22
-                            workSheet1.Cells[22 + i, 7 - j] = dataDR[i, j];
-                            // Data ACS colum 31
-                            workSheet1.Cells[31 + i, 7 - j] = dataACS[i, 0, j];
-                            // Data In band blocking colum 40
-                            workSheet1.Cells[40 + i, 7 - j] = dataINB[i, 0, j];
-                            // Data Narrow band blocking colum 49
-                            workSheet1.Cells[49 + i, 7 - j] = dataNBB[i, 0, j];
-                            // Data out of band blocking colum 58
-                            workSheet1.Cells[58 + i, 7 - j] = dataOBB[i, 0, j];
-                            // Data out of band blocking colum 67
-                            workSheet1.Cells[67 + i, 7 - j] = dataICS[i, j];
+                            // Data Psen
+                        //worksheet6.Cells[i + 272, 11] = dataPsen[i, 3];
+                        //worksheet6.Cells[i + 272, 14] = dataPsen[i, 2];
+                        //// Data Dynamic range 
+                        //worksheet6.Cells[i + 280, 11] = dataDR[i, 3];
+                        //worksheet6.Cells[i + 280, 14] = dataDR[i, 2];
+                        //// Data ACS 
+                        //worksheet6.Cells[i + 288, 11] = dataACS[i, 0, 3];
+                        //worksheet6.Cells[i + 288, 14] = dataACS[i, 0, 2];
+                        //// Data In band blocking
+                        //worksheet6.Cells[i + 296, 11] = dataINB[i, 0, 3];
+                        //worksheet6.Cells[i + 296, 14] = dataINB[i, 0, 2];
+                        //// Data Narrow band blocking 
+                        //worksheet6.Cells[i + 304, 11] = dataNBB[i, 0, 3];
+                        //worksheet6.Cells[i + 304, 14] = dataNBB[i, 0, 2];
+                        //// Data out of band blocking
+                        //worksheet6.Cells[i + 312, 11] = dataOBB[i, 0, 3];
+                        //worksheet6.Cells[i + 312, 14] = dataOBB[i, 0, 2];
+                        // Data Receiver S
+                        //worksheetx.Cells[67 + i, 7 - j] = dataICS[i, j];
                             // Data Gen IMD colum 76
-                            workSheet1.Cells[76 + i, 7 - j] = dataRXIMD[0, i, 0, j];
+                           // worksheetx.Cells[76 + i, 7 - j] = dataRXIMD[0, i, 0, j];
                             // Data Narrowband IMD colum 85
-                            workSheet1.Cells[85 + i, 7 - j] = dataRXIMD[1, i, 0, j];
+                            //worksheetx.Cells[85 + i, 7 - j] = dataRXIMD[1, i, 0, j];
 
-                        }
+                        
                     }
                 }
 
@@ -2662,7 +2700,7 @@ namespace _5GAutoTool
 
                 // release com object to fully kill excel process running in the backgound
                 Marshal.ReleaseComObject(xlRange);
-                Marshal.ReleaseComObject(workSheet1);
+                Marshal.ReleaseComObject(worksheet5);
 
                 //close and release
                 xlWorkbook.Close();
@@ -2683,7 +2721,71 @@ namespace _5GAutoTool
                 lblStatusProgress_TextChanged("Save Results: FAIL");
             }
         }
+        public void ExportListViewReport()
+        {
+            try
+            {
+                string resultFile = "", filename;
+                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\results";
+                //directoryPath = directoryPath + DateTime.Now.ToString("ddMMyyyy");
+                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                resultFile = System.IO.Path.Combine(directoryPath, filename);
+                resultFile = resultFile + ".xlsx";
+                if (!File.Exists(resultFile))
+                {
+                    System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1.0.xlsx", resultFile);
+                }
+                Cursor.Current = Cursors.WaitCursor;
+                Excel.Application xlApp = new Excel.Application();
+                xlApp.Visible = false;
+                xlApp.DisplayAlerts = false;
+                xlApp.UserControl = false;
+                Excel.Workbook xlWorkbook = xlApp.Workbooks.Add(Type.Missing);
+                Excel._Worksheet workSheet6 = xlWorkbook.Sheets[6];
+                workSheet6 = (Excel._Worksheet)xlWorkbook.ActiveSheet;
+                Excel.Range xlRange = workSheet6.UsedRange;
+                workSheet6.Name = "TXRESULT";
 
+                int i = 1;
+                int j = 2;
+                foreach (ColumnHeader ch in lvwResult.Columns)
+                {
+                    workSheet6.Cells[1, i] = ch.Text;
+                    i++;
+                }
+                lvwResult.Invoke(new MethodInvoker(delegate ()
+                {
+                    foreach (ListViewItem lvi in lvwResult.Items)
+                    {
+                        i = 1;
+                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        {
+                            workSheet6.Cells[j, i] = lvs.Text;
+                            i++;
+                        }
+                        j++;
+                    }
+                }));
+                workSheet6.Cells.Select();
+                workSheet6.Cells.EntireColumn.AutoFit();
+                xlWorkbook.SaveAs(resultFile);
+                xlApp.Quit();
+                Console.WriteLine(resultFile);
+                //cleanup
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Marshal.ReleaseComObject(xlRange);
+                Marshal.ReleaseComObject(workSheet6);
+                Marshal.ReleaseComObject(xlWorkbook);
+                Marshal.ReleaseComObject(xlApp);
+            }
+            catch
+            {
+                LogText("Export file fail");
+            }
+        }
         private void FileToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
@@ -2736,6 +2838,7 @@ namespace _5GAutoTool
                     foreach (ListViewItem lvi in lvwResult.Items)
                     {
                         i = 1;
+<<<<<<< HEAD
                         {
                             foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
                             {
@@ -2759,6 +2862,30 @@ namespace _5GAutoTool
                     Marshal.ReleaseComObject(xlWorkbook);
                     Marshal.ReleaseComObject(xlApp);
                 }
+=======
+                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        {
+                            workSheet1.Cells[j, i] = lvs.Text;
+                            i++;
+                        }
+                        j++;
+                    }
+                }));
+                workSheet1.Cells.Select();
+                workSheet1.Cells.EntireColumn.AutoFit();
+                xlWorkbook.SaveAs(resultFile);
+                xlApp.Quit();
+                Console.WriteLine(resultFile);
+                //cleanup
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+                Marshal.ReleaseComObject(xlRange);
+                Marshal.ReleaseComObject(workSheet1);
+                Marshal.ReleaseComObject(xlWorkbook);
+                Marshal.ReleaseComObject(xlApp);
+                ExporttoHtml();
+            }
+>>>>>>> report
             catch
             {
                 LogText("Export file fail");
@@ -2778,6 +2905,64 @@ namespace _5GAutoTool
             sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + ": " + text);
             sWriter.Flush();
             fs.Close();
+        }
+        public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int nvalue, int nresult, int port)
+        {
+            // data[]: la mang HEADER cua log VSA
+            // value[]: la mang ket qua cua VSA tra ve
+            // result[]: mang ket qua so sanh gia tri xau nhat
+            // nvalue: so luong ket qua may do tra ve tuy moi bai do
+            // nresult: so luong ket qua tuy moi bai do
+
+            string time = DateTime.Now.ToString("ddMMyyyy");
+            string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\csv\" + "\\" + time;
+            DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            directory.Create();
+            string filepath = directoryPath + "\\" + rruSerial + "_" + mode + ".csv";
+            bool fileExists = File.Exists(filepath);
+            using (StreamWriter sw = new StreamWriter(filepath, true))
+            {
+                if (!fileExists)
+                {
+                    // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
+                    string[] header = new string[8] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "MODE", "PORT", "TEST MODEL" };
+
+                    for (int i = 0; i < 8; i++)
+                    {
+                        sw.Write(header[i] + ",");
+
+                    }
+                    for (int i = 0; i < (nvalue + nresult); i++)
+                    {
+                        sw.Write(data[i] + ",");
+                    }
+                }
+                // Ghi dòng dữ liệu mới vào tệp
+                try
+                {
+                    sw.Write("\n" + DateTime.Now.ToString("ddMMyyyy") + ",");
+                    sw.Write(DateTime.Now.ToString("HH:mm:ss") + ",");
+                    sw.Write("Pluto" + ",");
+                    sw.Write(txtPower.Text + ",");
+                    sw.Write(txtFrequency.Text + ",");
+                    sw.Write(mode + ",");
+                    sw.Write(port.ToString() + ",");
+                    sw.Write(TM + ",");
+                    for (int i = 0; i < nvalue; i++)
+                    {
+                        sw.Write(value[i].ToString() + ",");
+
+                    }
+                    for (int i = 0; i < nresult; i++)
+                    {
+                        sw.Write(result[i].ToString() + ",");
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
+            }
         }
 
         private void ToolStripMenuItem1_Click(object sender, EventArgs e)
@@ -2809,7 +2994,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void ListViewShow(string switchRF, string Clause, string Spec, string limitMin, string result, string limitMax, string NRTM, string PassFail)
+        public void ListViewShow(string switchRF, string Clause, string Spec, string limitMin, string result, string limitMax, string NRTM, string PassFail, string note)
         {
             count++;
             System.Threading.Thread.Sleep(200);
@@ -2824,6 +3009,7 @@ namespace _5GAutoTool
                 item.SubItems.Add(result);
                 item.SubItems.Add(limitMax);
                 item.SubItems.Add(NRTM);
+                //item.SubItems.Add(note);
                 lvwresult.Items.Add(item);
                 item.SubItems.Add(DateTime.Now.ToString("hh:mm:ss"));
                 if (PassFail == pass)

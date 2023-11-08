@@ -42,7 +42,7 @@ namespace _5GAutoTool
                     vsg2.SetNBLowerIMDWaveform(isPower, is1Freq);
                 }
                 vsg3.SetCWWaveform(isPower, is2Freq);
-                bbu.RXSENS(out throughput);
+                bbu.NEW_RXSENS(out throughput);
                 tmpArr = throughput.Split(' ');
                 if (setPort < 9)
                 {

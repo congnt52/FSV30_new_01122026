@@ -2850,6 +2850,40 @@ D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debu
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+<<<<<<< HEAD
+=======
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.SuggestedBindingRedirects.cache
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\0. Project\4. Auto Tools\32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+>>>>>>> report
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
@@ -2862,7 +2896,10 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+<<<<<<< HEAD
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+=======
+>>>>>>> report
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
@@ -2880,3 +2917,40 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+<<<<<<< HEAD
+=======
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
+D:\hieuvn1\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+>>>>>>> report

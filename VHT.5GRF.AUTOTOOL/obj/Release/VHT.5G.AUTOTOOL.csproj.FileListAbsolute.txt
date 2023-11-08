@@ -1576,6 +1576,21 @@ D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Rele
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
 D:\Tool do kiem 32T32R\OQC 5G VHT_21122022_32T32R_CLI\VHT.5GRF.AUTOTOOL\bin\Release\Keysight.SignalStudio.N7631.dll
+<<<<<<< HEAD
+=======
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe.config
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.pdb
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Agilent.SA.Vsa.Interfaces.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Keysight.SignalStudio.N7631.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\mcl_pm64.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Newtonsoft.Json.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.Async.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.dll
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Newtonsoft.Json.xml
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.xml
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.Async.xml
+>>>>>>> report
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_1.resources
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_3.resources
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_4.resources
@@ -1590,6 +1605,7 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Propertie
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.SetupVSG.resources
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+<<<<<<< HEAD
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe.config
@@ -1605,3 +1621,13 @@ D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Newtonsoft.Json.xml
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.xml
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\Renci.SshNet.Async.xml
 D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CopyComplete
+=======
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CopyComplete
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe.manifest
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.application
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe.manifest
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.application
+D:\Tool do kiem 32T32R\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+>>>>>>> report
