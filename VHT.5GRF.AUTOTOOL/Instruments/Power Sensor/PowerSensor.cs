@@ -7,7 +7,7 @@ using mcl_pm64;
 
 namespace _5GAutoTool
 {
-    class PowerSensor
+    public class PowerSensor
     {
         mcl_pm64.usb_pm pm1;
         private Form5GAT mainForm;

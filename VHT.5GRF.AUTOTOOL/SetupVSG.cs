@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace _5GAutoTool
 {
@@ -84,7 +85,7 @@ namespace _5GAutoTool
                 if(connectionSTT1 != "VSG1_Connected")
                 {
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (manufacturer1 == "Agilent Technologies")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;
@@ -108,7 +109,7 @@ namespace _5GAutoTool
                 {
                     VSG1.Instrument(instrument1);
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (manufacturer1 == "Agilent Technologies")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;
@@ -125,7 +126,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (manufacturer2 == "Agilent Technologies")
+                    if (model2 == "CMW" || model2 == "SGS" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -147,7 +148,7 @@ namespace _5GAutoTool
                 if (connectionSTT1 != "VSG1_Connected" || connectionSTT2 != "VSG2_Connected" || connectionSTT3 != "VSG3_Connected")
                 {                   
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (manufacturer1 == "Agilent Technologies")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;
@@ -164,7 +165,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (manufacturer2 == "Agilent Technologies")
+                    if (model2 == "CMW" || model2 == "CMW" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -181,7 +182,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG3Connection(IP3, Cmd3, instrument3, out manufacturer3, out model3, out serial3);
-                    if (manufacturer3 == "Agilent Technologies")
+                    if (model3 == "CMW" || model3 == "CMW" || manufacturer3 == "Agilent Technologies" || manufacturer3 == "Rohde&Schwarz")
                     {
                         connectionSTT3 = "VSG3_Connected";
                         lblMfrName3.Text = manufacturer3;
@@ -260,36 +261,100 @@ namespace _5GAutoTool
             }
         }
         private void cboInstrument_TextChanged(object sender, EventArgs e)
-        {
+        {            
             if (cboVSGList1.Text == "N5182B")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "VSG2" + ".png");
-                picVSG.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "VSG2" + ".png"))
+                {
+                    picVSG.Image = Image.FromFile(@"..\..\..\images\" + "VSG2" + ".png");
+                }
+                else if (File.Exists(@"\images\" + "VSG2" + ".png"))
+                {
+                    picVSG.Image = Image.FromFile(@"\images\" + "VSG2" + ".png");
+                }
             }
             if (cboVSGList1.Text == "SMW200A")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "SMW200A" + ".png");
-                picVSG.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG.Image = Image.FromFile(@"..\..\..\images\" + "SMW200A" + ".png");
+                }
+                else if (File.Exists(@"\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG.Image = Image.FromFile(@"\images\" + "SMW200A" + ".png");
+                }
+
             }
             if (cboVSGList2.Text == "N5182B")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "VSG2" + ".png");
-                picVSG2.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "VSG2" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"..\..\..\images\" + "VSG2" + ".png");
+                }
+                if (File.Exists(@"\images\" + "VSG2" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"\images\" + "VSG2" + ".png");
+                }
+
             }
             if (cboVSGList2.Text == "SMW200A")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "SMW200A" + ".png");
-                picVSG2.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"..\..\..\images\" + "SMW200A" + ".png");
+                }
+                if (File.Exists(@"\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"\images\" + "SMW200A" + ".png");
+                }
+
+            }
+            if (cboVSGList2.Text == "SGS100A")
+            {
+                if (File.Exists(@"..\..\..\images\" + "SGS100A" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"..\..\..\images\" + "SGS100A" + ".png");
+                }
+                if (File.Exists(@"\images\" + "SGS100A" + ".png"))
+                {
+                    picVSG2.Image = Image.FromFile(@"\images\" + "SGS100A" + ".png");
+                }
             }
             if (cboVSGList3.Text == "N5182B")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "VSG2" + ".png");
-                picVSG3.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "VSG2" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"..\..\..\images\" + "VSG2" + ".png");
+                }
+                if (File.Exists(@"\images\" + "VSG2" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"\images\" + "VSG2" + ".png");
+                }
+
             }
             if (cboVSGList3.Text == "SMW200A")
             {
-                Image image = Image.FromFile(@"..\..\images\" + "SMW200A" + ".png");
-                picVSG3.Image = image;
+                if (File.Exists(@"..\..\..\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"..\..\..\images\" + "SMW200A" + ".png");
+                }
+                if (File.Exists(@"\images\" + "SMW200A" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"\images\" + "SMW200A" + ".png");
+                }
+
+            }
+            if (cboVSGList3.Text == "SGS100A")
+            {
+                if (File.Exists(@"..\..\..\images\" + "SGS100A" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"..\..\..\images\" + "SGS100A" + ".png");
+                }
+                if (File.Exists(@"\images\" + "SGS100A" + ".png"))
+                {
+                    picVSG3.Image = Image.FromFile(@"\images\" + "SGS100A" + ".png");
+                }
+
             }
         }
         private void btnSend_Click(object sender, EventArgs e)

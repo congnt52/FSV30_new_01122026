@@ -17,7 +17,11 @@ namespace _5GAutoTool
         /// </summary>
         public SetupRFSwitch()
         {
-            InitializeComponent();            
+            InitializeComponent();
+            cboIP1.Text = "10.0.0.25";
+            cboIP2.Text = "10.0.0.24";
+            cboIP3.Text = "10.0.0.22";
+
         }
         RFSwitch rfSwitch;
         private Form5GAT mainForm = null;

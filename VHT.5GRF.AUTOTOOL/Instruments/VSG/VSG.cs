@@ -1,15 +1,41 @@
-﻿using System;
+﻿using CsvHelper.Configuration;
+using CsvHelper;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Net;
 
 namespace _5GAutoTool
 {
-    class VSG
+    public class VSG
     {
+        //TODO: MINHNT59 - define VSG's Properties
+        public string Name;  //Wanted Signal, Interference Signal, CW Signal
+        public string IpAddress;
+        public string Model;
+        public int Port;
+        public string Manufacturer;
+        public string Serial;
+        public bool IsConnected;
+        public string Status;
+        public double SetFrequencyValue;
+        public double SetPowerValue;
+        public string VSGConfigurationPath;
+        public string AttenuatorCSVpath;
+        public double AttenuatorLevel;
+        public List<double> Attennuators = new List<double>();
+        public string TypeOfSignal;
+
+
         public N5182B N5182b;
         public CMW100 cmw100;
+        private SMW200A smw200a;
+        private SGS100A sgs100a;
         string instrumentVSG = "0";
         public Form5GAT mainForm;
         public VSG(Form5GAT mMainForm)
@@ -17,6 +43,8 @@ namespace _5GAutoTool
             mainForm = mMainForm;
             N5182b = new N5182B(mainForm);
             cmw100 = new CMW100(mainForm);
+            sgs100a = new SGS100A(mainForm);
+            smw200a = new SMW200A(mainForm);
         }
         // Lua chon loai may VSG (Bat buoc)
         /*
@@ -30,34 +58,60 @@ namespace _5GAutoTool
         {
             instrument = instrumentVSG;
         }
-        public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
-        {
-            Manufacturer = "ERROR";
-            Model = "ERROR";
-            Serial = "ERROR";
+        public void Connection(string ip, string cmd, out string manufacturer, out string model, out string serial)
+        {                       
+            manufacturer = "ERROR";
+            model = "ERROR";
+            serial = "ERROR";          
+
             if (instrumentVSG == "N5182B")
             {
-                N5182b.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                N5182b.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "N5182B";
             }
             else if (instrumentVSG == "CMW100")
             {
-                cmw100.Connection(IP, Cmd, out Manufacturer, out Model, out Serial);
+                cmw100.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "CMW100";
             }
-            else
+            else if (instrumentVSG == "SMW200A")
             {
-
+                smw200a.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "SMW200A";
             }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.Connection(ip, cmd, out manufacturer, out model, out serial);
+                Model = "SGS100A";
+            }
+            //TODO: Minhnt59 - VSG Connection 
+            IpAddress=ip;
+            Manufacturer=manufacturer;
+            Model=model;
+            Serial=serial;
+            Status="Connected";
+
         }
         public void Disconnect()
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.Disconnect();
+                N5182b.Disconnect();                
             }
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.Disconnect();
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.Disconnect();
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.Disconnect();
+            }
+            //TODO: Minhnt59 - VSG Disconnect
+            Status = "No connection";
         }
         public void SendCmd(string Cmd, out string respond)
         {
@@ -70,9 +124,17 @@ namespace _5GAutoTool
             {
                 cmw100.SendCmd(Cmd, out respond);
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SendCmd(Cmd, out respond);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SendCmd(Cmd, out respond);
+            }
         }
         public void SetFreq(string freqSet)
-        {
+        {            
             if (instrumentVSG == "N5182B")
             {
                 N5182b.SetFreq(freqSet);
@@ -81,7 +143,20 @@ namespace _5GAutoTool
             {
                 cmw100.SetFreq(freqSet);
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetFreq(1, freqSet);
+                smw200a.SetFreq(2, freqSet);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SetFreq(freqSet);
+            }
+            //TODO: Minhnt59 - setfrequency
+            double.TryParse(freqSet,out SetFrequencyValue);
         }
+
+        
         public void SetPower(string powerSet)
         {
 
@@ -92,6 +167,60 @@ namespace _5GAutoTool
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.SetPower(powerSet);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetPower(1, powerSet);
+                smw200a.SetPower(1, powerSet);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SetPower(powerSet);
+            }
+        }
+
+
+        public void setParameter(string powerSet, string freqSet)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                cmw100.RFOnOff("OFF");
+                System.Threading.Thread.Sleep(500);
+                cmw100.SetFreq(freqSet);
+                cmw100.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                cmw100.RFOnOff("ON");
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(1, 0);
+                smw200a.RFOnOff(1, 0);
+                System.Threading.Thread.Sleep(500);
+                smw200a.SetPower(1, freqSet);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.IQOnOff(1, 1);
+                smw200a.RFOnOff(1, 1);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                sgs100a.SetFreq(freqSet);
+                sgs100a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                sgs100a.RFOnOff(1);
             }
         }
         /// <summary>
@@ -122,6 +251,16 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(500);
                 cmw100.RFOnOff("ON");
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
+            }
         }
 
         public void SetPsenWaveform(string powerSet, string freqSet, string RBOffset)
@@ -147,6 +286,16 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(500);
                 cmw100.RFOnOff("ON");
             }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
+            }
         }
         // TODO: Load test vector Dynamic Range
         public void SetDRWaveform(string powerSet, string freqSet)
@@ -165,6 +314,16 @@ namespace _5GAutoTool
             else if (instrumentVSG == "CMW100")
             {
                 mainForm.LogText($"CMW100 not supported");
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A25(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
             }
         }
 
@@ -338,5 +497,178 @@ namespace _5GAutoTool
             N5182b.MODOnOff(1);
             N5182b.RFOnOff(1);
         }
+        public void OnOffSignal(int OnOff)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(OnOff);
+                N5182b.RFOnOff(OnOff);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(1, OnOff);
+                smw200a.IQOnOff(2, OnOff);
+                smw200a.RFOnOff(1, OnOff);
+                smw200a.RFOnOff(2, OnOff);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.RFOnOff(OnOff);
+            }
+        }
+
+        public void LoadUserCorrDataSGS100A(string ucorrPath)
+        {
+            if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.LoadUserCorrectionSettingFile(ucorrPath);
+            }
+        }
+
+        //public void ReadAttennuatorVSGfromCSV()
+        //{
+        //    string path = VSGConfigurationPath;
+        //    ReadAttennuatorVSGfromCSV(path);
+        //}
+
+        //public void ReadAttennuatorVSGfromCSV(string path)
+        //{
+        //    try
+        //    {
+        //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+        //        {
+        //            HasHeaderRecord = true,
+        //            Comment = '#',
+        //            AllowComments = true,
+        //            Delimiter = ",",
+        //        };
+        //        var streamReader = new StreamReader(path, Encoding.UTF8);
+        //        var CSV = new CsvReader(streamReader, csvConfig);
+        //        double min = 1.0, tmp = 10.0;
+
+        //        for (int i = 0; i < 2; i++)
+        //        {
+        //            if (!CSV.Read()) break;
+        //        }
+
+        //        while (CSV.Read())
+        //        {
+        //            double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+        //            tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
+        //            if (tmp < min)
+        //            {
+        //                AttenuatorLevel = double.Parse(CSV.GetField(1));
+        //                break;
+        //            }
+        //        }
+        //        VSGConfigurationPath= path;
+        //        CSV.Dispose();
+
+        //        //print result
+        //        Log($"{Name}(IP:{IpAddress}) set Attenuator = {AttenuatorLevel}");
+        //        Log($"path: {AttenuatorCSVpath}");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Error(ex, $"[VSG ReadAttennuatorVSGfromCSV] {Model}, IP={IpAddress} Read ATT from CSVFile got error!");
+        //    }
+        //}
+        //===================================
+        //TODO: MINHNT59 - Read Attenuator from CSV File (separated CSVfile)
+        public void ReadATTfromCSVdir(string dir, string format, double FindFreq)
+        {
+            if (AttenuatorCSVpath != dir || SetFrequencyValue != FindFreq)
+            {
+                LogDashedLine($"RRU ATTENUATORS");
+                Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
+                var list = Directory.GetFiles(dir, "*.csv");
+                for (int j = 1; j <= list.Count(); j++)
+                {
+                    string path = $@"{dir}\{format}{j}.csv";
+                    Attennuators.Add(ReadATTfromCSVFile(path, FindFreq));
+                    Log($"{Name} ATT_port{j}={Attennuators[j - 1]}");
+                }
+                LogDashedLine();
+                //update properties
+                AttenuatorCSVpath = dir;
+                SetFrequencyValue = FindFreq;
+                mainForm.UpdateATTarray();
+            }
+        }
+        //=====================================
+        //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
+        public double ReadATTfromCSVFile(string path, double FindFreq)
+        {
+            double tempVal = 0.0;
+            if (File.Exists(path))
+            {
+                try
+                {
+                    var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+                    {
+                        HasHeaderRecord = true,
+                        Comment = '#',
+                        AllowComments = true,
+                        Delimiter = ",",
+                    };
+                    var streamReader = new StreamReader(path, Encoding.UTF8);
+                    var CSV = new CsvReader(streamReader, csvConfig);
+                    double min = 1.0, tmp = 10.0;
+
+                    for (int i = 0; i < 3; i++)
+                    {
+                        if (!CSV.Read()) break;
+                    }
+
+                    while (CSV.Read())
+                    {
+                        double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                        tmp = Math.Abs((FindFreq - freq) / 1000000);
+                        if (tmp < min)
+                        {
+                            double.TryParse(CSV.GetField(1), out tempVal);
+                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+                            break;
+                        }
+                    }
+                    CSV.Dispose();
+                }
+                catch (Exception ex)
+                {
+                    Error(ex, $"[{Name} ReadATTfromCSVFile] Read ATT from CSVFile:{path} got error!");
+                }
+            }
+            else Log($"[{Name} ReadATTfromCSVFile] CSVFile:{path} not exist!");
+
+            return tempVal;
+        }
+
+        public void ShowInfoCommand()
+        {
+            Log($"VSG information: {Name}");
+            Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
+            Log($"IP:{IpAddress}\tStatus:{Status}");
+            Log($"Set Power Level:{SetPowerValue}\tSet Frequency:{SetFrequencyValue/1000000}\tType of Signal:{TypeOfSignal}");
+            Log($"RF Loss (Attenuator):{AttenuatorLevel}");
+            Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
+        }
+
+        //TODO: MINHNT59 - Format Log & error message
+        private void Log(string message)
+        {
+            mainForm.LogText(message);
+        }
+        private void LogDashedLine(string message = "")
+        {
+            mainForm.LogTextDashedLine(message);
+        }
+        private void Error(Exception ex, string message = "")
+        {
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+        }
+
     }
 }

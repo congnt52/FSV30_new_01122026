@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class FSW26
+    public class FSW26
     {
         
         public Form5GAT mainForm;

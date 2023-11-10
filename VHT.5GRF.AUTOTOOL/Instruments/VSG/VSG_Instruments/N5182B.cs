@@ -7,7 +7,7 @@ using Keysight.SignalStudio.N7631;
 
 namespace _5GAutoTool
 {
-    class N5182B
+    public class N5182B
     {
         public Form5GAT mainForm;
         public N5182B(Form5GAT mMainForm)
@@ -49,7 +49,10 @@ namespace _5GAutoTool
         {
             try
             {
-                api.Close();
+                //api.Close();
+                mainForm.LogText("LOG: N5182B preset N7631C API!");
+                api.Preset();
+                //N5182b.IO.Close();
             }
             catch (Exception e)
             {
@@ -204,7 +207,7 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file G-FRC-A2-5.scp");
-                    EnableAWGNSignal(true, "10.0", "18360000", "98280000");
+                    EnableAWGNSignal(true, "11.0", "18360000", "98280000");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();

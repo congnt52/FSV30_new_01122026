@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
-    class BBU
+    public class BBU
     {
         XeonD xeonD;
         OAM oam;
@@ -106,6 +106,20 @@ namespace _5GAutoTool
             oam.NEW_RXSENS(out TP);
         }
 
+        public void RXSENS_V2(out string TP)
+        {
+            oam.RXSENS_V2(out TP);
+        }
+        public bool STR_RXSENS_V2(int AntPort)
+        {
+            return oam.STR_RXSENS_V2(AntPort);
+        }
+
+        public void NEW_RXSENS(string RbOffset, out string TP)
+        {
+            oam.NEW_RXSENS(RbOffset, out TP);
+        }
+
         public void RXDYN(int port, out string TP)
         {
             oam.RXDYN(port, out TP);
@@ -114,6 +128,11 @@ namespace _5GAutoTool
         public void NEW_RXDYN (out string TP)
         {
             oam.NEW_RXDYN(out TP);
+        }
+
+        public void NEW_RXDYN(string RbOffset, out string TP)
+        {
+            oam.NEW_RXDYN(RbOffset, out TP);
         }
         public void StopProcess()
         {
@@ -225,6 +244,16 @@ namespace _5GAutoTool
         {
             oam.RF_INFO(out antPower);
         }
+        public bool VALIDATEFILEOUT_RXSENS_V2()
+        {
+            return oam.VALIDATEFILEOUT_RXSENS_V2();
+        }
+
+        public void STOP_L1TESTMAC()
+        {
+            oam.STOP_L1TESTMAC();
+        }
+
         public void CHGmac(int index, string newMac)
         {
             oam.CHG_Mac(index, newMac);
@@ -237,6 +266,7 @@ namespace _5GAutoTool
         {
             oam.Dispose();
         }
+
 
         // Calib V2
 

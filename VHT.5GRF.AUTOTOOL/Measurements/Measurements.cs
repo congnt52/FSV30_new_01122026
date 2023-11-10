@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Keysight.SignalStudio.N7631;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -114,10 +116,26 @@ namespace _5GAutoTool
             meas5GthreeVSG.Reset();
             calibTXPower.Reset();
         }
+
+        #region Properties
+        //Devices properties
+        //[CategoryAttribute("RRU Properties")]
+        //private RRUType rruType=RRUType.RRU32T32R10W;
+        //public RRUType RRUType { get { return rruType; } set { rruType = value; } }
+
+
+        //Input Properties
+
+        //Result properties
+
+        #endregion
+
+
+        #region Methods
         //uplink
-        public void oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
-            meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
+             return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
         public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
@@ -125,9 +143,9 @@ namespace _5GAutoTool
             meas5GoneVSG.InvestigateReciver5GCharacteristic(vsg1, bbu, mode, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
-        public void twoVSGMode(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, out double TP)
+        public void twoVSGMode(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
         {
-            meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, out TP);
+            meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, isLowerFreqRange, isUpperFreqRange, out TP);
         }
 
         public void threeVSGMode(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, out double TP)
@@ -144,5 +162,6 @@ namespace _5GAutoTool
         {
             calibrx.Calibrx(bbu, sw1, sw2, sw3, vsg1, setFreq, power, out rxDeviation, out flag);
         }
+        #endregion
     }
 }
