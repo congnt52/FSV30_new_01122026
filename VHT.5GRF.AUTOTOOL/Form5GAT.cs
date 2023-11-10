@@ -2838,7 +2838,6 @@ namespace _5GAutoTool
                     foreach (ListViewItem lvi in lvwResult.Items)
                     {
                         i = 1;
-<<<<<<< HEAD
                         {
                             foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
                             {
@@ -2847,22 +2846,18 @@ namespace _5GAutoTool
                             }
                             j++;
                         }
-                    }
-                }));
-                    workSheet1.Cells.Select();
-                    workSheet1.Cells.EntireColumn.AutoFit();
-                    xlWorkbook.SaveAs(resultFile);
-                    xlApp.Quit();
-                    Console.WriteLine(resultFile);
-                    //cleanup
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    Marshal.ReleaseComObject(xlRange);
-                    Marshal.ReleaseComObject(workSheet1);
-                    Marshal.ReleaseComObject(xlWorkbook);
-                    Marshal.ReleaseComObject(xlApp);
-                }
-=======
+                        workSheet1.Cells.Select();
+                        workSheet1.Cells.EntireColumn.AutoFit();
+                        xlWorkbook.SaveAs(resultFile);
+                        xlApp.Quit();
+                        Console.WriteLine(resultFile);
+                        //cleanup
+                        GC.Collect();
+                        GC.WaitForPendingFinalizers();
+                        Marshal.ReleaseComObject(xlRange);
+                        Marshal.ReleaseComObject(workSheet1);
+                        Marshal.ReleaseComObject(xlWorkbook);
+                        Marshal.ReleaseComObject(xlApp);
                         foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
                         {
                             workSheet1.Cells[j, i] = lvs.Text;
@@ -2876,7 +2871,6 @@ namespace _5GAutoTool
                 xlWorkbook.SaveAs(resultFile);
                 xlApp.Quit();
                 Console.WriteLine(resultFile);
-                //cleanup
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
                 Marshal.ReleaseComObject(xlRange);
@@ -2885,7 +2879,6 @@ namespace _5GAutoTool
                 Marshal.ReleaseComObject(xlApp);
                 ExporttoHtml();
             }
->>>>>>> report
             catch
             {
                 LogText("Export file fail");
