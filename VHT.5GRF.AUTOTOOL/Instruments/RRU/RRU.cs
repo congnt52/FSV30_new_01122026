@@ -239,16 +239,17 @@ namespace _5GAutoTool
         {
             if (AttenuatorCSVpath != dir || SetFrequencyValue != FindFreq)
             {
-                LogDashedLine($"RRU ATTENUATORS");
-                Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
+                //LogDashedLine($"RRU ATTENUATORS");
+                //Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
                 var list = Directory.GetFiles(dir, "*.csv");
                 for (int j = 1; j <= list.Count(); j++)
                 {
                     string path = $@"{dir}\{format}{j}.csv";
                     Attennuators.Add(ReadATTfromCSVFile(path, FindFreq));
-                    Log($"RRU ATT_port{j}={Attennuators[j - 1]}");
+                    //Log($"RRU ATT_port{j}={Attennuators[j - 1]}");
                 }
-                LogDashedLine();
+                //LogDashedLine();
+
                 //update properties
                 AttenuatorCSVpath = dir;
                 SetFrequencyValue = FindFreq;

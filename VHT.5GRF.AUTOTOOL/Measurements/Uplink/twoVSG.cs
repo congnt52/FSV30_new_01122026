@@ -76,36 +76,36 @@ namespace _5GAutoTool
                 {
                     case "ACS":
                         vsg2.SetACSWaveform(isPower, isFreq);
-                        isType = "DFT-s-OFDM_100RBs";
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "ICS":
                         vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
-                        isType = "DFT-s-OFDM_50RBs";
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_50RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "INB":
                         vsg2.SetIBBWaveform(isPower, isFreq);
-                        isType = "DFT-s-OFDM_100RBs";
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "NBB" when double.Parse(isFreq) > double.Parse(wsFreq):
                         vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
-                        isType = "DFT-s-OFDM_1RB";
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "NBB" when double.Parse(isFreq) < double.Parse(wsFreq):
                         vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
-                        isType = "DFT-s-OFDM_1RB";
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, isType, throughput, out TP);
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "OOB2":
-                        isType = "CW";
+                        vsg2.TypeOfSignal = "CW";
                         double minTP = 1000; //out of range 0-100
                         double sFreqChange;
                         double freqIS = 0;
@@ -278,7 +278,7 @@ namespace _5GAutoTool
         {
             int index = (port-1) % 8;
             double.TryParse(throughput.Split(' ')[index], out TP);
-            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, isType, null, null, null, throughput.Split(' ')[index]);
+            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, null, null, throughput.Split(' ')[index]);
             if (TP < 95)
             {
                 mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");

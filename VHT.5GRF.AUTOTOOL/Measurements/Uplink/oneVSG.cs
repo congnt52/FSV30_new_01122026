@@ -67,13 +67,15 @@ namespace _5GAutoTool
                 {
                     mainForm.LogText($"DEBUG: Nhay vao phep do 1 diem");
                     GetThroughput(bbu, mode, setPort, out TP);
-                }               
-                mainForm.csvRecord(mode, setPort.ToString(), setFreq, wantedSignalLevel.ToString(), null, null, null, null, TP.ToString());               
+                }
+                writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), TP);
+                //mainForm.csvRecord(mode, setPort.ToString(), setFreq, wantedSignalLevel.ToString(), null, null, null, null, TP.ToString());               
             }
             catch( Exception ex)
             {
                 mainForm.LogText($"ERROR: Can't geth throughtput {ex.Message}");
             }
+
             return tmpPowerThreshold - vsg1.Attennuators[setPort - 1];
         }
 
@@ -150,7 +152,7 @@ namespace _5GAutoTool
         public void GetThroughput(BBU bbu, string mode, int setPort, out double TP)
         {
             string throughput = "";
-            TP = 0;
+            TP = -1;
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -165,24 +167,9 @@ namespace _5GAutoTool
 
                 tmpArr = throughput.Split(' ');
 
-
-
-                if (setPort < 9)
-                {
-                    TP = double.Parse(tmpArr[setPort - 1]);
-                }
-                else if (setPort >= 9 && setPort < 17)
-                {
-                    TP = double.Parse(tmpArr[setPort - 9]);
-                }
-                else if (setPort >= 17 && setPort < 25)
-                {
-                    TP = double.Parse(tmpArr[setPort - 17]);
-                }
-                else
-                {
-                    TP = double.Parse(tmpArr[setPort - 25]);
-                }                
+                int index = (setPort-1) % 8;
+                TP= double.Parse(throughput.Split(' ')[index]);
+               
                 //if (TP < 95) mainForm.LogText($"LOG: Throughput {TP}% < 95% => FAILED!");
                 //else mainForm.LogText($"LOG: Throughput {TP}% > 95% => PASSED!");
                 //mainForm.LogText("========================================");                
@@ -355,6 +342,19 @@ namespace _5GAutoTool
             {
                 throw;
             }
+        }
+        private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, double TP)
+        {
+            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, null, null, null, null, TP.ToString());
+            if (TP < 95)
+            {
+                mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");
+            }
+            else
+            {
+                mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!");
+            }
+            //mainForm.LogText("-----------------------------------------------------------");
         }
     }
 }
