@@ -19,32 +19,50 @@ namespace _5GAutoTool
             Mode = "";
         }
         string[] tmpArr = new string[4];
-        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step ,string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
         {
             TP = 0;
             string throughput;
+
+            //double _setAtt = double.Parse(setAtt);
+            double _wsPower = double.Parse(wsPowerStr);
+            double _isPower = double.Parse(isPowerStr);
+            // Cw signal power equal Interferting signal power
+            double _cwPower = double.Parse(isPowerStr);
+            double _wsATT = vsg1.Attenuators[setPort - 1];
+            double _isATT = vsg2.Attenuators[setPort - 1];
+            double _cwATT = vsg3.Attenuators[setPort - 1];
+
+            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower} dBm\tATT Level={_wsATT} dB");
+            mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower} dBm\tATT Level={_isATT} dB");
+            mainForm.LogText($"{vsg3.Name}: Expected Power Level={_cwPower} dBm\tATT Level={_cwATT} dB");
+
+            string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
+            string isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
+            // Set cw power to VSG3
+            string cwPower = (_cwPower + _cwATT).ToString();
+
             try
             {
-                int port = 1;
+                //int port = 1;
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 //doc gia tri suy hao cua VSGs
 
-
                 vsg1.SetPsenWaveform(wsPower, wsFreq);
                 if (mode == "GenIMD")
                 {
-                    vsg2.SetGeneralIMDWaveform(isPower, is1Freq);
+                    vsg2.SetGeneralIMDWaveform(isPower, isFreq);
                 }
-                else if (mode == "NBIMD" && double.Parse(is1Freq) > double.Parse(wsFreq))
+                else if (mode == "NBIMD" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetNBUpperIMDWaveform(isPower, is1Freq);
+                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq);
                 }
-                else if (mode == "NBIMD" && double.Parse(is1Freq) < double.Parse(wsFreq))
+                else if (mode == "NBIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetNBLowerIMDWaveform(isPower, is1Freq);
+                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq);
                 }
-                vsg3.SetCWWaveform(isPower, is2Freq);
+                vsg3.SetCWWaveform(cwPower, cwFreq);
                 bbu.NEW_RXSENS(out throughput);
                 tmpArr = throughput.Split(' ');
                 if (setPort < 9)
@@ -65,11 +83,11 @@ namespace _5GAutoTool
                 }
                 string tmp1 = (double.Parse(wsPower) - double.Parse(setAtt)).ToString();
                 string tmp2 = (double.Parse(isPower) - double.Parse(setAtt)).ToString();
-                mainForm.LogText("LOG: Thoughtput = " + TP + "%" + " WS Power =" + tmp1 + " WS Power =" + tmp2);
+                mainForm.LogText("LOG: Thoughtput = " + TP + "%" + " WS Power =" + tmp1 + " IS Power =" + tmp2);
                 if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
                 else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
                 mainForm.LogText("========================================");
-                mainForm.csvRecord(mode, setPort.ToString(), wsFreq, tmp1, is1Freq, tmp2, is2Freq, tmp2, TP.ToString());
+                mainForm.csvRecord(mode, setPort.ToString(), wsFreq, tmp1, isFreq, tmp2, cwFreq, tmp2, TP.ToString());
             }
             catch
             {

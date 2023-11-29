@@ -28,6 +28,10 @@ namespace _5GAutoTool
             api.New();
             try
             {
+                N5182b.IO = (Ivi.Visa.Interop.IMessage)rm.Open("TCPIP::" + IP + "::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
+                N5182b.WriteString(Cmd, true);
+                System.Threading.Thread.Sleep(100);
+
                 if (api.ConnectInstrument(ConnectCmd))
                 {
                     Model = api.SignalGenerator.InstrumentModelNumber.ToString();
@@ -515,12 +519,29 @@ namespace _5GAutoTool
         // phát tín hiệu Narrowband IMD upper edger
         public void NarrowBandUpperIMDSignal()
         {
+            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
             try
             {
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm" + "\"");
+                //mainForm.LogText("N5182B: Load file: IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm");
+                //N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm" + "\"");
-                mainForm.LogText("N5182B: Load file: IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm");
-                N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                    SetRBOffset("0");
+                    api.Generate();
+                    api.Download();
+                }
             }
             catch (Exception)
             {
@@ -532,12 +553,29 @@ namespace _5GAutoTool
         // phát tín hiệu Narrowband IMD lower edger
         public void NarrowBandLowerIMDSignal()
         {
+            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
             try
             {
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm" + "\"");
+                //mainForm.LogText("N5182B: Load file: IMD_Nar_DFT -s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm");
+                //N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm" + "\"");
-                mainForm.LogText("N5182B: Load file: IMD_Nar_DFT -s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm");
-                N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                    SetRBOffset("50");
+                    api.Generate();
+                    api.Download();
+                }
             }
             catch (Exception)
             {
@@ -609,16 +647,16 @@ namespace _5GAutoTool
                 //N5182b.WriteString(":OUTP " + ON_OFF);
                 if (ON_OFF == 1)
                 {
-                    api.SignalGenerator.RFOutputEnabled = true;
+                    api.SignalGenerator.RFOutputEnabled = true;                    
                 }
                 else
                 {
-                    api.SignalGenerator.RFOutputEnabled = false;
-                }
-                
+                    api.SignalGenerator.RFOutputEnabled = false;                    
+                }                
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine(e.Message);
             }
 
         }

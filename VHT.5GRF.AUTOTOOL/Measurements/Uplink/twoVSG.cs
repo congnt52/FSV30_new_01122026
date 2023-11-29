@@ -48,8 +48,8 @@ namespace _5GAutoTool
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr); 
             double _isPower = double.Parse(isPowerStr);
-            double _wsATT = vsg1.Attennuators[setPort - 1];
-            double _isATT = vsg2.Attennuators[setPort - 1];
+            double _wsATT = vsg1.Attenuators[setPort - 1];
+            double _isATT = vsg2.Attenuators[setPort - 1];
 
             mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm\tATT Level={_wsATT}");
             mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm\tATT Level={_isATT}");

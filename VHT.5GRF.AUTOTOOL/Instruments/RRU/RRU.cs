@@ -82,7 +82,7 @@ namespace _5GAutoTool
         public string AttenuatorCSVpath="";
         //public List<double> AttennuatorsTX = new List<double>();
         //public List<double> AttennuatorsRX = new List<double>();
-        public List<double> Attennuators = new List<double>();
+        public List<double> Attenuators = new List<double>();
         public RRU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -245,7 +245,7 @@ namespace _5GAutoTool
                 for (int j = 1; j <= list.Count(); j++)
                 {
                     string path = $@"{dir}\{format}{j}.csv";
-                    Attennuators.Add(ReadATTfromCSVFile(path, FindFreq));
+                    Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));
                     //Log($"RRU ATT_port{j}={Attennuators[j - 1]}");
                 }
                 //LogDashedLine();
@@ -253,7 +253,6 @@ namespace _5GAutoTool
                 //update properties
                 AttenuatorCSVpath = dir;
                 SetFrequencyValue = FindFreq;
-                mainForm.UpdateATTarray();  
             }
         }
         //=====================================
@@ -381,7 +380,7 @@ namespace _5GAutoTool
             Log($"Set Power Level:{SetPowerLevel}\tSet Frequency:{SetFrequencyValue/1000000}\tChannel BW:{ChannelBWBottom/1000000} - {ChannelBWTop/1000000}MHz");
             if(Testcase == TestCase.TX) Log($"Test Model: {TestModel}");
             Log($"Current Testing Specification: {CurrentTestingSpec}");
-            Log($"RF Port: {CurrentTestingPort}\tRF Loss (Attenuator):{Attennuators[CurrentTestingPort-1]}");
+            Log($"RF Port: {CurrentTestingPort}\tRF Loss (Attenuator):{Attenuators[CurrentTestingPort-1]}");
             Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
 
         }

@@ -2117,7 +2117,7 @@ namespace _5GAutoTool
                                         VSG2.SetFrequencyValue = double.Parse(setFrequency) + double.Parse(offset)*1000000;
                                         isFreq = VSG2.SetFrequencyValue.ToString();
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1}={VSG2.Attennuators[j]} dB at f={VSG2.SetFrequencyValue/1000000}MHz");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue/1000000}MHz");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
@@ -2166,7 +2166,7 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue/1000000}MHz");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue/1000000}MHz");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     } 
                                     
@@ -2181,7 +2181,7 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
@@ -2225,12 +2225,12 @@ namespace _5GAutoTool
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
                                     string wsPower = measClause[i, 8];
-                                    string isPowerLower = measClause[i, 9];
-                                    string isPowerUpper = measClause[i, 10];
+                                    string isPower = measClause[i, 9];
+                                    string isLowerOffset = measClause[i, 10];
+                                    string isUpperOffset = measClause[i, 11];
 
-                                    string offset = measClause[i, 11];
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(offset) * 1000000));
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(offset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
@@ -2239,11 +2239,11 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                     dataINB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -2253,11 +2253,11 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
                                     dataINB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataINB[j, 0, 2]) > double.Parse(dataINB[j, 1, 2]))
@@ -2294,12 +2294,12 @@ namespace _5GAutoTool
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
                                     string wsPower = measClause[i, 8];
-                                    string isPowerLower = measClause[i, 9];
-                                    string isPowerUpper = measClause[i, 10];
-                                    string offset = measClause[i, 11];
+                                    string isPower = measClause[i, 9];
+                                    string isLowerOffset = measClause[i, 10];
+                                    string isUpperOffset = measClause[i, 11];
 
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(offset) * 1000000));
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(offset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
@@ -2309,10 +2309,10 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                     dataNBB[j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -2322,11 +2322,11 @@ namespace _5GAutoTool
                                     {
                                         VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                         VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attennuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, null, null, out tp);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
                                     dataNBB[j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
@@ -2427,32 +2427,65 @@ namespace _5GAutoTool
                                     dataOBB[j, 0, 2] = tp.ToString();     // 3 Reading Value
                                     dataOBB[j, 0, 3] = result;     // 4 Reading Value
                                 }
+                                // TODO: General intermodulation
                                 else if (measClause[i, 0] == "+ General intermodulation")
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     BBU.Switch(j);
 
-                                    string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
-                                    string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
-                                    string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
-                                    string offset = measClause[i, 11];
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(offset) * 1000000));
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(offset) * 1000000));
-                                    string cwOffset = measClause[i, 13];
-                                    string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse("7.48") * 1000000));
-                                    string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse("7.48") * 1000000));
+                                    string wsPower = measClause[i, 8];
+                                    string isPower = measClause[i, 9];
+                                    string isLowerOffset = measClause[i, 10];
+                                    string isUpperOffset = measClause[i, 11];
+
+                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                    string cwLowerOffset = measClause[i, 12];
+                                    string cwUpperOffset = measClause[i, 13];
+                                    string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
+                                    string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
+
+                                    if ((VSG2 != null) && (VSG3 != null))
+                                    {
+                                        // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                        // Get att value for VSG3 or Cw signal at Upper edge
+                                        VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
+                                        VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
+                                        LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+                                    }
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, cwFreqUpper, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
                                     dataRXIMD[0, j, 0, 2] = tp.ToString();
+
+                                    if ((VSG2 != null) && (VSG3 != null))
+                                    {
+                                        // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+
+                                        // Get att value for VSG3 or Cw signal at Lower edge
+                                        VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
+                                        VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
+                                        LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+                                    }
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, cwFreqLower, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
                                     dataRXIMD[0, j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataRXIMD[0, j, 0, 2]) > double.Parse(dataRXIMD[0, j, 1, 2]))
@@ -2479,31 +2512,69 @@ namespace _5GAutoTool
                                     dataRXIMD[0, j, 0, 2] = tp.ToString();     // 3 Reading Value
                                     dataRXIMD[0, j, 0, 3] = result;     // 4 Reading Value
                                 }
+                                // TODO: Narrow-band intermodulation
                                 else if (measClause[i, 0] == "+ Narrow-band intermodulation")
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     BBU.Switch(j);
 
-                                    string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
-                                    string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
-                                    string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
-                                    string offset = measClause[i, 11];
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(offset) * 1000000));
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(offset) * 1000000));
-                                    string cwOffset = measClause[i, 13];
-                                    string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse("0.385") * 1000000));
-                                    string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse("0.385") * 1000000));
+                                    //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
+                                    //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
+                                    //string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
 
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerUpper, isFreqUpper, cwFreqUpper, out tp);
+                                    string wsPower = measClause[i, 8];
+                                    string isPower = measClause[i, 9];
+                                    //string isPowerUpper = measClause[i, 10];
+                                    string isLowerOffset = measClause[i, 10];
+                                    string isUpperOffset = measClause[i, 11];
+
+                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                    string cwLowerOffset = measClause[i, 12];
+                                    string cwUpperOffset = measClause[i, 13];
+                                    string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
+                                    string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
+
+                                    if ((VSG2 != null) && (VSG3 != null))
+                                    {
+                                        // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                        // Get att value for VSG3 or Cw signal at Upper edge
+                                        VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
+                                        VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
+                                        LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+                                    }
+
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
                                     dataRXIMD[1, j, 0, 2] = tp.ToString();
+
+                                    if ((VSG2 != null) && (VSG3 != null))
+                                    {
+                                        // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
+                                        VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
+                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+
+                                        // Get att value for VSG3 or Cw signal at Lower edge
+                                        VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
+                                        VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
+                                        LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+                                        LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+                                    }
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPowerLower, isFreqLower, cwFreqLower, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
                                     dataRXIMD[1, j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataRXIMD[1, j, 0, 2]) > double.Parse(dataRXIMD[1, j, 1, 2]))
@@ -3040,6 +3111,7 @@ namespace _5GAutoTool
         {
             string tmpTitle = $"----------{title}----------";
             Console.WriteLine(tmpTitle);
+            string time = DateTime.Now.ToString("ddMMyyyy");
             string directoryPath = directionPathTemplate + "logs" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
@@ -3517,22 +3589,12 @@ namespace _5GAutoTool
         {
             RRU.Connection(IP, Username, Password, out flagCon);
         }
-        public void UpdateATTarray() 
-        {
-            for (int i = 0; i <RRU.Attennuators.Count; i++)
-            {
-                arrAttDL[i] = RRU.Attennuators[i].ToString();
-                arrAttUL[i] = VSG1.Attennuators[i].ToString();
-            }
-
-            frmAttenuator.attSetup(arrAttDL, arrAttUL, attIMD, attIMD1);
-        }
-
+       
         private void RFSwitchRRUPort(string testcase,int port)
         {
             //Quy uoc port bat dau = 0
             int station = port / 16; //station = 0,1
-            int node = port % 16+1; //node = 1~16
+            int node = (port % 16)+1; //node = 1~16
             string response;
             string nodeA="";
             if (testcase == "TX") nodeA = "A1";
@@ -3621,8 +3683,16 @@ namespace _5GAutoTool
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
             //doc csv
             RRU.ReadATTfromCSVdir(rruCSVFilePathTX, "TX", double.Parse(setFrequency));
-            LogText($"RRU {RRU.Serial}: Set ATT Level={RRU.Attennuators[portIndex]} dB at f={RRU.SetFrequencyValue / 1000000} MHz");
+            LogText($"RRU {RRU.Serial}: Set ATT Level={RRU.Attenuators[portIndex]} dB at f={RRU.SetFrequencyValue / 1000000} MHz");
             LogText($"RRU {RRU.Serial}: Path = {RRU.AttenuatorCSVpath}");
+
+            //Update vao AttDL[] - tam thoi, sau se bo
+            for (int i = 0; i < arrAttDL.Length; i++)
+            {
+                arrAttDL[i] = RRU.Attenuators[i].ToString();
+            }
+            //update vaof frame ATT
+            frmAttenuator.UpdateAttDL(arrAttDL);
 
             if (measurementBackgroundWorker.CancellationPending) return;
             System.Threading.Thread.Sleep(1);
@@ -3641,7 +3711,7 @@ namespace _5GAutoTool
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
             //doc csv
             if(VSG1!=null) VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", VSG1.SetFrequencyValue);
-            LogText($"{VSG1.Name}: Set ATT_Port{portIndex +1}={VSG1.Attennuators[portIndex]} dB at f={VSG1.SetFrequencyValue / 1000000} MHz");
+            LogText($"{VSG1.Name}: Set ATT_Port{portIndex +1}={VSG1.Attenuators[portIndex]} dB at f={VSG1.SetFrequencyValue / 1000000} MHz");
             LogText($"{VSG1.Name}: Path = {VSG1.AttenuatorCSVpath}");
             //if (VSG2!=null) VSG2.ReadATTfromCSVdir(wsCSVFilePathRX, "ISRX", double.Parse(setFrequency));
             //if (VSG3!=null) VSG3.ReadATTfromCSVdir(wsCSVFilePathRX, "CWRX", double.Parse(setFrequency));
@@ -3651,6 +3721,13 @@ namespace _5GAutoTool
 
             RFSwitchRRUPort("RX", portIndex);
             //BBU.Switch(portIndex);
+            //Update vao AttUL[] - tam thoi, sau se bo
+            for (int i = 0; i < arrAttUL.Length; i++)
+            {
+                arrAttUL[i] = VSG1.Attenuators[i].ToString();
+            }
+            //update vaof frame ATT
+            frmAttenuator.UpdateAttUL(arrAttUL);
 
         }
     }

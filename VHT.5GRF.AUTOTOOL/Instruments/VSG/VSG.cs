@@ -28,7 +28,7 @@ namespace _5GAutoTool
         public string VSGConfigurationPath;
         public string AttenuatorCSVpath;
         public double AttenuatorLevel;
-        public List<double> Attennuators = new List<double>();
+        public List<double> Attenuators = new List<double>();
         public string TypeOfSignal;
 
 
@@ -396,15 +396,26 @@ namespace _5GAutoTool
         }
         public void SetCWWaveform(string powerSet, string freqSet)
         {
-            N5182b.MODOnOff(0);
-            N5182b.RFOnOff(0);
-            System.Threading.Thread.Sleep(500);
-            //N5182b.CWSignal();
-            N5182b.SetFreq(freqSet);
-            N5182b.SetPower(powerSet);
-            System.Threading.Thread.Sleep(500);
-            N5182b.MODOnOff(0);
-            N5182b.RFOnOff(1);
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                //N5182b.CWSignal();
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                sgs100a.SetFreq(freqSet);
+                sgs100a.SetPower(powerSet);
+                sgs100a.RFOnOff(1);
+            }
         }
 
 
@@ -423,28 +434,28 @@ namespace _5GAutoTool
 
         public void SetNBUpperIMDWaveform(string powerSet, string freqSet)
         {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.NarrowBandUpperIMDSignal();
-            //N5182b.SetFreq(freqSet);
-            //N5182b.SetPower(powerSet);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.MODOnOff(1);
-            //N5182b.RFOnOff(1);
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(0);
+            System.Threading.Thread.Sleep(500);
+            N5182b.NarrowBandUpperIMDSignal();
+            N5182b.SetFreq(freqSet);
+            N5182b.SetPower(powerSet);
+            System.Threading.Thread.Sleep(500);
+            N5182b.MODOnOff(1);
+            N5182b.RFOnOff(1);
         }
 
         public void SetNBLowerIMDWaveform(string powerSet, string freqSet)
         {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.NarrowBandLowerIMDSignal();
-            //N5182b.SetFreq(freqSet);
-            //N5182b.SetPower(powerSet);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.MODOnOff(1);
-            //N5182b.RFOnOff(1);
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(0);
+            System.Threading.Thread.Sleep(500);
+            N5182b.NarrowBandLowerIMDSignal();
+            N5182b.SetFreq(freqSet);
+            N5182b.SetPower(powerSet);
+            System.Threading.Thread.Sleep(500);
+            N5182b.MODOnOff(1);
+            N5182b.RFOnOff(1);
         }
         // tin hieu TX IMD 10Mhz
         public void SetTXIMDWaveform(string powerSet, string freqSet)
@@ -588,14 +599,13 @@ namespace _5GAutoTool
                 for (int j = 1; j <= list.Count(); j++)
                 {
                     string path = $@"{dir}\{format}{j}.csv";
-                    Attennuators.Add(ReadATTfromCSVFile(path, FindFreq));
+                    Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));
                     //Log($"{Name} ATT_port{j}={Attennuators[j - 1]}");
                 }
                 LogDashedLine();
                 //update properties
                 AttenuatorCSVpath = dir;
                 SetFrequencyValue = FindFreq;
-                mainForm.UpdateATTarray();
             }
         }
         //=====================================

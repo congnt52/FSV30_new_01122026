@@ -329,9 +329,7 @@ namespace _5GAutoTool
             {
                 Console.WriteLine("VSA select measurement: FAIL");
             }
-
         }
-
         public void LoadIMDSetup(string offSet, string Mode, string freq)
         {
             if (instrumentVSA == "N9020A")
@@ -377,7 +375,6 @@ namespace _5GAutoTool
                 fsw26.Port(Port);
             }
         }
-
         public void TXPowerMeasurement(string NRTM, string setAtt, int port, BBU bbu, string setFreq, out string power)
         {
             power = "ERROR";
@@ -630,7 +627,9 @@ namespace _5GAutoTool
                 fsw26.TransONOFFMeas(mode, TM, out OffPower, out TransPeriod, port);
             }
             else if (instrumentVSA == "N9020A")
-            { }
+            {
+                n9020a.TransONOFFMeas(mode, TM, out OffPower, out TransPeriod, port);
+            }
             else if (instrumentVSA == "FSV3030")
             {
                 fsv3030.AutoScale();

@@ -326,7 +326,54 @@ namespace _5GAutoTool
 
         internal void LoadTransONOFFSetup(string v1, string v2)
         {
-            throw new NotImplementedException();
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"", true);
+                mainForm.LogText("N9020A ONOFF Power measurement: ");
+            }
+            catch
+            {
+                mainForm.LogText("N9020A load NRTM measurement: FAIL");
+            }
+        }
+
+        internal void TransONOFFMeas(string mode, string TM, out string offPower, out string transPeriod, int port)
+        {
+            offPower = "";
+            transPeriod = "";
+            string[] data = new string[] { "ON Power", "OFF Power", "Max Power", "Min Power", "Ramp up time", "Ramp down time" };
+            try
+            {
+                string OFF_Power = "";
+                string Falling_Period = "";
+                string Rising_Period = "";
+                System.Threading.Thread.Sleep(5000);
+                AutoScale();
+                n9020a.WriteString("MEAS:PVT?", true);
+                object[] n9020a_TransONOFF;
+                n9020a_TransONOFF = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                offPower = n9020a_TransONOFF[7].ToString();
+                Rising_Period = n9020a_TransONOFF[5].ToString();
+                Falling_Period = n9020a_TransONOFF[6].ToString();
+                string[] OnOff9020a = new string[]
+                {
+                    n9020a_TransONOFF[2].ToString(),
+                    n9020a_TransONOFF[7].ToString(),
+                    n9020a_TransONOFF[8].ToString(),
+                    n9020a_TransONOFF[9].ToString(),
+                    n9020a_TransONOFF[5].ToString(),
+                    n9020a_TransONOFF[6].ToString(),
+                };
+                transPeriod = Math.Max(int.Parse(Rising_Period), int.Parse(Falling_Period)).ToString();
+                string[] result = new string[] {offPower, transPeriod };
+                mainForm.DLCsvRecord(data, OnOff9020a, result, mode, TM, OnOff9020a.Length, result.Length, port);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL");
+            }
         }
 
         public void TXPower(int port, BBU bbu, out string power)
