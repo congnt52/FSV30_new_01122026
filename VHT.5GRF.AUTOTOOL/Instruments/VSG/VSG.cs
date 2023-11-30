@@ -30,6 +30,7 @@ namespace _5GAutoTool
         public double AttenuatorLevel;
         public List<double> Attenuators = new List<double>();
         public string TypeOfSignal;
+        private double currentSetFrequency;
 
 
         public N5182B N5182b;
@@ -382,6 +383,17 @@ namespace _5GAutoTool
             N5182b.MODOnOff(1);
             N5182b.RFOnOff(1);
         }
+        public void SetIBBWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            N5182b.MODOnOff(0);
+            N5182b.RFOnOff(0);
+            System.Threading.Thread.Sleep(500);
+            N5182b.InbandBlockingSignal(freqSet, RBOffset);
+            N5182b.SetPower(powerSet);
+            System.Threading.Thread.Sleep(500);
+            N5182b.MODOnOff(1);
+            N5182b.RFOnOff(1);
+        }
         public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset)
         {
             N5182b.MODOnOff(0);
@@ -591,7 +603,7 @@ namespace _5GAutoTool
         //TODO: MINHNT59 - Read Attenuator from CSV File (separated CSVfile)
         public void ReadATTfromCSVdir(string dir, string format, double FindFreq)
         {
-            if (AttenuatorCSVpath != dir || SetFrequencyValue != FindFreq)
+            if (AttenuatorCSVpath != dir || currentSetFrequency != FindFreq)
             {
                 //LogDashedLine($"RRU ATTENUATORS");
                 //Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
@@ -605,7 +617,8 @@ namespace _5GAutoTool
                 LogDashedLine();
                 //update properties
                 AttenuatorCSVpath = dir;
-                SetFrequencyValue = FindFreq;
+                currentSetFrequency = FindFreq;
+                //SetFrequencyValue = FindFreq;
             }
         }
         //=====================================

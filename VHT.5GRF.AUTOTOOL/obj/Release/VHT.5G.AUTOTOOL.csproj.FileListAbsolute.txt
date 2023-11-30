@@ -46,3 +46,4 @@ D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe.manifest
 D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.application
 D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
 D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
+D:\ToolC#\2. DinhNH\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CopyComplete

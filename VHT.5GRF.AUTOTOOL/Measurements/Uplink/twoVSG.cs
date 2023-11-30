@@ -69,7 +69,8 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 //Generate wanted signal_Chung cho tất cả các bài
-                vsg1.SetPsenWaveform(wsPower, wsFreq);
+                //vsg1.SetPsenWaveform(wsPower, wsFreq);
+                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
 
                 //Generate inferrence signal
                 switch (mode)
@@ -87,8 +88,9 @@ namespace _5GAutoTool
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;
                     case "INB":
-                        vsg2.SetIBBWaveform(isPower, isFreq);
+                        //vsg2.SetIBBWaveform(isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
                         bbu.NEW_RXSENS(out throughput);
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                         break;

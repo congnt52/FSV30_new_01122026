@@ -392,6 +392,12 @@ namespace _5GAutoTool
                                                 measClause[l, m + 11] = loadExcelClause[i, j + 11];
                                                 measClause[l, m + 12] = loadExcelClause[i, j + 12];
                                                 measClause[l, m + 13] = loadExcelClause[i, j + 13];
+                                                measClause[l, m + 14] = loadExcelClause[i, j + 14];
+                                                measClause[l, m + 15] = loadExcelClause[i, j + 15];
+                                                measClause[l, m + 16] = loadExcelClause[i, j + 16];
+                                                measClause[l, m + 17] = loadExcelClause[i, j + 17];
+                                                measClause[l, m + 18] = loadExcelClause[i, j + 18];
+                                                measClause[l, m + 19] = loadExcelClause[i, j + 19];
                                                 l++;
                                                 m = 0;
                                                 numberMeasClause++;
@@ -2214,6 +2220,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ Inband Blocking")
                                 {
+                                    if (measurementBackgroundWorker.CancellationPending) return;
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     BBU.Switch(j);
@@ -2224,50 +2231,90 @@ namespace _5GAutoTool
                                     //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
+
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
-                                    string isLowerOffset = measClause[i, 10];
-                                    string isUpperOffset = measClause[i, 11];
-
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
+                                    double delta_Foob = double.Parse(measClause[i, 19]);
+                                    double tmpFc = double.Parse(setFrequency);  //in Hz 
+                                    //define temp variables to store the worst case
+                                    double isFrequencyMinL = 0;
+                                    double isFrequencyMinR = 0;
+                                    double isThroughputMinL = 110;
+                                    double isThroughputMinR = 110;
+
+                                    //string isLowerOffset = measClause[i, 10];
 
 
-                                    if (VSG2 != null)
+
+                                    //string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+
+
+                                    //right side
+                                    //WS set RbOffset = 223
+                                    double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6; //=30MHz = 30*1e6 Hz                                   
+                                    double isFreqUpperFrom = tmpFc + ((double.Parse(setBandwidth) * 1000000) / 2) + isUpperOffset;
+                                    double isFreqUpperTo = channelBWUpper + delta_Foob;
+
+                                    double isFreq = isFreqUpperFrom;
+                                    while (isFreq <= isFreqUpperTo)
                                     {
-                                        VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                        if (VSG2 != null)
+                                        {
+                                            VSG2.SetFrequencyValue = isFreq;
+                                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreq);
+                                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at {VSG2.SetFrequencyValue / 1e6} MHz");
+                                            //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                        }
+
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), null, null, out tp);
+
+                                        if (tp < isThroughputMinR)
+                                        {
+                                            isThroughputMinR = tp;
+                                            isFrequencyMinR = isFreq;
+                                        }
+                                        LogText($"[INB](Upper): Minimum Throughput= {isThroughputMinR}% when IS Fc at {isFrequencyMinR / 1e6} MHz");
+                                        isFreq += 1000000; //sweep 1MHz
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                    dataINB[j, 0, 2] = tp.ToString();
+                                    //Left side
+                                    //WS set RbOffset = 223
+                                    double isLowerOffset = double.Parse(measClause[i, 10]) * 1e6; //=30MHz = 30*1e6 Hz
+                                    double isFreqLowerTo = tmpFc - ((double.Parse(setBandwidth) * 1000000) / 2) - isLowerOffset;
+                                    double isFreqLowerFrom = channelBWLower - delta_Foob;
 
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-
-                                    if (VSG2 != null)
+                                    isFreq = isFreqLowerFrom;
+                                    while (isFreq <= isFreqLowerTo)
                                     {
-                                        VSG2.SetFrequencyValue = double.Parse(isFreqLower);
-                                        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                        LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                        if (VSG2 != null)
+                                        {
+                                            VSG2.SetFrequencyValue = isFreq;
+                                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreq);
+                                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at {VSG2.SetFrequencyValue / 1e6} MHz");
+                                            //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
+                                        }
+
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), null, null, out tp);
+
+                                        if (tp < isThroughputMinL)
+                                        {
+                                            isThroughputMinL = tp;
+                                            isFrequencyMinL = isFreq;
+                                        }
+                                        LogText($"[INB](Lower): Minimum Throughput= {isThroughputMinL}% when IS Fc at {isFrequencyMinL / 1e6} MHz");
+                                        isFreq += 1000000; //sweep 1MHz
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", measClause[i, 6], measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                    dataINB[j, 1, 2] = tp.ToString();
-
-                                    if (double.Parse(dataINB[j, 0, 2]) > double.Parse(dataINB[j, 1, 2]))
-                                    {
-                                        tp = double.Parse(dataINB[j, 1, 2]);
-                                    }
-                                    else
-                                    {
-                                        tp = double.Parse(dataINB[j, 0, 2]);
-                                    }
+                                    //get the minimum throughput to evaluate
+                                    tp = (isThroughputMinR < isThroughputMinL) ? isThroughputMinR : isThroughputMinL;
                                     if (tp >= 95)
                                     {
                                         PassFail = pass;

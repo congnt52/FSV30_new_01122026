@@ -409,6 +409,36 @@ namespace _5GAutoTool
                 mainForm.LogText("ERROR: N5182B load file fail");
             }
         }
+        public void InbandBlockingSignal(string freqSet, string RBOffset)
+        {
+            string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM_100RB.scp";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                mainForm.LogText("LOG: N5182B open file INB_DFT-s-OFDM_100RB.scp");
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    mainForm.LogText($"ERROR: {err}");
+                }
+                else
+                {
+                    mainForm.LogText("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
+                    mainForm.LogText($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    mainForm.LogText($"LOG: Set RB Offset at {RBOffset}");
+                    SetRBOffset(RBOffset);
+                    api.Generate();
+                    api.Download();
+                }
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: N5182B load file fail");
+            }
+        }
 
         // TODO: Load Narrow-band Blocking Signal 
         public void NarrowbandBlockingSignal(string freqSet, string RBOffset)
