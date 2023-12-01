@@ -397,7 +397,6 @@ namespace _5GAutoTool
                                                 measClause[l, m + 16] = loadExcelClause[i, j + 16];
                                                 measClause[l, m + 17] = loadExcelClause[i, j + 17];
                                                 measClause[l, m + 18] = loadExcelClause[i, j + 18];
-                                                measClause[l, m + 19] = loadExcelClause[i, j + 19];
                                                 l++;
                                                 m = 0;
                                                 numberMeasClause++;
@@ -536,7 +535,7 @@ namespace _5GAutoTool
                 {
                     content += xlRange.Cells[i, 1].Value.ToString() + '\n';
                 }
-                for (int j = 1; j <= 14; j++)
+                for (int j = 1; j <= 20; j++)
                 {
                     if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
                     {
@@ -2236,8 +2235,11 @@ namespace _5GAutoTool
                                     string isPower = measClause[i, 9];
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    double delta_Foob = double.Parse(measClause[i, 19]);
-                                    double tmpFc = double.Parse(setFrequency);  //in Hz 
+                                    double.TryParse(measClause[i, 18], out double delta_Foob); //in MHz
+                                    delta_Foob *= 1e6;
+                                    //double delta_Foob = 60 * 1e6; //tam thoi fix gia tri cung
+                                    LogText($"Delta FOOB: {delta_Foob / 1e6} MHz");
+                                    double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
                                     //define temp variables to store the worst case
                                     double isFrequencyMinL = 0;
                                     double isFrequencyMinR = 0;
@@ -2253,10 +2255,9 @@ namespace _5GAutoTool
 
                                     //right side
                                     //WS set RbOffset = 223
-                                    double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6; //=30MHz = 30*1e6 Hz                                   
-                                    double isFreqUpperFrom = tmpFc + ((double.Parse(setBandwidth) * 1000000) / 2) + isUpperOffset;
-                                    double isFreqUpperTo = channelBWUpper + delta_Foob;
-
+                                    double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6; //=30MHz = 30*1e6 Hz
+                                    double isFreqUpperFrom = double.Parse(setFrequency) * 1e6 + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
+                                    double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
                                     double isFreq = isFreqUpperFrom;
                                     while (isFreq <= isFreqUpperTo)
                                     {
@@ -2285,8 +2286,8 @@ namespace _5GAutoTool
                                     //Left side
                                     //WS set RbOffset = 223
                                     double isLowerOffset = double.Parse(measClause[i, 10]) * 1e6; //=30MHz = 30*1e6 Hz
-                                    double isFreqLowerTo = tmpFc - ((double.Parse(setBandwidth) * 1000000) / 2) - isLowerOffset;
-                                    double isFreqLowerFrom = channelBWLower - delta_Foob;
+                                    double isFreqLowerTo = double.Parse(setFrequency) * 1e6 - double.Parse(setBandwidth) * 1000000 / 2 - isLowerOffset;
+                                    double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;
 
                                     isFreq = isFreqLowerFrom;
                                     while (isFreq <= isFreqLowerTo)
@@ -2315,7 +2316,7 @@ namespace _5GAutoTool
 
                                     //get the minimum throughput to evaluate
                                     tp = (isThroughputMinR < isThroughputMinL) ? isThroughputMinR : isThroughputMinL;
-                                    if (tp >= 95)
+                                    if (tp >= 95 && tp <= 100)
                                     {
                                         PassFail = pass;
                                     }
@@ -3455,6 +3456,12 @@ namespace _5GAutoTool
         private void button3_Click(object sender, EventArgs e)
         {
             BBU.PREPARE_CALIB_RRU("1", "25000");
+        }
+
+        private void chkOOB3_CheckedChanged(object sender, EventArgs e)
+        {
+            CheckBox chkOOB = sender as CheckBox;
+            groupBox3.Enabled = chkOOB.Checked;
         }
 
         private void button1_Click(object sender, EventArgs e)

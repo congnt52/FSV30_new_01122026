@@ -99,7 +99,7 @@
             this.cboIP1.Items.AddRange(new object[] {
             "10.0.0.101"});
             this.cboIP1.Location = new System.Drawing.Point(496, 76);
-            this.cboIP1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP1.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP1.Name = "cboIP1";
             this.cboIP1.Size = new System.Drawing.Size(239, 28);
             this.cboIP1.TabIndex = 41;
@@ -110,7 +110,7 @@
             // 
             this.btnOk.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnOk.Location = new System.Drawing.Point(615, 364);
-            this.btnOk.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnOk.Margin = new System.Windows.Forms.Padding(4);
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(124, 48);
             this.btnOk.TabIndex = 40;
@@ -123,7 +123,7 @@
             this.btnSend.Enabled = false;
             this.btnSend.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
             this.btnSend.Location = new System.Drawing.Point(615, 278);
-            this.btnSend.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSend.Margin = new System.Windows.Forms.Padding(4);
             this.btnSend.Name = "btnSend";
             this.btnSend.Size = new System.Drawing.Size(124, 27);
             this.btnSend.TabIndex = 38;
@@ -162,9 +162,9 @@
             this.grpVSG.Controls.Add(this.picVSG);
             this.grpVSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpVSG.Location = new System.Drawing.Point(784, 38);
-            this.grpVSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpVSG.Margin = new System.Windows.Forms.Padding(4);
             this.grpVSG.Name = "grpVSG";
-            this.grpVSG.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpVSG.Padding = new System.Windows.Forms.Padding(4);
             this.grpVSG.Size = new System.Drawing.Size(629, 374);
             this.grpVSG.TabIndex = 37;
             this.grpVSG.TabStop = false;
@@ -418,7 +418,7 @@
             this.picVSG3.Image = ((System.Drawing.Image)(resources.GetObject("picVSG3.Image")));
             this.picVSG3.InitialImage = ((System.Drawing.Image)(resources.GetObject("picVSG3.InitialImage")));
             this.picVSG3.Location = new System.Drawing.Point(23, 262);
-            this.picVSG3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picVSG3.Margin = new System.Windows.Forms.Padding(4);
             this.picVSG3.Name = "picVSG3";
             this.picVSG3.Size = new System.Drawing.Size(264, 90);
             this.picVSG3.TabIndex = 6;
@@ -429,7 +429,7 @@
             this.picVSG2.Image = ((System.Drawing.Image)(resources.GetObject("picVSG2.Image")));
             this.picVSG2.InitialImage = ((System.Drawing.Image)(resources.GetObject("picVSG2.InitialImage")));
             this.picVSG2.Location = new System.Drawing.Point(23, 149);
-            this.picVSG2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picVSG2.Margin = new System.Windows.Forms.Padding(4);
             this.picVSG2.Name = "picVSG2";
             this.picVSG2.Size = new System.Drawing.Size(264, 90);
             this.picVSG2.TabIndex = 6;
@@ -440,7 +440,7 @@
             this.picVSG.Image = ((System.Drawing.Image)(resources.GetObject("picVSG.Image")));
             this.picVSG.InitialImage = ((System.Drawing.Image)(resources.GetObject("picVSG.InitialImage")));
             this.picVSG.Location = new System.Drawing.Point(23, 38);
-            this.picVSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picVSG.Margin = new System.Windows.Forms.Padding(4);
             this.picVSG.Name = "picVSG";
             this.picVSG.Size = new System.Drawing.Size(264, 90);
             this.picVSG.TabIndex = 6;
@@ -450,7 +450,7 @@
             // 
             this.btnCheckInf.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCheckInf.Location = new System.Drawing.Point(264, 366);
-            this.btnCheckInf.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnCheckInf.Margin = new System.Windows.Forms.Padding(5);
             this.btnCheckInf.Name = "btnCheckInf";
             this.btnCheckInf.Size = new System.Drawing.Size(127, 47);
             this.btnCheckInf.TabIndex = 36;
@@ -462,7 +462,7 @@
             // 
             this.txtRespond.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtRespond.Location = new System.Drawing.Point(264, 325);
-            this.txtRespond.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtRespond.Margin = new System.Windows.Forms.Padding(5);
             this.txtRespond.Name = "txtRespond";
             this.txtRespond.Size = new System.Drawing.Size(473, 26);
             this.txtRespond.TabIndex = 35;
@@ -523,7 +523,7 @@
             "23",
             "22"});
             this.cboPort.Location = new System.Drawing.Point(496, 229);
-            this.cboPort.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboPort.Margin = new System.Windows.Forms.Padding(5);
             this.cboPort.Name = "cboPort";
             this.cboPort.Size = new System.Drawing.Size(239, 28);
             this.cboPort.TabIndex = 31;
@@ -536,7 +536,7 @@
             "TCPIB",
             "GPIB"});
             this.cboInterface.Location = new System.Drawing.Point(265, 229);
-            this.cboInterface.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboInterface.Margin = new System.Windows.Forms.Padding(5);
             this.cboInterface.Name = "cboInterface";
             this.cboInterface.Size = new System.Drawing.Size(124, 28);
             this.cboInterface.TabIndex = 32;
@@ -549,7 +549,7 @@
             "N5182B",
             "SMW200A"});
             this.cboVSGList1.Location = new System.Drawing.Point(264, 76);
-            this.cboVSGList1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboVSGList1.Margin = new System.Windows.Forms.Padding(5);
             this.cboVSGList1.Name = "cboVSGList1";
             this.cboVSGList1.Size = new System.Drawing.Size(123, 28);
             this.cboVSGList1.TabIndex = 33;
@@ -589,7 +589,7 @@
             "FREQ 3700000000 Hz",
             ":POW -10DBM"});
             this.cboCmd.Location = new System.Drawing.Point(409, 277);
-            this.cboCmd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboCmd.Margin = new System.Windows.Forms.Padding(4);
             this.cboCmd.Name = "cboCmd";
             this.cboCmd.Size = new System.Drawing.Size(189, 24);
             this.cboCmd.TabIndex = 44;
@@ -615,7 +615,7 @@
             "N5182B",
             "SMW200A"});
             this.cboVSGList2.Location = new System.Drawing.Point(264, 126);
-            this.cboVSGList2.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboVSGList2.Margin = new System.Windows.Forms.Padding(5);
             this.cboVSGList2.Name = "cboVSGList2";
             this.cboVSGList2.Size = new System.Drawing.Size(123, 28);
             this.cboVSGList2.TabIndex = 33;
@@ -643,7 +643,7 @@
             "10.61.61.108",
             "10.61.61.109"});
             this.cboIP2.Location = new System.Drawing.Point(496, 126);
-            this.cboIP2.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP2.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP2.Name = "cboIP2";
             this.cboIP2.Size = new System.Drawing.Size(236, 28);
             this.cboIP2.TabIndex = 41;
@@ -669,9 +669,10 @@
             this.cboVSGList3.FormattingEnabled = true;
             this.cboVSGList3.Items.AddRange(new object[] {
             "N5182B",
-            "SMW200A"});
+            "SMW200A",
+            "SGS100A"});
             this.cboVSGList3.Location = new System.Drawing.Point(267, 177);
-            this.cboVSGList3.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboVSGList3.Margin = new System.Windows.Forms.Padding(5);
             this.cboVSGList3.Name = "cboVSGList3";
             this.cboVSGList3.Size = new System.Drawing.Size(123, 28);
             this.cboVSGList3.TabIndex = 33;
@@ -700,7 +701,7 @@
             "10.61.61.108",
             "10.61.61.109"});
             this.cboIP3.Location = new System.Drawing.Point(496, 177);
-            this.cboIP3.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP3.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP3.Name = "cboIP3";
             this.cboIP3.Size = new System.Drawing.Size(239, 28);
             this.cboIP3.TabIndex = 41;
@@ -723,7 +724,7 @@
             this.SL_1VSG.AutoSize = true;
             this.SL_1VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_1VSG.Location = new System.Drawing.Point(264, 26);
-            this.SL_1VSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.SL_1VSG.Margin = new System.Windows.Forms.Padding(4);
             this.SL_1VSG.Name = "SL_1VSG";
             this.SL_1VSG.Size = new System.Drawing.Size(97, 29);
             this.SL_1VSG.TabIndex = 45;
@@ -737,7 +738,7 @@
             this.SL_2VSG.Checked = true;
             this.SL_2VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_2VSG.Location = new System.Drawing.Point(409, 26);
-            this.SL_2VSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.SL_2VSG.Margin = new System.Windows.Forms.Padding(4);
             this.SL_2VSG.Name = "SL_2VSG";
             this.SL_2VSG.Size = new System.Drawing.Size(97, 29);
             this.SL_2VSG.TabIndex = 45;
@@ -751,7 +752,7 @@
             this.SL_3VSG.AutoSize = true;
             this.SL_3VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_3VSG.Location = new System.Drawing.Point(555, 26);
-            this.SL_3VSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.SL_3VSG.Margin = new System.Windows.Forms.Padding(4);
             this.SL_3VSG.Name = "SL_3VSG";
             this.SL_3VSG.Size = new System.Drawing.Size(97, 29);
             this.SL_3VSG.TabIndex = 45;
@@ -771,7 +772,7 @@
             "VSG2",
             "VSG3"});
             this.cboVSG.Location = new System.Drawing.Point(264, 278);
-            this.cboVSG.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboVSG.Margin = new System.Windows.Forms.Padding(4);
             this.cboVSG.Name = "cboVSG";
             this.cboVSG.Size = new System.Drawing.Size(125, 24);
             this.cboVSG.TabIndex = 47;
@@ -781,7 +782,7 @@
             // 
             this.btnDisconnect.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDisconnect.Location = new System.Drawing.Point(441, 366);
-            this.btnDisconnect.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnDisconnect.Margin = new System.Windows.Forms.Padding(5);
             this.btnDisconnect.Name = "btnDisconnect";
             this.btnDisconnect.Size = new System.Drawing.Size(131, 47);
             this.btnDisconnect.TabIndex = 48;
@@ -824,7 +825,7 @@
             this.Controls.Add(this.cboVSGList1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblVSGName1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SetupVSG";
             this.Text = "VSG SET UP";
             this.grpVSG.ResumeLayout(false);

@@ -639,7 +639,7 @@ namespace _5GAutoTool
                     };
                     var streamReader = new StreamReader(path, Encoding.UTF8);
                     var CSV = new CsvReader(streamReader, csvConfig);
-                    double min = 1.0, tmp = 10.0;
+                    double min = 1.0, tmp = 10.0, max = 100.0;
 
                     for (int i = 0; i < 3; i++)
                     {
@@ -655,6 +655,12 @@ namespace _5GAutoTool
                             double.TryParse(CSV.GetField(1), out tempVal);
                             tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
                             break;
+                        }
+                        else if (tmp < max)
+                        {
+                            double.TryParse(CSV.GetField(1), out tempVal);
+                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+                            max = tmp;
                         }
                     }
                     CSV.Dispose();
