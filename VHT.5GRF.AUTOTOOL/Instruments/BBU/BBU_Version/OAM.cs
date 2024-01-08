@@ -1659,14 +1659,15 @@ namespace _5GAutoTool
                 int ConvertPort;
                 if (oam.IsConnected)
                 {
-                    if (AntPort < 5)
-                    {
-                        ConvertPort = AntPort;
-                    }
-                    else
-                    {
-                        ConvertPort = AntPort - 4;
-                    }
+                    ConvertPort = AntPort % 8;
+                    //if (AntPort < 8)
+                    //{
+                    //    ConvertPort = AntPort;
+                    //}
+                    //else
+                    //{
+                    //    ConvertPort = AntPort - 8;
+                    //}
 
                     string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + ";";
                     oam.Send(cli);

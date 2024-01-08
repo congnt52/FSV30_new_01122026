@@ -25,40 +25,37 @@ namespace _5GAutoTool
         /// <summary>
         /// THỰC HIỆN CÁC BÀI ĐO CHƯỜNG 7 SỬ DỤNG 1 VSG TẠO TÍN HIỆU WANTED VÀ 1 VSG TẠO TÍN HIỆU NHIỄU
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
-        /// </summary>
-        /// <param name="vsg1"> WANTED SIGNAL GENERATOR </param> 
-        /// <param name="vsg2"> INTERFERING SIGNAL GENERATOR </param> 
-        /// <param name="bbu"> BBU_SERVER </param> 
-        /// <param name="mode"> NAME OF MEASUREMENT: "ACS" "ICS" "NBB" "INB" "OOB1" "OOB2" "OOB3" </param> 
-        /// <param name="isLowerFreqRange"> Start </param> 
-        /// <param name="isUpperFreqRange"></param>
-        /// <param name="step"> INTERFERING SIGNAL FREQUENCY STEP </param>
-        /// <param name="setAtt"> ATTENUATOR VALUE </param> 
-        /// <param name="setPort"> PORT IN TESTING</param> 
-        /// <param name="wsPower"> WANTED SIGNAL POWER VALUE </param> 
-        /// <param name="wsFreq"> WANTED SIGNAL FREQUENCY VALUE </param> 
-        /// <param name="isPower"> INTERFERING SIGNAL POWER VALUE </param> 
-        /// <param name="isFreq"> INTERFERING SIGNAL FREQUENCY VALUE /param> 
-        /// <param name="TP"> THROUGHPUT </param>       
+        /// </summary>   
         public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
         {           
-            TP = 0;
-            string throughput = null;
+            TP = -1;
+            string throughput = "ERROR";
+            string isPower = "";
 
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr); 
             double _isPower = double.Parse(isPowerStr);
             double _wsATT = vsg1.Attenuators[setPort - 1];
-            double _isATT = vsg2.Attenuators[setPort - 1];
+            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
+            string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
 
-            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm\tATT Level={_wsATT}");
-            mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm\tATT Level={_isATT}");
+            if (mode != "OOB2")
+            {
+                double _isATT = vsg2.Attenuators[setPort - 1];
+                mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
+                isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
+            }
+            else 
+            {
+                isPower = isPowerStr;
+            }
+            
             //doc gia tri suy hao cua VSGs
             //vsg1.ReadATTfromCSVdir();
             //vsg2.ReadAttennuatorVSGfromCSV();
 
-            string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
-            string isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
+            
+            
             bool L1TestMacStart = false;
 
             string isType = null;
@@ -121,7 +118,7 @@ namespace _5GAutoTool
                         {
                             if (_isUpperFreq <_isFreqLimitRight)
                             {
-                                Console.Write($"CW Setting Range is In-band of Testing Channel BW");
+                                Console.WriteLine($"CW Setting Range is In-band of Testing Channel BW");
                                 break;
                             }
                             else
@@ -136,132 +133,183 @@ namespace _5GAutoTool
                         }
                         vsg2.SetCWWaveform(isPower, sFreqChange.ToString());
 
-                        //Start RXSens_V2
-                        //bbu.STR_RXSENS_V2();
-                        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                        L1TestMacStart= bbu.STR_RXSENS_V2(setPort);
 
-                        //start RxSen_V2 fail => Dung do
-                        if (L1TestMacStart)
+                        bool oobMode = true; // mode OOB
+                        if(oobMode)
                         {
-                            //Preset Time - Waiting 25s
-                            DateTime delay;
-                            TimeSpan remainingTime;
+                            //Start RXSens_V2
+                            //bbu.STR_RXSENS_V2();
+                            L1TestMacStart = bbu.STR_RXSENS_V2(setPort);
 
-
-                            delay = DateTime.Now.AddSeconds(25); //waiting 23s
-
-                            mainForm.LogText("Setting Measurement Environment...");
-                            while (DateTime.Now<=delay)
+                            //start RxSen_V2 fail => Dung do
+                            if (L1TestMacStart)
                             {
-                                //remainingTime = delay - DateTime.Now;
-                                //Console.Write($"\rWaiting for preseting Testmac: {remainingTime.ToString("ss")}s..."); //for debugging                            
-                                System.Threading.Thread.Sleep(100); //de do phan giai 100ms
-                            }
+                                //Preset Time - Waiting 25s
+                                DateTime delay;
+                                TimeSpan remainingTime;
 
-                            //Check if throughut Fileout is existing
-                            //Console.WriteLine("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
-                            while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
-                            {
-                                if (mainForm.measurementBackgroundWorker.CancellationPending)
+
+                                delay = DateTime.Now.AddSeconds(25); //waiting 23s
+
+                                mainForm.LogText("Setting Measurement Environment...");
+                                while (DateTime.Now <= delay)
                                 {
-                                    TP=(minTP<=100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
-                                    bbu.STOP_L1TESTMAC();
-                                    return;
+                                    remainingTime = delay - DateTime.Now;
+                                    Console.Write($"\rWaiting for preseting Testmac: {remainingTime.ToString("ss")}s..."); //for debugging                            
+                                    System.Threading.Thread.Sleep(10); //de do phan giai 10ms
                                 }
-                                System.Threading.Thread.Sleep(1);
-                            }
-                            //Console.WriteLine("Synchronized Time Period completed: " + DateTime.Now.ToString()); //for debugging                        
-                            mainForm.LogText("$Start Measurement!");
 
-                            //start loop                
-                            mainForm.LogText("------------------------------------------------------------");
-                            mainForm.LogText($"LOG: Frequency of CW signal: {sFreqChange / 1000000} MHz");
-                            System.Threading.Thread.Sleep(1000); //1s on dinh gia tri doc - Tung recommended
-                            timerSequence = new Timer(CWFrequencyLoop, null, 0, 10000); //set timer 10s
-                            while (sFreqChange <= _isUpperFreq)
-                            {
-                                //===========TEST==============================
-                                if (flagStep)
+                                //Check if throughut Fileout is existing
+                                Console.WriteLine("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
+                                while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
                                 {
-                                    //tao chu ky 10s
-
-                                    delay = DateTime.Now.AddSeconds(10);
-                                    isFreq = sFreqChange.ToString();
-
-                                    //check background worker
                                     if (mainForm.measurementBackgroundWorker.CancellationPending)
                                     {
-                                        TP=(minTP<=100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
-                                        bbu.STOP_L1TESTMAC();       //stop L1 Test Mac
-                                        timerSequence.Dispose();
+                                        TP = (minTP <= 100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
+                                        bbu.STOP_L1TESTMAC();
                                         return;
                                     }
                                     System.Threading.Thread.Sleep(1);
+                                }
+                                Console.WriteLine("Synchronized Time Period completed: " + DateTime.Now.ToString()); //for debugging                        
+                                mainForm.LogText("$Start Measurement!");
 
-                                    //Đọc throughput về
-                                    bbu.RXSENS_V2(out throughput);
-                                    System.Threading.Thread.Sleep(1);
-                                    //Console.WriteLine("Get throughput at: " + DateTime.Now.ToString()); //for debugging
-
-                                    //ghi vao file CSV
-                                    writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
-                                    //luu lại giá trị TP nhỏ nhất
-                                    if (minTP >= TP)
+                                //start loop                
+                                mainForm.LogText("------------------------------------------------------------");
+                                //mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Frequency of CW signal: {sFreqChange / 1000000} MHz"); //08.01.2024 -tam bo
+                                System.Threading.Thread.Sleep(10); //1s on dinh gia tri doc - Tung recommended
+                                timerSequence = new Timer(CWFrequencyLoop, null, 0, 100); //set timer 10s - 08.01.2024 -test chu ky 100ms
+                                while (sFreqChange <= _isUpperFreq)
+                                {
+                                    if (flagStep)
                                     {
-                                        minTP = TP;
-                                        freqIS = sFreqChange;
-                                    }
-                                    mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS/1000000} MHz");
-                                    mainForm.LogText("------------------------------------------------------------");
+                                        //08.01.2024 - chuyen thong bao len dau vong lap
+                                        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1000000} MHz");
+                                        //tao chu ky 10s
 
-                                    //Change CW frequency for next step                            
-                                    sFreqChange += step;
-                                    //check if IS freq is outside of bandwidth
-                                    if (sFreqChange > _isFreqLimitLeft & sFreqChange < _isFreqLimitRight)
-                                    {
-                                        if (_isUpperFreq <_isFreqLimitRight)
+                                        //delay = DateTime.Now.AddSeconds(0.05); // 08.01.2024 - test voi chu ky 100ms ???can trong vong lap nay khong???
+                                        isFreq = sFreqChange.ToString();
+
+                                        //check background worker
+                                        if (mainForm.measurementBackgroundWorker.CancellationPending)
+                                        {
+                                            TP = (minTP <= 100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
+                                            bbu.STOP_L1TESTMAC();       //stop L1 Test Mac
+                                            timerSequence.Dispose();
+                                            return;
+                                        }
+                                        System.Threading.Thread.Sleep(1);
+
+                                        //Đọc throughput về
+                                        bbu.RXSENS_V2(out throughput);
+                                        System.Threading.Thread.Sleep(1);
+                                        //Console.WriteLine("Get throughput at: " + DateTime.Now.ToString()); //for debugging
+
+                                        //ghi vao file CSV
+                                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
+                                        //luu lại giá trị TP nhỏ nhất
+                                        if (minTP >= TP)
+                                        {
+                                            minTP = TP;
+                                            freqIS = sFreqChange;
+                                        }
+                                        mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1000000} MHz");
+                                        mainForm.LogText("------------------------------------------------------------");
+
+                                        //Change CW frequency for next step                            
+                                        sFreqChange += step;
+                                        //check if IS freq is outside of bandwidth
+                                        if (sFreqChange > _isFreqLimitLeft & sFreqChange < _isFreqLimitRight)
+                                        {
+                                            if (_isUpperFreq < _isFreqLimitRight)
+                                            {
+                                                break;
+                                            }
+                                            else
+                                            {
+                                                sFreqChange = _isFreqLimitRight;
+                                            }
+                                        }
+                                        //end loop when freq is up to UpperFreq
+                                        if (sFreqChange > _isUpperFreq)
                                         {
                                             break;
                                         }
-                                        else
-                                        {
-                                            sFreqChange = _isFreqLimitRight;
-                                        }
+
+                                        //Phat nhieu                             
+                                        isFreq = sFreqChange.ToString();
+                                        //mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1000000} MHz"); //08.10.2024 - chuyen len dau
+                                        vsg2.SetCWWaveform(isPower, isFreq);
+
+                                        //xoa flag
+                                        flagStep = false;
                                     }
-                                    //end loop when freq is up to UpperFreq
-                                    if (sFreqChange >_isUpperFreq)
+                                }
+                                //Ket thuc chay vong lap
+                                timerSequence.Dispose();  //Stop timer
+                                bbu.STOP_L1TESTMAC();
+                                vsg2.OnOffSignal(0);
+
+                                //gan gia tri throughput nho nhat de in ra ngoai ListView
+                                TP = minTP;
+                                if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
+                                else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                                mainForm.LogText("========================================");
+                            }
+
+                            else
+                            {
+                                bbu.STOP_L1TESTMAC();
+                                mainForm.LogText("Stop measurement. Press STOP button to stop L1testmac first! ");
+                            }
+                        }
+
+                        else  //khong chay theo phuong an phat lien tuc theo khung thoi gian
+                        {
+                            while (sFreqChange <= _isUpperFreq)
+                            {
+                                //Đọc throughput về
+                                bbu.NEW_RXSENS(out throughput);
+                                System.Threading.Thread.Sleep(1);
+                                //ghi vao file CSV
+                                writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
+
+                                //luu lại giá trị TP nhỏ nhất
+                                if (minTP >= TP)
+                                {
+                                    minTP = TP;
+                                    freqIS = sFreqChange;
+                                }
+                                mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1000000} MHz");
+                                mainForm.LogText("------------------------------------------------------------");
+                                //Change CW frequency for next step                            
+                                sFreqChange += step;
+                                //check if IS freq is outside of bandwidth
+                                if (sFreqChange > _isFreqLimitLeft & sFreqChange < _isFreqLimitRight)
+                                {
+                                    if (_isUpperFreq < _isFreqLimitRight)
                                     {
                                         break;
                                     }
-
-                                    //Phat nhieu                             
-                                    isFreq = sFreqChange.ToString();
-                                    mainForm.LogText($"LOG: Set frequency of CW signal to: {sFreqChange / 1000000} MHz");
-                                    vsg2.SetCWWaveform(isPower, isFreq);
-
-                                    //xoa flag
-                                    flagStep = false;
+                                    else
+                                    {
+                                        sFreqChange = _isFreqLimitRight;
+                                    }
                                 }
+                                //end loop when freq is up to UpperFreq
+                                if (sFreqChange > _isUpperFreq)
+                                {
+                                    break;
+                                }
+
+                                //Phat nhieu                             
+                                isFreq = sFreqChange.ToString();
+                                mainForm.LogText($"LOG: Set frequency of CW signal to: {sFreqChange / 1000000} MHz");
+                                vsg2.SetCWWaveform(isPower, isFreq);
+                                //xoa flag
+                                flagStep = false;
                             }
-                            //Ket thuc chay vong lap
-                            timerSequence.Dispose();  //Stop timer
-                            bbu.STOP_L1TESTMAC();
-                            vsg2.OnOffSignal(0);
-
-                            //gan gia tri throughput nho nhat de in ra ngoai ListView
-                            TP = minTP;
-                            if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                            else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
-                            mainForm.LogText("========================================");
                         }
-
-                        else
-                        {
-                            bbu.STOP_L1TESTMAC();
-                            mainForm.LogText("Stop measurement. Press STOP button to stop L1testmac first! ");
-                        }
-
                         break;
                     // Add cases for other modes
                     default:
@@ -278,16 +326,22 @@ namespace _5GAutoTool
         }
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string isFreq, string isPower, string isType, string throughput, out double TP)
         {
-            int index = (port-1) % 8;
+            int index;
+            if (mode != "OOB2")
+            {
+                index = (port - 1) % 8;
+            }
+            else index = 0; //bai do OOB2 rieng
+
             double.TryParse(throughput.Split(' ')[index], out TP);
             mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, null, null, throughput.Split(' ')[index]);
             if (TP < 95)
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
             }
             else
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
             }
             //mainForm.LogText("-----------------------------------------------------------");
         }

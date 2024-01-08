@@ -126,7 +126,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (model2 == "CMW" || model2 == "SGS" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
+                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -165,7 +165,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (model2 == "CMW" || model2 == "CMW" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
+                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -182,7 +182,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG3Connection(IP3, Cmd3, instrument3, out manufacturer3, out model3, out serial3);
-                    if (model3 == "CMW" || model3 == "CMW" || manufacturer3 == "Agilent Technologies" || manufacturer3 == "Rohde&Schwarz")
+                    if (model3 == "CMW" || model3 == "SGS" || model3 == "N5182B" || manufacturer3 == "Agilent Technologies" || manufacturer3 == "Rohde&Schwarz")
                     {
                         connectionSTT3 = "VSG3_Connected";
                         lblMfrName3.Text = manufacturer3;

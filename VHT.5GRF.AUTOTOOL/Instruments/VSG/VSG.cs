@@ -422,8 +422,8 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SGS100A")
             {
-                sgs100a.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //sgs100a.RFOnOff(0);
+                System.Threading.Thread.Sleep(1); //08.01.2024 -test chu ky 100ms
                 sgs100a.SetFreq(freqSet);
                 sgs100a.SetPower(powerSet);
                 sgs100a.RFOnOff(1);
@@ -608,18 +608,25 @@ namespace _5GAutoTool
                 //LogDashedLine($"RRU ATTENUATORS");
                 //Log($"Reading RRU attenuators: Set frequency = {FindFreq}\tSource = {dir}");
                 var list = Directory.GetFiles(dir, "*.csv");
+                Attenuators.Clear();
                 for (int j = 1; j <= list.Count(); j++)
                 {
                     string path = $@"{dir}\{format}{j}.csv";
                     Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));
                     //Log($"{Name} ATT_port{j}={Attennuators[j - 1]}");
                 }
-                LogDashedLine();
+                //LogDashedLine();
                 //update properties
                 AttenuatorCSVpath = dir;
                 currentSetFrequency = FindFreq;
                 //SetFrequencyValue = FindFreq;
             }
+            //for debugging
+            //for(int k =0; k< Attenuators.Count; k++)
+            //{
+            //    Console.Write(Attenuators[k] + "  ");
+            //    Console.WriteLine();
+            //}
         }
         //=====================================
         //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)

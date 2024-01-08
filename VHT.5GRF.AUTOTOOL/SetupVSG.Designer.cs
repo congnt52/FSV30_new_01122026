@@ -613,7 +613,8 @@
             this.cboVSGList2.FormattingEnabled = true;
             this.cboVSGList2.Items.AddRange(new object[] {
             "N5182B",
-            "SMW200A"});
+            "SMW200A",
+            "SGS100A"});
             this.cboVSGList2.Location = new System.Drawing.Point(264, 126);
             this.cboVSGList2.Margin = new System.Windows.Forms.Padding(5);
             this.cboVSGList2.Name = "cboVSGList2";
