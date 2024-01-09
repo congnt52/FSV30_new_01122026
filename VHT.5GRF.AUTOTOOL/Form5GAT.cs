@@ -9,7 +9,15 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
+using System.Windows.Forms.DataVisualization.Charting;
 using Excel = Microsoft.Office.Interop.Excel;
+using Agilent.SA.Vsa;
+using Newtonsoft.Json.Linq;
+using Application = System.Windows.Forms.Application;
+using Microsoft.Office.Interop.Word;
+using Series = System.Windows.Forms.DataVisualization.Charting.Series;
+using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
 {
@@ -2833,7 +2841,8 @@ namespace _5GAutoTool
                     System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1_update.xlsx", resultFile);
                 }
                 // Set curor as hoursglass
-                Cursor.Current = Cursors.WaitCursor;
+                //Cursor.Current = Cursors.WaitCursor;
+                Application.UseWaitCursor = true; //09.1.2024
                 Excel.Application xlApp = new Excel.Application();
                 Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(resultFile);
                 Excel._Worksheet worksheet5 = xlWorkbook.Sheets[5]; //worksheet TXRESULT
@@ -2972,7 +2981,8 @@ namespace _5GAutoTool
                 Marshal.ReleaseComObject(xlApp);
 
                 //Set cursor as default arrow
-                Cursor.Current = Cursors.Default;
+                //Cursor.Current = Cursors.Default;
+                Application.UseWaitCursor = false;  //09.1.2024                
                 lblStatusProgress_TextChanged("Kết quả đo: " + flagPassFail);
                 //uploadtoServer.Send(testingMode, resultFile);
             }
@@ -2998,7 +3008,8 @@ namespace _5GAutoTool
                 {
                     System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1.0.xlsx", resultFile);
                 }
-                Cursor.Current = Cursors.WaitCursor;
+                //Cursor.Current = Cursors.WaitCursor;
+                Application.UseWaitCursor=true; //09.01.2024
                 Excel.Application xlApp = new Excel.Application();
                 xlApp.Visible = false;
                 xlApp.DisplayAlerts = false;
@@ -3041,6 +3052,9 @@ namespace _5GAutoTool
                 Marshal.ReleaseComObject(workSheet6);
                 Marshal.ReleaseComObject(xlWorkbook);
                 Marshal.ReleaseComObject(xlApp);
+                //Set cursor as default arrow
+                //Cursor.Current = Cursors.Default;
+                Application.UseWaitCursor=false; //09.01.2024
             }
             catch
             {
@@ -3076,7 +3090,8 @@ namespace _5GAutoTool
                 directory.Create();
                 resultFile = System.IO.Path.Combine(directoryPath, filename);
                 resultFile = resultFile + ".xlsx";
-                Cursor.Current = Cursors.WaitCursor;
+                //Cursor.Current = Cursors.WaitCursor;
+                Application.UseWaitCursor=true; //09.01.2024
                 Excel.Application xlApp = new Excel.Application();
                 xlApp.Visible = false;
                 xlApp.DisplayAlerts = false;
@@ -3139,6 +3154,9 @@ namespace _5GAutoTool
                 Marshal.ReleaseComObject(xlWorkbook);
                 Marshal.ReleaseComObject(xlApp);
                 ExporttoHtml();
+                //Set cursor as default arrow
+                //Cursor.Current = Cursors.Default;
+                Application.UseWaitCursor=false; //09.01.2024
             }
             catch
             {
@@ -3274,7 +3292,7 @@ namespace _5GAutoTool
             {
                 //FileStream fs = new FileStream(filepath, FileMode.Append); //08.1.2024 - removed
                 //StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8); //08.1.2024 - removed
-                sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + "," + DateTime.Now.ToString("hh:mm:ss") + "," + "8T8R" + "," + setBandwidth + "," + mode + "," + "Port" + port + "," + wsFreq + "," + wsPower + "," + isFreq + "," + isPower + "," + cwFreq + "," + cwPower + "," + throughput);
+                sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd") + "," + DateTime.Now.ToString("hh:mm:ss") + "," + "32T32R" + "," + setBandwidth + "," + mode + "," + "Port" + port + "," + wsFreq + "," + wsPower + "," + isFreq + "," + isPower + "," + cwFreq + "," + cwPower + "," + throughput);
                 //sWriter.Flush(); //08.1.2024 - removed
                 //sWriter.Close(); //08.1.2024 - removed
             }
@@ -3434,7 +3452,7 @@ namespace _5GAutoTool
         private void chkPort29_CheckedChanged(object sender, EventArgs e)
         {
 
-        }
+        }       
 
         //VSG2Connection
         //
@@ -3796,6 +3814,105 @@ namespace _5GAutoTool
             //update vaof frame ATT
             frmAttenuator.UpdateAttUL(arrAttUL);
 
+        }
+
+        //09.01.2024 - Chart
+        long chartCount = 0;
+        public void PopulateMeasurementChart(string seriesName, string portName, string strValue, string strLimitL, string strLimitH)
+        {
+            double value, limitL, limitH;
+            // Parse the value and limit from textboxes
+            if (!double.TryParse(strValue, out value) || !double.TryParse(strLimitL, out limitL)|| !double.TryParse(strLimitH, out limitH))
+            {
+                MessageBox.Show("Please enter valid numeric values for Value and Limits.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Check if the series with the given name already exists in the chart
+            Series existingSeries = chart1.Series.FindByName(seriesName);
+            Series limitLSeries = new Series($"{seriesName}_LL");
+            limitLSeries.ChartType = SeriesChartType.Line;
+            limitLSeries.Color = Color.Red;
+
+            Series limitHSeries = new Series($"{seriesName}_HL");
+            limitHSeries.ChartType = SeriesChartType.Line;
+            limitHSeries.Color = Color.Red;
+
+            if (existingSeries == null)
+            {
+                //clear chart's series
+                chart1.Series.Clear();
+                chartCount = 0;
+
+                // Create a new series "seriesName"
+                Series newSeries = new Series(seriesName);
+                //Type
+                if (seriesName.Contains("Blocking"))
+                {
+                    newSeries.ChartType = SeriesChartType.Line;
+                }
+                else
+                {
+                    newSeries.ChartType = SeriesChartType.Column;
+                }
+
+                newSeries.Color = Color.Blue;
+                newSeries.IsValueShownAsLabel=(chartCount<=32);
+
+                chart1.Series.Add(newSeries);
+                existingSeries = newSeries;
+
+                // clear limit line
+                chart1.ChartAreas[0].AxisY.StripLines.Clear();
+                limitLSeries.Points.Clear();
+                chart1.Series.Add(limitLSeries);
+                limitHSeries.Points.Clear();
+                chart1.Series.Add(limitHSeries);
+            }
+
+
+
+            // Add data point to the series
+            existingSeries.Points.AddXY(portName, value);
+            chartCount++;
+
+            //add limit lines
+            limitLSeries.Points.AddXY(portName, limitL);
+            StripLine stripline1 = new StripLine();
+            stripline1.Interval = 0;
+            stripline1.IntervalOffset = limitL;
+            stripline1.StripWidth = 0.1;
+            stripline1.BackColor = Color.Red;
+            chart1.ChartAreas[0].AxisY.StripLines.Add(stripline1);
+
+            limitHSeries.Points.AddXY(portName, limitH);
+            StripLine stripline2 = new StripLine();
+            stripline2.Interval = 0;
+            stripline2.IntervalOffset = limitH;
+            stripline2.StripWidth = 0.1;
+            stripline2.BackColor = Color.Red;
+            chart1.ChartAreas[0].AxisY.StripLines.Add(stripline2);
+
+            // Set the axis titles
+            chart1.ChartAreas[0].AxisX.Title = seriesName;
+            chart1.ChartAreas[0].AxisY.Title = "Value";
+
+            // Change point color if value is less than the limit
+            foreach (DataPoint point in existingSeries.Points)
+            {
+                if (point.YValues[0] < limitL || point.YValues[0]>limitH)
+                {
+                    point.Color = Color.Red;
+                }
+                else
+                {
+                    // Reset color to default if the value is greater than or equal to the limit
+                    point.Color = existingSeries.Color;
+                }
+            }
+
+            // Refresh the chart
+            chart1.Invalidate();
         }
     }
 }

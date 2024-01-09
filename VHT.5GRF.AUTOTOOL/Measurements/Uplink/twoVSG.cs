@@ -215,7 +215,9 @@ namespace _5GAutoTool
                                         }
                                         mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1000000} MHz");
                                         mainForm.LogText("------------------------------------------------------------");
-
+                                        //09.01.2024 - plot chart
+                                        mainForm.PopulateMeasurementChart("Out-of-band Blocking", sFreqChange.ToString(), TP.ToString(), "95", "100");
+                                        //==================
                                         //Change CW frequency for next step                            
                                         sFreqChange += step;
                                         //check if IS freq is outside of bandwidth
@@ -242,7 +244,7 @@ namespace _5GAutoTool
                                         vsg2.SetCWWaveform(isPower, isFreq);
 
                                         //xoa flag
-                                        flagStep = false;
+                                        flagStep = false;                                        
                                     }
                                 }
                                 //Ket thuc chay vong lap
