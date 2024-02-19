@@ -44,6 +44,9 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.EVMFreqErrMeasurement(port, NRTM, out evm , out freqErrMeas); //Setup VSA do EVM
                 }
                 else
@@ -54,6 +57,9 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas ); //Setup VSA do EVM                    
                     oldNRTM = NRTM;
                 }               

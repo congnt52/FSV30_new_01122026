@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title5 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -49,16 +49,6 @@
             this.HelpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.diagramsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trvTestCases = new System.Windows.Forms.TreeView();
-            this.lvwResult = new System.Windows.Forms.ListView();
-            this.clPort = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clClause = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clSpec = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clMin = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clMeas = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clMax = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clTmp = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.clPassFail = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.label1 = new System.Windows.Forms.Label();
             this.txtTestName = new System.Windows.Forms.TextBox();
             this.txtRRUSerial = new System.Windows.Forms.TextBox();
@@ -81,6 +71,8 @@
             this.timerProcess = new System.Windows.Forms.Timer(this.components);
             this.process1 = new System.Diagnostics.Process();
             this.grpConfig = new System.Windows.Forms.GroupBox();
+            this.cbbRruType = new System.Windows.Forms.ComboBox();
+            this.label16 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.txtPWR = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -144,8 +136,18 @@
             this.txtOOB1 = new System.Windows.Forms.TextBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.lvwResult = new System.Windows.Forms.ListView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.clPort = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clClause = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clSpec = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clMin = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clMeas = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clMax = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clTmp = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.clPassFail = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -297,74 +299,6 @@
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.trvTestCases_NodeMouseClick);
             // 
-            // lvwResult
-            // 
-            this.lvwResult.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.clPort,
-            this.clClause,
-            this.clSpec,
-            this.clMin,
-            this.clMeas,
-            this.clMax,
-            this.clTmp,
-            this.clTime,
-            this.clPassFail});
-            this.lvwResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lvwResult.GridLines = true;
-            this.lvwResult.HideSelection = false;
-            this.lvwResult.Location = new System.Drawing.Point(5, 5);
-            this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
-            this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(1154, 398);
-            this.lvwResult.TabIndex = 6;
-            this.lvwResult.UseCompatibleStateImageBehavior = false;
-            this.lvwResult.View = System.Windows.Forms.View.Details;
-            // 
-            // clPort
-            // 
-            this.clPort.Text = "PORT";
-            this.clPort.Width = 0;
-            // 
-            // clClause
-            // 
-            this.clClause.Text = "CLAUSE";
-            this.clClause.Width = 250;
-            // 
-            // clSpec
-            // 
-            this.clSpec.Text = "SPEC";
-            this.clSpec.Width = 80;
-            // 
-            // clMin
-            // 
-            this.clMin.Text = "MIN";
-            this.clMin.Width = 80;
-            // 
-            // clMeas
-            // 
-            this.clMeas.Text = "MEAS";
-            this.clMeas.Width = 120;
-            // 
-            // clMax
-            // 
-            this.clMax.Text = "MAX";
-            this.clMax.Width = 80;
-            // 
-            // clTmp
-            // 
-            this.clTmp.Text = "";
-            this.clTmp.Width = 115;
-            // 
-            // clTime
-            // 
-            this.clTime.Text = "Time";
-            this.clTime.Width = 82;
-            // 
-            // clPassFail
-            // 
-            this.clPassFail.Text = "PASS/FAIL";
-            this.clPassFail.Width = 135;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -386,7 +320,7 @@
             // txtRRUSerial
             // 
             this.txtRRUSerial.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRRUSerial.Location = new System.Drawing.Point(525, 155);
+            this.txtRRUSerial.Location = new System.Drawing.Point(525, 169);
             this.txtRRUSerial.Name = "txtRRUSerial";
             this.txtRRUSerial.Size = new System.Drawing.Size(190, 38);
             this.txtRRUSerial.TabIndex = 10;
@@ -397,7 +331,7 @@
             // 
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label26.Location = new System.Drawing.Point(437, 162);
+            this.label26.Location = new System.Drawing.Point(437, 176);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(75, 20);
             this.label26.TabIndex = 1;
@@ -407,7 +341,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(589, 34);
+            this.label6.Location = new System.Drawing.Point(589, 48);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(42, 20);
             this.label6.TabIndex = 19;
@@ -416,7 +350,7 @@
             // txtFrequency
             // 
             this.txtFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFrequency.Location = new System.Drawing.Point(525, 32);
+            this.txtFrequency.Location = new System.Drawing.Point(525, 46);
             this.txtFrequency.Name = "txtFrequency";
             this.txtFrequency.Size = new System.Drawing.Size(58, 26);
             this.txtFrequency.TabIndex = 16;
@@ -426,7 +360,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(436, 34);
+            this.label3.Location = new System.Drawing.Point(436, 48);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(88, 20);
             this.label3.TabIndex = 12;
@@ -577,6 +511,8 @@
             // 
             // grpConfig
             // 
+            this.grpConfig.Controls.Add(this.cbbRruType);
+            this.grpConfig.Controls.Add(this.label16);
             this.grpConfig.Controls.Add(this.label11);
             this.grpConfig.Controls.Add(this.txtPWR);
             this.grpConfig.Controls.Add(this.label10);
@@ -600,11 +536,33 @@
             this.grpConfig.TabStop = false;
             this.grpConfig.Text = "CONFIGURATION";
             // 
+            // cbbRruType
+            // 
+            this.cbbRruType.FormattingEnabled = true;
+            this.cbbRruType.Items.AddRange(new object[] {
+            "32T32R",
+            "8T8R"});
+            this.cbbRruType.Location = new System.Drawing.Point(525, 14);
+            this.cbbRruType.Name = "cbbRruType";
+            this.cbbRruType.Size = new System.Drawing.Size(79, 26);
+            this.cbbRruType.TabIndex = 28;
+            this.cbbRruType.SelectedIndexChanged += new System.EventHandler(this.cbbRruType_SelectedIndexChanged);
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.Location = new System.Drawing.Point(437, 16);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(43, 20);
+            this.label16.TabIndex = 27;
+            this.label16.Text = "Type";
+            // 
             // label11
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(702, 80);
+            this.label11.Location = new System.Drawing.Point(702, 94);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(37, 20);
             this.label11.TabIndex = 26;
@@ -613,7 +571,7 @@
             // txtPWR
             // 
             this.txtPWR.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPWR.Location = new System.Drawing.Point(632, 78);
+            this.txtPWR.Location = new System.Drawing.Point(632, 92);
             this.txtPWR.Name = "txtPWR";
             this.txtPWR.Size = new System.Drawing.Size(65, 26);
             this.txtPWR.TabIndex = 25;
@@ -624,7 +582,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(586, 80);
+            this.label10.Location = new System.Drawing.Point(586, 94);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(42, 20);
             this.label10.TabIndex = 25;
@@ -633,7 +591,7 @@
             // txtPower
             // 
             this.txtPower.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPower.Location = new System.Drawing.Point(525, 76);
+            this.txtPower.Location = new System.Drawing.Point(525, 90);
             this.txtPower.Name = "txtPower";
             this.txtPower.Size = new System.Drawing.Size(58, 26);
             this.txtPower.TabIndex = 24;
@@ -643,7 +601,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(436, 80);
+            this.label9.Location = new System.Drawing.Point(436, 94);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(53, 20);
             this.label9.TabIndex = 23;
@@ -653,7 +611,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(589, 124);
+            this.label8.Location = new System.Drawing.Point(589, 138);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(42, 20);
             this.label8.TabIndex = 22;
@@ -1198,7 +1156,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(437, 121);
+            this.label7.Location = new System.Drawing.Point(437, 135);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(87, 20);
             this.label7.TabIndex = 20;
@@ -1207,7 +1165,7 @@
             // textBandwidth
             // 
             this.textBandwidth.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBandwidth.Location = new System.Drawing.Point(525, 118);
+            this.textBandwidth.Location = new System.Drawing.Point(525, 132);
             this.textBandwidth.Name = "textBandwidth";
             this.textBandwidth.Size = new System.Drawing.Size(58, 26);
             this.textBandwidth.TabIndex = 21;
@@ -1352,8 +1310,21 @@
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage1.Size = new System.Drawing.Size(1165, 409);
             this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // lvwResult
+            // 
+            this.lvwResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lvwResult.GridLines = true;
+            this.lvwResult.HideSelection = false;
+            this.lvwResult.Location = new System.Drawing.Point(5, 5);
+            this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
+            this.lvwResult.Name = "lvwResult";
+            this.lvwResult.Size = new System.Drawing.Size(1154, 398);
+            this.lvwResult.TabIndex = 6;
+            this.lvwResult.UseCompatibleStateImageBehavior = false;
+            this.lvwResult.View = System.Windows.Forms.View.Details;
             // 
             // tabPage2
             // 
@@ -1363,7 +1334,7 @@
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(1165, 409);
             this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "tabPage2";
+            this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // chart1
@@ -1371,17 +1342,71 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea5.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea5);
+            legend5.Name = "Legend1";
+            this.chart1.Legends.Add(legend5);
             this.chart1.Location = new System.Drawing.Point(21, 30);
             this.chart1.Name = "chart1";
             this.chart1.Size = new System.Drawing.Size(1125, 357);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title1.Name = "Power";
-            this.chart1.Titles.Add(title1);
+            title5.Name = "Power";
+            this.chart1.Titles.Add(title5);
+            // 
+            // clPort
+            // 
+            this.clPort.DisplayIndex = 0;
+            this.clPort.Text = "PORT";
+            this.clPort.Width = 0;
+            // 
+            // clClause
+            // 
+            this.clClause.DisplayIndex = 1;
+            this.clClause.Text = "CLAUSE";
+            this.clClause.Width = 250;
+            // 
+            // clSpec
+            // 
+            this.clSpec.DisplayIndex = 2;
+            this.clSpec.Text = "SPEC";
+            this.clSpec.Width = 80;
+            // 
+            // clMin
+            // 
+            this.clMin.DisplayIndex = 3;
+            this.clMin.Text = "MIN";
+            this.clMin.Width = 80;
+            // 
+            // clMeas
+            // 
+            this.clMeas.DisplayIndex = 4;
+            this.clMeas.Text = "MEAS";
+            this.clMeas.Width = 120;
+            // 
+            // clMax
+            // 
+            this.clMax.DisplayIndex = 5;
+            this.clMax.Text = "MAX";
+            this.clMax.Width = 80;
+            // 
+            // clTmp
+            // 
+            this.clTmp.DisplayIndex = 6;
+            this.clTmp.Text = "";
+            this.clTmp.Width = 115;
+            // 
+            // clTime
+            // 
+            this.clTime.DisplayIndex = 7;
+            this.clTime.Text = "Time";
+            this.clTime.Width = 82;
+            // 
+            // clPassFail
+            // 
+            this.clPassFail.DisplayIndex = 8;
+            this.clPassFail.Text = "PASS/FAIL";
+            this.clPassFail.Width = 135;
             // 
             // Form5GAT
             // 
@@ -1442,15 +1467,6 @@
         private System.Windows.Forms.TreeView trvTestCases;
         private System.Windows.Forms.ToolStripMenuItem RFSwitchToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem AttenuatorToolStripMenuItem;
-        private System.Windows.Forms.ListView lvwResult;
-        private System.Windows.Forms.ColumnHeader clPort;
-        private System.Windows.Forms.ColumnHeader clTmp;
-        private System.Windows.Forms.ColumnHeader clClause;
-        private System.Windows.Forms.ColumnHeader clSpec;
-        private System.Windows.Forms.ColumnHeader clMin;
-        private System.Windows.Forms.ColumnHeader clMeas;
-        private System.Windows.Forms.ColumnHeader clMax;
-        private System.Windows.Forms.ColumnHeader clPassFail;
         private System.Windows.Forms.GroupBox grpControl;
         private System.Windows.Forms.Label lblTimeText;
         private System.Windows.Forms.GroupBox groupBox1;
@@ -1467,7 +1483,6 @@
         private System.Diagnostics.Process process1;
         private System.Windows.Forms.ToolStripMenuItem diagramsToolStripMenuItem;
         private System.Windows.Forms.Label lblProgressText;
-        private System.Windows.Forms.ColumnHeader clTime;
         private System.Windows.Forms.ToolStripMenuItem tsmExport;
         private System.Windows.Forms.TextBox txtRRUSerial;
         private System.Windows.Forms.Label label26;
@@ -1542,9 +1557,21 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TextBox txtOOB1;
         private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.ListView lvwResult;
+        private System.Windows.Forms.ColumnHeader clPort;
+        private System.Windows.Forms.ColumnHeader clClause;
+        private System.Windows.Forms.ColumnHeader clSpec;
+        private System.Windows.Forms.ColumnHeader clMin;
+        private System.Windows.Forms.ColumnHeader clMeas;
+        private System.Windows.Forms.ColumnHeader clMax;
+        private System.Windows.Forms.ColumnHeader clTmp;
+        private System.Windows.Forms.ColumnHeader clTime;
+        private System.Windows.Forms.ColumnHeader clPassFail;
+        private System.Windows.Forms.ComboBox cbbRruType;
+        private System.Windows.Forms.Label label16;
     }
 }
 

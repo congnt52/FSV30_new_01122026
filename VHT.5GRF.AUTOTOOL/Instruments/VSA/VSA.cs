@@ -723,6 +723,22 @@ namespace _5GAutoTool
             Log($"Current Setting File: {CurrentRecallFile}");
         }
 
+        //19.2.2024
+        public void TakeScreenshot(string filePathVSA)
+        {
+            if (instrumentVSA=="FSW26")
+            {
+                fsw26.TakeScreenshot(filePathVSA);
+            }
+        }
+        public void SingleSweepOnOff(int onOff)
+        {
+            if (instrumentVSA=="FSW26")
+            {
+                fsw26.SingleSweepOnOff(onOff);
+            }
+        }
+
 
         //TODO: MINHNT59 - Format Log & error message
         private void Log(string message)

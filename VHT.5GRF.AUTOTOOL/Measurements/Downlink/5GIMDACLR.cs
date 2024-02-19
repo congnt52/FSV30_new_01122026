@@ -44,6 +44,9 @@ namespace _5GAutoTool
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.IMDACLRMeasurement(offSet, out IMDACLR);
                 }
                 else
@@ -55,6 +58,9 @@ namespace _5GAutoTool
                     vsa.SetParameter(setFreq, setAtt);
                     bbu.Generate_NRTM(NRTM);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.IMDACLRMeasurement(offSet, out IMDACLR);
                     sameMode = Mode;
                 }

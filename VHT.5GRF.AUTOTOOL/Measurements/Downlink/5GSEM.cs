@@ -34,6 +34,9 @@ namespace _5GAutoTool
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     System.Threading.Thread.Sleep(2000);
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 else
@@ -44,6 +47,9 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                     sameMode = Mode;
                 }    

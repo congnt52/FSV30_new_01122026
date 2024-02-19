@@ -21,7 +21,8 @@ namespace _5GAutoTool
             mode = "";
             old_mode = "";
         }
-        string[] tmpArr = new string[4];
+        //string[] tmpArr = new string[4]; // 16.2.2024 - bo
+        string[] tmpArr = null; //16.2.2024 - them moi
         /// <summary>
         /// THỰC HIỆN CÁC BÀI ĐO CHƯỜNG 7 SỬ DỤNG 1 VSG TẠO TÍN HIỆU WANTED VÀ 1 VSG TẠO TÍN HIỆU NHIỄU
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
@@ -165,7 +166,7 @@ namespace _5GAutoTool
                                 {
                                     if (mainForm.measurementBackgroundWorker.CancellationPending)
                                     {
-                                        TP = (minTP <= 100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
+                                        TP = (minTP <= 100) ? minTP : -1; //minTP out of range 100 ==> TP=0;
                                         bbu.STOP_L1TESTMAC();
                                         return;
                                     }
@@ -193,7 +194,7 @@ namespace _5GAutoTool
                                         //check background worker
                                         if (mainForm.measurementBackgroundWorker.CancellationPending)
                                         {
-                                            TP = (minTP <= 100) ? minTP : 0; //minTP out of range 100 ==> TP=0;
+                                            TP = (minTP <= 100) ? minTP : -1; //minTP out of range 100 ==> TP=0;
                                             bbu.STOP_L1TESTMAC();       //stop L1 Test Mac
                                             timerSequence.Dispose();
                                             return;
@@ -329,14 +330,19 @@ namespace _5GAutoTool
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string isFreq, string isPower, string isType, string throughput, out double TP)
         {
             int index;
-            if (mode != "OOB2")
-            {
-                index = (port - 1) % 8;
-            }
-            else index = 0; //bai do OOB2 rieng
+            tmpArr = throughput.Split(' ');
+
+            //========== 16.2.2024 - sua lai doan code ======
+            //if (mode != "OOB2")
+            //{
+            //    index = (port - 1) % 8;
+            //}
+            //else index = 0; //bai do OOB2 rieng
+            index = (port - 1) % tmpArr.Length;
+            //===== 16.2.2024 ===========
 
             double.TryParse(throughput.Split(' ')[index], out TP);
-            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, null, null, throughput.Split(' ')[index]);
+            mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, null, null, tmpArr[index]);
             if (TP < 95)
             {
                 mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");

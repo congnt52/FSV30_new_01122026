@@ -47,7 +47,11 @@ namespace _5GAutoTool
                 if (tmp[0].ToString() == "Rohde&Schwarz")
                 {
                     mainForm.LogText("FSW26: connected to " + IP);
+                    //Preset configuration
+                    fsw.WriteString("HCOP:DEV:COL ON"); //turn color printing on_use to save screenshot
+                    fsw.WriteString("HCOP:DEV:LANG PNG");//file format for  a print job_use to save screenshot
                 }
+
             }
             catch
             {
@@ -902,6 +906,64 @@ namespace _5GAutoTool
                 mainForm.LogText("FSW26 Spurious emission measurement: FAIL");
             }
         }
+
+        //19.2.2024
+        public void TakeScreenshot(string filePathVSA)
+        {
+            try
+            {
+                //filePathVSA = @"C:\User\Instrument\Pictuew\FSW26_screenshot.png";
+                //filePathPC = @"c:\Temp\pc_screenshot.png";
+                //fsw.WriteString("HCOP:DEV:COL ON");
+                //fsw.WriteString("HCOP:DEV:LANG PNG");
+                fsw.WriteString("HCOP:DEST 'MMEM'");
+                fsw.WriteString($"MMEM:NAME \"{filePathVSA}\"");
+                fsw.WriteString("HCOP:IMM");
+
+                //vsaInstrument.File.FromInstrumentToPc(filePathVSA, filePathPC);
+
+                //fsw.IO.Timeout = 50000; //timeout 5s
+
+                //byte[] fileData = Convert.FromBase64String(fsw.ReadString());
+                //using (FileStream newFile = new FileStream(filePathPC, FileMode.Create))
+                //{
+                //    newFile.Write(fileData, 0, fileData.Length);
+                //}
+
+                mainForm.LogText($"FSW26 Screenshot saved to: {filePathVSA}");
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText("[Error]Save Screen Shot: " + ex.Message);
+            }
+        }
+        public void SingleSweepOnOff(int onOff)
+        {
+            try
+            {
+                if (onOff == 0)
+                {
+                    fsw.WriteString("INIT:CONT OFF");
+                    System.Threading.Thread.Sleep(5000); //time for VSA change to Ready
+                    mainForm.LogText("FSW26: Changed to Single Sweep");
+                }
+                else if (onOff == 1)
+                {
+                    fsw.WriteString($"INIT:CONT ON");
+                    //System.Threading.Thread.Sleep(2000); //time for VSA change to Ready
+                    mainForm.LogText("FSW26: Changed to Continous Sweep");
+                }
+                else
+                {
+                    mainForm.LogText("Error: Init SingleSweep/ContinousSweep parameter invalid");
+                }
+            }
+            catch(Exception ex)
+            {
+                mainForm.LogText("[Error] Single Sweep: " + ex.Message);
+            }
+        }
+
     }
 }
 

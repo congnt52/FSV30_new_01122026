@@ -29,6 +29,9 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.SpurMeasurement(setAtt, setFreq, out spur);
                 }
                 else
@@ -37,6 +40,9 @@ namespace _5GAutoTool
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(Mode, setFreq);
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.SpurMeasurement(setAtt, setFreq,  out spur);
                     sameMode = Mode;
                 }

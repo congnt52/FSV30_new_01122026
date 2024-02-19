@@ -18,7 +18,9 @@ namespace _5GAutoTool
         {
             Mode = "";
         }
-        string[] tmpArr = new string[4];
+        //string[] tmpArr = new string[4];
+        string[] tmpArr =null; //16.2.2024 - revise
+
         //TODO: Define Measurement function for SEN and DYN items
         // Parameters
         // vsg1 
@@ -27,7 +29,7 @@ namespace _5GAutoTool
         //chu y: setpower la gia tri cong suat theo 3gpp
         public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {                      
-            TP = 0;
+            TP = -1;
             //doc gia tri suy hao cua VSG
 
 
@@ -166,10 +168,13 @@ namespace _5GAutoTool
                 }
 
                 tmpArr = throughput.Split(' ');
+                //16.2.2024 - sua lai phan index
 
-                int index = (setPort-1) % 8;
-                TP= double.Parse(throughput.Split(' ')[index]);
-               
+                //int index = (setPort-1) % 8; //cu-xoa
+                int index = (setPort-1) % tmpArr.Length;
+                //TP= double.Parse(throughput.Split(' ')[index]);
+                TP= double.Parse(tmpArr[index]);
+
                 //if (TP < 95) mainForm.LogText($"LOG: Throughput {TP}% < 95% => FAILED!");
                 //else mainForm.LogText($"LOG: Throughput {TP}% > 95% => PASSED!");
                 //mainForm.LogText("========================================");                
@@ -185,7 +190,7 @@ namespace _5GAutoTool
         public void GetThroughput(BBU bbu, string mode, string RBoffset, int setPort, out double TP)
         {
             string throughput = "";
-            TP = 0;
+            TP = -1;
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -199,23 +204,26 @@ namespace _5GAutoTool
                 }
 
                 tmpArr = throughput.Split(' ');
+                //16.2.2024 - sua lai phan index
+                int index = (setPort-1) % tmpArr.Length;
+                TP= double.Parse(tmpArr[index]);
 
-                if (setPort < 9)
-                {
-                    TP = double.Parse(tmpArr[setPort - 1]);
-                }
-                else if (setPort >= 9 && setPort < 17)
-                {
-                    TP = double.Parse(tmpArr[setPort - 9]);
-                }
-                else if (setPort >= 17 && setPort < 25)
-                {
-                    TP = double.Parse(tmpArr[setPort - 17]);
-                }
-                else
-                {
-                    TP = double.Parse(tmpArr[setPort - 25]);
-                }
+                //if (setPort < 9)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 1]);
+                //}
+                //else if (setPort >= 9 && setPort < 17)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 9]);
+                //}
+                //else if (setPort >= 17 && setPort < 25)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 17]);
+                //}
+                //else
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 25]);
+                //}
                 //if (TP < 95) mainForm.LogText($"LOG: Throughput {TP}% < 95% => FAILED!");
                 //else mainForm.LogText($"LOG: Throughput {TP}% > 95% => PASSED!");
                 //mainForm.LogText("========================================");                
@@ -229,7 +237,7 @@ namespace _5GAutoTool
         // TODO: Get throughput many times without RBOffset
         public void GetThroughputNtime(BBU bbu, string mode, int setPort, int repeatNumber, out double TP)
         {
-            TP = 0;
+            TP = -1;
             double tmpTP, minTP = 100.0; // 100%            
             try
             {
@@ -257,7 +265,7 @@ namespace _5GAutoTool
         // TODO: Get throughput many times with RBOffset
         public void GetThroughputNtime(BBU bbu, string mode, string RBoffset, int setPort, int repeatNumber, out double TP)
         {
-            TP = 0;
+            TP = -1;
             double tmpTP, minTP = 100.0; // 100%            
             try
             {
@@ -287,7 +295,7 @@ namespace _5GAutoTool
         // Vong lặp chỉ dừng lại đến khi thông lượng đạt giá trị bằng 0%
         public void InvestigateReciver5GCharacteristic(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
-            TP = 0.0;
+            TP = -1;
             bool flagStopProcess = false;
             double tmpPower = double.Parse(setPower);
             int gainRx = 5000;
@@ -295,7 +303,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 // Phat tin hieu mong muon tai vsg theo gia tri dăt
-                if (setPort == 1)
+                if (setPort == 1) //vi sao lai chi dung cho setport = 1 ?????
                 {
                     if (mode == "SEN")
                     {

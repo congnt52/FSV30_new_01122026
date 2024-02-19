@@ -39,6 +39,9 @@ namespace _5GAutoTool
                 Console.WriteLine("Offset: " + offSet);
                 vsg1.SetTXIMDWaveform(isPower, vsgFreq);
                 vsa.LoadIMDSetup(offSet, "TSE", setFreq);
+                //===19.2.2024 change VSA to single mode ===
+                vsa.SingleSweepOnOff(0);
+                //++++++++++++++++++++++++++++++++++++++++++
                 vsa.IMDTSEMeasurement(setFreq, setAtt, out imdTSE);
             }
             catch

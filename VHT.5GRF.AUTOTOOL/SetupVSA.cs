@@ -45,7 +45,7 @@ namespace _5GAutoTool
         {
             cboVSAList.Text = VSA_name;
             cboIP.Text = ipVSA;
-            Console.WriteLine(VSA_name + "IP : " + ipVSA);
+            Console.WriteLine(VSA_name + " IP: " + ipVSA);
         }
         private void btnCheckInfo_Click(object sender, EventArgs e)
         {

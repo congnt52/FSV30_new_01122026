@@ -36,6 +36,9 @@ namespace _5GAutoTool
                     vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
 
                 }
@@ -48,6 +51,9 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                     sameMode = Mode;
                 }

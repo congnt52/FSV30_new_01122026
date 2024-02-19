@@ -31,6 +31,9 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.TAEMeasurement(setFreq, out tae);
                 }
                 else
@@ -41,6 +44,9 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.TAEMeasurement(setFreq, out tae);
                     sameMode = Mode;
                 }
@@ -64,6 +70,9 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(3000);
                     vsa.SetParameter(setFreq, att);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
                 }
                 else
@@ -74,6 +83,9 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, att);
                     vsa.AutoScale();
+                    //===19.2.2024 change VSA to single mode ===
+                    vsa.SingleSweepOnOff(0);
+                    //++++++++++++++++++++++++++++++++++++++++++
                     vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
                     sameMode = Mode;
                 }

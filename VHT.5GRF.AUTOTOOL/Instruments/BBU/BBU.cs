@@ -183,26 +183,46 @@ namespace _5GAutoTool
         }
         public void Switch(int port)
         {
-            if (port < 8)
+            switch(mainForm.RruType)
             {
-                oam.SwitchChip("1");
+                case "8T8R":
+                    if (port < 4)
+                    {
+                        oam.SwitchChip("1");
+                    }
+                    else if ((port >= 4) && (port < 8))
+                    {
+                        oam.SwitchChip("2");
+                    }
+                    break;
+
+                case "32T32R":
+                    if (port < 8)
+                    {
+                        oam.SwitchChip("1");
+                    }
+                    else if ((port >= 8) && (port < 16))
+                    {
+                        oam.SwitchChip("3");
+                    }
+                    else if ((port >= 16) && (port < 24))
+                    {
+                        oam.SwitchChip("4");
+                    }
+                    else if ((port >= 24) && (port < 32))
+                    {
+                        oam.SwitchChip("2");
+                    }
+                    else
+                    {
+                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
+                    }
+                    break;
+
+                default:
+                    break;
             }
-            else if ((port >= 8) && (port < 16))
-            {
-                oam.SwitchChip("3");
-            }
-            else if ((port >= 16) && (port < 24))
-            {
-                oam.SwitchChip("4");
-            }
-            else if ((port >= 24) && (port < 32))
-            {
-                oam.SwitchChip("2");
-            }
-            else
-            {
-                mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
-            }
+            
         }
         public void AISGCheck(out bool flag)
         {
