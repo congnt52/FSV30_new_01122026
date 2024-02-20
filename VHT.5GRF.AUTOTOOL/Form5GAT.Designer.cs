@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title5 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -136,7 +136,6 @@
             this.txtOOB1 = new System.Windows.Forms.TextBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.lvwResult = new System.Windows.Forms.ListView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.clPort = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -148,6 +147,16 @@
             this.clTmp = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.clTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.clPassFail = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.lvwResult = new System.Windows.Forms.ListView();
+            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader7 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader8 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.columnHeader9 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -1313,19 +1322,6 @@
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // lvwResult
-            // 
-            this.lvwResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lvwResult.GridLines = true;
-            this.lvwResult.HideSelection = false;
-            this.lvwResult.Location = new System.Drawing.Point(5, 5);
-            this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
-            this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(1154, 398);
-            this.lvwResult.TabIndex = 6;
-            this.lvwResult.UseCompatibleStateImageBehavior = false;
-            this.lvwResult.View = System.Windows.Forms.View.Details;
-            // 
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.chart1);
@@ -1342,17 +1338,17 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea5.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea5);
-            legend5.Name = "Legend1";
-            this.chart1.Legends.Add(legend5);
+            chartArea2.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(21, 30);
             this.chart1.Name = "chart1";
             this.chart1.Size = new System.Drawing.Size(1125, 357);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title5.Name = "Power";
-            this.chart1.Titles.Add(title5);
+            title2.Name = "Power";
+            this.chart1.Titles.Add(title2);
             // 
             // clPort
             // 
@@ -1407,6 +1403,77 @@
             this.clPassFail.DisplayIndex = 8;
             this.clPassFail.Text = "PASS/FAIL";
             this.clPassFail.Width = 135;
+            // 
+            // lvwResult
+            // 
+            this.lvwResult.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lvwResult.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
+            this.columnHeader1,
+            this.columnHeader2,
+            this.columnHeader3,
+            this.columnHeader4,
+            this.columnHeader5,
+            this.columnHeader6,
+            this.columnHeader7,
+            this.columnHeader8,
+            this.columnHeader9});
+            this.lvwResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lvwResult.GridLines = true;
+            this.lvwResult.HideSelection = false;
+            this.lvwResult.Location = new System.Drawing.Point(7, 7);
+            this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
+            this.lvwResult.Name = "lvwResult";
+            this.lvwResult.Size = new System.Drawing.Size(1154, 398);
+            this.lvwResult.TabIndex = 7;
+            this.lvwResult.UseCompatibleStateImageBehavior = false;
+            this.lvwResult.View = System.Windows.Forms.View.Details;
+            // 
+            // columnHeader1
+            // 
+            this.columnHeader1.Text = "PORT";
+            this.columnHeader1.Width = 80;
+            // 
+            // columnHeader2
+            // 
+            this.columnHeader2.Text = "CLAUSE";
+            this.columnHeader2.Width = 250;
+            // 
+            // columnHeader3
+            // 
+            this.columnHeader3.Text = "SPEC";
+            this.columnHeader3.Width = 80;
+            // 
+            // columnHeader4
+            // 
+            this.columnHeader4.Text = "MIN";
+            this.columnHeader4.Width = 80;
+            // 
+            // columnHeader5
+            // 
+            this.columnHeader5.Text = "MEAS";
+            this.columnHeader5.Width = 120;
+            // 
+            // columnHeader6
+            // 
+            this.columnHeader6.Text = "MAX";
+            this.columnHeader6.Width = 80;
+            // 
+            // columnHeader7
+            // 
+            this.columnHeader7.Text = "";
+            this.columnHeader7.Width = 115;
+            // 
+            // columnHeader8
+            // 
+            this.columnHeader8.Text = "Time";
+            this.columnHeader8.Width = 82;
+            // 
+            // columnHeader9
+            // 
+            this.columnHeader9.Text = "PASS/FAIL";
+            this.columnHeader9.Width = 135;
             // 
             // Form5GAT
             // 
@@ -1560,7 +1627,6 @@
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.ListView lvwResult;
         private System.Windows.Forms.ColumnHeader clPort;
         private System.Windows.Forms.ColumnHeader clClause;
         private System.Windows.Forms.ColumnHeader clSpec;
@@ -1572,6 +1638,16 @@
         private System.Windows.Forms.ColumnHeader clPassFail;
         private System.Windows.Forms.ComboBox cbbRruType;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.ListView lvwResult;
+        private System.Windows.Forms.ColumnHeader columnHeader1;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ColumnHeader columnHeader4;
+        private System.Windows.Forms.ColumnHeader columnHeader5;
+        private System.Windows.Forms.ColumnHeader columnHeader6;
+        private System.Windows.Forms.ColumnHeader columnHeader7;
+        private System.Windows.Forms.ColumnHeader columnHeader8;
+        private System.Windows.Forms.ColumnHeader columnHeader9;
     }
 }
 

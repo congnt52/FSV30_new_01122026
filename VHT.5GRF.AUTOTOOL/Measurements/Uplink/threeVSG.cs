@@ -64,23 +64,25 @@ namespace _5GAutoTool
                 }
                 vsg3.SetCWWaveform(cwPower, cwFreq);
                 bbu.NEW_RXSENS(out throughput);
-                tmpArr = throughput.Split(' ');
-                if (setPort < 9)
-                {
-                    TP = double.Parse(tmpArr[setPort - 1]);
-                }
-                else if (setPort >= 9 && setPort < 17)
-                {
-                    TP = double.Parse(tmpArr[setPort - 9]);
-                }
-                else if (setPort >= 17 && setPort < 25)
-                {
-                    TP = double.Parse(tmpArr[setPort - 17]);
-                }
-                else
-                {
-                    TP = double.Parse(tmpArr[setPort - 25]);
-                }
+                tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                int index = (setPort-1) % tmpArr.Length;
+                TP=double.Parse(tmpArr[index]);
+                //if (setPort < 9)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 1]);
+                //}
+                //else if (setPort >= 9 && setPort < 17)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 9]);
+                //}
+                //else if (setPort >= 17 && setPort < 25)
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 17]);
+                //}
+                //else
+                //{
+                //    TP = double.Parse(tmpArr[setPort - 25]);
+                //}
                 string tmp1 = (double.Parse(wsPower) - double.Parse(setAtt)).ToString();
                 string tmp2 = (double.Parse(isPower) - double.Parse(setAtt)).ToString();
                 mainForm.LogText("LOG: Thoughtput = " + TP + "%" + " WS Power =" + tmp1 + " IS Power =" + tmp2);

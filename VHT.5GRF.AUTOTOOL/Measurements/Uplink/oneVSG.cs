@@ -167,7 +167,7 @@ namespace _5GAutoTool
                     bbu.NEW_RXDYN(out throughput);
                 }
 
-                tmpArr = throughput.Split(' ');
+                tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //16.2.2024 - sua lai phan index
 
                 //int index = (setPort-1) % 8; //cu-xoa
@@ -203,7 +203,7 @@ namespace _5GAutoTool
                     bbu.NEW_RXDYN(RBoffset, out throughput);
                 }
 
-                tmpArr = throughput.Split(' ');
+                tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //16.2.2024 - sua lai phan index
                 int index = (setPort-1) % tmpArr.Length;
                 TP= double.Parse(tmpArr[index]);

@@ -2466,12 +2466,17 @@ namespace _5GAutoTool
                                     string isLowerOffset = measClause[i, 10];
                                     string isUpperOffset = measClause[i, 11];
 
-                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
-                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1e6) / 2 + (double.Parse(isUpperOffset) * 1e6));
+                                    string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1e6) / 2 - (double.Parse(isLowerOffset) * 1e6));
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
+
+                                    //19.2.2024 ====== sua lai bai NBB
+                                    //IS on right side
+                                    string []arrRBoffset = measClause[i, 17].Split(new  char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                    double minTP = 101;
 
                                     if (VSG2 != null)
                                     {
@@ -2481,11 +2486,22 @@ namespace _5GAutoTool
                                         LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                    dataNBB[j, 0, 2] = tp.ToString();
+                                    for (i = 0; i < arrRBoffset.Length -1; i++)
+                                    {
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                        minTP = Math.Min(minTP, tp);
+                                    }
+                                    //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                    //dataNBB[j, 0, 2] = tp.ToString();
+                                    dataNBB[j, 0, 2] = minTP.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+
+                                    //19.2.2024 ====== sua lai bai NBB
+                                    //IS on left side
+                                    arrRBoffset = measClause[i, 16].Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                    minTP = 101;
 
                                     if (VSG2 != null)
                                     {
@@ -2495,17 +2511,28 @@ namespace _5GAutoTool
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
 
-                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                    dataNBB[j, 1, 2] = tp.ToString();
+                                    for (i = 0; i < arrRBoffset.Length -1; i++)
+                                    {
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                        minTP = Math.Min(minTP, tp);
+                                    }
 
-                                    if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
-                                    {
-                                        tp = double.Parse(dataNBB[j, 1, 2]);
-                                    }
-                                    else
-                                    {
-                                        tp = double.Parse(dataNBB[j, 0, 2]);
-                                    }
+                                    //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
+                                    //dataNBB[j, 1, 2] = tp.ToString();
+                                    dataNBB[j, 1, 2] = minTP.ToString();
+
+                                    //lay gia tri xau nhat
+
+                                    //if (double.Parse(dataNBB[j, 0, 2]) > double.Parse(dataNBB[j, 1, 2]))
+                                    //{
+                                    //    tp = double.Parse(dataNBB[j, 1, 2]);
+                                    //}
+                                    //else
+                                    //{
+                                    //    tp = double.Parse(dataNBB[j, 0, 2]);
+                                    //}
+                                    tp = Math.Min(double.Parse(dataNBB[j, 0, 2]),double.Parse(dataNBB[j, 1, 2]));
+
                                     if (tp >= 95)
                                     {
                                         PassFail = pass;
@@ -2534,8 +2561,8 @@ namespace _5GAutoTool
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
                                     string offset = measClause[i, 11];
-                                    string isFreqUpper = Convert.ToString(2690000000 + (double.Parse(offset) * 1000000)); // band n41 2496 – 2690
-                                    string isFreqLower = Convert.ToString(2500000000 - (double.Parse(offset) * 1000000));
+                                    string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
+                                    string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
 
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
@@ -2545,8 +2572,8 @@ namespace _5GAutoTool
 
                                     if (chkOOB3.Checked)
                                     {
-                                        deltaFoobValue = double.Parse(deltaFoob.Text) * 1000000; //in Hz
-                                        LogText($"Set CW Signal delta_Foob = {deltaFoobValue / 1000000} MHz");
+                                        deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
+                                        LogText($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
 
                                         double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
                                         double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
@@ -3579,7 +3606,7 @@ namespace _5GAutoTool
 
         private void Form5GAT_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (MessageBox.Show(this, "Bạn có thật sự muốn thoát chương trình?", "Thông báo", MessageBoxButtons.OKCancel) != System.Windows.Forms.DialogResult.OK)
+            if (MessageBox.Show(this, "Thoát chương trình?", "Thông báo", MessageBoxButtons.OKCancel) != System.Windows.Forms.DialogResult.OK)
             {
                 e.Cancel = true;
             }
