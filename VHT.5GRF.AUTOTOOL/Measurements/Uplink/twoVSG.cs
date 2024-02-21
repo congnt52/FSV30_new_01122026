@@ -69,7 +69,7 @@ namespace _5GAutoTool
                 //Generate wanted signal_Chung cho tất cả các bài
                 //vsg1.SetPsenWaveform(wsPower, wsFreq);
                 vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
-
+                vsg2.OnOffSignal(1);
                 //Generate inferrence signal
                 switch (mode)
                 {
@@ -184,14 +184,16 @@ namespace _5GAutoTool
                                 //start loop                
                                 mainForm.LogText("------------------------------------------------------------");
                                 //mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Frequency of CW signal: {sFreqChange / 1000000} MHz"); //08.01.2024 -tam bo
-                                System.Threading.Thread.Sleep(10); //1s on dinh gia tri doc - Tung recommended
-                                timerSequence = new Timer(CWFrequencyLoop, null, 0, 100); //set timer 10s - 08.01.2024 -test chu ky 100ms
+                                //======== Setup Cycle ======
+                                int stepTime = 800; // (in ms) - 21.2.2024
+                                System.Threading.Thread.Sleep(10);
+                                timerSequence = new Timer(CWFrequencyLoop, null, 0, stepTime);
                                 while (sFreqChange <= _isUpperFreq)
                                 {
                                     if (flagStep)
                                     {
                                         //08.01.2024 - chuyen thong bao len dau vong lap
-                                        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1000000} MHz");
+                                        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1e6} MHz");
                                         //tao chu ky 10s
 
                                         //delay = DateTime.Now.AddSeconds(0.05); // 08.01.2024 - test voi chu ky 100ms ???can trong vong lap nay khong???
@@ -220,10 +222,10 @@ namespace _5GAutoTool
                                             minTP = TP;
                                             freqIS = sFreqChange;
                                         }
-                                        mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1000000} MHz");
+                                        mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1e6} MHz");
                                         mainForm.LogText("------------------------------------------------------------");
                                         //09.01.2024 - plot chart
-                                        mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", sFreqChange.ToString(), TP.ToString(), "95", "100");
+                                        mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", (sFreqChange/1e6).ToString(), TP.ToString(), "95", "100");
                                         //==================
                                         //Change CW frequency for next step                            
                                         sFreqChange += step;
@@ -325,7 +327,7 @@ namespace _5GAutoTool
                         // Handle unsupported mode here.
                         break;
                 }
-
+                vsg2.OnOffSignal(0);
             }
             catch (Exception ex)
             {

@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -182,7 +182,7 @@
             this.menuStripControl.Location = new System.Drawing.Point(0, 0);
             this.menuStripControl.Name = "menuStripControl";
             this.menuStripControl.Padding = new System.Windows.Forms.Padding(6, 2, 0, 2);
-            this.menuStripControl.Size = new System.Drawing.Size(1972, 28);
+            this.menuStripControl.Size = new System.Drawing.Size(1965, 30);
             this.menuStripControl.TabIndex = 0;
             this.menuStripControl.Text = "menuStrip1";
             // 
@@ -194,7 +194,7 @@
             this.tsmExport,
             this.exportToolStripMenuItem});
             this.FileToolStripMenuItem.Name = "FileToolStripMenuItem";
-            this.FileToolStripMenuItem.Size = new System.Drawing.Size(49, 24);
+            this.FileToolStripMenuItem.Size = new System.Drawing.Size(49, 26);
             this.FileToolStripMenuItem.Text = "FILE";
             this.FileToolStripMenuItem.Click += new System.EventHandler(this.FileToolStripMenuItem_Click);
             // 
@@ -236,7 +236,7 @@
             this.AttenuatorToolStripMenuItem,
             this.toolStripMenuItem1});
             this.InstrumentToolStripMenuItem.Name = "InstrumentToolStripMenuItem";
-            this.InstrumentToolStripMenuItem.Size = new System.Drawing.Size(113, 24);
+            this.InstrumentToolStripMenuItem.Size = new System.Drawing.Size(113, 26);
             this.InstrumentToolStripMenuItem.Text = "INSTRUMENT";
             // 
             // VSAToolStripMenuItem
@@ -284,19 +284,21 @@
             // HelpToolStripMenuItem
             // 
             this.HelpToolStripMenuItem.Name = "HelpToolStripMenuItem";
-            this.HelpToolStripMenuItem.Size = new System.Drawing.Size(57, 24);
+            this.HelpToolStripMenuItem.Size = new System.Drawing.Size(57, 26);
             this.HelpToolStripMenuItem.Text = "HELP";
             this.HelpToolStripMenuItem.Click += new System.EventHandler(this.HelpToolStripMenuItem_Click);
             // 
             // diagramsToolStripMenuItem
             // 
             this.diagramsToolStripMenuItem.Name = "diagramsToolStripMenuItem";
-            this.diagramsToolStripMenuItem.Size = new System.Drawing.Size(87, 24);
+            this.diagramsToolStripMenuItem.Size = new System.Drawing.Size(87, 26);
             this.diagramsToolStripMenuItem.Text = "Diagrams";
             this.diagramsToolStripMenuItem.Click += new System.EventHandler(this.diagramsToolStripMenuItem_Click);
             // 
             // trvTestCases
             // 
+            this.trvTestCases.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.trvTestCases.BackColor = System.Drawing.SystemColors.Control;
             this.trvTestCases.CheckBoxes = true;
             this.trvTestCases.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -304,7 +306,7 @@
             this.trvTestCases.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(482, 543);
+            this.trvTestCases.Size = new System.Drawing.Size(482, 525);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.trvTestCases_NodeMouseClick);
@@ -1393,13 +1395,15 @@
             // 
             // tabControl1
             // 
+            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Location = new System.Drawing.Point(506, 309);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1466, 530);
+            this.tabControl1.Size = new System.Drawing.Size(1437, 529);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
@@ -1409,7 +1413,7 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.tabPage1.Size = new System.Drawing.Size(1458, 514);
+            this.tabPage1.Size = new System.Drawing.Size(1429, 499);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1435,7 +1439,7 @@
             this.lvwResult.Location = new System.Drawing.Point(9, 9);
             this.lvwResult.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(1442, 496);
+            this.lvwResult.Size = new System.Drawing.Size(1413, 481);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -1492,7 +1496,7 @@
             this.tabPage2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.tabPage2.Size = new System.Drawing.Size(1458, 500);
+            this.tabPage2.Size = new System.Drawing.Size(1429, 499);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1502,18 +1506,18 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(13, 23);
             this.chart1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(1409, 447);
+            this.chart1.Size = new System.Drawing.Size(1408, 455);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title1.Name = "Power";
-            this.chart1.Titles.Add(title1);
+            title2.Name = "Power";
+            this.chart1.Titles.Add(title2);
             // 
             // clPort
             // 

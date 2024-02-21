@@ -181,6 +181,7 @@ E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
@@ -200,4 +201,3 @@ E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache

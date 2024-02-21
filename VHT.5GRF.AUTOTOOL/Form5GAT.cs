@@ -314,6 +314,8 @@ namespace _5GAutoTool
             time = 0;
             TimeSpan timeCount = TimeSpan.FromSeconds(time);
             lblRuntime.Text = timeCount.ToString();
+            //TODO: xoa chart 21.2.2024
+            chart1.Series.Clear();
 
             // xoa gia tri o mang cu
 
@@ -2364,8 +2366,9 @@ namespace _5GAutoTool
                                     string isPower = measClause[i, 9];
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    double.TryParse(measClause[i, 18], out double delta_Foob); //in MHz
-                                    delta_Foob *= 1e6;
+                                    //double.TryParse(measClause[i, 18], out double delta_Foob); //in MHz - 21.02.2024 xoa, khong doc tu file excel
+                                    double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
+                                    delta_Foob *= 1e6; //MHz to Hz
                                     //double delta_Foob = 60 * 1e6; //tam thoi fix gia tri cung
                                     LogText($"Delta FOOB: {delta_Foob / 1e6} MHz");
                                     double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
@@ -2391,7 +2394,7 @@ namespace _5GAutoTool
                                     string wsRbOffset = measClause[i, 15];
                                     string isRbOffset = measClause[i, 17];
                                     while (isFreq <= isFreqUpperTo)
-                                    {
+                                    {                                        
                                         LogText($"Change IS frequency to {isFreq / 1e6} MHz");
                                         if (VSG2 != null)
                                         {
@@ -2412,7 +2415,12 @@ namespace _5GAutoTool
                                             isFrequencyMinR = isFreq;
                                         }
                                         LogText($"[INB](Upper): Minimum Throughput= {isThroughputMinR}% when IS Fc at {isFrequencyMinR / 1e6} MHz");
-                                        isFreq += 1000000; //sweep 1MHz
+                                        //TODO: Add value to chart
+                                        PopulateMeasurementChart($"{measClause[i, 0]}: Port {j + 1}", (isFreq/1e6).ToString("N3"), tp.ToString("N3"), "95", "100");
+                                        
+                                        //next step
+                                        isFreq += 1e6; //sweep 1MHz                                        
+                                        LogTextDashedLine();
                                     }
 
                                     //Left side
@@ -2423,7 +2431,7 @@ namespace _5GAutoTool
 
                                     isFreq = isFreqLowerFrom;
                                     while (isFreq <= isFreqLowerTo)
-                                    {
+                                    {                                        
                                         LogText($"Change IS frequency to {isFreq / 1e6} MHz");
                                         if (VSG2 != null)
                                         {
@@ -2445,7 +2453,12 @@ namespace _5GAutoTool
                                             isFrequencyMinL = isFreq;
                                         }
                                         LogText($"[INB](Lower): Minimum Throughput= {isThroughputMinL}% when IS Fc at {isFrequencyMinL / 1e6} MHz");
+                                        //TODO: Add value to chart
+                                        PopulateMeasurementChart($"{measClause[i, 0]}: Port {j + 1}", (isFreq/1e6).ToString("N3"), tp.ToString("N3"), "95", "100");
+
+                                        //next step
                                         isFreq += 1000000; //sweep 1MHz
+                                        LogTextDashedLine();
                                     }
 
                                     //get the minimum throughput to evaluate
@@ -2868,13 +2881,26 @@ namespace _5GAutoTool
                                 timeout++;
                                 if (timeout == loopTime)
                                 {
-                                    timeout = 0;
+                                    //TODO: add data to chart 21.2.2024
+                                    if (!measClause[i, 0].Contains("Blocking"))
+                                    {
+                                        PopulateMeasurementChart(measClause[i, 0], $"PORT{j + 1}", result, limitMin.ToString("N3"), limitMax.ToString("N3"));
+                                    }
+
+                                    timeout = 0;                                    
                                     break;
                                 }
                                 deleteListView();
                             }
                             else
                             {
+                                //TODO: add data to chart 21.2.2024
+                                if (!measClause[i, 0].Contains("Blocking"))
+                                {
+                                    PopulateMeasurementChart(measClause[i, 0], $"PORT{j + 1}", result, limitMin.ToString("N3"), limitMax.ToString("N3"));
+                                }
+
+
                                 timeout = 0;
                                 break;
                             }
@@ -4145,11 +4171,11 @@ namespace _5GAutoTool
             Series existingSeries = chart1.Series.FindByName(seriesName);
             Series limitLSeries = new Series($"Limit_L");
             limitLSeries.ChartType = SeriesChartType.Line;
-            limitLSeries.Color = Color.Red;
+            limitLSeries.Color = Color.Magenta;
 
             Series limitHSeries = new Series($"Limit_H");
             limitHSeries.ChartType = SeriesChartType.Line;
-            limitHSeries.Color = Color.Red;
+            limitHSeries.Color = Color.Magenta;
 
             if (existingSeries == null)
             {
@@ -4195,7 +4221,7 @@ namespace _5GAutoTool
             stripline1.Interval = 0;
             stripline1.IntervalOffset = limitL;
             stripline1.StripWidth = 0.1;
-            stripline1.BackColor = Color.Red;
+            stripline1.BackColor = Color.Magenta;
             chartArea.AxisY.StripLines.Add(stripline1);
 
             limitHSeries.Points.AddXY(portName, limitH);
@@ -4203,11 +4229,11 @@ namespace _5GAutoTool
             stripline2.Interval = 0;
             stripline2.IntervalOffset = limitH;
             stripline2.StripWidth = 0.1;
-            stripline2.BackColor = Color.Red;
+            stripline2.BackColor = Color.Magenta;
             chartArea.AxisY.StripLines.Add(stripline2);
 
             chartArea.AxisX.Title = seriesName;
-            chartArea.AxisY.Title = "Value";
+            chartArea.AxisY.Title = "Measurement Value";
             chartArea.AxisY.LabelStyle.Format = "0.00";
 
             // Set axis scrollbar properties
