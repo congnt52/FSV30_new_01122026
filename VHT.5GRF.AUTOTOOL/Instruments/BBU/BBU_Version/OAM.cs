@@ -1652,14 +1652,27 @@ namespace _5GAutoTool
 
         public bool STR_RXSENS_V2(int AntPort)
         {
-            bool isSuccess = false;
+            bool isSuccess = false;            
 
             try
             {
-                int ConvertPort;
+                int ConvertPort=0;
+                string rruType = mainForm.RruType;
+                Console.WriteLine($"PORT={AntPort}, RRU TYPE={rruType}");
                 if (oam.IsConnected)
                 {
-                    ConvertPort = AntPort % 8;
+                    switch(rruType)
+                    {
+                        case "8T8R":
+                            ConvertPort = (AntPort % 4==0)? 4:(AntPort % 4);
+                            break;
+                        case "32T32R":
+                            ConvertPort = (AntPort % 8 == 0) ? 8 : (AntPort % 8);
+                            break;
+                        default:
+                            break;
+                    }
+                    
                     //if (AntPort < 8)
                     //{
                     //    ConvertPort = AntPort;

@@ -205,7 +205,7 @@ namespace _5GAutoTool
 
                 tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //16.2.2024 - sua lai phan index
-                int index = (setPort-1) % tmpArr.Length;
+                int index = (setPort-1) % (tmpArr.Length-1);
                 TP= double.Parse(tmpArr[index]);
 
                 //if (setPort < 9)

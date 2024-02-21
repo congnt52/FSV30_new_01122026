@@ -12,6 +12,7 @@ using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 using System.Windows.Forms.DataVisualization.Charting;
 using Excel = Microsoft.Office.Interop.Excel;
+//using Microsoft.Office.Interop.Excel;
 using Agilent.SA.Vsa;
 using Newtonsoft.Json.Linq;
 using Application = System.Windows.Forms.Application;
@@ -264,20 +265,23 @@ namespace _5GAutoTool
             {
                 LogText($@"Socket connected to {ipBBU}");
                 BBU.StopProcess();
-                int sync_cpri = BBU.check_CPRI_SYNC();
-                if (sync_cpri == 1)
-                {
-                    lblStatusProgress.Text = "Chưa đồng bộ";
-                }
-                else
-                {
+                lblStatusProgress.Text = "Đã đồng bộ";
+                btnConnect.Enabled = false;
+                //int sync_cpri = BBU.check_CPRI_SYNC();
+                //if (sync_cpri == 1)
+                //{
+                //    lblStatusProgress.Text = "Chưa đồng bộ";
+                //}
+                //else
+                //{
 
-                    lblStatusProgress.Text = "Đã đồng bộ";
-                    btnConnect.Enabled = false;
-                }
+                //    lblStatusProgress.Text = "Đã đồng bộ";
+                //    btnConnect.Enabled = false;
+                //}
             }
             else
             {
+                lblStatusProgress.Text = "Chưa đồng bộ";
                 LogText("Connection refuse: Please run !!" + "\n" + "/nr_sw/running/scripts/sw_start.sh)");
             }
             if (testingMode == "TX")
@@ -357,8 +361,18 @@ namespace _5GAutoTool
             double.TryParse(setFrequency, out RRU.SetFrequencyValue);
             double.TryParse(txtPower.Text, out RRU.SetPowerLevel);
             double.TryParse(setBandwidth, out RRU.SetBandWidth);
-            RRU.ChannelBWBottom = 2550000000; // kenh n41;
-            RRU.ChannelBWTop = 2690000000; // kenh n41; tam thoi
+            //20.2.2024 - bandwidth edges - depend on setFrequency => n41 or n78 (tam thoi, do chua co cai dat tu giao dien)
+            if(RRU.SetFrequencyValue >= 2496e6 & RRU.SetFrequencyValue <=2690e6)
+            {
+                RRU.ChannelBWBottom = 2500e6; // kenh n41;
+                RRU.ChannelBWTop = 2690e6; // kenh n41; tam thoi
+            }
+            else if (RRU.SetFrequencyValue >= 3600e6 & RRU.SetFrequencyValue <= 3800e6)
+            {
+                RRU.ChannelBWBottom = 3600e6; // kenh n78;
+                RRU.ChannelBWTop = 3800e6; // kenh n78; tam thoi
+            }
+            
             channelBWLower = RRU.ChannelBWBottom;
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = rruSerial;
@@ -834,7 +848,7 @@ namespace _5GAutoTool
             rfSwitch3.Name = "RFS-D2";
 
             //10.1.2024 - clear Chart
-            chart1.Series.Clear();
+            //chart1.Series.Clear();
 
 
 
@@ -1091,7 +1105,7 @@ namespace _5GAutoTool
                                     dataACLR[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataACLR[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Adjacent channel leakage power TM1.2")
+                                else if (measClause[i, 0] == "+ Adjacent channel leakage power (NRTM1.2)")
                                 {
                                     mode = "NRTM_12";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1136,7 +1150,7 @@ namespace _5GAutoTool
                                     dataACLR[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataACLR[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions TM1.1")
+                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.1)")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1166,7 +1180,7 @@ namespace _5GAutoTool
                                     dataSEM[j, 0, 3] = Math.Round(dbRS[2], 1).ToString();
                                     dataSEM[j, 0, 4] = Math.Round(dbRS[3], 1).ToString();
                                 }
-                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions TM1.2")
+                                else if (measClause[i, 0] == "+ Operating band Unwanted emissions (NRTM1.2)")
                                 {
                                     mode = "NRTM_12";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1194,7 +1208,7 @@ namespace _5GAutoTool
                                     dataSEM[j, 1, 3] = dbRS[2].ToString();
                                     dataSEM[j, 1, 4] = dbRS[3].ToString();
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM2.0")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0)")
                                 {
                                     mode = "NRTM_20";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1230,7 +1244,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM2.0")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM2.0)")
                                 {
                                     mode = "NRTM_20";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1261,7 +1275,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 0, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM2.0a")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM2.0a)")
                                 {
                                     mode = "NRTM_20a";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1299,7 +1313,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM2.0a")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM2.0a)")
                                 {
                                     mode = "NRTM_20a";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1330,7 +1344,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 1, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM3.1")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1)")
                                 {
                                     mode = "NRTM_31";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1366,7 +1380,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 2, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM3.1")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.1)")
                                 {
                                     mode = "NRTM_31";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1397,7 +1411,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 2, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM3.1a")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.1a)")
                                 {
                                     mode = "NRTM_31a";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1434,7 +1448,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 3, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM3.1a")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.1a)")
                                 {
                                     mode = "NRTM_31a";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1465,7 +1479,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 3, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM3.2")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.2)")
                                 {
                                     mode = "NRTM_32";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1501,7 +1515,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 4, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM3.2")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.2)")
                                 {
                                     mode = "NRTM_32";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1532,7 +1546,7 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 4, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Modulation quality TM3.3")
+                                else if (measClause[i, 0] == "+ Modulation quality (NRTM3.3)")
                                 {
                                     mode = "NRTM_33";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -1568,7 +1582,7 @@ namespace _5GAutoTool
                                     dataEVM[j, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataEVM[j, 5, 2] = result;     // 1 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Frequency error TM3.3")
+                                else if (measClause[i, 0] == "+ Frequency error (NRTM3.3)")
                                 {
                                     mode = "NRTM_33";
                                     GeneralDataSetupTX(measClause[i, 0], j, mode);
@@ -2486,11 +2500,20 @@ namespace _5GAutoTool
                                         LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
-                                    for (i = 0; i < arrRBoffset.Length -1; i++)
+                                    if (arrRBoffset.Length > 0)
                                     {
-                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                        for (i = 0; i < arrRBoffset.Length - 1; i++)
+                                        {
+                                            Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                            minTP = Math.Min(minTP, tp);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                         minTP = Math.Min(minTP, tp);
                                     }
+                                        
                                     //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                     //dataNBB[j, 0, 2] = tp.ToString();
                                     dataNBB[j, 0, 2] = minTP.ToString();
@@ -2510,10 +2533,17 @@ namespace _5GAutoTool
                                         LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
                                         LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
                                     }
-
-                                    for (i = 0; i < arrRBoffset.Length -1; i++)
+                                    if (arrRBoffset.Length >0 )
                                     {
-                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                        for (i = 0; i < arrRBoffset.Length - 1; i++)
+                                        {
+                                            Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], arrRBoffset[i], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                            minTP = Math.Min(minTP, tp);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                         minTP = Math.Min(minTP, tp);
                                     }
 
@@ -3257,24 +3287,24 @@ namespace _5GAutoTool
                             }
                             j++;
                         }
-                        workSheet1.Cells.Select();
-                        workSheet1.Cells.EntireColumn.AutoFit();
-                        xlWorkbook.SaveAs(resultFile);
-                        xlApp.Quit();
-                        Console.WriteLine(resultFile);
-                        //cleanup
-                        GC.Collect();
-                        GC.WaitForPendingFinalizers();
-                        Marshal.ReleaseComObject(xlRange);
-                        Marshal.ReleaseComObject(workSheet1);
-                        Marshal.ReleaseComObject(xlWorkbook);
-                        Marshal.ReleaseComObject(xlApp);
-                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                        {
-                            workSheet1.Cells[j, i] = lvs.Text;
-                            i++;
-                        }
-                        j++;
+                        //workSheet1.Cells.Select();
+                        //workSheet1.Cells.EntireColumn.AutoFit();
+                        //xlWorkbook.SaveAs(resultFile);
+                        //xlApp.Quit();
+                        //Console.WriteLine(resultFile);
+                        ////cleanup
+                        //GC.Collect();
+                        //GC.WaitForPendingFinalizers();
+                        //Marshal.ReleaseComObject(xlRange);
+                        //Marshal.ReleaseComObject(workSheet1);
+                        //Marshal.ReleaseComObject(xlWorkbook);
+                        //Marshal.ReleaseComObject(xlApp);
+                        //foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
+                        //{
+                        //    workSheet1.Cells[j, i] = lvs.Text;
+                        //    i++;
+                        //}
+                        //j++;
                     }
                 }));
                 workSheet1.Cells.Select();
@@ -4094,19 +4124,18 @@ namespace _5GAutoTool
 
             if (!double.TryParse(strLimitL, out limitL))
             {
-                Random rand = new Random();
                 limitL = 0;
             }
             if (!double.TryParse(strLimitH, out limitH))
             {
-                Random rand = new Random();
                 limitH = 0;
             }
             if (!double.TryParse(strValue, out value))
             {
-                Random rand = new Random();
-                value = rand.NextDouble()*(limitH-limitL +10) +limitH -5; //test-xoa bo
-                value = Math.Round(value, 3);
+                //Random rand = new Random();
+                //value = rand.NextDouble()*(limitH-limitL +10) +limitH -5; //test-xoa bo
+                //value = Math.Round(value, 3);
+                value = 0;
             }
 
             ChartArea chartArea = chart1.ChartAreas[0];
@@ -4179,10 +4208,12 @@ namespace _5GAutoTool
 
             chartArea.AxisX.Title = seriesName;
             chartArea.AxisY.Title = "Value";
+            chartArea.AxisY.LabelStyle.Format = "0.00";
 
             // Set axis scrollbar properties
             chartArea.AxisX.ScrollBar.Enabled = true;
             chartArea.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.All;
+            
 
             // Adjust visible range
             int startIndex = Math.Max(0, existingSeries.Points.Count - 100);

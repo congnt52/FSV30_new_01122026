@@ -38,13 +38,13 @@ namespace _5GAutoTool
             double _isPower = double.Parse(isPowerStr);
             double _wsATT = vsg1.Attenuators[setPort - 1];
             mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
-            string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
+            string wsPower = (_wsPower + _wsATT).ToString("N3"); //công suất tai cong output cua VSG1 WS
 
             if (mode != "OOB2")
             {
                 double _isATT = vsg2.Attenuators[setPort - 1];
                 mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
-                isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
+                isPower = (_isPower + _isATT).ToString("N3"); //công suất tai cong output cua VSG2 IS - 3 numerics
             }
             else 
             {
@@ -223,7 +223,7 @@ namespace _5GAutoTool
                                         mainForm.LogText($"Min throughput = {minTP}% @ CW Freq. = {freqIS / 1000000} MHz");
                                         mainForm.LogText("------------------------------------------------------------");
                                         //09.01.2024 - plot chart
-                                        mainForm.PopulateMeasurementChart("Out-of-band Blocking", sFreqChange.ToString(), TP.ToString(), "95", "100");
+                                        mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", sFreqChange.ToString(), TP.ToString(), "95", "100");
                                         //==================
                                         //Change CW frequency for next step                            
                                         sFreqChange += step;
