@@ -19,7 +19,7 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        public void IMDSEMMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out string semLimit)
+        public void IMDSEMMeasurement(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out string semLimit)
         {
             semLimit = "ERROR";
             Mode = NRTM;
@@ -46,7 +46,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDSEMMeasurement(setAtt, setFreq, offSet, out semLimit);
+                    vsa.IMDSEMMeasurement(setAtt, setFreq, offSet, out semLimit, NRTM, port);
                 }
                 else
                 {
@@ -60,7 +60,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDSEMMeasurement(setAtt, setFreq, offSet, out semLimit);
+                    vsa.IMDSEMMeasurement(setAtt, setFreq, offSet, out semLimit, NRTM, port);
                     sameMode = Mode;
                 }
             }

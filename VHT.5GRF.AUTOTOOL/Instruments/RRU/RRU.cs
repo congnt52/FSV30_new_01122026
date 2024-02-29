@@ -269,11 +269,11 @@ namespace _5GAutoTool
                         HasHeaderRecord = true,
                         Comment = '#',
                         AllowComments = true,
-                        Delimiter = ", ",
+                        Delimiter = ",",
                     };
                     var streamReader = new StreamReader(path, Encoding.UTF8);
                     var CSV = new CsvReader(streamReader, csvConfig);
-                    double min = 1.0, tmp = 10.0;
+                    double min = 1.0, tmp = 10.0, max=100.0;
 
                     for (int i = 0; i < 3; i++)
                     {
@@ -282,13 +282,19 @@ namespace _5GAutoTool
 
                     while (CSV.Read())
                     {
-                        double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
+                        double.TryParse(CSV.GetField(0), out double freq); //first column contains range of Frequency
                         tmp = Math.Abs((FindFreq - freq) / 1000000);
                         if (tmp < min)
                         {
                             double.TryParse(CSV.GetField(1), out tempVal);
                             tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
                             break;
+                        }
+                        else if(tmp<=max)
+                        {
+                            double.TryParse(CSV.GetField(1), out tempVal);
+                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+                            max = tmp;
                         }
                     }
                     CSV.Dispose();

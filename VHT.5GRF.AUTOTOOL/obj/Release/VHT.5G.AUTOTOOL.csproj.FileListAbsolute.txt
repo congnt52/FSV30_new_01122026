@@ -97,3 +97,4 @@ E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.application
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CopyComplete
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
 E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
+E:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache

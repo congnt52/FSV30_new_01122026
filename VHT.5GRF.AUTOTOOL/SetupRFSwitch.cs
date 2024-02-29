@@ -99,56 +99,85 @@ namespace _5GAutoTool
         /// </summary>
         private void button1_Click(object sender, EventArgs e)
         {
-            if (flagCon1 && flagCon2 && flagCon3)
+            if(cboIP1.Text != "" && cboIP2.Text != "" && cboIP3.Text != "")
             {
-                Console.WriteLine("RFSwitch Connected");
+                if (flagCon1 && flagCon2 && flagCon3)
+                {
+                    Console.WriteLine("RFSwitch Connected");
+                }
+                else
+                {
+                    string IP = cboIP1.Text;
+                    bool checkCON = false;
+                    this.mainForm.RFSwitchConnection1(IP, 23, out checkCON);
+                    if (checkCON)
+                    {
+                        flagCon1 = true;
+                        lbStatus1.Text = "Connected";
+                        lbStatus1.ForeColor = System.Drawing.Color.Green;
+                    }
+                    else
+                    {
+                        flagCon1 = false;
+                        lbStatus1.Text = "No Connection";
+                        lbStatus1.ForeColor = System.Drawing.Color.Red;
+                    }
+                    IP = cboIP2.Text;
+                    this.mainForm.RFSwitchConnection2(IP, 23, out checkCON);
+                    if (checkCON)
+                    {
+                        flagCon2 = true;
+                        lbStatus2.Text = "Connected";
+                        lbStatus2.ForeColor = System.Drawing.Color.Green;
+                    }
+                    else
+                    {
+                        flagCon2 = false;
+                        lbStatus2.Text = "No Connection";
+                        lbStatus2.ForeColor = System.Drawing.Color.Red;
+                    }
+                    IP = cboIP3.Text;
+                    this.mainForm.RFSwitchConnection3(IP, 23, out checkCON);
+                    if (checkCON)
+                    {
+                        flagCon3 = true;
+                        lbStatus3.Text = "Connected";
+                        lbStatus3.ForeColor = System.Drawing.Color.Green;
+                    }
+                    else
+                    {
+                        flagCon3 = false;
+                        lbStatus3.Text = "No Connection";
+                        lbStatus3.ForeColor = System.Drawing.Color.Red;
+                    }
+                }
             }
-            else
+            else if (cboIP2.Text == "" && cboIP3.Text == "")
             {
-                string IP = cboIP1.Text;
-                bool checkCON = false;
-                this.mainForm.RFSwitchConnection1(IP, 23, out checkCON);
-                if (checkCON)
+                if (flagCon1)
                 {
-                    flagCon1 = true;
-                    lbStatus1.Text = "Connected";
-                    lbStatus1.ForeColor = System.Drawing.Color.Green;
+                    Console.WriteLine("RFSwitch Connected");
                 }
                 else
                 {
-                    flagCon1 = false;
-                    lbStatus1.Text = "No Connection";
-                    lbStatus1.ForeColor = System.Drawing.Color.Red;
-                }
-                IP = cboIP2.Text;
-                this.mainForm.RFSwitchConnection2(IP, 23, out checkCON);
-                if (checkCON)
-                {
-                    flagCon2 = true;
-                    lbStatus2.Text = "Connected";
-                    lbStatus2.ForeColor = System.Drawing.Color.Green;
-                }
-                else
-                {
-                    flagCon2 = false;
-                    lbStatus2.Text = "No Connection";
-                    lbStatus2.ForeColor = System.Drawing.Color.Red;
-                }
-                IP = cboIP3.Text;
-                this.mainForm.RFSwitchConnection3(IP, 23, out checkCON);
-                if (checkCON)
-                {
-                    flagCon3 = true;
-                    lbStatus3.Text = "Connected";
-                    lbStatus3.ForeColor = System.Drawing.Color.Green;
-                }
-                else
-                {
-                    flagCon3 = false;
-                    lbStatus3.Text = "No Connection";
-                    lbStatus3.ForeColor = System.Drawing.Color.Red;
+                    string IP = cboIP1.Text;
+                    bool checkCON = false;
+                    this.mainForm.RFSwitchConnection1(IP, 23, out checkCON);
+                    if (checkCON)
+                    {
+                        flagCon1 = true;
+                        lbStatus1.Text = "Connected";
+                        lbStatus1.ForeColor = System.Drawing.Color.Green;
+                    }
+                    else
+                    {
+                        flagCon1 = false;
+                        lbStatus1.Text = "No Connection";
+                        lbStatus1.ForeColor = System.Drawing.Color.Red;
+                    }
                 }
             }
+
         }
 
         /// <summary>

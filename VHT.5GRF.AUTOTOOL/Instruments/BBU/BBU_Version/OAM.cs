@@ -584,6 +584,7 @@ namespace _5GAutoTool
                 if (oam.IsConnected)
                 {
                     oam.Send("TST RXSENS: DUId=1, NumberSlot=8000;");
+                    System.Threading.Thread.Sleep(10000);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -615,7 +616,8 @@ namespace _5GAutoTool
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send($"TST RXSENS: DUId=1, NumberSlot=8000; RBOffset={RBOffset}");
+                    oam.Send($"TST RXSENS: DUId=1, NumberSlot=8000, RBOffset={RBOffset};");
+                    System.Threading.Thread.Sleep(10000);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -647,6 +649,7 @@ namespace _5GAutoTool
                 if (oam.IsConnected)
                 {
                     oam.Send("TST RXDYN: DUId=1, NumberSlot=8000;");
+                    System.Threading.Thread.Sleep(10000);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -679,6 +682,7 @@ namespace _5GAutoTool
                 if (oam.IsConnected)
                 {
                     oam.Send($"TST RXDYN: DUId=1, NumberSlot=8000; RBOffset={RbOffset}");
+                    System.Threading.Thread.Sleep(10000);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);

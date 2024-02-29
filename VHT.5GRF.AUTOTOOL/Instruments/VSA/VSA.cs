@@ -356,7 +356,7 @@ namespace _5GAutoTool
                 }
                 else if (Mode == "SEM")
                 {
-                    fsw26.LoadIMDSEMSetup(offSet);
+                    fsw26.LoadIMDSEMSetup(offSet, freq);
                 }
                 else if (Mode == "TSE")
                 {
@@ -636,7 +636,7 @@ namespace _5GAutoTool
                 fsv3030.TransONOFFMeas(mode, TM, out OffPower, out TransPeriod, port);
             }
         }
-        public void IMDACLRMeasurement(string offset, out double imdACLR)
+        public void IMDACLRMeasurement(string offset, out double imdACLR, string TM, int port)
         {
             imdACLR = 0;
             if (instrumentVSA == "FSW26")
@@ -644,7 +644,7 @@ namespace _5GAutoTool
                 // fsw26.RLEVOFFS("2550000000");
                 fsw26.RLEV("20");
                 fsw26.Swetime("500");
-                fsw26.IMDACLR(offset, out imdACLR);
+                fsw26.IMDACLR(offset, out imdACLR, TM, port);
             }
             else if (instrumentVSA == "N9020A")
             {
@@ -655,14 +655,14 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement for ACRL: FAIL");
             }
         }
-        public void IMDSEMMeasurement(string setAtt, string setFreq, string offSet, out string semLimit)
+        public void IMDSEMMeasurement(string setAtt, string setFreq, string offSet, out string semLimit, string TM, int port)
         {
             semLimit = "ERROR";
             if (instrumentVSA == "FSW26")
             {
                 //fsw26.RLEV("20");
                 fsw26.Swetime("500");
-                fsw26.IMDSEMMeas(offSet, out semLimit);
+                fsw26.IMDSEMMeas(offSet, out semLimit, TM, port);
             }
             else if (instrumentVSA == "N9020A")
             {

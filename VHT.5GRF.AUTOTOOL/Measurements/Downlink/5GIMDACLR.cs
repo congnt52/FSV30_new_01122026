@@ -21,7 +21,7 @@ namespace _5GAutoTool
         }
         string[] tmp = new string[2];
         string vsgFreq;
-        public void IMDACLRMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
+        public void IMDACLRMeasurement(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
         {
             Mode = NRTM;
             IMDACLR = 0;
@@ -47,7 +47,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDACLRMeasurement(offSet, out IMDACLR);
+                    vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
                 }
                 else
                 {
@@ -61,7 +61,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDACLRMeasurement(offSet, out IMDACLR);
+                    vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
                     sameMode = Mode;
                 }
             }

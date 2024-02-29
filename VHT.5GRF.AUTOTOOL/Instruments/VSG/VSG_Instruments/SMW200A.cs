@@ -148,14 +148,32 @@ namespace _5GAutoTool
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
-        public void SetICSInterferenceSignal()
+        public void SetICSInterferenceSignalLower(string rbOffset)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
+                //smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
+                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: SMW200A load file fail");
+            }
+        }
+        public void SetICSInterferenceSignalUpper(string rbOffset)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
+                //smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
+                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
             }
             catch (Exception)
             {
@@ -194,14 +212,19 @@ namespace _5GAutoTool
         }
 
 
-        public void NarrowbandLowerBlockingSignal()
+        public void NarrowbandLowerBlockingSignal(string rbOffset)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
+                string path = @"/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt";
+                smw.WriteString($":SYST:RCL '{path}'");
+                mainForm.LogText($"SMW200A Recall File: {path}");
+                //Set RB position
+                //smw.WriteString(":SOUR2:BB:NR5G:UBWP:USER0:CELL0:UL:BWP0:FRC:STAT 0");
+                smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}");
+                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
             }
             catch (Exception)
             {
@@ -209,14 +232,20 @@ namespace _5GAutoTool
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
-        public void NarrowbandUpperBlockingSignal()
+        public void NarrowbandUpperBlockingSignal(string rbOffset)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_upper_edge.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_upper_edge.savrcltxt'");
+               
+                string path = @"/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_upper_edge.savrcltxt";
+                smw.WriteString($":SYST:RCL '{path}'");
+                mainForm.LogText($"SMW200A Recall File: {path}");
+                //Set RB position
+                //smw.WriteString(":SOUR2:BB:NR5G:UBWP:USER0:CELL0:UL:BWP0:FRC:STAT 0");
+                smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}");
+                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
             }
             catch (Exception)
             {
@@ -224,30 +253,45 @@ namespace _5GAutoTool
             }
         }
         // Phat song sin
-        public void CWSignal()
+        public void CWSignal(string CwOffset)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/SINE_TEST_WFM.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/SINE_TEST_WFM.savrcltxt'");
+                smw.WriteString($":SOUR2:AWGN:FREQ:TARG {CwOffset} ");
+                mainForm.LogText($"SMW200A setup CW signal at {CwOffset} ");
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A set up CW signal fail");
             }
         }
 
         // phát tín hiệu General IMD
-        public void GeneralIMDSignal()
+        public void GeneralIMDSignalLower()
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 smw.WriteString(":SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK_lower_edge.savrcltxt'");
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: SMW200A load file fail");
+            }
+
+        }
+        public void GeneralIMDSignalUpper()
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                smw.WriteString(":SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK_upper_edge.savrcltxt'");
             }
             catch (Exception)
             {

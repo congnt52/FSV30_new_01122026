@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Agilent.SA.Vsa;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -733,10 +734,10 @@ namespace _5GAutoTool
             }
         }
         string[] tmp1 = new string[2];
-        public void IMDACLR(string offSet, out double IMDACLR)
+        public void IMDACLR(string offSet, out double IMDACLR, string TM, int port)
         {
             IMDACLR = 0;
-
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "ACLR", "Worst Abs Power" };
             string mode = "IMD_ACLR_" + offSet + "Mhz";
             try
             {
@@ -752,10 +753,12 @@ namespace _5GAutoTool
                 object[] fsw26_aclr;
                 fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
 
-                double tmp = Math.Abs(double.Parse(fsw26_aclr[1].ToString())); // doi dau , ep kieu giu lieu sang double
+                double tmp = Math.Abs(double.Parse(fsw26_aclr[1].ToString())); // doi dau , ep kieu du lieu sang double
                 double tmp1 = Math.Abs(double.Parse(fsw26_aclr[2].ToString()));
                 IMDACLR = Math.Min(tmp, tmp1);
                 mainForm.LogText("ADJ: " + tmp + "\n" + "ALT: " + tmp1);
+                string[] result = new string[] { Math.Max(tmp, tmp1).ToString()};
+                mainForm.DLCsvRecord(data, fsw26_aclr, result, "ACLR", TM, fsw26_aclr.Length, result.Length, port);
             }
             catch
             {
@@ -763,14 +766,14 @@ namespace _5GAutoTool
             }
         }
 
-        public void LoadIMDSEMSetup(string offSet)
+        public void LoadIMDSEMSetup(string offSet, string Freq)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
                 fsw.WriteString("INST:DEL '5G NR'");
-                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/IMD/IMD_SEM/SEM_3750_IMD_OFF" + offSet + "MHz" + "'", true);
+                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/IMD/IMD_SEM/SEM_"+ Freq + "_IMD_OFF" + offSet + "MHz" + "'", true);
                 mainForm.LogText("fsw26 load IMD SEM measurement: SEM " + offSet + "Mhz");
             }
             catch
@@ -779,7 +782,7 @@ namespace _5GAutoTool
 
             }
         }
-        public void IMDSEMMeas(string offSet, out string semLimit)
+        public void IMDSEMMeas(string offSet, out string semLimit, string TM, int port)
         {
             semLimit = "ERROR";
             string mode = "IMD_SEM_" + offSet + "Mhz";
@@ -788,6 +791,7 @@ namespace _5GAutoTool
             try
             {
                 string[] limit = new string[7];
+                string[] data = new string[] { "RANGE", "START FREQ", "STOP FREQ", "RBW", "FREQ FAIL", "ABS POWER", "RELATIVE POWER", "DELTA LIMIT", "", "", "", "WORST POWER", "WORST LIMIT", "FREQUENCY" };
                 System.Threading.Thread.Sleep(2000);
                 // luu anh 
                 //   TakePhoto(mode);
@@ -824,7 +828,7 @@ namespace _5GAutoTool
                     limit[3] = fsw26_SEM[40].ToString();
                     limit[4] = fsw26_SEM[51].ToString();
                     limit[5] = fsw26_SEM[62].ToString();
-                    mainForm.LogText("ALCR SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5]);
+                    mainForm.LogText("IMD SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4] + "\n" + limit[5]);
                     double max = -100;
                     for (int i = 0; i < 6; i++)
                     {
@@ -842,7 +846,7 @@ namespace _5GAutoTool
                     limit[2] = fsw26_SEM[29].ToString();
                     limit[3] = fsw26_SEM[40].ToString();
                     limit[4] = fsw26_SEM[51].ToString();
-                    mainForm.LogText("ALCR SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4]);
+                    mainForm.LogText("IMD SEM limit: " + "\n" + limit[0] + "\n" + limit[1] + "\n" + limit[2] + "\n" + limit[3] + "\n" + limit[4]);
                     double max = -100;
                     for (int i = 0; i < 5; i++)
                     {
@@ -853,6 +857,8 @@ namespace _5GAutoTool
                     }
                     semLimit = max.ToString();
                 }
+                string[] result = new string[] { };
+                mainForm.DLCsvRecord(data, fsw26_SEM, result, "IMDSEM", TM, fsw26_SEM.Length, result.Length, port);
             }
             catch
             {

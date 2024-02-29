@@ -77,14 +77,14 @@ namespace _5GAutoTool
         {
             meas5GSpur.SpurMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setBW, out spur);
         }
-        public void IMDACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
+        public void IMDACLR5G(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
         {
-            meas5GIMDACLR.IMDACLRMeasurement(vsa, vsg1, bbu, NRTM, setAtt, setFreq, setBW, offSet, isPower, out IMDACLR);
+            meas5GIMDACLR.IMDACLRMeasurement(vsa, vsg1, bbu, port, NRTM, setAtt, setFreq, setBW, offSet, isPower, out IMDACLR);
         }
 
-        public void IMDSEM5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out string semLimit)
+        public void IMDSEM5G(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out string semLimit)
         {
-            meas5GIMDSEM.IMDSEMMeasurement(vsa, vsg1, bbu, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out semLimit);
+            meas5GIMDSEM.IMDSEMMeasurement(vsa, vsg1, bbu, port, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out semLimit);
         }
 
         public void IMDTSE5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out double[] imdTSE)

@@ -13,7 +13,7 @@ namespace _5GAutoTool
 
         public byte[] Send(string command)
         {
-            //Console.WriteLine(command);
+            Console.WriteLine(command);
             var oamHeader = new OamHeader { MessageLength = (ushort)command.Length }; 
             var data = oamHeader.GetHeader();
             Encoding.UTF8.GetBytes(command).CopyTo(data, 16); // convert command to byte and coppy to data

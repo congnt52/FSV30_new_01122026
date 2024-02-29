@@ -495,7 +495,7 @@ namespace _5GAutoTool
                     else if (5050000 < Math.Abs(Freq[i]) && Math.Abs(Freq[i]) < 10500000)
                     {
                         startFreq = 5050000;
-                        stopFreq = 10500000;
+                        stopFreq = 10050000;
                         Note = "OBUE_2";
                         worstabs = absPwr2.ToString();
                         worstdelta = tmp2.ToString();
@@ -514,7 +514,7 @@ namespace _5GAutoTool
                     else if (10500000 <= Math.Abs(Freq[i]))
                     {
                         startFreq = 10500000;
-                        stopFreq = 5050000;
+                        stopFreq = 100000000;
                         IntegBW = 1000000;
                         Note = "OBUE_3";
                         worstabs = absPwr3.ToString();

@@ -172,7 +172,7 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.SetPower(1, powerSet);
-                smw200a.SetPower(1, powerSet);
+                //smw200a.SetPower(2, powerSet);
             }
             else if (instrumentVSG == "SGS100A")
             {
@@ -181,7 +181,7 @@ namespace _5GAutoTool
         }
 
 
-        public void setParameter(string powerSet, string freqSet)
+        public void setParameter(int source, string powerSet, string freqSet)
         {
             if (instrumentVSG == "N5182B")
             {
@@ -205,14 +205,14 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.IQOnOff(1, 0);
-                smw200a.RFOnOff(1, 0);
+                smw200a.IQOnOff(source, 0);
+                smw200a.RFOnOff(source, 0);
                 System.Threading.Thread.Sleep(500);
-                smw200a.SetPower(1, freqSet);
-                smw200a.SetPower(1, powerSet);
+                smw200a.SetFreq(source, freqSet);
+                smw200a.SetPower(source, powerSet);
                 System.Threading.Thread.Sleep(500);
-                smw200a.IQOnOff(1, 1);
-                smw200a.RFOnOff(1, 1);
+                smw200a.IQOnOff(source, 1);
+                smw200a.RFOnOff(source, 1);
             }
             else if (instrumentVSG == "SGS100A")
             {
@@ -347,7 +347,7 @@ namespace _5GAutoTool
             }
         }
         // Load test vector In-channel selectivity
-        public void SetICSWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetICSLowerWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if (instrumentVSG == "N5182B")
             {
@@ -363,7 +363,38 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.SetICSInterferenceSignal();
+                smw200a.SetICSInterferenceSignalLower(RBOffset);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
+            }
+        }
+        public void SetICSUpperWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetICSInterferenceSignalUpper(RBOffset);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
             }
         }
         // Load test vector Adjacent Channel Selectivity
@@ -383,6 +414,12 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.SetACSInterferenceSignal();
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
             }
         }
         // Load test vector inband blocking
@@ -402,6 +439,12 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.InbandBlockingSignal();
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
             }
         }
         public void SetIBBWaveform(string powerSet, string freqSet, string RBOffset)
@@ -420,9 +463,15 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.InbandBlockingSignal();
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
             }
         }
-        public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetNBBLowerWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if (instrumentVSG == "N5182B")
             {
@@ -438,7 +487,38 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.NarrowbandLowerBlockingSignal();
+                smw200a.NarrowbandLowerBlockingSignal(RBOffset);
+                System.Threading.Thread.Sleep(5000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
+            }
+        }
+        public void SetNBBUpperWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.NarrowbandUpperBlockingSignal(RBOffset);
+                System.Threading.Thread.Sleep(5000);
+                smw200a.SetFreq(2, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(2, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(2, 1);
             }
         }
         public void SetCWWaveform(string powerSet, string freqSet)
@@ -465,12 +545,12 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.CWSignal();
+                //smw200a.CWSignal(freqSet);
             }
         }
 
 
-        public void SetGeneralIMDWaveform(string powerSet, string freqSet)
+        public void SetGeneralIMDWaveformLower(string powerSet, string freqSet)
         {
             if(instrumentVSG == "N5182B")
             {
@@ -486,7 +566,38 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.GeneralIMDSignal();
+                smw200a.GeneralIMDSignalLower();
+                System.Threading.Thread.Sleep(2000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
+            }
+        }
+        public void SetGeneralIMDWaveformUpper(string powerSet, string freqSet)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.GeneralIMDSignal();
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.GeneralIMDSignalUpper();
+                System.Threading.Thread.Sleep(2000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
             }
         }
 
@@ -507,6 +618,12 @@ namespace _5GAutoTool
             else if(instrumentVSG == "SMW200A")
             {
                 smw200a.NarrowBandUpperIMDSignal();
+                System.Threading.Thread.Sleep(2000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
             }
         }
 
@@ -527,6 +644,12 @@ namespace _5GAutoTool
             else if(instrumentVSG == "SMW200A")
             {
                 smw200a.NarrowBandLowerIMDSignal();
+                System.Threading.Thread.Sleep(2000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
             }
         }
         // tin hieu TX IMD 10Mhz
@@ -570,6 +693,12 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.FR1_NRTM11_FDD();
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
             }
         }
 
