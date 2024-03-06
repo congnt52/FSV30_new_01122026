@@ -655,15 +655,23 @@ namespace _5GAutoTool
         // tin hieu TX IMD 10Mhz
         public void SetTXIMDWaveform(string powerSet, string freqSet)
         {
-            //N5182b.MODOnOff(0);
-            //N5182b.RFOnOff(0);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.TXIMDSignal();
-            N5182b.SetFreq(freqSet);
-            //N5182b.SetPower(powerSet);
-            //System.Threading.Thread.Sleep(500);
-            //N5182b.MODOnOff(1);
-            //N5182b.RFOnOff(1);
+            if(instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.TXIMDSignal();
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.TXIMDSignal();
+                System.Threading.Thread.Sleep(500);
+            }
         }
 
         public void SetNRTM11FDD(string powerSet, string freqSet)

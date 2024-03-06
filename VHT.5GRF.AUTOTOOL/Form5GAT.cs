@@ -829,6 +829,8 @@ namespace _5GAutoTool
             double[] imdACLR = new double[6];
             double[] imdSEM = new double[6];
             double[,] imdTSE = new double[6, 6];
+            double[] intraACLR = new double[4];
+            double[] intraSEM = new double[4];
             string[,] OFDM = new string[32, 6];
             string[,] Transient = new string[32, 6];
             string[] noise = new string[32];
@@ -1897,7 +1899,6 @@ namespace _5GAutoTool
                                         PassFail = pass;
                                     }
                                     result = Math.Round(RS, 1).ToString();
-
                                 }
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (SEM)")
                                 {
@@ -2131,6 +2132,32 @@ namespace _5GAutoTool
                                     }
                                     result = Math.Round(RS, 1).ToString();
                                     Console.WriteLine("Ket qua cuôi cùng  " + result);
+                                }
+                                else if (measClause[i, 0] == "+ Intra-system ACLR")
+                                {
+                                    mode = "NRTM_11";
+                                    GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
+                                    MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
+                                    double.TryParse(measClause[i, 3], out limitMax);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+                                    BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                    for (int i1 = 0; i1 < 6; i1++)
+                                    {
+                                        while (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
+                                        {
+                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+                                            if (this.DialogResult == DialogResult.OK)
+                                            {
+                                                string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
+                                                OpenFileData(filename);
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                else if (measClause[i, 0] == "+ Intra-system SEM")
+                                {
+
                                 }
                                 #endregion
                                 #endregion

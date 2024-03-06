@@ -128,7 +128,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ACLR/ACLR_" + BW + "Mhz.state" + "\"", true);
+                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ACLR/ACLR_" + BW + "_Mhz" + TDDFDD + ".state" + "\"", true);
                 mainForm.LogText("N9020A  load ACLR measurement: ACLR_" + BW + "_" + TDDFDD);
             }
             catch (Exception)

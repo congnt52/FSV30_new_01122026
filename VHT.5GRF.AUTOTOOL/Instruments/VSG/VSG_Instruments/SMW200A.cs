@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Keysight.SignalStudio.N7631;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -275,8 +276,9 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK_lower_edge.savrcltxt'");
+                string path = @"/var/user/test3gpp/IMD_Gen_DFT-s-OFDM_50rb_30kHz_QPSK.savrcltxt";
+                smw.WriteString($":SYST:RCL '{path}'");
+                mainForm.LogText($"SMW200A Recell File: :SYST:RCL '{path}'");
             }
             catch (Exception)
             {
@@ -339,8 +341,9 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                string path = @"/var/user/test3gpp/TXIMDSignal.savrcltxt";
+                smw.WriteString($":SYST:RCL '{path}'");
+                mainForm.LogText($"SMW200A Recell File: :SYST:RCL '{path}'");
             }
             catch (Exception)
             {
