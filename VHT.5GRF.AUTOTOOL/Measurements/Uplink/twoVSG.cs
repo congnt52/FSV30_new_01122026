@@ -41,10 +41,10 @@ namespace _5GAutoTool
             mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
             string wsPower = (_wsPower + _wsATT).ToString("N3"); //công suất tai cong output cua VSG1 WS
 
-            if (mode != "OOB2")
+            if (mode != "OOB2" & mode != "INB2")
             {
                 double _isATT = vsg2.Attenuators[setPort - 1];
-                mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
+                mainForm.LogText($"{vsg2.Alias}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
                 isPower = (_isPower + _isATT).ToString("N3"); //công suất tai cong output cua VSG2 IS - 3 numerics
             }
             else 
@@ -56,6 +56,8 @@ namespace _5GAutoTool
             //vsg1.ReadATTfromCSVdir();
             //vsg2.ReadAttennuatorVSGfromCSV();
 
+            
+            
             bool L1TestMacStart = false;
 
             string isType = null;
@@ -68,55 +70,52 @@ namespace _5GAutoTool
                 //Generate wanted signal_Chung cho tất cả các bài
                 //vsg1.SetPsenWaveform(wsPower, wsFreq);
                 vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
+                vsg1.OnOffSignal(1);
+                //vsg2.OnOffSignal(1);
                 //Generate inferrence signal
                 switch (mode)
                 {
                     case "ACS":
                         vsg2.SetACSWaveform(isPower, isFreq);
-                        vsg1.setParameter(1, wsPower, wsFreq);
-                        vsg2.setParameter(2,isPower, isFreq);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+                        //vsg1.setParameter(1, wsPower, wsFreq);
+                        //vsg2.setParameter(2, isPower, isFreq);
                         bbu.NEW_RXSENS(out throughput);
-                        //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                        //26.2.2024 - sua code
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     case "ICS":
-                        if (double.Parse(WsRBOffset) < double.Parse(IsRBOffset))
-                        {
-                            vsg2.SetICSUpperWaveform(isPower, isFreq, IsRBOffset);
-                        }
-                        else
-                        {
-                            vsg2.SetICSLowerWaveform(isPower, isFreq, IsRBOffset);
-
-                        }
-                        vsg1.setParameter(1, wsPower, wsFreq);
-                        vsg2.setParameter(2, isPower, isFreq);
+                        vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_50RBs";
+                        //vsg1.setParameter(1, wsPower, wsFreq); //smw200a 
+                        //vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(WsRBOffset, out throughput);
-                        //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                        //26.2.2024 - sua code
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     case "INB":
-                        vsg2.SetIBBWaveform(isPower, isFreq);
-                        vsg1.setParameter(1, wsPower, wsFreq);
-                        vsg2.setParameter(2, isPower, isFreq);
+                        //vsg2.SetIBBWaveform(isPower, isFreq);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
+                        /vsg1.setParameter(1, wsPower, wsFreq); //smw200a
+                        //vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(out throughput);
-                        //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                        //26.2.2024 - sua code
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
+                        break;
+                    case "INB2":
+                        //measuring INB with TM run continuosly in xx (s)
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+                        inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
                         break;
                     case "NBB":
-                        if(double.Parse(isFreq) < double.Parse(wsFreq))
-                        {
-                            vsg2.SetNBBLowerWaveform(isPower, isFreq, IsRBOffset);
-                        }
-                        else
-                        {
-                            vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset);
-                        }
-                        vsg1.setParameter(1, wsPower, wsFreq);
-                        vsg2.setParameter(2, isPower, isFreq);
+                        vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                        //vsg1.setParameter(1, wsPower, wsFreq);
+                        //vsg2.setParameter(2, isPower, isFreq);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
-                        //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
-                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                        //26.2.2024 - sua code
+                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     //case "NBB" when double.Parse(isFreq) > double.Parse(wsFreq):
                     //    vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
@@ -131,7 +130,7 @@ namespace _5GAutoTool
                     //    writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower, vsg2.TypeOfSignal, throughput, out TP);
                     //    break;
                     case "OOB2":
-                        vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
+                        #region OOB measurement with TM running in sequence
                         vsg2.TypeOfSignal = "CW";
                         double minTP = 1000; //out of range 0-100
                         double sFreqChange;
@@ -160,6 +159,8 @@ namespace _5GAutoTool
 
                         }
                         vsg2.SetCWWaveform(isPower, sFreqChange.ToString());
+
+
                         bool oobMode = true; // mode OOB
                         if(oobMode)
                         {
@@ -233,9 +234,8 @@ namespace _5GAutoTool
                                         System.Threading.Thread.Sleep(1);
                                         //Console.WriteLine("Get throughput at: " + DateTime.Now.ToString()); //for debugging
 
-                                        //ghi vao file CSV
-                                        //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
-                                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                                        //26.2.2024 - sua code
+                                        writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                                         //luu lại giá trị TP nhỏ nhất
                                         if (minTP >= TP)
                                         {
@@ -302,8 +302,7 @@ namespace _5GAutoTool
                                 //Đọc throughput về
                                 bbu.NEW_RXSENS(out throughput);
                                 System.Threading.Thread.Sleep(1);
-                                //ghi vao file CSV
-                                //writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, isFreq, isPower.ToString(), isType, throughput, out TP);
+                                //26.2.2024 - sua code
                                 writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
 
                                 //luu lại giá trị TP nhỏ nhất
@@ -342,6 +341,7 @@ namespace _5GAutoTool
                                 flagStep = false;
                             }
                         }
+                        #endregion
                         break;
                     // Add cases for other modes
                     default:
@@ -356,32 +356,156 @@ namespace _5GAutoTool
             }
 
         }
-        //private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string isFreq, string isPower, string isType, string throughput, out double TP)
-        //{
-        //    int index;
-        //    tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        //bai do inband theo phuong an chay TM lien tuc - 01.03.2024
+        private void inbMeasurementInSequence(BBU bbu,VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq,string isPower, string IsRBOffset, string isLowerFreqFrom, string isLowerFreqTo, string isUpperFreqFrom, string isUpperFreqTo, out double TP)
+        {
+            TP = -1;
+            double minTP = 1000; //out of range 0-100            
+            double.TryParse(isLowerFreqFrom, out double isFreqFromL);
+            double.TryParse(isLowerFreqTo, out double isFreqToL);
+            double.TryParse(isUpperFreqFrom, out double isFreqFromR);
+            double.TryParse(isUpperFreqTo, out double isFreqToR);
+            string throughput;
 
-        //    //========== 16.2.2024 - sua lai doan code ======
-        //    //if (mode != "OOB2")
-        //    //{
-        //    //    index = (port - 1) % 8;
-        //    //}
-        //    //else index = 0; //bai do OOB2 rieng
-        //    index = (port - 1) % tmpArr.Length;
-        //    //===== 16.2.2024 ===========
+            double freqIS = 0;
+            //read att of IS:
+            double sFreqChange= isFreqFromL;
+            string path = $@"{mainForm.isCSVFilePathRX}/ISRX{setPort}.csv";
+            double isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
+            mainForm.LogText($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
+            mainForm.LogText($"{vsg2.Alias}: CSV Path:{vsg2.AttenuatorCSVpath}");
+            //setup IS 
+            vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+            vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
 
-        //    double.TryParse(tmpArr[index], out TP);
-        //    mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, isFreq, isPower, null, null, tmpArr[index]);
-        //    if (TP < 95)
-        //    {
-        //        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
-        //    }
-        //    else
-        //    {
-        //        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
-        //    }
-        //    //mainForm.LogText("-----------------------------------------------------------");
-        //}
+            bool runningMode = true; // mode 
+            if (runningMode)
+            {
+                bool L1TestMacStart = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+
+                //start RxSen_V2 fail => Dung do
+                if (L1TestMacStart)
+                {
+                    //Preset Time - Waiting 25s
+                    DateTime delay;
+                    TimeSpan remainingTime;
+
+
+                    delay = DateTime.Now.AddSeconds(25); //waiting 25s
+
+                    mainForm.LogText("Setting Measurement Environment...");
+                    while (DateTime.Now <= delay)
+                    {
+                        remainingTime = delay - DateTime.Now;
+                        Console.Write($"\rWaiting for preseting Testmac: {remainingTime.ToString("ss")}s..."); //for debugging                            
+                        System.Threading.Thread.Sleep(10); //de do phan giai 10ms
+                    }
+
+                    //Check if throughut Fileout is existing
+                    Console.WriteLine("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
+                    while (!bbu.VALIDATEFILEOUT_RXSENS_V3())  //sua thanh V3 sau khi update OAM
+                    {
+                        if (mainForm.measurementBackgroundWorker.CancellationPending)
+                        {
+                            TP = (minTP <= 100) ? minTP : -1; //minTP out of range 100 ==> TP=-1;
+                            bbu.STOP_L1TESTMAC_V3(); //sua sau khi update OAM
+                            return;
+                        }
+                        System.Threading.Thread.Sleep(1);
+                    }
+                    Console.WriteLine("Synchronized Time Period completed: " + DateTime.Now.ToString()); //for debugging                        
+                    mainForm.LogText("$Start Measurement!");
+
+                    //start loop                
+                    mainForm.LogTextDashedLine();
+                    //======== Setup Cycle ======
+                    //int stepTime = 10000; // 10s
+                    System.Threading.Thread.Sleep(10);
+                    timerSequence = new Timer(NRFrequencyLoop, null, 0, timeSequence);
+                    //sFreqChange = isFreqFrom;
+                    while (sFreqChange <= isFreqToR)
+                    {
+                        if (flagStep)
+                        {
+                            //08.01.2024 - chuyen thong bao len dau vong lap
+                            mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of IS to: {sFreqChange / 1e6} MHz");
+                            //tao chu ky 10s
+
+                            //delay = DateTime.Now.AddSeconds(0.05); // 08.01.2024 - test voi chu ky 100ms ???can trong vong lap nay khong???
+                            isFreq = sFreqChange.ToString();
+
+                            //check background worker
+                            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                            {
+                                TP = (minTP <= 100) ? minTP : -1; //minTP out of range 100 ==> TP=0;
+                                bbu.STOP_L1TESTMAC_V3();       //stop L1 Test Mac //sua sau khi update OAM
+                                timerSequence.Dispose();
+                                return;
+                            }
+                            System.Threading.Thread.Sleep(1);
+
+                            //Đọc throughput về
+                            bbu.RXSENS_V3(out throughput); //sua sau khi update OAM
+                            System.Threading.Thread.Sleep(1);
+                            //Console.WriteLine("Get throughput at: " + DateTime.Now.ToString()); //for debugging
+
+                            //26.2.2024 - sua code
+                            writeCSVThroughputValue(mode, setPort, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, throughput, out TP);
+                            //luu lại giá trị TP nhỏ nhất
+                            if (minTP >= TP)
+                            {
+                                minTP = TP;
+                                freqIS = sFreqChange;
+                            }
+                            mainForm.LogText($"Min throughput = {minTP}% @ NR Interfering Freq. = {freqIS / 1e6} MHz");
+                            mainForm.LogText("------------------------------------------------------------");
+                            //09.01.2024 - plot chart
+                            mainForm.PopulateMeasurementChart($"{mode}: Port {setPort}", (sFreqChange / 1e6).ToString(), TP.ToString(), "95", "100");
+                            //==================
+                            //Change CW frequency for next step                            
+                            sFreqChange += step;
+                            //kiem tra tan so nam trong dai tan sweep
+                            if (sFreqChange > isFreqToL & sFreqChange < isFreqFromR)
+                            {
+                                sFreqChange = isFreqFromR;
+                            }
+                            //end loop when freq is up to UpperFreq
+                            if (sFreqChange > isFreqToR)
+                            {
+                                break;
+                            }
+                            isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
+                            mainForm.LogText($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
+                            //Phat nhieu                             
+                            isFreq = sFreqChange.ToString();
+                            //vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
+                            vsg2.SetFreq(isFreq);
+                            vsg2.SetPower((double.Parse(isPower)+isATT).ToString("N3"));
+                            //xoa flag
+                            flagStep = false;
+                        }
+                    }
+                    //Ket thuc chay vong lap
+                    timerSequence.Dispose();  //Stop timer
+                    bbu.STOP_L1TESTMAC_V3();
+
+                    //gan gia tri throughput nho nhat de in ra ngoai ListView
+                    TP = minTP;
+                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
+                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                    mainForm.LogText("========================================");
+                }
+
+                else
+                {
+                    bbu.STOP_L1TESTMAC_V3();
+                    mainForm.LogText("Stop measurement. Press STOP button to stop L1testmac first! ");
+                }
+            }
+        }
+
+
+        //26.2.2024 - Viet lại hàm
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string wsRBOffset, string isFreq, string isPower, string isRBOffset, string throughput, out double TP)
         {
             int index;
@@ -407,6 +531,10 @@ namespace _5GAutoTool
         }
 
         private static void CWFrequencyLoop(object state)
+        {
+            flagStep = true;
+        }
+        private static void NRFrequencyLoop(object state)
         {
             flagStep = true;
         }

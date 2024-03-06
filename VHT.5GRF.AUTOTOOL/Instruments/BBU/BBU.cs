@@ -110,6 +110,10 @@ namespace _5GAutoTool
         {
             oam.RXSENS_V2(out TP);
         }
+        public void RXSENS_V3(out string TP)
+        {
+            oam.RXSENS_V3(out TP);
+        }
         public bool STR_RXSENS_V2(int AntPort)
         {
             return oam.STR_RXSENS_V2(AntPort);

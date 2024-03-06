@@ -11,9 +11,9 @@ namespace _5GAutoTool
     {
         private OamCommunicator(string host, int port = 1969) : base(host, port) { }
 
-        public byte[] Send(string command)
+        public byte[] Send(string command, bool showCmd = true)
         {
-            Console.WriteLine(command);
+            if(showCmd) Console.WriteLine(command);
             var oamHeader = new OamHeader { MessageLength = (ushort)command.Length }; 
             var data = oamHeader.GetHeader();
             Encoding.UTF8.GetBytes(command).CopyTo(data, 16); // convert command to byte and coppy to data

@@ -451,8 +451,8 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
                 System.Threading.Thread.Sleep(500);
                 N5182b.InbandBlockingSignal(freqSet, RBOffset);
                 N5182b.SetPower(powerSet);
@@ -525,8 +525,8 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
                 System.Threading.Thread.Sleep(500);
                 //N5182b.CWSignal();
                 N5182b.SetFreq(freqSet);
