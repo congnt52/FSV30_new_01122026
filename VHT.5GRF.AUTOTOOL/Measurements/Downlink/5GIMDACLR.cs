@@ -27,7 +27,6 @@ namespace _5GAutoTool
             IMDACLR = 0;
             try
             {
-
                 if (double.Parse(offSet) > 0)
                 {
                     vsgFreq = Convert.ToString((double.Parse(setFreq)) + (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
@@ -40,7 +39,7 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     Thread.Sleep(1);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                    vsg1.SetNRTM11FDD(isPower, vsgFreq);
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
@@ -53,7 +52,7 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     Thread.Sleep(1);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                    vsg1.SetNRTM11FDD(isPower, vsgFreq);
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     bbu.Generate_NRTM(NRTM);
