@@ -100,10 +100,9 @@ namespace _5GAutoTool
             meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, ref taeref, ref TAE);
             //meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
         }
-        public void IntraACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, ref string outpMeas,
-            ref string aclrAdjLower, ref string aclrAdjUpper, ref string aclrAltLower, ref string aclrAltUpper, ref double intraACLR)
+        public void IntraACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, ref double intraACLR)
         {
-            meas5GIMDACLR.IntraACLRMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, isPower, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAltLower, out aclrAltUpper, ref intraACLR);
+            meas5GIMDACLR.IntraACLRMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, isPower, ref intraACLR);
         }
         public void Reset()
         {

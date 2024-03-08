@@ -71,13 +71,8 @@ namespace _5GAutoTool
         }
 
         public void IntraACLRMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, 
-            string setBW, string isPower, out string outpMeas, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper, ref double intraACLR)
+            string setBW, string isPower, ref double intraACLR)
         {
-            aclrAdjLower = "ERROR";
-            aclrAdjUpper = "ERROR";
-            aclrAlt1Lower = "ERROR";
-            aclrAlt1Upper = "ERROR";
-            outpMeas = "ERROR";
             Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";
             try
             {
@@ -92,7 +87,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                    vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");
 
                 }
                 else
@@ -108,7 +103,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                    vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");
                     sameMode = Mode;
                 }
             }

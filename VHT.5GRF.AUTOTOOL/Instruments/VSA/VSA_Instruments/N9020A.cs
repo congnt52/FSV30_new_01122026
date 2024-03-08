@@ -396,7 +396,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020a OFDM Power measurement: fail");
+                mainForm.LogText("N9020a OFDM Power measurement: FAIL");
             }
         }
         public void LoadSEMSetup(string BW, string TDDFDD)
@@ -575,12 +575,10 @@ namespace _5GAutoTool
                     aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[10].ToString())));
                     mainForm.LogText(obj[4] + "\n" + obj[10]);
                 }
-
-
             }
             catch (Exception)
             {
-                mainForm.LogText("N9030a IMD ACLR Measurement: FAIL");
+                mainForm.LogText("N9020a IMD ACLR Measurement: FAIL");
             }
         }
 
@@ -704,6 +702,52 @@ namespace _5GAutoTool
             {
                 mainForm.LogText("N9020A Spurious emission measurement: FAIL");
             }
+        }
+
+        internal void ACLRPower(int port, string TM, out double intraACLR, string mode)
+        {
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
+            intraACLR = 0;
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                n9020a.WriteString("READ:ACP?", true);
+                System.Threading.Thread.Sleep(2000);
+                object[] aclr;
+                aclr = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                string power = aclr[1].ToString();
+                string aclrAdjLower = aclr[4].ToString();
+                string aclrAdjUpper = aclr[6].ToString();
+                string aclrAlt1Lower = aclr[8].ToString();
+                string aclrAlt1Upper = aclr[10].ToString();
+                string aclrAdjabsLower = aclr[5].ToString();
+                string aclrAdjabsUpper = aclr[7].ToString();
+                string aclrAdtabsLower = aclr[9].ToString();
+                string aclrAdtabsUpper = aclr[11].ToString();
+                mainForm.LogText("N9020A: ACLR measurement" + "\n"
+                                + "ADJ lower: " + aclrAdjLower + "\n"
+                                + "ADJ upper: " + aclrAdjUpper + "\n"
+                                + "ALT lower: " + aclrAlt1Lower + "\n"
+                                + "ALT upper: " + aclrAlt1Upper + "\n");
+                double WorstabsACLR = CompareACLR(aclrAdjabsLower, aclrAdjabsUpper, aclrAdtabsLower, aclrAdtabsUpper);
+                intraACLR = CompareACLR(aclrAdjLower, aclrAdjUpper, aclrAlt1Lower, aclrAlt1Upper);
+                string[] result = new string[] { intraACLR.ToString(), WorstabsACLR.ToString() };
+                object[] n9020a_aclr = new object[] { aclr[1], aclr[5], aclr[7], aclr[4], aclr[6], aclr[9], aclr[11], aclr[8], aclr[10] };
+                mainForm.DLCsvRecord(data, n9020a_aclr, result, mode, TM, n9020a_aclr.Length, result.Length, port);
+                mainForm.LogText(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
+            }
+            catch
+            {
+                mainForm.LogText("N9020A ACLR Measurement: FAIL");
+            }
+        }
+
+        private double CompareACLR(string param1, string param2, string param3, string param4)
+        {
+            double tmp1 = Math.Max(double.Parse(param1), double.Parse(param2));
+            double tmp2 = Math.Max(double.Parse(param3), double.Parse(param4));
+            double tmp3 = Math.Max(tmp1, tmp2);
+            return tmp3;
         }
     }
 }

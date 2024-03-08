@@ -970,6 +970,54 @@ namespace _5GAutoTool
             }
         }
 
+        internal void ACLRPower(int port, string TM, out double intraACLR, string mode)
+        {
+            intraACLR = 0;
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                //    TakePhoto(mode); // luu anh
+                //   System.Threading.Thread.Sleep(500);
+                fsw.WriteString("CALC:MARK:FUNC:POW:RES:DET? ACP", true);
+                object[] fsw26_aclr;
+                fsw26_aclr = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+
+                string power = fsw26_aclr[0].ToString();
+                // Gia tri ACLR ABS 
+                string aclrAdjabsLower = fsw26_aclr[1].ToString();
+                string aclrAdjabsUpper = fsw26_aclr[2].ToString();
+                string aclrAdtabsLower = fsw26_aclr[5].ToString();
+                string aclrAdtabsUpper = fsw26_aclr[6].ToString();
+                // Gia tri ACLR RELATIVE
+                string aclrAdjLower = fsw26_aclr[3].ToString();
+                string aclrAdjUpper = fsw26_aclr[4].ToString();
+                string aclrAlt1Lower = fsw26_aclr[7].ToString();
+                string aclrAlt1Upper = fsw26_aclr[8].ToString();
+                mainForm.LogText("FSW26: ACLR measurement" + "\n"
+                    + "ADJ lower: " + aclrAdjLower + "\n"
+                    + "ADJ upper: " + aclrAdjUpper + "\n"
+                    + "ALT lower: " + aclrAlt1Lower + "\n"
+                    + "ALT upper: " + aclrAlt1Upper + "\n");
+                double WorstabsACLR = CompareACLR(aclrAdjabsLower, aclrAdjabsUpper, aclrAdtabsLower, aclrAdtabsUpper);
+                intraACLR = CompareACLR(aclrAdjLower, aclrAdjUpper, aclrAlt1Lower, aclrAlt1Upper);
+                string[] result = new string[] { intraACLR.ToString(), WorstabsACLR.ToString() };
+                mainForm.DLCsvRecord(data, fsw26_aclr, result, mode, TM, fsw26_aclr.Length, result.Length, port);
+            }
+            catch
+            {
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
+            }
+        }
+
+        private double CompareACLR(string param1, string param2, string param3, string param4)
+        {
+            double tmp1 = Math.Max(double.Parse(param1), double.Parse(param2));
+            double tmp2 = Math.Max(double.Parse(param3), double.Parse(param4));
+            double tmp3 = Math.Max(tmp1, tmp2);
+            return tmp3;
+        }
     }
 }
 

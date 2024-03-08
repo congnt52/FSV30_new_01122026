@@ -247,6 +247,7 @@ namespace _5GAutoTool
         }
         public void btnStop_Click(object sender, EventArgs e)
         {
+            BBU.StopProcess();
             clearFlag = true;
             if (measurementBackgroundWorker.IsBusy == true)
             {
@@ -263,7 +264,11 @@ namespace _5GAutoTool
         {
             frmBBU.infor(out instrBBU, out ipBBU, out port, out userBBU, out passBBU);
             BBU.loginOAM(ipBBU, port, out flagConnectedtoOAM);
-            BBU.TDDMODE("CALIB");
+            while(RruType == "8T8R")
+            {
+                BBU.TDDMODE("CALIB");
+                break;
+            }
             BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
             if (flagConnectedtoOAM)
             {
@@ -643,7 +648,6 @@ namespace _5GAutoTool
             }
             if (trvTestCases.Nodes.Count > 0)
                 trvTestCases.Nodes[0].EnsureVisible();
-
             System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
             System.Diagnostics.Process[] process = System.Diagnostics.Process.GetProcessesByName("Excel");
             foreach (System.Diagnostics.Process p in process)
@@ -1820,15 +1824,18 @@ namespace _5GAutoTool
                                     BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     for (int i1 = 0; i1 < 6; i1++)
                                     {
-                                        while (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
+                                        if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
                                         {
-                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
-                                            if(this.DialogResult == DialogResult.OK)
+                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                            BBU.StopProcess();
+                                            clearFlag = true;
+                                            if (measurementBackgroundWorker.IsBusy == true)
                                             {
-                                                string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
-                                                OpenFileData(filename);
-                                                break;
+                                                measurementBackgroundWorker.CancelAsync();
                                             }
+                                            timerProcess.Stop();
+                                            btnConnect_Enable();
+                                            lblStatusProgress_TextChanged("Đã dừng");
                                         }
                                     }                                   
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
@@ -1916,15 +1923,18 @@ namespace _5GAutoTool
                                     BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     for (int i1 = 0; i1 < 6; i1++)
                                     {
-                                        while (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
+                                        if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
                                         {
-                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
-                                            if (this.DialogResult == DialogResult.OK)
+                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                            BBU.StopProcess();
+                                            clearFlag = true;
+                                            if (measurementBackgroundWorker.IsBusy == true)
                                             {
-                                                string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
-                                                OpenFileData(filename);
-                                                break;
+                                                measurementBackgroundWorker.CancelAsync();
                                             }
+                                            timerProcess.Stop();
+                                            btnConnect_Enable();
+                                            lblStatusProgress_TextChanged("Đã dừng");
                                         }
                                     }
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out Result[0]);
@@ -2141,18 +2151,12 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                    for (int i1 = 0; i1 < 6; i1++)
+                                    // Cong suat VSG dat vao measClause[i, 1]
+                                    Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 1], ref RS);
+                                    RS = Math.Abs(RS);
+                                    if(RS < limitMax)
                                     {
-                                        while (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
-                                        {
-                                            MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
-                                            if (this.DialogResult == DialogResult.OK)
-                                            {
-                                                string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
-                                                OpenFileData(filename);
-                                                break;
-                                            }
-                                        }
+
                                     }
                                 }
                                 else if (measClause[i, 0] == "+ Intra-system SEM")

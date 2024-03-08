@@ -753,6 +753,29 @@ namespace _5GAutoTool
         {
             mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
+
+        public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)
+        {
+           
+            if (instrumentVSA == "FSV3030")
+            {
+                fsv3030.RLEV("20");
+                //fsv3030.ACLRPower(port, TM, out intraACLR, mode);
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+                fsw26.RLEV("20");
+                fsw26.ACLRPower(port, TM, out intraACLR, mode);
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.ACLRPower(port, TM, out intraACLR, mode);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+            }
+        }
     }
 }
 

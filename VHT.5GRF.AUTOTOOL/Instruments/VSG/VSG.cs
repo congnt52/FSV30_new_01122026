@@ -669,7 +669,12 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
+                smw200a.RFOnOff(1, 0);
                 smw200a.TXIMDSignal();
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                smw200a.SetPower(1, powerSet);
+                smw200a.RFOnOff(1, 1);
                 System.Threading.Thread.Sleep(500);
             }
         }
