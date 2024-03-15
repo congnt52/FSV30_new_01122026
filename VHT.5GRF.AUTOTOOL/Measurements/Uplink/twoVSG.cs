@@ -97,7 +97,7 @@ namespace _5GAutoTool
                         //vsg2.SetIBBWaveform(isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
-                        /vsg1.setParameter(1, wsPower, wsFreq); //smw200a
+                        //vsg1.setParameter(1, wsPower, wsFreq); //smw200a
                         //vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(out throughput);
                         //26.2.2024 - sua code

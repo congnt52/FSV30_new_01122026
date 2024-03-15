@@ -118,6 +118,10 @@ namespace _5GAutoTool
         {
             return oam.STR_RXSENS_V2(AntPort);
         }
+        public bool STR_RXSENS_V3(int AntPort)
+        {
+            return oam.STR_RXSENS_V3(AntPort);
+        }
 
         public void NEW_RXSENS(string RbOffset, out string TP)
         {
@@ -272,10 +276,18 @@ namespace _5GAutoTool
         {
             return oam.VALIDATEFILEOUT_RXSENS_V2();
         }
+        public bool VALIDATEFILEOUT_RXSENS_V3()
+        {
+            return oam.VALIDATEFILEOUT_RXSENS_V3();
+        }
 
         public void STOP_L1TESTMAC()
         {
             oam.STOP_L1TESTMAC();
+        }
+        public void STOP_L1TESTMAC_V3()
+        {
+            oam.STOP_L1TESTMAC_V3();
         }
 
         public void CHGmac(int index, string newMac)

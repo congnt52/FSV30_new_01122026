@@ -168,12 +168,12 @@ namespace _5GAutoTool
 
 
         //khai bao thu muc / duong dan chua cac file CSV suy hao
-        string rruCSVFilePathTX = @"C:\test3gpp\Configurations\LossConfig\Transmitters\Txn";
-        string rruCSVFilePathIMDTX = @"C:\test3gpp\Configurations\LossConfig\Transmitters\TxIntermodulations";
-        string rruCSVFilePathOnOff = @"C:\test3gpp\Configurations\LossConfig\Transmitters\OnOffpowers";
-        string wsCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Wantedsignal";
-        string isCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Interfersignal";
-        string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
+        public string rruCSVFilePathTX = @"C:\test3gpp\Configurations\LossConfig\Transmitters\Txn";
+        public string rruCSVFilePathIMDTX = @"C:\test3gpp\Configurations\LossConfig\Transmitters\TxIntermodulations";
+        public string rruCSVFilePathOnOff = @"C:\test3gpp\Configurations\LossConfig\Transmitters\OnOffpowers";
+        public string wsCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Wantedsignal";
+        public string isCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Interfersignal";
+        public string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
 
         //ma tran port theo xran & stream
         //column = stream#, row = xran#

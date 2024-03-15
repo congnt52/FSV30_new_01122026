@@ -11,6 +11,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 cmw100 = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
+        public string Alias;
         public CMW100(Form5GAT mMainForm)
         {
             mainForm = mMainForm;

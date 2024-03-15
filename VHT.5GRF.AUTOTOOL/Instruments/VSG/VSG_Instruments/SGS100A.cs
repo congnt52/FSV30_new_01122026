@@ -16,6 +16,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 sgs100a = new Ivi.Visa.Interop.FormattedIO488();
 
         public Form5GAT mainForm;
+        public string Alias;
         public SGS100A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;

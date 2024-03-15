@@ -14,10 +14,10 @@ namespace _5GAutoTool
         [STAThread]
         static void Main()
         {
+            Console.WriteLine("Starting tool....");
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form5GAT());
-            Console.WriteLine("Starting tool....");
+            Application.Run(new Form5GAT());            
         }
     }
 }

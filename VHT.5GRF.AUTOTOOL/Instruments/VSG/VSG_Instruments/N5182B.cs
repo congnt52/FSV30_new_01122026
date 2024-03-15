@@ -10,6 +10,7 @@ namespace _5GAutoTool
     public class N5182B
     {
         public Form5GAT mainForm;
+        public string Alias;
         public N5182B(Form5GAT mMainForm)
         {
             mainForm = mMainForm;

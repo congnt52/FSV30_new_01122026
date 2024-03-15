@@ -12,6 +12,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 smw = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
+        public string Alias;
         public SMW200A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -149,6 +150,22 @@ namespace _5GAutoTool
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
+        public void SetICSInterferenceSignal()
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: SMW200A load file fail");
+            }
+        }
+
+        // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
         public void SetICSInterferenceSignalLower(string rbOffset)
         {
             try
@@ -205,6 +222,21 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(100);
                 smw.WriteString(":SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
                 mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("ERROR: SMW200A load file fail");
+            }
+        }
+
+        public void NarrowbandLowerBlockingSignal()
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(100);
+                smw.WriteString(":SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
+                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
             }
             catch (Exception)
             {

@@ -31,6 +31,7 @@ namespace _5GAutoTool
         public List<double> Attenuators = new List<double>();
         public string TypeOfSignal;
         private double currentSetFrequency;
+        public string Alias;
 
 
         public N5182B N5182b;
@@ -397,6 +398,26 @@ namespace _5GAutoTool
                 smw200a.RFOnOff(2, 1);
             }
         }
+        // Load test vector In-channel selectivity
+        public void SetICSWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SetICSInterferenceSignal();
+            }
+        }
         // Load test vector Adjacent Channel Selectivity
         public void SetACSWaveform(string powerSet, string freqSet)
         {
@@ -521,6 +542,27 @@ namespace _5GAutoTool
                 smw200a.RFOnOff(2, 1);
             }
         }
+
+        public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                System.Threading.Thread.Sleep(500);
+                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
+                N5182b.SetFreq(freqSet);
+                N5182b.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(1);
+                //N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.NarrowbandLowerBlockingSignal();
+            }
+        }
+
         public void SetCWWaveform(string powerSet, string freqSet)
         {
             if (instrumentVSG == "N5182B")
@@ -897,6 +939,29 @@ namespace _5GAutoTool
             Log($"RF Loss (Attenuator):{AttenuatorLevel}");
             Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
         }
+
+        public void AssignAlias(string name)
+        {
+            switch (instrumentVSG)
+            {
+                case "N5182B":
+                    N5182b.Alias = name;
+                    break;
+                case "CMW100A":
+                    cmw100.Alias = name;
+                    break;
+                case "SGS100A":
+                    sgs100a.Alias = name;
+                    break;
+                case "SMW200A":
+                    smw200a.Alias = name;
+                    break;
+                default:
+                    break;
+            }
+            Alias = name;
+        }
+
 
         //TODO: MINHNT59 - Format Log & error message
         private void Log(string message)
