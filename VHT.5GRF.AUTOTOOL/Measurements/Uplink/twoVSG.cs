@@ -78,8 +78,8 @@ namespace _5GAutoTool
                     case "ACS":
                         vsg2.SetACSWaveform(isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-                        //vsg1.setParameter(1, wsPower, wsFreq);
-                        //vsg2.setParameter(2, isPower, isFreq);
+                        vsg1.setParameter(1, wsPower, wsFreq);
+                        vsg2.setParameter(2, isPower, isFreq);
                         bbu.NEW_RXSENS(out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
@@ -87,8 +87,8 @@ namespace _5GAutoTool
                     case "ICS":
                         vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_50RBs";
-                        //vsg1.setParameter(1, wsPower, wsFreq); //smw200a 
-                        //vsg2.setParameter(2, isPower, isFreq); //smw200a
+                        vsg1.setParameter(1, wsPower, wsFreq); //smw200a 
+                        vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
@@ -97,8 +97,8 @@ namespace _5GAutoTool
                         //vsg2.SetIBBWaveform(isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
-                        //vsg1.setParameter(1, wsPower, wsFreq); //smw200a
-                        //vsg2.setParameter(2, isPower, isFreq); //smw200a
+                        vsg1.setParameter(1, wsPower, wsFreq); //smw200a
+                        vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
@@ -106,12 +106,15 @@ namespace _5GAutoTool
                     case "INB2":
                         //measuring INB with TM run continuosly in xx (s)
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-                        inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPower, WsRBOffset, isFreq, isPower, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
+                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
+                        vsg1.setParameter(1, wsPower, wsFreq); //smw200a
+                        vsg2.setParameter(2, isPower, isFreq); //smw200a
+                        inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
                         break;
                     case "NBB":
                         vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
-                        //vsg1.setParameter(1, wsPower, wsFreq);
-                        //vsg2.setParameter(2, isPower, isFreq);
+                        vsg1.setParameter(1, wsPower, wsFreq);
+                        vsg2.setParameter(2, isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);
                         //26.2.2024 - sua code
@@ -375,8 +378,8 @@ namespace _5GAutoTool
             mainForm.LogText($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
             mainForm.LogText($"{vsg2.Alias}: CSV Path:{vsg2.AttenuatorCSVpath}");
             //setup IS 
-            vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-            vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
+            //vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+            //vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
 
             bool runningMode = true; // mode 
             if (runningMode)
@@ -479,8 +482,16 @@ namespace _5GAutoTool
                             //Phat nhieu                             
                             isFreq = sFreqChange.ToString();
                             //vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
-                            vsg2.SetFreq(isFreq);
-                            vsg2.SetPower((double.Parse(isPower)+isATT).ToString("N3"));
+                            //19.3.2024
+                            if(vsg2.Name == "SMW200A")
+                            {
+                                vsg2.setParameter(2, (double.Parse(isPower)+isATT).ToString("N3"),isFreq);
+                            }
+                            else
+                            {
+                                vsg2.SetFreq(isFreq);
+                                vsg2.SetPower((double.Parse(isPower)+isATT).ToString("N3"));
+                            }                            
                             //xoa flag
                             flagStep = false;
                         }
