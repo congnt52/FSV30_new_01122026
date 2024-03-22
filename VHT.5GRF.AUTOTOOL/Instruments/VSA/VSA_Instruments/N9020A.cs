@@ -749,5 +749,45 @@ namespace _5GAutoTool
             double tmp3 = Math.Max(tmp1, tmp2);
             return tmp3;
         }
+
+        public void TakeScreenshot(string filePathVSA)
+        {
+            try
+            {
+                n9020a.WriteString($":MMEM:STOR:SCR \"{filePathVSA}\"");
+
+                mainForm.LogText($"N9020A Screenshot saved to: {filePathVSA}");
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText("[Error]N9020A:Save Screenshot got an error! " + ex.Message);
+            }
+        }
+        public void SingleSweepOnOff(int onOff)
+        {
+            try
+            {
+                if (onOff == 0)
+                {
+                    n9020a.WriteString("INIT:CONT OFF");
+                    System.Threading.Thread.Sleep(5000); //time for VSA change to Ready
+                    mainForm.LogText("N9020A: Changed to Single Sweep");
+                }
+                else if (onOff == 1)
+                {
+                    n9020a.WriteString($"INIT:CONT ON");
+                    //System.Threading.Thread.Sleep(2000); //time for VSA change to Ready
+                    mainForm.LogText("N9020A: Changed to Continous Sweep");
+                }
+                else
+                {
+                    mainForm.LogText("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid");
+                }
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message);
+            }
+        }
     }
 }

@@ -21,6 +21,7 @@ namespace _5GAutoTool
         string mode = "NRTM_11", sameMode = "";
         string powerPreCalib = "0";
         double lowRange, highRange, lowPower, highPower, gainLimit, lowGainLimit;
+        double lowGain, highGain;
         int dfe = 1;
         public void calibTX(VSA vsa, BBU bbu, RRU rru, string port, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
         {
@@ -29,6 +30,79 @@ namespace _5GAutoTool
             powerMeas = "";
             bool flagCalib = true;
             double rsPower;
+            double pwrMeas = 0;
+            double lowPower = 30; //30dBm (1W) tuong ung voi gia tri gainDefaut trong cau hinh
+            double.TryParse(powerExpected, out double pwrExpected);
+            double.TryParse(gainDefault, out double gainDefaultValue);
+            //if (sameMode != mode)
+            //{
+            //    vsa.LoadMeasurementSetup(NRTM, setFreq);
+            //    vsa.SetParameter(setFreq, setAtt);
+            //    bbu.Generate_NRTM(NRTM);
+            //    //pwrMeas = ReadAndValidateCalibPower(bbu, vsa, port, gainDefaultValue, lowPower, 5); //limit = 5 dBm, low =30dBm
+            //    //VSAPower(bbu, vsa, port, gainDefaultValue, out pwrMeas);
+            //}
+            ////Set gain at low power (1W)
+            //lowGain = gainDefaultValue;
+            //double deltaLow = Math.Round((pwrMeas - lowPower),1)*1e3; //lam tron toi hang tram            
+            //while (Math.Abs(deltaLow) > 2000)
+            //{                
+            //    pwrMeas = ReadAndValidateCalibPower(bbu, vsa, port, lowGain, lowPower, 5);
+            //    deltaLow = Math.Round((pwrMeas - lowPower), 1)*1e3; //lam tron toi hang tram
+            //    lowGain += deltaLow; //giam them 100 nua                
+            //}
+
+            //Console.WriteLine($"Set Low Gain = {lowGain-100}");
+            //bbu.CAL_RRU_PWR(port, "low", pwrMeas.ToString());
+
+            ////Set gain at expected power 
+            //highGain = lowGain - (pwrExpected-lowPower)*1e3;
+            //double deltaHigh = Math.Round((pwrMeas - pwrExpected), 1)*1e3; //lam tron toi hang tram            
+            //while (Math.Abs(deltaHigh) > 2000)
+            //{
+            //    pwrMeas = ReadAndValidateCalibPower(bbu, vsa, port, highGain, pwrExpected, 5);
+            //    deltaHigh = Math.Round((pwrMeas - pwrExpected), 1)*1e3; //lam tron toi hang tram
+            //    highGain = gainDefaultValue + deltaLow + 100; //giam them 100 nua                
+            //}
+
+            //Console.WriteLine($"Set Low Gain = {lowGain}");
+            //bbu.CAL_RRU_PWR(port, "low", pwrMeas.ToString());
+
+
+
+
+
+            //while (Math.Abs(deltaLow) > 2000)
+            //{
+            //    pwrMeas = ReadAndValidateCalibPower(bbu, vsa, port, lowGain, lowPower, 5);
+            //    deltaLow = Math.Round((pwrMeas - lowPower), 1)*1e3; //lam tron toi hang tram
+            //    lowGain = gainDefaultValue + deltaLow + 100; //giam them 100 nua                
+            //}
+            //if (highGain <= 2000)
+            //{
+            //    pwrMeas = ReadAndValidateCalibPower(bbu, vsa, port, gain, pwrExpected, 5); //limit = 5 dBm
+            //    VSAPower(bbu, vsa, port, highGain, out pwrMeas);
+            //    double deltaHigh = Math.Round((pwrMeas - pwrExpected), 1)*1e3; //lam tron toi hang tram
+            //    if (Math.Abs(deltaHigh)<=2000)
+            //    {
+            //        lowGain = gainDefaultValue + deltaLow + 100; //giam them 100 nua
+            //        Console.WriteLine($"Set Low Gain = {lowGain}");
+            //        bbu.CAL_RRU_PWR(port, "low", pwrMeas.ToString());
+            //    }
+            //    bbu.CAL_RRU_PWR(port, "high", pwrMeas.ToString());
+            //}
+            //else
+            //{
+            //    mainForm.LogText("Gain Value has been out of limitation!");
+            //}
+
+
+
+
+
+
+
+            //code cu, tam thoi bo 
             if (double.Parse(powerExpected) >= 44 && double.Parse(powerExpected) <= 47)
             {
                 lowRange = 37000;
@@ -272,6 +346,20 @@ namespace _5GAutoTool
             power = Math.Round(power,1) * 1000;
             Console.WriteLine(power);
         }
+        //private double ReadAndValidateCalibPower(BBU bbu, VSA vsa, string port, double gain, double pwrExpect, double limit, double acceptRange)
+        //{
+        //    double retVal = 0;
+        //    VSAPower(bbu, vsa, port, gain, out retVal);
+        //    double delta = pwrExpect-retVal;
+        //    while (Math.Abs(delta) > limit)
+        //    {
+        //        Console.WriteLine($"Power = {retVal} dBm from VSA is an Abnormal Value, reading again!");
+        //        VSAPower(bbu, vsa, port, gain, out retVal);
+        //        if(retVal)
+        //    }
+
+        //    return retVal;
+        //}
         public void Calib(BBU bbu, VSA vsa, string port, string lowRange, string highRange, out string powerMeas)
         {
             powerMeas = "";

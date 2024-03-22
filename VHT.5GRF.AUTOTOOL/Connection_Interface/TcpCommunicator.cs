@@ -54,7 +54,7 @@ namespace _5GAutoTool
                 if (!IsConnected) throw new Exception();
                 RemoteSocket.Send(data);
                 // time out after 2 senconds
-                RemoteSocket.ReceiveTimeout = 2000;
+                RemoteSocket.ReceiveTimeout = 5000; //change to 5s
                 //Console.WriteLine($@"Sent {data.Length} bytes to remote socket.");
             }
             catch
@@ -70,7 +70,7 @@ namespace _5GAutoTool
                 if (!IsConnected) throw new Exception();
                 var response = new byte[4096];
                 // time out after 60 seconds
-                RemoteSocket.ReceiveTimeout = 60000;
+                RemoteSocket.ReceiveTimeout = 1200000; //change to 2mins
                 //// Begin receiving the data from the remote device.  
                 var length = RemoteSocket.Receive(response);
                 //Console.WriteLine($@"Received {length} bytes from remote socket.");

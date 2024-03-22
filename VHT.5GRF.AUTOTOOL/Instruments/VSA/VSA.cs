@@ -730,12 +730,20 @@ namespace _5GAutoTool
             {
                 fsw26.TakeScreenshot(filePathVSA);
             }
+            else if (instrumentVSA=="N9020A")
+            {
+                n9020a.TakeScreenshot(filePathVSA);
+            }
         }
         public void SingleSweepOnOff(int onOff)
         {
             if (instrumentVSA=="FSW26")
             {
                 fsw26.SingleSweepOnOff(onOff);
+            }
+            else if (instrumentVSA=="FSW26")
+            {
+                n9020a.SingleSweepOnOff(onOff);
             }
         }
 

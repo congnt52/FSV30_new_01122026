@@ -112,7 +112,22 @@ namespace _5GAutoTool
                         inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
                         break;
                     case "NBB":
-                        vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                        if(vsg2.Model!="SMW200A")
+                        {
+                            vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                        }
+                        else
+                        {
+                            if(double.Parse(wsFreq) < double.Parse(isFreq)) //Nhieu ben phai
+                            {
+                                vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset);
+                            }
+                            else
+                            {
+                                vsg2.SetNBBLowerWaveform(isPower, isFreq, IsRBOffset); //nhieu ben trai
+                            }
+                        }
+                        //vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                         vsg1.setParameter(1, wsPower, wsFreq);
                         vsg2.setParameter(2, isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
@@ -483,7 +498,7 @@ namespace _5GAutoTool
                             isFreq = sFreqChange.ToString();
                             //vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
                             //19.3.2024
-                            if(vsg2.Name == "SMW200A")
+                            if(vsg2.Model == "SMW200A")
                             {
                                 vsg2.setParameter(2, (double.Parse(isPower)+isATT).ToString("N3"),isFreq);
                             }

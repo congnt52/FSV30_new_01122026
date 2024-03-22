@@ -186,9 +186,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -197,8 +197,8 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "CMW100")
             {
-                cmw100.RFOnOff("OFF");
-                System.Threading.Thread.Sleep(500);
+                //cmw100.RFOnOff("OFF");
+                //System.Threading.Thread.Sleep(500);
                 cmw100.SetFreq(freqSet);
                 cmw100.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -206,9 +206,9 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.IQOnOff(source, 0);
-                smw200a.RFOnOff(source, 0);
-                System.Threading.Thread.Sleep(500);
+                //smw200a.IQOnOff(source, 0);
+                //smw200a.RFOnOff(source, 0);
+                //System.Threading.Thread.Sleep(500);
                 smw200a.SetFreq(source, freqSet);
                 smw200a.SetPower(source, powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -234,9 +234,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(1000);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(1000);
                 //N5182b.SetFreq(freqSet);                
                 N5182b.LoadGFR1A15(freqSet);
                 N5182b.SetPower(powerSet);
@@ -269,11 +269,11 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(1000);
-                //N5182b.SetFreq(freqSet);                
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(1000);                               
                 N5182b.LoadGFR1A15(freqSet, RBOffset);
+                //N5182b.SetFreq(freqSet); 
                 N5182b.SetPower(powerSet);
 
                 System.Threading.Thread.Sleep(1000);
@@ -304,9 +304,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.LoadGRFA25(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -333,9 +333,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //ystem.Threading.Thread.Sleep(500);
                 N5182b.LoadGRFA25(freqSet, RBOffset);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -352,9 +352,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -377,9 +377,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -403,9 +403,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -415,7 +415,15 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.SetICSInterferenceSignal();
+                int.TryParse(RBOffset, out int intRBOffset );
+                if(intRBOffset < 136)
+                {
+                    smw200a.SetICSInterferenceSignalLower(RBOffset);
+                }
+                else
+                {
+                    smw200a.SetICSInterferenceSignalUpper(RBOffset);
+                }                
             }
         }
         // Load test vector Adjacent Channel Selectivity
@@ -423,9 +431,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.SetACSInterferenceSignal(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -448,9 +456,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.InbandBlockingSignal(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -474,7 +482,7 @@ namespace _5GAutoTool
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.InbandBlockingSignal(freqSet, RBOffset);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -496,9 +504,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -509,21 +517,21 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.NarrowbandLowerBlockingSignal(RBOffset);
-                System.Threading.Thread.Sleep(5000);
-                smw200a.SetFreq(2, freqSet);
-                System.Threading.Thread.Sleep(2000);
-                smw200a.SetPower(2, powerSet);
-                System.Threading.Thread.Sleep(500);
-                smw200a.RFOnOff(2, 1);
+                //System.Threading.Thread.Sleep(5000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
             }
         }
         public void SetNBBUpperWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -534,12 +542,12 @@ namespace _5GAutoTool
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.NarrowbandUpperBlockingSignal(RBOffset);
-                System.Threading.Thread.Sleep(5000);
-                smw200a.SetFreq(2, freqSet);
-                System.Threading.Thread.Sleep(2000);
-                smw200a.SetPower(2, powerSet);
-                System.Threading.Thread.Sleep(500);
-                smw200a.RFOnOff(2, 1);
+                //System.Threading.Thread.Sleep(5000);
+                //smw200a.SetFreq(2, freqSet);
+                //System.Threading.Thread.Sleep(2000);
+                //smw200a.SetPower(2, powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //smw200a.RFOnOff(2, 1);
             }
         }
 
@@ -549,7 +557,7 @@ namespace _5GAutoTool
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -569,8 +577,8 @@ namespace _5GAutoTool
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
-                //N5182b.CWSignal();
+                //System.Threading.Thread.Sleep(500);
+                N5182b.CWSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -596,9 +604,9 @@ namespace _5GAutoTool
         {
             if(instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.GeneralIMDSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -621,9 +629,9 @@ namespace _5GAutoTool
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.GeneralIMDSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -647,9 +655,9 @@ namespace _5GAutoTool
         {
             if(instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.NarrowBandUpperIMDSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -673,9 +681,9 @@ namespace _5GAutoTool
         {
             if(instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.NarrowBandLowerIMDSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -699,9 +707,9 @@ namespace _5GAutoTool
         {
             if(instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.TXIMDSignal();
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
@@ -727,9 +735,9 @@ namespace _5GAutoTool
 
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(0);
-                N5182b.RFOnOff(0);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(0);
+                //N5182b.RFOnOff(0);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.FR1_NRTM11_FDD(freqSet);
                 //N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
