@@ -217,7 +217,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSG == "SGS100A")
             {
-                sgs100a.RFOnOff(0);
+                //sgs100a.RFOnOff(0);
                 System.Threading.Thread.Sleep(500);
                 sgs100a.SetFreq(freqSet);
                 sgs100a.SetPower(powerSet);
