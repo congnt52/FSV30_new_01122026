@@ -765,16 +765,32 @@ namespace _5GAutoTool
             }
         }
 
-        public void OffSignal()
+        public void OffSignal(int index =1)
         {
-            N5182b.MODOnOff(0);
-            N5182b.RFOnOff(0);
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(0);
+                N5182b.RFOnOff(0);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(index, 0);
+                smw200a.RFOnOff(index, 0);
+            }
         }
 
-        public void OnSignal()
+        public void OnSignal(int index = 1)
         {
-            N5182b.MODOnOff(1);
-            N5182b.RFOnOff(1);
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.MODOnOff(1);
+                N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.IQOnOff(index, 1);
+                smw200a.RFOnOff(index, 1);
+            }
         }
         public void OnOffSignal(int OnOff)
         {

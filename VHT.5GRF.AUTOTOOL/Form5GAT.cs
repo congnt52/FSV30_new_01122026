@@ -49,6 +49,8 @@ namespace _5GAutoTool
             frmAttenuator = new SetupAttenuator();
             frmBBU = new SetupBBU(this);
             frmRRU = new SetupRRU(this);
+            frmISFreqRange = new ISFreqRange(this);
+            frmDuplicateFile = new DuplicateFile(this);
 
             // Khai báo backgroundWorker
             measurementBackgroundWorker = new BackgroundWorker();
@@ -77,6 +79,8 @@ namespace _5GAutoTool
         SetupRFSwitch frmRFSwitch;
         SetupBBU frmBBU;
         SetupRRU frmRRU;
+        ISFreqRange frmISFreqRange;
+        DuplicateFile frmDuplicateFile;
         public BackgroundWorker measurementBackgroundWorker;
         UploadFIle uploadtoServer = new UploadFIle();
 
@@ -158,13 +162,15 @@ namespace _5GAutoTool
         string[,,] dataOBB = new string[32, 2, 4];  // 8 port  || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
         string[,] dataRXSUPR = new string[32, 5];
         string[,,,] dataRXIMD = new string[2, 32, 2, 4];
+        public List<double[]> ListISFreqRange = new List<double[]>(); //25.3.2024 - List luu lai cac dai nhieu cho bai out of band Co-location
 
         // flag event
         bool clearFlag = false;
+        public bool OOBexcludeColocationRange; //27.3.2024 - option for OOB measurement
         #endregion
-        string directionPathTemplate = @"C:\test3gpp\OQC\32T32R10W\templates\";
-        string directionPathLogs = @"C:\test3gpp\OQC\32T32R10W\logs\";
-        string directionPathResults = @"C:\test3gpp\OQC\32T32R10W\results\";
+        public string directionPathTemplate = @"C:\test3gpp\OQC\32T32R10W\templates\";
+        public string directionPathLogs = @"C:\test3gpp\OQC\32T32R10W\logs\";
+        public string directionPathResults = @"C:\test3gpp\OQC\32T32R10W\results\";
 
 
         //khai bao thu muc / duong dan chua cac file CSV suy hao
@@ -588,37 +594,6 @@ namespace _5GAutoTool
                 }
             }
 
-
-            //for (int i = 0; i < 8; i++)
-            //{
-            //    if (filename.Contains("DL"))
-            //    {
-            //        arrAttDL[i] = xlRange.Cells[2, 14 + i].Value.ToString();
-            //        arrAttDL[i + 8] = xlRange.Cells[4, 14 + i].Value.ToString();
-            //        arrAttDL[i + 16] = xlRange.Cells[6, 14 + i].Value.ToString();
-            //        arrAttDL[i + 24] = xlRange.Cells[8, 14 + i].Value.ToString();
-            //        LogText("ATT Port" + (i + 1) + ": " + arrAttDL[i]);
-            //        LogText("ATT Port" + (i + 9) + ": " + arrAttDL[i + 8]);
-            //        LogText("ATT Port" + (i + 17) + ": " + arrAttDL[i + 16]);
-            //        LogText("ATT Port" + (i + 25) + ": " + arrAttDL[i + 24]);
-            //        attIMD = xlRange.Cells[2, 14 + 8].Value.ToString();
-            //        attIMD1 = xlRange.Cells[2, 14 + 9].Value.ToString();
-            //        attOnOff = xlRange.Cells[2, 14 + 10].Value.ToString();
-            //    }
-
-            //    if (filename.Contains("UL"))
-            //    {
-            //        arrAttUL[i] = xlRange.Cells[2, 15 + i].Value.ToString();
-            //        arrAttUL[i + 8] = xlRange.Cells[4, 15 + i].Value.ToString();
-            //        arrAttUL[i + 16] = xlRange.Cells[6, 15 + i].Value.ToString();
-            //        arrAttUL[i + 24] = xlRange.Cells[8, 15 + i].Value.ToString();
-            //        LogText("ATT Port" + (i + 1) + ": " + arrAttUL[i]);
-            //        LogText("ATT Port" + (i + 9) + ": " + arrAttUL[i + 8]);
-            //        LogText("ATT Port" + (i + 17) + ": " + arrAttUL[i + 16]);
-            //        LogText("ATT Port" + (i + 25) + ": " + arrAttUL[i + 24]);
-            //    }
-            //}
-            //frmAttenuator.attSetup(arrAttDL, arrAttUL, attIMD, attIMD1);
             // Xu ly noi dung tren Treeview
             trvTestCases.Nodes.Clear();
             string file_contents = content;
@@ -676,7 +651,7 @@ namespace _5GAutoTool
         }
         //
         // INSTRUMENT -> VSA
-        //
+        
         private void VSAToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmVSA.flagConn(statusVSA);
@@ -847,6 +822,7 @@ namespace _5GAutoTool
             // Set frequency for RRU
             LogText($"LOG: Set frequency to RRU: {setFrequency} MHz");
             BBU.CHG_Freq(setFrequency);
+            OOBexcludeColocationRange = chckExcludeCoLoRange.Checked; //27.3.2024 - OOB option - include/exclude Co-location Bands
             //BBU.TDD_MODE("CALIB");
 
             //TODO: Assign Role
@@ -2851,8 +2827,11 @@ namespace _5GAutoTool
 
                                         double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
                                         double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
-                                        string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
-                                        string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
+                                        //string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
+                                        //string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
+                                        //27.3.2024 - sua code
+                                        string isFreqLowerSpec = Convert.ToString(tmpLowerFreq); // MHz
+                                        string isFreqUpperSpec = Convert.ToString(tmpUpperFreq); // MHz
                                         LogText($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
 
                                         if (measurementBackgroundWorker.CancellationPending) return;
@@ -2863,6 +2842,51 @@ namespace _5GAutoTool
                                     {
                                         LogText("ERROR: You don't config these parameters for Out-of-band");
                                     }
+
+                                    if (tp >= 95)
+                                    {
+                                        PassFail = pass;
+                                    }
+                                    else
+                                    {
+                                        PassFail = fail;
+                                        //reTest = true;
+                                    }
+                                    result = measClause[i, 9];
+                                    mode = tp.ToString();
+                                    dataOBB[j, 0, 0] = PassFail;  // 0 Result
+                                    dataOBB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                    dataOBB[j, 0, 2] = tp.ToString();     // 3 Reading Value
+                                    dataOBB[j, 0, 3] = result;     // 4 Reading Value
+                                }
+                                else if (measClause[i, 0] == "+ Out-of-band Blocking Co-location")
+                                {
+                                    VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                    GeneralDataSetupRX(measClause[i, 0], j);
+                                    testCase = "Uplink";
+                                    specName = "OOB1";
+                                    BBU.Switch(j);
+
+                                    //code cu
+                                    string wsPower = measClause[i, 8];
+                                    string isPower = measClause[i, 9];
+                                    string offset = measClause[i, 11];
+                                    string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
+                                    string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
+
+                                    double.TryParse(measClause[i, 3], out limitMax);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+
+                                    double isFreq = 1e6; //OOBB - CW start at 1MHz
+                                    double stepOOBB = 1e6; //step sweep CW signal _1MHz 
+                                    double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
+                                    double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
+                                    string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
+                                    string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
+
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB1", measClause[i, 15], measClause[i, 17], stepOOBB, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
 
                                     if (tp >= 95)
                                     {
@@ -3980,6 +4004,36 @@ namespace _5GAutoTool
         {
             VSG3.Instrument(instrument3);
             VSG3.Connection(IP3, Cmd3, out manufacturer3, out model3, out serial3);
+        }
+
+        private void btnSetRange_Click(object sender, EventArgs e)
+        {
+            frmISFreqRange.ShowDialog();
+        }
+
+        private void duplicateFromFileToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmDuplicateFile.ShowDialog();
+        }
+
+        private void txtTestID_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTestName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtLine_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtStation_TextChanged(object sender, EventArgs e)
+        {
+
         }
 
         private void button1_Click_1(object sender, EventArgs e)

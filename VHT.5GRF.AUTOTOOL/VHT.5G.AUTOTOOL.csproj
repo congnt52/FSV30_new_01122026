@@ -162,9 +162,21 @@
     <Compile Include="Connection_Interface\OamCommunicator.cs" />
     <Compile Include="Connection_Interface\TcpCommunicator.cs" />
     <Compile Include="Connection_Interface\UploadFIle.cs" />
+    <Compile Include="DuplicateFile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DuplicateFile.Designer.cs">
+      <DependentUpon>DuplicateFile.cs</DependentUpon>
+    </Compile>
     <Compile Include="Instruments\RRU\RRU.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\SGS100A.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\SMW200A.cs" />
+    <Compile Include="ISFreqRange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ISFreqRange.Designer.cs">
+      <DependentUpon>ISFreqRange.cs</DependentUpon>
+    </Compile>
     <Compile Include="Measurements\CalibTool\CalibRx.cs" />
     <Compile Include="Measurements\Downlink\5GOnOffPower.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />
@@ -253,9 +265,15 @@
     <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_5.resx">
       <DependentUpon>Chapter6_5.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="DuplicateFile.resx">
+      <DependentUpon>DuplicateFile.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form5GAT.resx">
       <DependentUpon>Form5GAT.cs</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ISFreqRange.resx">
+      <DependentUpon>ISFreqRange.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SetupAttenuator.resx">
       <DependentUpon>SetupAttenuator.cs</DependentUpon>
