@@ -17,6 +17,8 @@ namespace _5GAutoTool
 
         public Form5GAT mainForm;
         public string Alias;
+        private double currFreq = 0;
+        private double currPowerLevel = 0;
         public SGS100A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -90,18 +92,24 @@ namespace _5GAutoTool
         {
             try
             {
-                //send command to setup frequency value and get response
-                sgs100a.WriteString($":SOUR:FREQ:CW {freqSet}; *OPC?", true);
-                double response = sgs100a.ReadNumber();
+                double.TryParse(freqSet, out double tmp);
+                if(tmp!=currFreq)
+                {
+                    //send command to setup frequency value and get response
+                    sgs100a.WriteString($":SOUR:FREQ:CW {freqSet}; *OPC?", true);
+                    double response = sgs100a.ReadNumber();
 
-                if(response == 1)
-                {
-                    mainForm.LogText($"SGS100A: Source frequency= {double.Parse(freqSet)/1000000} MHz");
+                    if (response == 1)
+                    {
+                        mainForm.LogText($"SGS100A: Source frequency= {tmp / 1e6} MHz");
+                        currFreq = tmp;
+                    }
+                    else
+                    {
+                        mainForm.LogText($"SGS100A: isBusy!");
+                    }
                 }
-                else
-                {
-                    mainForm.LogText($"SGS100A: isBusy!");
-                }
+                
             }
             catch (Exception e)
             {
@@ -112,18 +120,23 @@ namespace _5GAutoTool
         {
             try
             {
-                //send command to setup frequency value and get response
-                sgs100a.WriteString($":SOUR:POW:LEV:IMM:AMPL {setPower}; *OPC?", true);
-                double response = sgs100a.ReadNumber();
+                double.TryParse(setPower, out double tmp);
+                if (tmp != currPowerLevel)
+                {
+                    //send command to setup frequency value and get response
+                    sgs100a.WriteString($":SOUR:POW:LEV:IMM:AMPL {setPower}; *OPC?", true);
+                    double response = sgs100a.ReadNumber();
 
-                if (response == 1)
-                {
-                    mainForm.LogText($"SGS100A: Source power level = {setPower} dBm");
-                }
-                else
-                {
-                    mainForm.LogText($"SGS100A: isBusy!");
-                }
+                    if (response == 1)
+                    {
+                        mainForm.LogText($"SGS100A: Source power level = {setPower} dBm");
+                        currPowerLevel = tmp;
+                    }
+                    else
+                    {
+                        mainForm.LogText($"SGS100A: isBusy!");
+                    }
+                }                    
             }
             catch (Exception e)
             {

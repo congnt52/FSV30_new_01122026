@@ -19,7 +19,7 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double[] tmp = new double[5];
-        public void SpurMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out double[] spur)
+        public void SpurMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out double[] spur)
         {
             spur = tmp;
             Mode = "Spur_" + setBW + "MHz_TDD";
@@ -32,18 +32,17 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.SpurMeasurement(setAtt, setFreq, out spur);
+                    vsa.SpurMeasurement(port, setAtt, setFreq, out spur);
                 }
                 else
                 {
-                    bbu.Generate_NRTM(NRTM);
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(Mode, setFreq);
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.SpurMeasurement(setAtt, setFreq,  out spur);
+                    vsa.SpurMeasurement(port, setAtt, setFreq, out spur);
                     sameMode = Mode;
                 }
             }

@@ -823,56 +823,6 @@ namespace _5GAutoTool
             }
         }
 
-        //public void ReadAttennuatorVSGfromCSV()
-        //{
-        //    string path = VSGConfigurationPath;
-        //    ReadAttennuatorVSGfromCSV(path);
-        //}
-
-        //public void ReadAttennuatorVSGfromCSV(string path)
-        //{
-        //    try
-        //    {
-        //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
-        //        {
-        //            HasHeaderRecord = true,
-        //            Comment = '#',
-        //            AllowComments = true,
-        //            Delimiter = ",",
-        //        };
-        //        var streamReader = new StreamReader(path, Encoding.UTF8);
-        //        var CSV = new CsvReader(streamReader, csvConfig);
-        //        double min = 1.0, tmp = 10.0;
-
-        //        for (int i = 0; i < 2; i++)
-        //        {
-        //            if (!CSV.Read()) break;
-        //        }
-
-        //        while (CSV.Read())
-        //        {
-        //            double.TryParse(CSV.GetField(0), out double freq);  //first column contains range of Frequency
-        //            tmp = Math.Abs((SetFrequencyValue - freq) / 1000000);
-        //            if (tmp < min)
-        //            {
-        //                AttenuatorLevel = double.Parse(CSV.GetField(1));
-        //                break;
-        //            }
-        //        }
-        //        VSGConfigurationPath= path;
-        //        CSV.Dispose();
-
-        //        //print result
-        //        Log($"{Name}(IP:{IpAddress}) set Attenuator = {AttenuatorLevel}");
-        //        Log($"path: {AttenuatorCSVpath}");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Error(ex, $"[VSG ReadAttennuatorVSGfromCSV] {Model}, IP={IpAddress} Read ATT from CSVFile got error!");
-        //    }
-        //}
-        //===================================
-        //TODO: MINHNT59 - Read Attenuator from CSV File (separated CSVfile)
         public void ReadATTfromCSVdir(string dir, string format, double FindFreq)
         {
             if (AttenuatorCSVpath != dir || currentSetFrequency != FindFreq)
@@ -885,23 +835,14 @@ namespace _5GAutoTool
                 {
                     string path = $@"{dir}\{format}{j}.csv";
                     Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));
-                    //Log($"{Name} ATT_port{j}={Attennuators[j - 1]}");
                 }
-                //LogDashedLine();
                 //update properties
                 AttenuatorCSVpath = dir;
                 currentSetFrequency = FindFreq;
                 //SetFrequencyValue = FindFreq;
             }
-            //for debugging
-            //for(int k =0; k< Attenuators.Count; k++)
-            //{
-            //    Console.Write(Attenuators[k] + "  ");
-            //    Console.WriteLine();
-            //}
         }
-        //=====================================
-        //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
+
         public double ReadATTfromCSVFile(string path, double FindFreq)
         {
             double tempVal = 0.0;
@@ -919,7 +860,6 @@ namespace _5GAutoTool
                     var streamReader = new StreamReader(path, Encoding.UTF8);
                     var CSV = new CsvReader(streamReader, csvConfig);
                     double min = 1.0, tmp = 10.0, max = 100.0;
-
                     for (int i = 0; i < 3; i++)
                     {
                         if (!CSV.Read()) break;

@@ -16,6 +16,8 @@ namespace _5GAutoTool
         private static bool flagStep = false;
         private List<string[]> oobCoData = new List<string[]>();
         private List<string[]> oobCoISsweepRanges = new List<string[]>();
+        private bool L1TestMacV2Start = false;
+        private bool L1TestMacV3Start = false;
         public twoVSG(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -63,7 +65,8 @@ namespace _5GAutoTool
 
             
             
-            bool L1TestMacStart = false;
+            L1TestMacV2Start = false;
+            L1TestMacV3Start = false;
 
             string isType = null;
             double _isFreqLimitLeft = mainForm.channelBWLower - mainForm.deltaFoobValue;
@@ -143,7 +146,7 @@ namespace _5GAutoTool
                     case "OOB2":
                         //25.3.2024 - viet lai bai do oob
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
-                        if(vsg1.Model!="SMW200A")
+                        if(vsg1.Model=="SMW200A")
                         {
                             vsg1.OffSignal(2); //off nguon 2
                         }
@@ -175,7 +178,7 @@ namespace _5GAutoTool
                     
                     case "OOB1": //oob co-location
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
-                        if (vsg1.Model != "SMW200A")
+                        if (vsg1.Model == "SMW200A")
                         {
                             vsg1.OffSignal(2);
                         }
@@ -194,6 +197,10 @@ namespace _5GAutoTool
             catch (Exception ex)
             {
                 mainForm.LogText("ERROR: Can not find throughput! " + ex.Message);
+                //stop cacs testmac
+                if (L1TestMacV2Start) bbu.STOP_L1TESTMAC();
+                if (L1TestMacV3Start) bbu.STOP_L1TESTMAC_V3();
+
             }
 
         }
@@ -223,10 +230,10 @@ namespace _5GAutoTool
             bool runningMode = true; // mode 
             if (runningMode)
             {
-                bool L1TestMacStart = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+                L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
 
                 //start RxSen_V2 fail => Dung do
-                if (L1TestMacStart)
+                if (L1TestMacV3Start)
                 {
                     //Preset Time - Waiting 25s
                     DateTime delay;
@@ -358,7 +365,8 @@ namespace _5GAutoTool
                     }
                     //Ket thuc chay vong lap
                     timerSequence.Dispose();  //Stop timer
-                    bbu.STOP_L1TESTMAC_V3();                   
+                    bbu.STOP_L1TESTMAC_V3();
+                    L1TestMacV3Start = false;
 
                     //gan gia tri throughput nho nhat de in ra ngoai ListView
                     TP = minTP;
@@ -375,6 +383,7 @@ namespace _5GAutoTool
                 else
                 {
                     bbu.STOP_L1TESTMAC_V3();
+                    L1TestMacV3Start = false;
                     mainForm.LogText("Stop measurement. Press STOP button to stop L1testmac first! ");
                 }
             }
@@ -392,7 +401,7 @@ namespace _5GAutoTool
             // Get the sweep range
             List<string[]> sweepRange = GetSweepRangeWithID(measRanges, exceptRanges);
             //printing sweepRange
-            mainForm.LogText($"Sweeping Frequency Range:");
+            mainForm.LogText($"Sweeping Frequency Range [{sweepRange.Count}]:");
             foreach (var item in sweepRange)
             {
                 mainForm.LogText($"[{item[0]}, {item[1]}, {item[2]}]");
@@ -415,10 +424,17 @@ namespace _5GAutoTool
                 {
                     //Start RXSens_V2
                     //bbu.STR_RXSENS_V2();
-                    bool L1TestMacStart = bbu.STR_RXSENS_V2(setPort);
+                    L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                    //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
+                    if(!L1TestMacV2Start)
+                    {
+                        bbu.STOP_L1TESTMAC();
+                        Console.Write($"Waiting for L1TestMac restart again.......");
+                        System.Threading.Thread.Sleep(30000); //cho khoang 30s
+                        L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                    }
 
-                    //start RxSen_V2 fail => Dung do
-                    if (L1TestMacStart)
+                    if (L1TestMacV2Start)
                     {
                         DateTime delay;
                         TimeSpan remainingTime;
@@ -441,7 +457,7 @@ namespace _5GAutoTool
                                 break;
                             }
                             System.Threading.Thread.Sleep(10);
-                        }                      
+                        }
                         mainForm.LogText("Synchronized Time Period is ready. Start Measurement!");
 
                         //start loop                
@@ -483,13 +499,14 @@ namespace _5GAutoTool
                                         //Đọc throughput về
                                         bbu.RXSENS_V2(out throughput);
                                         System.Threading.Thread.Sleep(1);
-                                        double tempTP = GetthroughputFromString(throughput, setPort);
+                                        double tempTP = GetthroughputFromString(throughput, setPort);                                        
                                         if ((tempTP >= 95 && tempTP <= 100) || testCount == 3)
                                         {
                                             //28.3.2024 - Truong hop van doc dc ve mang throughput
                                             if (tempTP >= 0)
                                             {
-                                                writeCSVThroughputValue($"{mode}_P{setPort}_{range[0]}", setPort, wsFreq, wsPower, WsRBOffset, isFreqSweep, isPower, IsRBOffset, throughput, out TP);
+                                                string subName = (range[0] == null || range[0] == "")?  "" : ("_" + range[0]);
+                                                writeCSVThroughputValue($"{mode}_P{setPort}{subName}", setPort, wsFreq, wsPower, WsRBOffset, isFreqSweep, isPower, IsRBOffset, throughput, out TP);
                                                 //luu lại giá trị TP nhỏ nhất
                                                 if (minTP >= TP || minTP==-1)
                                                 {
@@ -507,7 +524,7 @@ namespace _5GAutoTool
                                                     isFreqSweep = sFreqChange.ToString();
                                                     vsg2.SetCWWaveform(isPower, isFreqSweep);
                                                 }
-                                                else if (listIndex < range.Count())//neu gia tri Freq la cuoi cung cua range => Set sang range tiep theo
+                                                else if (listIndex < sweepRange.Count())//neu gia tri Freq la cuoi cung cua range => Set sang range tiep theo
                                                 {
                                                     sFreqChange = double.Parse(sweepRange[listIndex][1])*1e6; //nhay toi gia tri tiep theo
                                                     isFreqSweep = sFreqChange.ToString();
@@ -516,6 +533,7 @@ namespace _5GAutoTool
                                                 //reset testCount ve 0
                                                 testCount = 0;
                                                 errCount = 0;
+                                                isOAMsyncFail = false;
                                             }
                                             else   // truong hop khong doc duoc ve mang throughput do loi mat OAM sau khi da test lai 3 lan
                                             {
@@ -544,10 +562,15 @@ namespace _5GAutoTool
                                     flagStep = false;
                                 }                                
                             }
+                            if (isOAMsyncFail)  //28.3.2024 - Sau 100 vong lap, neu van loi thi bao loi va thoat bai do
+                            {
+                                break;
+                            }
                         }
                         //Ket thuc chay vong lap
                         timerSequence.Dispose();  //Stop timer
                         bbu.STOP_L1TESTMAC();
+                        L1TestMacV2Start = false;
                         vsg2.OnOffSignal(0);
                         //gan gia tri throughput nho nhat de in ra ngoai ListView
                         mainForm.LogTextDashedLine();
@@ -565,6 +588,7 @@ namespace _5GAutoTool
                     else
                     {
                         bbu.STOP_L1TESTMAC();
+                        L1TestMacV2Start = false;
                         mainForm.LogText("Start RXSENS_V2 Fail! Wait for a while before next measurement!");
                     }
                 }

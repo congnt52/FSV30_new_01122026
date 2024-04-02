@@ -474,7 +474,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.ACLRPower(port,TM, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                n9020a.ACLRPower(port, TM, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
             }
             else
             {
@@ -514,7 +514,6 @@ namespace _5GAutoTool
             {
                 if (instrumentVSA == "FSV3030")
                 {
-                    // fsv3030.SEMMeas(out semLimit);
                     fsv3030.SEMMeas(port, TM, out absP1, out absP2, out absP3, out semLimit);
                 }
                 if (instrumentVSA == "FSW26")
@@ -535,8 +534,8 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement for SEM: FAIL");
             }
         }
-        double[] tmp = new double[5];
-        public void SpurMeasurement(string setAtt, string setFreq, out double[] spur)
+        double[] tmp = new double[10];
+        public void SpurMeasurement(int port, string setAtt, string setFreq, out double[] spur)
         {
 
             spur = tmp;
@@ -548,9 +547,9 @@ namespace _5GAutoTool
             {
                 if (instrumentVSA == "FSW26")
                 {
-                    fsw26.RLEVOFFS(setAtt);
-                    AutoScale();
-                    fsw26.SpurMeas(out spur);
+                    //fsw26.RLEVOFFS("0");
+                    //AutoScale();
+                    fsw26.SpurMeas(port, out spur);
 
                 }
                 else if (instrumentVSA == "N9020A")
@@ -612,7 +611,7 @@ namespace _5GAutoTool
             else if (instrumentVSA == "N9020A")
             {
             }
-            else 
+            else
             {
                 Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
             }
@@ -674,7 +673,7 @@ namespace _5GAutoTool
             }
         }
         double[] arr = new double[6];
-        public void IMDTSEMeasurement(string setFreq, string setAtt, out double[] imdTSE)
+        public void IMDTSEMeasurement(int port, string setFreq, string setAtt, out double[] imdTSE)
         {
             imdTSE = tmp;
             double tmp1 = 0;
@@ -687,7 +686,7 @@ namespace _5GAutoTool
                 {
                     fsw26.RLEVOFFS(setAtt);
                     AutoScale();
-                    fsw26.SpurMeas(out imdTSE);
+                    fsw26.SpurMeas(port, out imdTSE);
 
                 }
                 else if (instrumentVSA == "N9020A")
@@ -726,24 +725,16 @@ namespace _5GAutoTool
         //19.2.2024
         public void TakeScreenshot(string filePathVSA)
         {
-            if (instrumentVSA=="FSW26")
+            if (instrumentVSA == "FSW26")
             {
                 fsw26.TakeScreenshot(filePathVSA);
-            }
-            else if (instrumentVSA=="N9020A")
-            {
-                n9020a.TakeScreenshot(filePathVSA);
             }
         }
         public void SingleSweepOnOff(int onOff)
         {
-            if (instrumentVSA=="FSW26")
+            if (instrumentVSA == "FSW26")
             {
                 fsw26.SingleSweepOnOff(onOff);
-            }
-            else if (instrumentVSA=="FSW26")
-            {
-                n9020a.SingleSweepOnOff(onOff);
             }
         }
 
@@ -764,7 +755,7 @@ namespace _5GAutoTool
 
         public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)
         {
-           
+
             if (instrumentVSA == "FSV3030")
             {
                 fsv3030.RLEV("20");
@@ -784,6 +775,13 @@ namespace _5GAutoTool
                 Console.WriteLine("VSA select measurement for ACRL: FAIL");
             }
         }
+
+        internal void SaveCSVFile(string filePath)
+        {
+            if (instrumentVSA == "FSW26")
+            {
+                fsw26.SaveCSVFile(filePath);
+            }
+        }
     }
 }
-

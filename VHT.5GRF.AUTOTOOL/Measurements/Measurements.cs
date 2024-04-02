@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace _5GAutoTool
 {
@@ -25,6 +26,7 @@ namespace _5GAutoTool
             meas5GSpur = new _5GSpur(mainForm);
             meas5GOnOff = new _5GOnOffPower(mainForm);
             meas5GTAE = new _5GTAE(mainForm);
+
 
             meas5GoneVSG = new oneVSG(mainForm);
             meas5GtwoVSG = new twoVSG(mainForm);
@@ -73,9 +75,10 @@ namespace _5GAutoTool
         {
             meas5GSEM.SEMMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out absP1, out absP2, out absP3, out semLimit);
         }
-        public void Spur5G(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out double[] spur)
+        public void Spur5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out double[] spur)
         {
-            meas5GSpur.SpurMeasurement(vsa, bbu, NRTM, setAtt, setFreq, setBW, out spur);
+            //meas5GSpur.SpurTest(vsa, NRTM, setAtt, port, setFreq, setBW, out spur);
+            meas5GSpur.SpurMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setBW, out spur);
         }
         public void IMDACLR5G(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
         {
@@ -87,9 +90,9 @@ namespace _5GAutoTool
             meas5GIMDSEM.IMDSEMMeasurement(vsa, vsg1, bbu, port, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out semLimit);
         }
 
-        public void IMDTSE5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out double[] imdTSE)
+        public void IMDTSE5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string offSet, string isPower, out double[] imdTSE)
         {
-            meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
+            meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
         }
         public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
         {
@@ -103,6 +106,10 @@ namespace _5GAutoTool
         public void IntraACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, ref double intraACLR)
         {
             meas5GIMDACLR.IntraACLRMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, isPower, ref intraACLR);
+        }
+        public void IntraSem(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, out double absP1, out double absP2, out double absP3, ref double intraSem)
+        {
+            meas5GIMDSEM.IntraSEMMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, isPower, out absP1, out absP2, out absP3, ref intraSem);
         }
         public void Reset()
         {
@@ -139,7 +146,7 @@ namespace _5GAutoTool
         //uplink
         public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
         {
-             return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
+            return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
         public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)

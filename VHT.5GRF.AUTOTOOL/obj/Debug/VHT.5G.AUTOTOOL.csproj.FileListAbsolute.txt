@@ -232,12 +232,12 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
-D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
@@ -255,3 +255,4 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache

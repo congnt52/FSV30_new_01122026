@@ -20,7 +20,7 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double[] tmp = new double[6];
-        public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, string setFreq, string setPower, string setBW, string offSet, string isPower, out double [] imdTSE)
+        public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string offSet, string isPower, out double[] imdTSE)
         {
             imdTSE = tmp;
             Mode = "TSE_" + setBW + "MHz_TDD";
@@ -42,7 +42,7 @@ namespace _5GAutoTool
                 //===19.2.2024 change VSA to single mode ===
                 vsa.SingleSweepOnOff(0);
                 //++++++++++++++++++++++++++++++++++++++++++
-                vsa.IMDTSEMeasurement(setFreq, setAtt, out imdTSE);
+                vsa.IMDTSEMeasurement(port, setFreq, setAtt, out imdTSE);
             }
             catch
             {

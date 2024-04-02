@@ -133,6 +133,7 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_1.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_3.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_4.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_5.resources
+D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.CreateATTFiles.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.DuplicateFile.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Form5GAT.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.ISFreqRange.resources

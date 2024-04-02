@@ -162,6 +162,12 @@
     <Compile Include="Connection_Interface\OamCommunicator.cs" />
     <Compile Include="Connection_Interface\TcpCommunicator.cs" />
     <Compile Include="Connection_Interface\UploadFIle.cs" />
+    <Compile Include="CreateATTFiles.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateATTFiles.Designer.cs">
+      <DependentUpon>CreateATTFiles.cs</DependentUpon>
+    </Compile>
     <Compile Include="DuplicateFile.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -264,6 +270,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="BlockDiagram_Setup\Chapter6_5.resx">
       <DependentUpon>Chapter6_5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateATTFiles.resx">
+      <DependentUpon>CreateATTFiles.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="DuplicateFile.resx">
       <DependentUpon>DuplicateFile.cs</DependentUpon>

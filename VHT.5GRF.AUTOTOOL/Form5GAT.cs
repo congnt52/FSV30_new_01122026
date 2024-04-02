@@ -51,6 +51,7 @@ namespace _5GAutoTool
             frmRRU = new SetupRRU(this);
             frmISFreqRange = new ISFreqRange(this);
             frmDuplicateFile = new DuplicateFile(this);
+            frmCreateATTFile = new CreateATTFiles(this);
 
             // Khai báo backgroundWorker
             measurementBackgroundWorker = new BackgroundWorker();
@@ -81,6 +82,7 @@ namespace _5GAutoTool
         SetupRRU frmRRU;
         ISFreqRange frmISFreqRange;
         DuplicateFile frmDuplicateFile;
+        CreateATTFiles frmCreateATTFile;
         public BackgroundWorker measurementBackgroundWorker;
         UploadFIle uploadtoServer = new UploadFIle();
 
@@ -180,7 +182,7 @@ namespace _5GAutoTool
         public string wsCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Wantedsignal";
         public string isCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Interfersignal";
         public string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
-
+        public string RXspurFilePath = @"C:\test3gpp\Configurations\LossConfig\Receivers\RXSpurious";
         //ma tran port theo xran & stream
         //column = stream#, row = xran#
         int[,] arrPort = new int[,]
@@ -957,22 +959,22 @@ namespace _5GAutoTool
                                     dataCalibTx[j, 4] = PassFail;
                                 }
                                 #region Downlink 
+                                #region Pout
                                 if (measClause[i, 0] == "+ Base station output power")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     double tmp1 = 0;
                                     double.TryParse(txtPower.Text, out tmp1);
                                     limitMax = tmp1 + 2;
                                     limitMin = tmp1 - 2;
 
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv
+                                    Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
                                     bool isSuccess = double.TryParse(Result[0], out RS);
@@ -1002,19 +1004,20 @@ namespace _5GAutoTool
                                     dataPout[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataPout[j, 2] = result;     // 1 Reading Value
                                 }
+                                #endregion
+                                #region OBW
                                 else if (measClause[i, 0] == "+ Occupied bandwidth")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     limitMin = 0;
 
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
                                     Measurement.OBW5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setBandwidth, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
                                     double tmp;
@@ -1046,19 +1049,19 @@ namespace _5GAutoTool
                                     dataOBW[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataOBW[j, 2] = result;     // 1 Reading Value
                                 }
-
+                                #endregion
+                                #region ACLR
                                 else if (measClause[i, 0] == "+ Adjacent channel leakage power TM1.1")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 2], out limitMin);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+
                                     Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
                                     bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
@@ -1075,11 +1078,13 @@ namespace _5GAutoTool
                                         RS = Math.Round(RS, 1);
                                         if (RS < limitMin)
                                         {
+                                            BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
                                         }
                                         else
                                         {
+                                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                             PassFail = pass;
                                         }
                                         result = RS.ToString();
@@ -1098,14 +1103,13 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_12";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 2], out limitMin);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 2], out limitMin);
+
                                     Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
                                     bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
@@ -1122,11 +1126,13 @@ namespace _5GAutoTool
                                         RS = Math.Round(RS, 1);
                                         if (RS < limitMin)
                                         {
+                                            BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
                                         }
                                         else
                                         {
+                                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                             PassFail = pass;
                                         }
                                         result = RS.ToString();
@@ -1141,29 +1147,30 @@ namespace _5GAutoTool
                                     dataACLR[j, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataACLR[j, 1, 2] = result;     // 1 Reading Value
                                 }
+                                #endregion
+                                #region OBUE
                                 else if (measClause[i, 0] == "+ Operating band Unwanted emissions TM1.1")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
 
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
-                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     RS = Math.Round(dbRS[0], 1);
                                     if (RS > limitMax)
                                     {
-                                        //getresult.passfail = false;
                                         PassFail = fail;
                                         reTest = true;
                                     }
                                     else
                                     {
+                                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                         PassFail = pass;
                                     }
                                     result = RS.ToString();
@@ -1177,14 +1184,13 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_12";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 3], out limitMax);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j+1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                    double.TryParse(measClause[i, 3], out limitMax);
+
+                                    Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     RS = Math.Round(dbRS[0], 1);
                                     if (RS > limitMax)
@@ -1194,6 +1200,7 @@ namespace _5GAutoTool
                                     }
                                     else
                                     {
+                                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                         PassFail = pass;
                                     }
                                     result = RS.ToString();
@@ -1203,17 +1210,18 @@ namespace _5GAutoTool
                                     dataSEM[j, 1, 3] = dbRS[2].ToString();
                                     dataSEM[j, 1, 4] = dbRS[3].ToString();
                                 }
+                                #endregion
+                                #region EVM
                                 else if (measClause[i, 0] == "+ Modulation quality TM2.0")
                                 {
                                     mode = "NRTM_20";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     dataFreqErr[j, 0, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
@@ -1245,7 +1253,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_20";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 0, 0], out RS);
                                     if (isSuccess)
@@ -1276,13 +1285,12 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_20a";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     OFDM[j, 0] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 1, 0] = Result[0];
@@ -1316,7 +1324,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_20a";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 1, 0], out RS);
                                     if (isSuccess)
@@ -1347,13 +1356,12 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_31";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 3], out limitMax);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     dataFreqErr[j, 2, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 64QAM
@@ -1385,7 +1393,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_31";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 3, 0], out RS);
                                     if (isSuccess)
@@ -1416,13 +1425,12 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_31a";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 3], out limitMax);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     OFDM[j, 1] = evm[10]; // giá trị OFDM power 2.0a
                                     dataFreqErr[j, 3, 0] = Result[0];
@@ -1455,7 +1463,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_31a";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 3, 0], out RS);
                                     if (isSuccess)
@@ -1486,13 +1495,12 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_32";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 3], out limitMax);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     dataFreqErr[j, 4, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[1], out RS); //giá trị EVM 16QAM
@@ -1524,7 +1532,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_32";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 4, 0], out RS);
                                     if (isSuccess)
@@ -1555,13 +1564,12 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_33";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
-                                    double.TryParse(measClause[i, 3], out limitMax);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
+                                    double.TryParse(measClause[i, 3], out limitMax);
                                     Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     dataFreqErr[j, 5, 0] = Result[0];
                                     bool isSuccess = double.TryParse(evm[0], out RS); //giá trị EVM QPSK
@@ -1593,7 +1601,8 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_33";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
                                     bool isSuccess = double.TryParse(dataFreqErr[j, 5, 0], out RS);
                                     if (isSuccess)
@@ -1620,11 +1629,14 @@ namespace _5GAutoTool
                                     dataFreqErr[j, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataFreqErr[j, 5, 2] = result;     // 1 Reading Value
                                 }
+                                #endregion
+                                #region TDR
                                 else if (measClause[i, 0] == "+ Total power dynamic range")
                                 {
                                     mode = "NRTM_31";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     limitMin = double.Parse(measClause[i, 2]);
                                     RS = Math.Abs(double.Parse(OFDM[j, 1]) - double.Parse(OFDM[j, 0]));
                                     RS = Math.Round(RS, 1);
@@ -1642,20 +1654,23 @@ namespace _5GAutoTool
                                     dataTotalDR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataTotalDR[j, 2] = result;     // 1 Reading Value
                                 }
+                                #endregion TDR
+                                #region SPUR
                                 else if (measClause[i, 0] == "+ Transmitter spurious emissions")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     MessageBox.Show("Đổi sang Port" + (j + 1));
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
                                     limitMin = double.Parse(measClause[i, 2]);
                                     limitMax = double.Parse(measClause[i, 3]);
-                                    Measurement.Spur5G(VSA, BBU, mode, arrAttDL[j], setFrequency, setBandwidth, out dbRS);
+                                    Measurement.Spur5G(VSA, BBU, mode, arrAttDL[j], j + 1, setFrequency, setBandwidth, out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     RS = -100;
                                     dataTXSUPR[j, 2] = Math.Round(dbRS[0], 1).ToString();  // Read Value 1
@@ -1707,18 +1722,21 @@ namespace _5GAutoTool
                                     dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
                                     Console.WriteLine("Ket qua cuoi cung  " + RS);
                                 }
+                                #endregion SPUR
+                                #region ON/OFF Power
                                 else if (measClause[i, 0] == "+ Transmitter OFF Power")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathOnOff, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    BBU.CHG_RRU_POWER(int.Parse(setPower));
                                     RFSwitchRRUPort("TX", j);
                                     //RRU properties
                                     RRU.Testcase = TestCase.TX;
                                     RRU.CurrentTestingPort = j + 1;
                                     RRU.CurrentTestingSpec = measClause[i, 0].Replace("+ ", "");
                                     RRU.ReadATTfromCSVdir(rruCSVFilePathOnOff, "TX", double.Parse(setFrequency));
-
                                     MessageBox.Show("Đổi sang port " + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -1726,30 +1744,28 @@ namespace _5GAutoTool
                                     LogText(measClause[i, 0] + " :Port " + (j + 1));
                                     LogText("Test time: " + (timeout + 1));
                                     limitMax = double.Parse(measClause[i, 3]);
-
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
                                     Measurement.OnOffPower5G(VSA, BBU, mode, j + 1, arrAttDL[j], setFrequency, out Result[0], out Result[1]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     LogText("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
                                     LogText("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
                                     Transient[j, 1] = Result[1];
                                     bool isSuccess = double.TryParse(Result[0], out RS);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    BBU.CHG_RRU_POWER(1000);
                                     if (isSuccess)
                                     {
                                         RS = Math.Round(RS, 1);
-                                        if (RS < limitMin)
+                                        if (RS > limitMax)
                                         {
                                             PassFail = fail;
                                             reTest = true;
                                         }
                                         else
                                         {
-
                                             PassFail = pass;
-
                                         }
                                         result = RS.ToString();
                                     }
@@ -1767,7 +1783,6 @@ namespace _5GAutoTool
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathOnOff, measClause[i, 0], j, mode);
-
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     limitMax = double.Parse(measClause[i, 3]);
@@ -1786,21 +1801,22 @@ namespace _5GAutoTool
                                     dataTransient[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataTransient[j, 2] = result;     // 1 Reading Value
                                 }
+                                #endregion
+                                #region TAE
                                 else if (measClause[i, 0] == "+ Time alignment error")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     LogText("Test time: " + (timeout + 1));
                                     limitMin = double.Parse(measClause[i, 2]);
                                     limitMax = double.Parse(measClause[i, 3]);
 
                                     string taeref = taetmp;
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
                                     Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     taetmp = taeref;
                                     bool isSuccess = double.TryParse(Result[0], out RS);
@@ -1828,11 +1844,14 @@ namespace _5GAutoTool
                                     dataTAE[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                     dataTAE[j, 2] = result;     // 1 Reading Value
                                 }
-                                #region IMD
+                                #endregion
+                                #region IMD ACLR
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (ACLR)")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
                                     double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
@@ -1853,11 +1872,9 @@ namespace _5GAutoTool
                                             lblStatusProgress_TextChanged("Đã dừng");
                                         }
                                     }
-                                    if (measurementBackgroundWorker.CancellationPending) return;
-                                    System.Threading.Thread.Sleep(1);
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[0] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1865,7 +1882,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[1] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1873,7 +1890,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[2] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1881,7 +1898,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[3] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1889,7 +1906,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[4] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1897,7 +1914,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdACLR[5] = RS;
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1915,6 +1932,7 @@ namespace _5GAutoTool
                                     Console.WriteLine("Kết quả cuối cùng  " + RS);
                                     if (RS < limitMin)
                                     {
+                                        BBU.CHG_RRU_POWER(int.Parse(setPower));
                                         PassFail = fail;
                                         reTest = true;
                                     }
@@ -1924,11 +1942,14 @@ namespace _5GAutoTool
                                     }
                                     result = Math.Round(RS, 1).ToString();
                                 }
+                                #endregion
+                                #region IMD SEM
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (SEM)")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
                                     MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1956,7 +1977,7 @@ namespace _5GAutoTool
                                     }
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[0] = double.Parse(Result[0]);
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1964,7 +1985,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "25", measClause[i, 12], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[1] = double.Parse(Result[0]);
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1972,7 +1993,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-15", measClause[i, 8], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[2] = double.Parse(Result[0]);
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1980,7 +2001,7 @@ namespace _5GAutoTool
 
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "15", measClause[i, 11], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[3] = double.Parse(Result[0]);
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -1988,14 +2009,14 @@ namespace _5GAutoTool
 
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-5", measClause[i, 9], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[4] = double.Parse(Result[0]);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out Result[0]);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdSEM[5] = double.Parse(Result[0]);
                                     BBU.CHG_RRU_POWER(1000);
@@ -2020,11 +2041,14 @@ namespace _5GAutoTool
                                     }
                                     result = Math.Round(RS, 1).ToString();
                                 }
+                                #endregion
+                                #region IMD SPUR
                                 else if (measClause[i, 0] == "+ Transmitter intermodulation (SPUR)")
                                 {
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
                                     MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -2033,9 +2057,9 @@ namespace _5GAutoTool
                                     limitMax = double.Parse(measClause[i, 3]);
 
                                     BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "-25", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[0, 0] = dbRS[0];
                                     imdTSE[0, 1] = dbRS[1];
@@ -2046,9 +2070,9 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "25", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "25", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[1, 0] = dbRS[0];
                                     imdTSE[1, 1] = dbRS[1];
@@ -2059,9 +2083,9 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-15", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "-15", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[2, 0] = dbRS[0];
                                     imdTSE[2, 1] = dbRS[1];
@@ -2072,9 +2096,9 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "15", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "15", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[3, 0] = dbRS[0];
                                     imdTSE[3, 1] = dbRS[1];
@@ -2085,9 +2109,9 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-5", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "-5", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[4, 0] = dbRS[0];
                                     imdTSE[4, 1] = dbRS[1];
@@ -2098,9 +2122,9 @@ namespace _5GAutoTool
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
 
-                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "5", measClause[i, 6], out dbRS);
+                                    Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "5", measClause[i, 6], out dbRS);
                                     //==============19.2.2024 save screen shot =====================
-                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5");
+                                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
                                     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                     imdTSE[5, 0] = dbRS[0];
                                     imdTSE[5, 1] = dbRS[1];
@@ -2160,24 +2184,108 @@ namespace _5GAutoTool
                                     result = Math.Round(RS, 1).ToString();
                                     Console.WriteLine("Ket qua cuôi cùng  " + result);
                                 }
+                                #endregion
+                                #region Intra ACLR
                                 else if (measClause[i, 0] == "+ Intra-system ACLR")
                                 {
+                                    double limitInterfer, limitInterferSetup;
                                     mode = "NRTM_11";
                                     GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    BBU.TDDMODE("TX_ONLY");
                                     MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                    double.TryParse(measClause[i, 3], out limitMax);
                                     double.TryParse(measClause[i, 2], out limitMin);
-                                    BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                    // Cong suat VSG dat vao measClause[i, 1]
-                                    Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 1], ref RS);
-                                    RS = Math.Abs(RS);
-                                    if(RS < limitMax)
+                                    double.TryParse(measClause[i, 6], out limitInterfer);
+                                    double.TryParse(measClause[i, 13], out limitInterferSetup);
+                                    if (limitInterfer < limitInterferSetup)
                                     {
-
+                                        MessageBox.Show($"Công suất {measClause[i, 12]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        BBU.StopProcess();
+                                        clearFlag = true;
+                                        if (measurementBackgroundWorker.IsBusy == true)
+                                        {
+                                            measurementBackgroundWorker.CancelAsync();
+                                        }
+                                        timerProcess.Stop();
+                                        btnConnect_Enable();
+                                        lblStatusProgress_TextChanged("Đã dừng");
                                     }
+                                    else
+                                    {
+                                        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                        Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], ref RS);
+                                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+                                        BBU.CHG_RRU_POWER(1000);
+                                        RS = Math.Abs(RS);
+                                        if (RS < limitMin)
+                                        {
+                                            BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                        }
+                                        result = Math.Round(RS, 1).ToString();
+                                    }
+
                                 }
+                                #endregion
+                                #region Intra SEM
                                 else if (measClause[i, 0] == "+ Intra-system SEM")
                                 {
+                                    double limitInterfer, limitInterferSetup;
+                                    mode = "NRTM_11";
+                                    GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    BBU.TDDMODE("TX_ONLY");
+                                    MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
+                                    double.TryParse(measClause[i, 3], out limitMax);
+                                    double.TryParse(measClause[i, 6], out limitInterfer);
+                                    double.TryParse(measClause[i, 13], out limitInterferSetup);
+                                    if (limitInterfer < limitInterferSetup)
+                                    {
+                                        MessageBox.Show($"Công suất {measClause[i, 12]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        BBU.StopProcess();
+                                        clearFlag = true;
+                                        if (measurementBackgroundWorker.IsBusy == true)
+                                        {
+                                            measurementBackgroundWorker.CancelAsync();
+                                        }
+                                        timerProcess.Stop();
+                                        btnConnect_Enable();
+                                        lblStatusProgress_TextChanged("Đã dừng");
+                                    }
+                                    else
+                                    {
+                                        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                        Measurement.IntraSem(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], out dbRS[0], out dbRS[1], out dbRS[2], ref RS);
+                                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+                                        BBU.CHG_RRU_POWER(1000);
+                                        RS = Math.Round(dbRS[0], 1);
+                                        if (RS > limitMax)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                        }
+                                        result = RS.ToString();
+                                        dataSEM[j, 0, 0] = PassFail;
+                                        dataSEM[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                        dataSEM[j, 0, 2] = Math.Round(dbRS[1], 1).ToString();
+                                        dataSEM[j, 0, 3] = Math.Round(dbRS[2], 1).ToString();
+                                        dataSEM[j, 0, 4] = Math.Round(dbRS[3], 1).ToString();
+                                    }
 
                                 }
                                 #endregion
@@ -3092,10 +3200,41 @@ namespace _5GAutoTool
                                     dataRXIMD[1, j, 0, 2] = tp.ToString();     // 3 Reading Value
                                     dataRXIMD[1, j, 0, 3] = result;     // 4 Reading Value
                                 }
-                                else if (measClause[i, 0] == "+ Receiver Spurious Emissions")
+                                else if (measClause[i, 0] == "+ Receiver spurious emission")
                                 {
-                                    VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                    GeneralDataSetupRX(measClause[i, 0], j);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    mode = "NRTM_11";
+                                    GeneralDataSetupTX(RXspurFilePath, measClause[i, 0], j, mode);
+                                    limitMax = double.Parse(measClause[i, 3]);
+                                    MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
+                                    BBU.TDDMODE("RX_ONLY");
+                                    Measurement.Spur5G(VSA, BBU, mode, arrAttDL[j], j + 1, setFrequency, setBandwidth, out dbRS);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "RX", "SPUR", $"P{j + 1}", setFrequency);
+                                    double max = dbRS[4];
+                                    for (int i1 = 4; i1 < 8; i1++)
+                                    {
+                                        if (dbRS[i1] > max)
+                                        {
+                                            max = dbRS[i1];
+                                        }
+                                        else
+                                        {
+                                            Console.WriteLine($"Gia tri max la: {max}");
+                                        }
+                                    }
+                                    if (max <= limitMax)
+                                    {
+                                        PassFail = pass;
+                                        result = Math.Round(max, 1).ToString();
+                                        Console.WriteLine("Ket qua cuoi cung  " + result);
+                                    }
+                                    else
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
                                 }
                                 #endregion
                                 if (measClause[i, 0] != "+ RX Power Calibration")
@@ -4041,6 +4180,11 @@ namespace _5GAutoTool
             ClearResult();
         }
 
+        private void createATTFilesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmCreateATTFile.ShowDialog();
+        }
+
         private void Form5GAT_Load(object sender, EventArgs e)
         {
             Console.WriteLine("Loading Main Window...");
@@ -4453,8 +4597,15 @@ namespace _5GAutoTool
             chartArea.AxisX.ScrollBar.Enabled = true;
             chartArea.AxisX.ScrollBar.ButtonStyle = ScrollBarButtonStyles.All;
 
+            // Set the minimum and maximum values for the Y-axis
+            double minValue = Math.Min(existingSeries.Points.FindMinByValue().YValues[0], limitL);
+            double maxValue = Math.Max(existingSeries.Points.FindMaxByValue().YValues[0], limitH);
+            double range = maxValue - minValue;
+            double offset = range * 0.1; // 20% offset
+            chartArea.AxisY.Minimum = minValue - offset;
+            chartArea.AxisY.Maximum = maxValue + offset;
 
-            // Adjust visible range
+            // Adjust visible range X-axis
             int startIndex = Math.Max(0, existingSeries.Points.Count - 100);
             int endIndex = existingSeries.Points.Count - 1;
             chartArea.AxisX.ScaleView.Size = 50;
@@ -4500,11 +4651,18 @@ namespace _5GAutoTool
         }
 
         //19.2.2024 - VSA Screen Shot
-        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port)
+        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq)
         {
-            string screenShotFilePath = $@"C:\Screenshots\{DateTime.Now.ToString("ddMMyyyy")}\{testCase}\{specName}\{port}_{DateTime.Now.ToString("HHmmss")}.png";
+            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{testCase}\\{specName}\\{freq}\\{port}_{DateTime.Now.ToString("HHmmss")}.png";
             vsa.TakeScreenshot(screenShotFilePath);
             vsa.SingleSweepOnOff(1); //change to Continous Sweep
+        }
+        // 22.3.2024 - VSA Store CSV trace
+        public void StoreCSVdata(VSA vsa, string testCase, string specName, string port, string freq)
+        {
+            string filePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{testCase}\\{specName}\\{freq}\\{port}_{DateTime.Now.ToString("HHmmss")}";
+            vsa.SaveCSVFile(filePath);
+            vsa.SingleSweepOnOff(1);
         }
     }
 }

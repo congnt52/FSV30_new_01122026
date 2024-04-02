@@ -50,6 +50,7 @@
             this.diagramsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tOOLSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.duplicateFromFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.createATTFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.trvTestCases = new System.Windows.Forms.TreeView();
             this.label1 = new System.Windows.Forms.Label();
             this.txtTestName = new System.Windows.Forms.TextBox();
@@ -126,6 +127,7 @@
             this.label7 = new System.Windows.Forms.Label();
             this.textBandwidth = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.chckExcludeCoLoRange = new System.Windows.Forms.CheckBox();
             this.label14 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.deltaFoob = new System.Windows.Forms.TextBox();
@@ -151,7 +153,6 @@
             this.clTctTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.chckExcludeCoLoRange = new System.Windows.Forms.CheckBox();
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -293,7 +294,8 @@
             // tOOLSToolStripMenuItem
             // 
             this.tOOLSToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.duplicateFromFileToolStripMenuItem});
+            this.duplicateFromFileToolStripMenuItem,
+            this.createATTFilesToolStripMenuItem});
             this.tOOLSToolStripMenuItem.Name = "tOOLSToolStripMenuItem";
             this.tOOLSToolStripMenuItem.Size = new System.Drawing.Size(67, 24);
             this.tOOLSToolStripMenuItem.Text = "TOOLS";
@@ -304,6 +306,13 @@
             this.duplicateFromFileToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
             this.duplicateFromFileToolStripMenuItem.Text = "Duplicate From File";
             this.duplicateFromFileToolStripMenuItem.Click += new System.EventHandler(this.duplicateFromFileToolStripMenuItem_Click);
+            // 
+            // createATTFilesToolStripMenuItem
+            // 
+            this.createATTFilesToolStripMenuItem.Name = "createATTFilesToolStripMenuItem";
+            this.createATTFilesToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
+            this.createATTFilesToolStripMenuItem.Text = "Create ATT Files";
+            this.createATTFilesToolStripMenuItem.Click += new System.EventHandler(this.createATTFilesToolStripMenuItem_Click);
             // 
             // trvTestCases
             // 
@@ -316,7 +325,7 @@
             this.trvTestCases.Margin = new System.Windows.Forms.Padding(4);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(442, 434);
+            this.trvTestCases.Size = new System.Drawing.Size(442, 388);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.trvTestCases_NodeMouseClick);
@@ -1249,6 +1258,20 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Out of band Blocking";
             // 
+            // chckExcludeCoLoRange
+            // 
+            this.chckExcludeCoLoRange.AutoSize = true;
+            this.chckExcludeCoLoRange.Checked = true;
+            this.chckExcludeCoLoRange.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chckExcludeCoLoRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(8, 238);
+            this.chckExcludeCoLoRange.Margin = new System.Windows.Forms.Padding(4);
+            this.chckExcludeCoLoRange.Name = "chckExcludeCoLoRange";
+            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(270, 29);
+            this.chckExcludeCoLoRange.TabIndex = 35;
+            this.chckExcludeCoLoRange.Text = "Exclude Co-location Bands";
+            this.chckExcludeCoLoRange.UseVisualStyleBackColor = true;
+            // 
             // label14
             // 
             this.label14.AutoSize = true;
@@ -1370,7 +1393,7 @@
             this.tabControl1.Margin = new System.Windows.Forms.Padding(4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1451, 434);
+            this.tabControl1.Size = new System.Drawing.Size(1451, 392);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
@@ -1380,7 +1403,7 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(4);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage1.Size = new System.Drawing.Size(1438, 404);
+            this.tabPage1.Size = new System.Drawing.Size(1443, 362);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1407,7 +1430,7 @@
             this.lvwResult.Location = new System.Drawing.Point(9, 9);
             this.lvwResult.Margin = new System.Windows.Forms.Padding(5);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(1421, 385);
+            this.lvwResult.Size = new System.Drawing.Size(1421, 343);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -1468,7 +1491,7 @@
             this.tabPage2.Margin = new System.Windows.Forms.Padding(4);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage2.Size = new System.Drawing.Size(1443, 404);
+            this.tabPage2.Size = new System.Drawing.Size(1443, 383);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1490,20 +1513,6 @@
             this.chart1.Text = "chart1";
             title1.Name = "Power";
             this.chart1.Titles.Add(title1);
-            // 
-            // chckExcludeCoLoRange
-            // 
-            this.chckExcludeCoLoRange.AutoSize = true;
-            this.chckExcludeCoLoRange.Checked = true;
-            this.chckExcludeCoLoRange.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chckExcludeCoLoRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(8, 238);
-            this.chckExcludeCoLoRange.Margin = new System.Windows.Forms.Padding(4);
-            this.chckExcludeCoLoRange.Name = "chckExcludeCoLoRange";
-            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(270, 29);
-            this.chckExcludeCoLoRange.TabIndex = 35;
-            this.chckExcludeCoLoRange.Text = "Exclude Co-location Bands";
-            this.chckExcludeCoLoRange.UseVisualStyleBackColor = true;
             // 
             // Form5GAT
             // 
@@ -1674,6 +1683,7 @@
         private System.Windows.Forms.ToolStripMenuItem tOOLSToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem duplicateFromFileToolStripMenuItem;
         private System.Windows.Forms.CheckBox chckExcludeCoLoRange;
+        private System.Windows.Forms.ToolStripMenuItem createATTFilesToolStripMenuItem;
     }
 }
 
