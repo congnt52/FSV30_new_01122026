@@ -186,6 +186,7 @@
     <Compile Include="Measurements\CalibTool\CalibRx.cs" />
     <Compile Include="Measurements\Downlink\5GOnOffPower.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />
+    <Compile Include="Models\Parameter.cs" />
     <Compile Include="Result.cs" />
     <Compile Include="SetupAttenuator.cs">
       <SubType>Form</SubType>

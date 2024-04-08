@@ -128,6 +128,7 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\System.Memory.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\System.Numerics.Vectors.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\System.Runtime.CompilerServices.Unsafe.xml
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\bin\Release\System.Threading.Tasks.Extensions.xml
+D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_1.resources
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\_5GAutoTool.Chapter6_3.resources

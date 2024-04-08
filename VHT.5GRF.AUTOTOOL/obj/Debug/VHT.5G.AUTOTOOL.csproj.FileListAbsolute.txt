@@ -255,4 +255,3 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
-D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache

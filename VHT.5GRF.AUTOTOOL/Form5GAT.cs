@@ -287,17 +287,20 @@ namespace _5GAutoTool
                 BBU.StopProcess();
                 lblStatusProgress.Text = "Đã đồng bộ";
                 btnConnect.Enabled = false;
-                int sync_cpri = BBU.check_CPRI_SYNC();
-                if (sync_cpri == 1)
+                if(RruType =="32T32R")
                 {
-                    lblStatusProgress.Text = "Chưa đồng bộ";
-                }
-                else
-                {
+                    int sync_cpri = BBU.check_CPRI_SYNC();
+                    if (sync_cpri == 1)
+                    {
+                        lblStatusProgress.Text = "Chưa đồng bộ";
+                    }
+                    else
+                    {
 
-                    lblStatusProgress.Text = "Đã đồng bộ";
-                    btnConnect.Enabled = false;
-                }
+                        lblStatusProgress.Text = "Đã đồng bộ";
+                        btnConnect.Enabled = false;
+                    }
+                }  
             }
             else
             {
@@ -566,87 +569,203 @@ namespace _5GAutoTool
             testingMode = "RX";
             OpenFileData(filename);
         }
-        public void OpenFileData(string filename)
-        {
-            //try
-            //{
-            //// Open file bai do
-            string content = "";
-            Excel.Application xlApp = new Excel.Application();
-            Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
-            Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[1];
-            Excel.Range xlRange = xlWorksheet.UsedRange;
-            int rowCount = xlRange.Rows.Count;
-            int colCount = xlRange.Columns.Count;
-            //Load noi dung bai do tu file excel vao mang loadExcel
-            Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
-            for (int i = 2; i <= rowCount; i++)
-            {
-                if (xlRange.Cells[i, 1].Value != null)
-                {
-                    content += xlRange.Cells[i, 1].Value.ToString() + '\n';
-                }
-                for (int j = 1; j <= 20; j++)
-                {
-                    if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
-                    {
-                        string str = xlRange.Cells[i, j].Value.ToString();
-                        loadExcelClause[i - 1, j - 1] = str;
-                    }
-                }
-            }
+        //====== code cu ==============
+        //public void OpenFileData(string filename)
+        //{
+        //    //try
+        //    //{
+        //    //// Open file bai do
+        //    string content = "";
+        //    Excel.Application xlApp = new Excel.Application();
+        //    Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
+        //    Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[1];
+        //    Excel.Range xlRange = xlWorksheet.UsedRange;
+        //    int rowCount = xlRange.Rows.Count;
+        //    int colCount = xlRange.Columns.Count;
+        //    //Load noi dung bai do tu file excel vao mang loadExcel
+        //    Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
+        //    //code cu - tam xoa
+        //    //for (int i = 2; i <= rowCount; i++)
+        //    //{
+        //    //    if (xlRange.Cells[i, 1].Value != null)
+        //    //    {
+        //    //        content += xlRange.Cells[i, 1].Value.ToString() + '\n';
+        //    //    }
+        //    //    for (int j = 1; j <= 20; j++)
+        //    //    {
+        //    //        if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
+        //    //        {
+        //    //            string str = xlRange.Cells[i, j].Value.ToString();
+        //    //            loadExcelClause[i - 1, j - 1] = str;
+        //    //        }
+        //    //    }
+        //    //}
+        //    //04.4.2024 - Sua lai phan doc du lieu tu file excel
+        //    for (int i = 2; i <= rowCount; i++)
+        //    {
+        //        //string tmp = xlRange.Cells[i, 1].Value.ToString(); && xlRange.Cells[i, 1].Value.StartsWith("+ ")
+        //        if (xlRange.Cells[i, 1].Value != null)
+        //        {
+        //            string tmp = xlRange.Cells[i, 1].Value.ToString();
+        //            if (tmp.StartsWith("+ "))
+        //            {
+        //                Console.WriteLine($"tmp{i}= {tmp}");
+        //            }
 
-            // Xu ly noi dung tren Treeview
-            trvTestCases.Nodes.Clear();
-            string file_contents = content;
-            //Console.WriteLine(content);
-            string[] lines = file_contents.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-            int node, root;
-            Dictionary<int, TreeNode> parents = new Dictionary<int, TreeNode>();
-            foreach (string text_line in lines)
-            {
-                // See how many tabs are at the start of the line.
-                int level = text_line.Length - text_line.TrimStart('+').Length;
-                node = level;
-                root = level - 1;
-                // Add the new node.
-                if (level == 0)
-                {
-                    parents[level] = trvTestCases.Nodes.Add(text_line.Trim());
-                }
-                else
-                {
-                    parents[level] = parents[level - 1].Nodes.Add(text_line.Trim());
-                }
-                parents[level].EnsureVisible();
-                parents[level].Checked = true;
-            }
-            if (trvTestCases.Nodes.Count > 0)
-                trvTestCases.Nodes[0].EnsureVisible();
-            System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
-            System.Diagnostics.Process[] process = System.Diagnostics.Process.GetProcessesByName("Excel");
-            foreach (System.Diagnostics.Process p in process)
-            {
-                if (!string.IsNullOrEmpty(p.ProcessName))
-                {
-                    try
-                    {
-                        p.Kill();
-                    }
-                    catch { }
-                }
-            }
-            Console.WriteLine("Load Setup File: " + filename);
-            //}
-            //catch(Exception e)
-            //{
-            //    Console.WriteLine("Load Setup File: FAIL");
-            //}
-        }
+        //            content += xlRange.Cells[i, 1].Value.ToString() + '\n';
+        //        }
+        //        for (int j = 1; j <= 20; j++)
+        //        {
+        //            if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
+        //            {
+        //                string str = xlRange.Cells[i, j].Value.ToString();
+        //                loadExcelClause[i - 1, j - 1] = str;
+        //            }
+        //        }
+        //    }
+
+        //    // Xu ly noi dung tren Treeview
+        //    trvTestCases.Nodes.Clear();
+        //    string file_contents = content;
+        //    //Console.WriteLine(content);
+        //    string[] lines = file_contents.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        //    int node, root;
+        //    Dictionary<int, TreeNode> parents = new Dictionary<int, TreeNode>();
+        //    foreach (string text_line in lines)
+        //    {
+        //        // See how many tabs are at the start of the line.
+        //        int level = text_line.Length - text_line.TrimStart('+').Length;
+        //        node = level;
+        //        root = level - 1;
+        //        // Add the new node.
+        //        if (level == 0)
+        //        {
+        //            parents[level] = trvTestCases.Nodes.Add(text_line.Trim());
+        //        }
+        //        else
+        //        {
+        //            parents[level] = parents[level - 1].Nodes.Add(text_line.Trim());
+        //        }
+        //        parents[level].EnsureVisible();
+        //        parents[level].Checked = true;
+        //    }
+        //    if (trvTestCases.Nodes.Count > 0)
+        //        trvTestCases.Nodes[0].EnsureVisible();
+        //    System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
+        //    System.Diagnostics.Process[] process = System.Diagnostics.Process.GetProcessesByName("Excel");
+        //    foreach (System.Diagnostics.Process p in process)
+        //    {
+        //        if (!string.IsNullOrEmpty(p.ProcessName))
+        //        {
+        //            try
+        //            {
+        //                p.Kill();
+        //            }
+        //            catch { }
+        //        }
+        //    }
+        //    Console.WriteLine("Load Setup File: " + filename);
+        //    //}
+        //    //catch(Exception e)
+        //    //{
+        //    //    Console.WriteLine("Load Setup File: FAIL");
+        //    //}
+        //}
 
         //
         // File -> Exit
         //
+        public void OpenFileData(string filename)
+        {
+            // Create Excel application instance
+            Excel.Application xlApp = new Excel.Application();
+            Excel.Workbook xlWorkbook = null;
+            string content = "";
+
+            try
+            {
+                // Open the Excel file
+                xlWorkbook = xlApp.Workbooks.Open(filename);
+                Excel.Worksheet xlWorksheet = xlWorkbook.Sheets[1]; // Assuming data is on the first sheet
+                Excel.Range xlRange = xlWorksheet.UsedRange;
+                int rowCount = xlRange.Rows.Count;
+                int colCount = xlRange.Columns.Count;
+                //Load noi dung bai do tu file excel vao mang loadExcel
+                Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
+                for (int i = 2; i <= rowCount; i++)
+                {
+                    //string tmp = xlRange.Cells[i, 1].Value.ToString(); && xlRange.Cells[i, 1].Value.StartsWith("+ ")
+                    if (xlRange.Cells[i, 1].Value != null)
+                    {
+                        string tmp = xlRange.Cells[i, 1].Value.ToString();
+                        if (tmp.StartsWith("+ "))
+                        {
+                            //Console.WriteLine($"tmp{i}= {tmp}");
+                        }
+
+                        content += xlRange.Cells[i, 1].Value.ToString() + '\n';
+                    }
+                    for (int j = 1; j <= 20; j++)
+                    {
+                        if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
+                        {
+                            string str = xlRange.Cells[i, j].Value.ToString();
+                            loadExcelClause[i - 1, j - 1] = str;
+                        }
+                    }
+                }
+
+                // Clear existing nodes
+                trvTestCases.Nodes.Clear();
+                string file_contents = content;
+                //Console.WriteLine(content);
+                string[] lines = file_contents.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                int node, root;
+                Dictionary<int, TreeNode> parents = new Dictionary<int, TreeNode>();
+                foreach (string text_line in lines)
+                {
+                    // See how many tabs are at the start of the line.
+                    int level = text_line.Length - text_line.TrimStart('+').Length;
+                    node = level;
+                    root = level - 1;
+                    // Add the new node.
+                    if (level == 0)
+                    {
+                        parents[level] = trvTestCases.Nodes.Add(text_line.Trim());
+                    }
+                    else
+                    {
+                        parents[level] = parents[level - 1].Nodes.Add(text_line.Trim());
+                    }
+                    parents[level].EnsureVisible();
+                    parents[level].Checked = true;
+                }
+                if (trvTestCases.Nodes.Count > 0)
+                    trvTestCases.Nodes[0].EnsureVisible();
+
+                // Expand all nodes
+                trvTestCases.ExpandAll();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                // Close Excel workbook and quit Excel application
+                xlWorkbook?.Close(false);
+                xlApp?.Quit();
+
+                // Release COM objects
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlWorkbook);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
+
+                // Force garbage collection to release memory
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+        }
+
         private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -697,11 +816,53 @@ namespace _5GAutoTool
         //
         void trvTestCases_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Node.Name == "6.1")
-            {
-                Chapter6_1 n = new Chapter6_1();
-                n.ShowDialog();
-            }
+            //lblCurrentNode.Text = e.Node.Text;
+
+            //selectedNode = e.Node;
+            //dgvNodeParams.DataSource = null;
+            //dgvNodeParams.Rows.Clear();
+            //dgvNodeParams.Columns.Clear();
+            //dgvNodeParams.DefaultCellStyle.Font = new Font("Arial", 10);
+
+
+
+            //if (e.Node.Text == "Devices List")
+            //{
+            //    dgvNodeParams.DataSource = ToDataTable(SelectedPlan.Devices);
+            //    //chi cho phep cot IP va Port duoc sua
+            //    foreach (DataGridViewColumn col in dgvNodeParams.Columns)
+            //    {
+            //        if (col.Name != "IpAddress" && col.Name != "Port")
+            //        {
+            //            col.ReadOnly = true;
+            //        }
+            //    }
+            //}
+            //else
+            //{
+            //    TreeNodeModel currentNode = e.Node.Tag as TreeNodeModel;
+            //    TreeNodeModel node = FindTreeItemsTreeNodeModel(currentNode, TreeItems);
+            //    if (node != null)
+            //    {
+            //        if (node.TestModel is Specification specs)
+            //        {
+            //            //define datagridview headers
+            //            dgvNodeParams.Columns.Add("PARAMETER", "PARAMETER");
+            //            dgvNodeParams.Columns.Add("VALUE", "VALUE");
+            //            dgvNodeParams.Columns.Add("UNIT", "UNIT");
+            //            dgvNodeParams.Columns.Add("DESCRIPTION", "DESCRIPTION");
+            //            foreach (Parameter param in specs.Parameters)
+            //            {
+            //                dgvNodeParams.Rows.Add(param.Name, param.Value, param.Unit, param.Description);
+            //            }
+            //            //disable Cell Editable
+            //            dgvNodeParams.Columns[0].ReadOnly = true;
+            //            dgvNodeParams.Columns[2].ReadOnly = true;
+            //            dgvNodeParams.Columns[3].ReadOnly = true;
+            //            dgvNodeParams.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            //        }
+            //    }
+            //}
         }
 
         public void LoadVSGSetup(string powervsg, string freqvsg)
@@ -4183,6 +4344,11 @@ namespace _5GAutoTool
         private void createATTFilesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmCreateATTFile.ShowDialog();
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
         }
 
         private void Form5GAT_Load(object sender, EventArgs e)

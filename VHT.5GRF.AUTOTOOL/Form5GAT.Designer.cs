@@ -33,6 +33,7 @@
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -75,6 +76,18 @@
             this.process1 = new System.Diagnostics.Process();
             this.grpConfig = new System.Windows.Forms.GroupBox();
             this.cbbRruType = new System.Windows.Forms.ComboBox();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.chckExcludeCoLoRange = new System.Windows.Forms.CheckBox();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.deltaFoob = new System.Windows.Forms.TextBox();
+            this.chkOOB3 = new System.Windows.Forms.CheckBox();
+            this.label18 = new System.Windows.Forms.Label();
+            this.label17 = new System.Windows.Forms.Label();
+            this.txtOOB2 = new System.Windows.Forms.TextBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.txtOOB1 = new System.Windows.Forms.TextBox();
             this.label16 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.txtPWR = new System.Windows.Forms.TextBox();
@@ -126,18 +139,6 @@
             this.chkPort1 = new System.Windows.Forms.CheckBox();
             this.label7 = new System.Windows.Forms.Label();
             this.textBandwidth = new System.Windows.Forms.TextBox();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.chckExcludeCoLoRange = new System.Windows.Forms.CheckBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.deltaFoob = new System.Windows.Forms.TextBox();
-            this.chkOOB3 = new System.Windows.Forms.CheckBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
-            this.txtOOB2 = new System.Windows.Forms.TextBox();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.txtOOB1 = new System.Windows.Forms.TextBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.lvwResult = new System.Windows.Forms.ListView();
@@ -153,18 +154,22 @@
             this.clTctTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.dgvNodeParams = new System.Windows.Forms.DataGridView();
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.grpConfig.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox5.SuspendLayout();
-            this.groupBox3.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvNodeParams)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStripControl
@@ -325,7 +330,7 @@
             this.trvTestCases.Margin = new System.Windows.Forms.Padding(4);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(442, 388);
+            this.trvTestCases.Size = new System.Drawing.Size(442, 553);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.trvTestCases_NodeMouseClick);
@@ -416,11 +421,11 @@
             this.grpControl.Controls.Add(this.lblStatus);
             this.grpControl.Controls.Add(this.groupBox1);
             this.grpControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpControl.Location = new System.Drawing.Point(8, 24);
+            this.grpControl.Location = new System.Drawing.Point(9, 29);
             this.grpControl.Margin = new System.Windows.Forms.Padding(4);
             this.grpControl.Name = "grpControl";
             this.grpControl.Padding = new System.Windows.Forms.Padding(4);
-            this.grpControl.Size = new System.Drawing.Size(442, 278);
+            this.grpControl.Size = new System.Drawing.Size(441, 273);
             this.grpControl.TabIndex = 11;
             this.grpControl.TabStop = false;
             this.grpControl.Text = "OQC STATION";
@@ -564,7 +569,10 @@
             // 
             // grpConfig
             // 
+            this.grpConfig.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpConfig.Controls.Add(this.cbbRruType);
+            this.grpConfig.Controls.Add(this.groupBox3);
             this.grpConfig.Controls.Add(this.label16);
             this.grpConfig.Controls.Add(this.label11);
             this.grpConfig.Controls.Add(this.txtPWR);
@@ -582,11 +590,11 @@
             this.grpConfig.Controls.Add(this.label7);
             this.grpConfig.Controls.Add(this.textBandwidth);
             this.grpConfig.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpConfig.Location = new System.Drawing.Point(458, 24);
+            this.grpConfig.Location = new System.Drawing.Point(459, 29);
             this.grpConfig.Margin = new System.Windows.Forms.Padding(4);
             this.grpConfig.Name = "grpConfig";
             this.grpConfig.Padding = new System.Windows.Forms.Padding(4);
-            this.grpConfig.Size = new System.Drawing.Size(1466, 278);
+            this.grpConfig.Size = new System.Drawing.Size(1450, 273);
             this.grpConfig.TabIndex = 7;
             this.grpConfig.TabStop = false;
             this.grpConfig.Text = "CONFIGURATION";
@@ -603,6 +611,154 @@
             this.cbbRruType.Size = new System.Drawing.Size(98, 32);
             this.cbbRruType.TabIndex = 28;
             this.cbbRruType.SelectedIndexChanged += new System.EventHandler(this.cbbRruType_SelectedIndexChanged);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.chckExcludeCoLoRange);
+            this.groupBox3.Controls.Add(this.label14);
+            this.groupBox3.Controls.Add(this.label15);
+            this.groupBox3.Controls.Add(this.deltaFoob);
+            this.groupBox3.Controls.Add(this.chkOOB3);
+            this.groupBox3.Controls.Add(this.label18);
+            this.groupBox3.Controls.Add(this.label17);
+            this.groupBox3.Controls.Add(this.txtOOB2);
+            this.groupBox3.Controls.Add(this.label12);
+            this.groupBox3.Controls.Add(this.label13);
+            this.groupBox3.Controls.Add(this.txtOOB1);
+            this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox3.Location = new System.Drawing.Point(926, 14);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4);
+            this.groupBox3.Size = new System.Drawing.Size(276, 259);
+            this.groupBox3.TabIndex = 29;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Out of band Blocking";
+            // 
+            // chckExcludeCoLoRange
+            // 
+            this.chckExcludeCoLoRange.AutoSize = true;
+            this.chckExcludeCoLoRange.Checked = true;
+            this.chckExcludeCoLoRange.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chckExcludeCoLoRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(8, 224);
+            this.chckExcludeCoLoRange.Margin = new System.Windows.Forms.Padding(4);
+            this.chckExcludeCoLoRange.Name = "chckExcludeCoLoRange";
+            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(270, 29);
+            this.chckExcludeCoLoRange.TabIndex = 35;
+            this.chckExcludeCoLoRange.Text = "Exclude Co-location Bands";
+            this.chckExcludeCoLoRange.UseVisualStyleBackColor = true;
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Location = new System.Drawing.Point(166, 96);
+            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(53, 25);
+            this.label14.TabIndex = 34;
+            this.label14.Text = "MHz";
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.Location = new System.Drawing.Point(3, 62);
+            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(124, 25);
+            this.label15.TabIndex = 33;
+            this.label15.Text = "Delta_fOOB:";
+            // 
+            // deltaFoob
+            // 
+            this.deltaFoob.Enabled = false;
+            this.deltaFoob.Location = new System.Drawing.Point(80, 93);
+            this.deltaFoob.Margin = new System.Windows.Forms.Padding(4);
+            this.deltaFoob.Name = "deltaFoob";
+            this.deltaFoob.Size = new System.Drawing.Size(78, 29);
+            this.deltaFoob.TabIndex = 32;
+            this.deltaFoob.Text = "60";
+            // 
+            // chkOOB3
+            // 
+            this.chkOOB3.AutoSize = true;
+            this.chkOOB3.Checked = true;
+            this.chkOOB3.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkOOB3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkOOB3.Location = new System.Drawing.Point(8, 29);
+            this.chkOOB3.Margin = new System.Windows.Forms.Padding(4);
+            this.chkOOB3.Name = "chkOOB3";
+            this.chkOOB3.Size = new System.Drawing.Size(181, 29);
+            this.chkOOB3.TabIndex = 31;
+            this.chkOOB3.Text = "CW Freq. Range";
+            this.chkOOB3.UseVisualStyleBackColor = true;
+            this.chkOOB3.CheckedChanged += new System.EventHandler(this.chkOOB3_CheckedChanged);
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label18.Location = new System.Drawing.Point(166, 181);
+            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(53, 25);
+            this.label18.TabIndex = 28;
+            this.label18.Text = "MHz";
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.Location = new System.Drawing.Point(166, 140);
+            this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(53, 25);
+            this.label17.TabIndex = 27;
+            this.label17.Text = "MHz";
+            // 
+            // txtOOB2
+            // 
+            this.txtOOB2.Enabled = false;
+            this.txtOOB2.Location = new System.Drawing.Point(80, 180);
+            this.txtOOB2.Margin = new System.Windows.Forms.Padding(4);
+            this.txtOOB2.Name = "txtOOB2";
+            this.txtOOB2.Size = new System.Drawing.Size(78, 29);
+            this.txtOOB2.TabIndex = 25;
+            this.txtOOB2.Text = "12750";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.Location = new System.Drawing.Point(3, 179);
+            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(42, 25);
+            this.label12.TabIndex = 24;
+            this.label12.Text = "To:";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(3, 138);
+            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(63, 25);
+            this.label13.TabIndex = 23;
+            this.label13.Text = "From:";
+            // 
+            // txtOOB1
+            // 
+            this.txtOOB1.Enabled = false;
+            this.txtOOB1.Location = new System.Drawing.Point(80, 138);
+            this.txtOOB1.Margin = new System.Windows.Forms.Padding(4);
+            this.txtOOB1.Name = "txtOOB1";
+            this.txtOOB1.Size = new System.Drawing.Size(78, 29);
+            this.txtOOB1.TabIndex = 20;
+            this.txtOOB1.Text = "1";
             // 
             // label16
             // 
@@ -691,11 +847,11 @@
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.txtTestName);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(1207, 0);
+            this.groupBox2.Location = new System.Drawing.Point(1201, 14);
             this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox2.Size = new System.Drawing.Size(251, 273);
+            this.groupBox2.Size = new System.Drawing.Size(249, 259);
             this.groupBox2.TabIndex = 14;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Station";
@@ -803,7 +959,7 @@
             this.groupBox5.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox5.Size = new System.Drawing.Size(531, 244);
+            this.groupBox5.Size = new System.Drawing.Size(531, 238);
             this.groupBox5.TabIndex = 10;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Switch + Attenuator";
@@ -1235,165 +1391,19 @@
             this.textBandwidth.TabIndex = 21;
             this.textBandwidth.Text = "100";
             // 
-            // groupBox3
-            // 
-            this.groupBox3.Controls.Add(this.chckExcludeCoLoRange);
-            this.groupBox3.Controls.Add(this.label14);
-            this.groupBox3.Controls.Add(this.label15);
-            this.groupBox3.Controls.Add(this.deltaFoob);
-            this.groupBox3.Controls.Add(this.chkOOB3);
-            this.groupBox3.Controls.Add(this.label18);
-            this.groupBox3.Controls.Add(this.label17);
-            this.groupBox3.Controls.Add(this.txtOOB2);
-            this.groupBox3.Controls.Add(this.label12);
-            this.groupBox3.Controls.Add(this.label13);
-            this.groupBox3.Controls.Add(this.txtOOB1);
-            this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox3.Location = new System.Drawing.Point(1379, 24);
-            this.groupBox3.Margin = new System.Windows.Forms.Padding(4);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox3.Size = new System.Drawing.Size(286, 273);
-            this.groupBox3.TabIndex = 29;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "Out of band Blocking";
-            // 
-            // chckExcludeCoLoRange
-            // 
-            this.chckExcludeCoLoRange.AutoSize = true;
-            this.chckExcludeCoLoRange.Checked = true;
-            this.chckExcludeCoLoRange.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chckExcludeCoLoRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(8, 238);
-            this.chckExcludeCoLoRange.Margin = new System.Windows.Forms.Padding(4);
-            this.chckExcludeCoLoRange.Name = "chckExcludeCoLoRange";
-            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(270, 29);
-            this.chckExcludeCoLoRange.TabIndex = 35;
-            this.chckExcludeCoLoRange.Text = "Exclude Co-location Bands";
-            this.chckExcludeCoLoRange.UseVisualStyleBackColor = true;
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(166, 110);
-            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(53, 25);
-            this.label14.TabIndex = 34;
-            this.label14.Text = "MHz";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(3, 76);
-            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(124, 25);
-            this.label15.TabIndex = 33;
-            this.label15.Text = "Delta_fOOB:";
-            // 
-            // deltaFoob
-            // 
-            this.deltaFoob.Enabled = false;
-            this.deltaFoob.Location = new System.Drawing.Point(80, 107);
-            this.deltaFoob.Margin = new System.Windows.Forms.Padding(4);
-            this.deltaFoob.Name = "deltaFoob";
-            this.deltaFoob.Size = new System.Drawing.Size(78, 29);
-            this.deltaFoob.TabIndex = 32;
-            this.deltaFoob.Text = "60";
-            // 
-            // chkOOB3
-            // 
-            this.chkOOB3.AutoSize = true;
-            this.chkOOB3.Checked = true;
-            this.chkOOB3.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkOOB3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkOOB3.Location = new System.Drawing.Point(8, 43);
-            this.chkOOB3.Margin = new System.Windows.Forms.Padding(4);
-            this.chkOOB3.Name = "chkOOB3";
-            this.chkOOB3.Size = new System.Drawing.Size(181, 29);
-            this.chkOOB3.TabIndex = 31;
-            this.chkOOB3.Text = "CW Freq. Range";
-            this.chkOOB3.UseVisualStyleBackColor = true;
-            this.chkOOB3.CheckedChanged += new System.EventHandler(this.chkOOB3_CheckedChanged);
-            // 
-            // label18
-            // 
-            this.label18.AutoSize = true;
-            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(166, 195);
-            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(53, 25);
-            this.label18.TabIndex = 28;
-            this.label18.Text = "MHz";
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(166, 154);
-            this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(53, 25);
-            this.label17.TabIndex = 27;
-            this.label17.Text = "MHz";
-            // 
-            // txtOOB2
-            // 
-            this.txtOOB2.Enabled = false;
-            this.txtOOB2.Location = new System.Drawing.Point(80, 194);
-            this.txtOOB2.Margin = new System.Windows.Forms.Padding(4);
-            this.txtOOB2.Name = "txtOOB2";
-            this.txtOOB2.Size = new System.Drawing.Size(78, 29);
-            this.txtOOB2.TabIndex = 25;
-            this.txtOOB2.Text = "12750";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(3, 193);
-            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(42, 25);
-            this.label12.TabIndex = 24;
-            this.label12.Text = "To:";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(3, 152);
-            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(63, 25);
-            this.label13.TabIndex = 23;
-            this.label13.Text = "From:";
-            // 
-            // txtOOB1
-            // 
-            this.txtOOB1.Enabled = false;
-            this.txtOOB1.Location = new System.Drawing.Point(80, 152);
-            this.txtOOB1.Margin = new System.Windows.Forms.Padding(4);
-            this.txtOOB1.Name = "txtOOB1";
-            this.txtOOB1.Size = new System.Drawing.Size(78, 29);
-            this.txtOOB1.TabIndex = 20;
-            this.txtOOB1.Text = "1";
-            // 
             // tabControl1
             // 
-            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
+            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Location = new System.Drawing.Point(465, 309);
+            this.tabControl1.Controls.Add(this.tabPage3);
+            this.tabControl1.Location = new System.Drawing.Point(459, 310);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1451, 392);
+            this.tabControl1.Size = new System.Drawing.Size(1450, 552);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
@@ -1403,10 +1413,11 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(4);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage1.Size = new System.Drawing.Size(1443, 362);
+            this.tabPage1.Size = new System.Drawing.Size(1442, 522);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
+            this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
             // 
             // lvwResult
             // 
@@ -1430,7 +1441,7 @@
             this.lvwResult.Location = new System.Drawing.Point(9, 9);
             this.lvwResult.Margin = new System.Windows.Forms.Padding(5);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(1421, 343);
+            this.lvwResult.Size = new System.Drawing.Size(1423, 504);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -1491,7 +1502,7 @@
             this.tabPage2.Margin = new System.Windows.Forms.Padding(4);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage2.Size = new System.Drawing.Size(1443, 383);
+            this.tabPage2.Size = new System.Drawing.Size(1442, 522);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1508,11 +1519,47 @@
             this.chart1.Location = new System.Drawing.Point(13, 8);
             this.chart1.Margin = new System.Windows.Forms.Padding(4);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(1421, 392);
+            this.chart1.Size = new System.Drawing.Size(1421, 371);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             title1.Name = "Power";
             this.chart1.Titles.Add(title1);
+            // 
+            // tabPage3
+            // 
+            this.tabPage3.Controls.Add(this.dgvNodeParams);
+            this.tabPage3.Location = new System.Drawing.Point(4, 26);
+            this.tabPage3.Name = "tabPage3";
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(1442, 522);
+            this.tabPage3.TabIndex = 2;
+            this.tabPage3.Text = "PARAMETERS";
+            this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // dgvNodeParams
+            // 
+            this.dgvNodeParams.AllowUserToAddRows = false;
+            this.dgvNodeParams.AllowUserToDeleteRows = false;
+            this.dgvNodeParams.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvNodeParams.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.dgvNodeParams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvNodeParams.GridColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.dgvNodeParams.Location = new System.Drawing.Point(7, 7);
+            this.dgvNodeParams.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvNodeParams.Name = "dgvNodeParams";
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvNodeParams.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvNodeParams.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
+            this.dgvNodeParams.Size = new System.Drawing.Size(1429, 508);
+            this.dgvNodeParams.TabIndex = 32;
             // 
             // Form5GAT
             // 
@@ -1522,9 +1569,8 @@
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(1380, 770);
+            this.ClientSize = new System.Drawing.Size(1924, 875);
             this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.grpControl);
             this.Controls.Add(this.grpConfig);
             this.Controls.Add(this.trvTestCases);
@@ -1547,16 +1593,18 @@
             this.groupBox1.PerformLayout();
             this.grpConfig.ResumeLayout(false);
             this.grpConfig.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
-            this.groupBox3.ResumeLayout(false);
-            this.groupBox3.PerformLayout();
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.tabPage3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvNodeParams)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1684,6 +1732,8 @@
         private System.Windows.Forms.ToolStripMenuItem duplicateFromFileToolStripMenuItem;
         private System.Windows.Forms.CheckBox chckExcludeCoLoRange;
         private System.Windows.Forms.ToolStripMenuItem createATTFilesToolStripMenuItem;
+        private System.Windows.Forms.TabPage tabPage3;
+        private System.Windows.Forms.DataGridView dgvNodeParams;
     }
 }
 
