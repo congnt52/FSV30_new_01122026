@@ -19,8 +19,8 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        double[] tmp = new double[6];
-        public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string offSet, string isPower, out double[] imdTSE)
+        double?[] tmp = new double?[6];
+        public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string offSet, string isPower, out double?[] imdTSE)
         {
             imdTSE = tmp;
             Mode = "TSE_" + setBW + "MHz_TDD";
