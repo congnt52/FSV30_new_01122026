@@ -115,7 +115,7 @@ namespace _5GAutoTool
                         //measuring INB with TM run continuosly in xx (s)
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
-                        vsg1.setParameter(1, wsPower, wsFreq); //smw200a
+                        vsg1.setParameter(1, wsPower, wsFreq); //smw200a                      
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
                         inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
                         break;
@@ -137,6 +137,7 @@ namespace _5GAutoTool
                         }
                         //vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                         vsg1.setParameter(1, wsPower, wsFreq);
+                        //System.Threading.Thread.Sleep(2000);
                         vsg2.setParameter(2, isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
                         bbu.NEW_RXSENS(out throughput);

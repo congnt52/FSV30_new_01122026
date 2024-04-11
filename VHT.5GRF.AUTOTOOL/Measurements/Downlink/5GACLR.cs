@@ -19,14 +19,14 @@ namespace _5GAutoTool
             sameMode = "";
         }
         public void ACLRMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string outpMeas,
-            out string aclrAdjLower, out string aclrAdjUpper,out string aclrAlt1Lower , out string aclrAlt1Upper)
+            out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
             aclrAdjLower = "ERROR";
             aclrAdjUpper = "ERROR";
             aclrAlt1Lower = "ERROR";
             aclrAlt1Upper = "ERROR";
             outpMeas = "ERROR";
-            Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";    
+            Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";
             try
             {
                 if (Mode == sameMode)

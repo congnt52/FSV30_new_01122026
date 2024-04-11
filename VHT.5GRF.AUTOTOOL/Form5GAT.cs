@@ -18,6 +18,7 @@ using Newtonsoft.Json.Linq;
 using Application = System.Windows.Forms.Application;
 //using Microsoft.Office.Interop.Word;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
+using System.Threading.Tasks;
 //using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
@@ -52,6 +53,11 @@ namespace _5GAutoTool
             frmISFreqRange = new ISFreqRange(this);
             frmDuplicateFile = new DuplicateFile(this);
             frmCreateATTFile = new CreateATTFiles(this);
+            // Initialize the Timer to check Device Connection
+            connectionCheckTimer = new Timer();
+            connectionCheckTimer.Interval = 60000; // 1 minute interval
+            connectionCheckTimer.Tick += ConnectionCheckTimer_Tick;
+            instruments = new List<IInstrument>();
 
             // Khai báo backgroundWorker
             measurementBackgroundWorker = new BackgroundWorker();
@@ -83,6 +89,8 @@ namespace _5GAutoTool
         ISFreqRange frmISFreqRange;
         DuplicateFile frmDuplicateFile;
         CreateATTFiles frmCreateATTFile;
+        private Timer connectionCheckTimer;
+        List<IInstrument> instruments;
         public BackgroundWorker measurementBackgroundWorker;
         UploadFIle uploadtoServer = new UploadFIle();
 
@@ -242,8 +250,11 @@ namespace _5GAutoTool
 
                         }
                         timerProcess.Start();
+                        connectionCheckTimer.Start();
                         btnStop.Enabled = true;
                         prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
+                        //add instrument list
+                        addInstrumenttoList();
                     }
                     else
                     {
@@ -268,7 +279,8 @@ namespace _5GAutoTool
                 lblStatusProgress_TextChanged("Đang dừng");
             }
             timerProcess.Stop();
-            btnConnect_Enable();            
+            btnConnect_Enable();
+            instruments.Clear();
         }
         bool rfsFlagconnect = false, rruSync = false, duSync = false, sync = false, statusConnection = false, flagConnectedtoOAM = false;
         int port = 1970, portRFS = 0;
@@ -4931,6 +4943,41 @@ namespace _5GAutoTool
             string filePath = $"C:\\CSVData\\{DateTime.Now.ToString("ddMMyyyy")}";
             vsa.MakeDir(filePath);
             vsa.SaveCSVFile($"{filePath}\\{testCase}_{freq}_{port}_{DateTime.Now.ToString("HHmmss")}.csv");
+        }
+
+        //10.4.2024
+        private async void ConnectionCheckTimer_Tick(object sender, EventArgs e)
+        {
+            // Start all connection checks concurrently
+            Task<bool>[] connectionTasks = instruments.Select(instrument => instrument.IsConnectedAsync()).ToArray();
+
+            // Await all connection checks to complete
+            bool[] isConnected = await Task.WhenAll(connectionTasks);
+
+            // Process the results for each instrument
+            for (int i = 0; i < instruments.Count; i++)
+            {
+                if (!isConnected[i])
+                {
+                    Console.WriteLine($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] {instruments[i].GetType().Name}  is not connected!");
+                }
+            }
+        }
+        private void addInstrumenttoList()
+        {
+            //test
+            if (VSG1.IsConnected)
+            {
+                instruments.Add(VSG1);
+            }
+            if (VSG2.IsConnected)
+            {
+                instruments.Add(VSG2);
+            }
+            if (VSG3.IsConnected)
+            {
+                instruments.Add(VSG3);
+            }
         }
     }
 }

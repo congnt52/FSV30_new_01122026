@@ -23,8 +23,8 @@ namespace _5GAutoTool
             obwMeas = "ERROR";
             Mode = "OBW_" + setBW + "MHz_TDD";
             try
-            {               
-                if(Mode == sameMode)
+            {
+                if (Mode == sameMode)
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     vsa.AutoScale();

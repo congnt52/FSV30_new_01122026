@@ -13,6 +13,8 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 smw = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
         public string Alias;
+        private bool rfON, iqON;
+
         public SMW200A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -25,29 +27,33 @@ namespace _5GAutoTool
             Serial = "ERROR";
             try
             {
-                smw.IO = (Ivi.Visa.Interop.IMessage)rm.Open("TCPIP::" + IP + "::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
+                smw.IO = (Ivi.Visa.Interop.IMessage)rm.Open($"TCPIP::{IP}::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
                 smw.WriteString(Cmd, true);
                 smw.IO.Timeout = 2000;
                 tmp = (object[])smw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 Manufacturer = tmp[0].ToString();
                 Model = tmp[1].ToString();
                 Serial = tmp[2].ToString();
-                if (tmp[1].ToString() == "SMW200A")
+                if (Model == "SMW200A")
+                {                    
+                    //Thread.Sleep(500);
+                    smw.WriteString("*RST", true);
+                    smw.WriteString("*CLS", true); // *CLS; *OPC?
+                    mainForm.LogText($"{Model}: Connected IP: {IP}");
+                }
+                else if (Model!="ERROR")
                 {
-                    mainForm.LogText("smw: Connected IP: " + IP);
-                    Thread.Sleep(500);
-                    smw.WriteString("*RST;", true);
-                    smw.WriteString("*CLS;", true); // *CLS; *OPC?
+                    mainForm.LogText($"WARN: SMW model is not compatible, {Model} is in connection ");
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: smw Connection fail");
+                    mainForm.LogText($"WARN: SMW Unknown Model");
                 }
 
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: smw" + e.Message);
+                mainForm.LogText("ERROR: SMW200A Connection fail " + e.Message);
             }
         }
         public void Disconnect()
@@ -78,60 +84,114 @@ namespace _5GAutoTool
                     respond += tmp[i].ToString();
                 }
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                mainForm.LogText("SMW200A connect: fail");
+                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}" );
             }
         }
+        //09.4.2024 - send command and querry instrument status (short command)
+        public bool SendCmdStatus(string Cmd)
+        {
+            bool isDone = true;
+            try
+            {
+                smw.WriteString(Cmd, true);
+                System.Threading.Thread.Sleep(10);
+                smw.WriteString("*OPC?", true);
+                string tmp = smw.ReadString();
+                if(tmp=="1")
+                {
+                    mainForm.LogText($"{Alias}: SMW send command: {Cmd}");
+                    isDone = false;
+                }
+                else
+                {
+                    mainForm.LogText($"{Alias}: SMW is still busy!");
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}");
+            }
+
+            return isDone;
+        }
+
         public void SetFreq(int sour, string freqSet)
         {
             try
             {
-                smw.WriteString($":SOUR{sour}:FREQ:CW {freqSet}", true);
-                System.Threading.Thread.Sleep(1000);
+                //==== 09.4.2024 - tam comment lai ====
+                //smw.WriteString($":SOUR{sour}:FREQ:CW {freqSet}", true);
+                //System.Threading.Thread.Sleep(1000);
+                //========================
                 //smw.WriteString($":SOUR{sour}:BB:NR5G:TCW:WS:RFFR {freqSet}", true);
                 //System.Threading.Thread.Sleep(1000);
-                mainForm.LogText($"SMW200A  Source{sour} frequency: {double.Parse(freqSet) / 1000000} MHz.");
+                string cmd = $":SOUR{sour}:FREQ:CW {freqSet}";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} Source{sour} set frequency: {double.Parse(freqSet) / 1e6} MHz.");
+                }                
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"{Alias} Source{sour} set frequencye Fail! {e.Message}");
             }
         }
         public void SetPower(int sour, string setPower)
         {
             try
             {
-                smw.WriteString($":SOUR{sour}:POW:LEV:IMM:AMPL {setPower}; *OPC?", true);
-                System.Threading.Thread.Sleep(1000);
-
-                double response = smw.ReadNumber();
-                if (response == 1)
+                //====09.4.2024========
+                //smw.WriteString($":SOUR{sour}:POW:LEV:IMM:AMPL {setPower}", true);
+                //System.Threading.Thread.Sleep(1000);
+                //=====================
+                //smw.WriteString("*OPC?", true);
+                //double response = smw.ReadNumber();
+                //if (response == 1)
+                //{
+                //    mainForm.LogText($"SMW200A Souce{sour} power level: {setPower} dBm");
+                //}
+                //else
+                //{
+                //    mainForm.LogText($"SMW200A is busy");
+                //}
+                //mainForm.LogText($"SMW200A Source{sour} power level: {setPower} dBm");
+                string cmd = $":SOUR{sour}:POW:LEV:IMM:AMPL {setPower}";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
                 {
-                    mainForm.LogText($"SMW200A Souce{sour} power level: {setPower} dBm");
+                    SendCmd($"SOUR{sour}:FREQ?", out string respond);
+                    mainForm.LogText($"{Alias} SMW Source{sour} power level: {respond} dBm");
                 }
-                else
-                {
-                    mainForm.LogText($"SMW200A is busy");
-                }                
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"ERR: {Alias} SMW Source{sour} set power Level Fail! " + e.Message);
             }
         }
         public void LoadGFR1A15(string freq)
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                //=====09.4.2024================
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                //========================
+                string path = "/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch
             {
-                mainForm.LogText("ERROR: smw can not load file");
+                mainForm.LogText($"ERROR: {Alias} SMW can not load file");
             }
         }
         // Tín hiệu nhiêu AWGN signal
@@ -139,14 +199,21 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt'");
+                string path = "/var/user/test3gpp/FRC-A1-5-51rb_7d1s2u_oran.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
@@ -154,14 +221,22 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt'");
+                //====================
+                string path = "/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
 
@@ -170,32 +245,48 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
-                //smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
-                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt'");
+                ////smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
+                //mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+                //====================
+                string path = "/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_lower_edge.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
         public void SetICSInterferenceSignalUpper(string rbOffset)
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
-                //smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
-                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt'");
+                ////smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}; *OPC?", true);
+                //mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+                //====================
+                string path = "/var/user/test3gpp/ICS_DFT-s-OFDM_50rb_30kHz_16QAM_upper_edge.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
 
@@ -203,14 +294,22 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/ACS_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ACS_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/ACS_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/ACS_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //====================
+                string path = "/var/user/test3gpp/ACS_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
         // Inband Blocking signal OFDM 100RB - SCS 15Khz
@@ -218,14 +317,22 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt'");
+                //====================
+                string path = "/var/user/test3gpp/INB_DFT-s-OFDM_100rb_15kHz_QPSK.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
 
@@ -233,14 +340,22 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                smw.WriteString(":SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
-                mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //smw.WriteString(":SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
+                //mainForm.LogText("SMW200A Recell File: :SYST:RCL '/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt'");
+                //====================
+                string path = "/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt";
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
             }
         }
 
@@ -249,21 +364,32 @@ namespace _5GAutoTool
         {
             try
             {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //System.Threading.Thread.Sleep(100);
+                //string path = @"/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt";
+                //smw.WriteString($":SYST:RCL '{path}'");
+                //mainForm.LogText($"SMW200A Recall File: {path}");
+                ////Set RB position
+                ////smw.WriteString(":SOUR2:BB:NR5G:UBWP:USER0:CELL0:UL:BWP0:FRC:STAT 0");
+                //smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}");
+                //mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+                //====================
                 string path = @"/var/user/test3gpp/NAB_DFT-s-OFDM_1rb_15kHz_QPSK_lower_edge.savrcltxt";
-                smw.WriteString($":SYST:RCL '{path}'");
-                mainForm.LogText($"SMW200A Recall File: {path}");
+                string cmd = $":SYST:RCL '{path}'";
+                bool tmp1 = SendCmdStatus(cmd);
+                if (tmp1)
+                {
+                    mainForm.LogText($"{Alias} SMW Recall File: {path}");
+                }
                 //Set RB position
-                //smw.WriteString(":SOUR2:BB:NR5G:UBWP:USER0:CELL0:UL:BWP0:FRC:STAT 0");
-                smw.WriteString($":SOUR2:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}");
-                mainForm.LogText($"SMW200A Set RB Offset at: {rbOffset}");
+
             }
             catch (Exception)
             {
                 mainForm.LogText("ERROR: SMW200A load file fail");
             }
         }
+
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
         public void NarrowbandUpperBlockingSignal(string rbOffset)
         {
@@ -283,6 +409,24 @@ namespace _5GAutoTool
             catch (Exception)
             {
                 mainForm.LogText("ERROR: SMW200A load file fail");
+            }
+        }
+
+        //Set rb offset 
+        public void SetRbOffset(string sour, string rbOffset)
+        {
+            try
+            {
+                string cmd = $":SOUR{sour}:BB:NR5G:SCH:CELL0:SUBF0:USER0:BWP0:ALL0:RBOF {rbOffset}";
+                bool tmp = SendCmdStatus(cmd);
+                if (tmp)
+                {
+                    mainForm.LogText($"{Alias} SMW Set RBOffset at: {rbOffset}");
+                }
+            }
+            catch (Exception)
+            {
+                mainForm.LogText($"{Alias} SMW Set RBOffset Fail");
             }
         }
         // Phat song sin
@@ -402,7 +546,7 @@ namespace _5GAutoTool
                 smw.WriteString($"SOUR{sour}:BB:NR5G:STAT {ON_OFF}", true);
                 System.Threading.Thread.Sleep(500);
                 smw.WriteString($"OUTP{sour}:STAT {ON_OFF}", true);
-                //mainForm.LogText($"SMW200A RF{sour} State: {ON_OFF}");
+                mainForm.LogText($"SMW200A RF{sour} State: {ON_OFF}");
 
             }
             catch (Exception e)

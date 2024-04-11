@@ -174,6 +174,7 @@
     <Compile Include="DuplicateFile.Designer.cs">
       <DependentUpon>DuplicateFile.cs</DependentUpon>
     </Compile>
+    <Compile Include="Instruments\IInstrument.cs" />
     <Compile Include="Instruments\RRU\RRU.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\SGS100A.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\SMW200A.cs" />

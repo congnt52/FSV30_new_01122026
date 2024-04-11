@@ -70,7 +70,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void IntraACLRMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, 
+        public void IntraACLRMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower,
             string setBW, string isPower, ref double intraACLR)
         {
             Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";
@@ -78,10 +78,11 @@ namespace _5GAutoTool
             {
                 if (Mode == sameMode)
                 {
+
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(3000);
                     vsg1.SetNRTM11FDD(isPower, setFreq);
-                    vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
+                    //vsa.LoadMeasurementSetup("ACLR", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     //===19.2.2024 change VSA to single mode ===

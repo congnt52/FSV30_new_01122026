@@ -52,8 +52,8 @@ namespace _5GAutoTool
                     //++++++++++++++++++++++++++++++++++++++++++
                     vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                     sameMode = Mode;
-                }    
-                
+                }
+
             }
             catch
             {

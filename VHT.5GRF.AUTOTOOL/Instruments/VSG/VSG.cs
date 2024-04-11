@@ -12,7 +12,14 @@ using System.Net;
 
 namespace _5GAutoTool
 {
-    public class VSG
+    public enum VSGAlias : uint
+    {
+        WS,
+        NRIS,
+        CW,
+        AWGN
+    }
+public class VSG:IInstrument
     {
         //TODO: MINHNT59 - define VSG's Properties
         public string Name;  //Wanted Signal, Interference Signal, CW Signal
@@ -92,7 +99,30 @@ namespace _5GAutoTool
             Model = model;
             Serial = serial;
             Status = "Connected";
+            IsConnected = true;
 
+        }
+        public string GetIDNumber()
+        {
+            string tmp="";
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.SendCmd("*IDN?", out tmp);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                cmw100.SendCmd("*IDN?", out tmp);
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.SendCmd("*IDN?", out tmp);
+            }
+            else if (instrumentVSG == "SGS100A")
+            {
+                sgs100a.SendCmd("*IDN?", out tmp);
+            }
+
+            return tmp;
         }
         public void Disconnect()
         {
@@ -114,6 +144,7 @@ namespace _5GAutoTool
             }
             //TODO: Minhnt59 - VSG Disconnect
             Status = "No connection";
+            IsConnected = false;
         }
         public void SendCmd(string Cmd, out string respond)
         {
@@ -211,7 +242,7 @@ namespace _5GAutoTool
                 //System.Threading.Thread.Sleep(500);
                 smw200a.SetFreq(source, freqSet);
                 smw200a.SetPower(source, powerSet);
-                System.Threading.Thread.Sleep(500);
+                System.Threading.Thread.Sleep(2000);  //8.4.2024 - tam thoi de thoi gian tang len
                 smw200a.IQOnOff(source, 1);
                 smw200a.RFOnOff(source, 1);
             }
@@ -941,5 +972,15 @@ namespace _5GAutoTool
             mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
         }
 
+        public async Task<bool> IsConnectedAsync()
+        {
+            bool tmp = false;
+            string id = GetIDNumber();
+            if(id!=null || id!="")
+            {
+                tmp = true;
+            }
+            return tmp;
+        }
     }
 }

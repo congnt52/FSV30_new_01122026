@@ -42,12 +42,20 @@ namespace _5GAutoTool
         private void btnOK_Click(object sender, EventArgs e)
         {
             string filePath = textBoxFilePath.Text;
+            bool isAbs = chckAbs.Checked;
             string fileName = Path.GetFileNameWithoutExtension(filePath);
             string directoryPath;            
             if (chckSameFolder.Checked)
             {
                 directoryPath = Path.GetDirectoryName(filePath);
-                createUCORFile(filePath, directoryPath, 0, true);
+                createUCORFile(filePath, directoryPath, 0, isAbs);
+                //import to SGS100A
+                if(chckImport.Checked)
+                {
+                    
+                }
+
+                this.Close();
             }
             else
             {
@@ -56,11 +64,12 @@ namespace _5GAutoTool
                 if (folderBrowserDialog.ShowDialog() == DialogResult.OK)
                 {
                     directoryPath = folderBrowserDialog.SelectedPath;
-                    createUCORFile(filePath, directoryPath, 0, true);
+                    createUCORFile(filePath, directoryPath, 0, isAbs);
+                    this.Close();
                 }
             }
             
-            this.Close();
+            //this.Close();
         }
         private void createUCORFile(string source, string destination, int commentLineRows, bool absConvert)
         {
@@ -71,39 +80,7 @@ namespace _5GAutoTool
 
         }
 
-        //file uco cho sgs100A
-        //tao file .csv khong co header
-
-        //private void duplicateFilesToFolder(string filePath, string folder, string extension)
-        //{
-        //    try
-        //    {
-        //        string directoryPath = Path.GetDirectoryName(filePath);
-        //        string fileName = Path.GetFileNameWithoutExtension(filePath);
-        //        string fileExtension = Path.GetExtension(filePath);
-
-        //        int start = int.Parse(textBoxStartIndex.Text);
-        //        int end = int.Parse(textBoxEndIndex.Text);
-
-        //        string prefix = textBoxPrefix.Text;
-
-        //        for (int i = start; i <= end; i++)
-        //        {
-        //            string newFileName = $"{prefix}{i}{fileExtension}";
-        //            string newPath = Path.Combine(folder, newFileName);
-        //            File.Copy(filePath, newPath);
-        //        }
-
-        //        MessageBox.Show("Files duplicated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        //    }
-        //    catch
-        //    {
-        //        MessageBox.Show("Files duplicated got error!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        //    }
-
-        //}
-
-        private static void createCSVFileFromSource(string input, string output, int dataFromLine, bool absConvert = false)
+        private void createCSVFileFromSource(string input, string output, int dataFromLine, bool absConvert = false)
         {
             try
             {
@@ -133,21 +110,22 @@ namespace _5GAutoTool
                     while (csv.Read())
                     {
                         // check if Line data is not a numeric Value
-                        while (isNotNumericValue(csv))
+                        if (isNumericValue(csv))
                         {
-                            reader.ReadLine();
-                            dataFromLine--;
+                            // Extract the data from columns 1 and 2
+                            var value1 = csv.GetField<double>(0).ToString();
+                            var tmp = csv.GetField<double>(1);
+                            var value2 = absConvert ? Math.Abs(tmp).ToString() : tmp.ToString(); // Take absolute value of column 2
+                            var record = $"{value1};{value2}";
+                            // Add the record to the list
+                            records.Add(record);
                         }
-
-                        // Extract the data from columns 1 and 2
-                        var value1 = csv.GetField<double>(0).ToString();
-                        var tmp = csv.GetField<double>(1);
-                        var value2 = absConvert ? Math.Abs(tmp).ToString() : tmp.ToString(); // Take absolute value of column 2
-                        var record = $"{value1};{value2}";
-                        Console.WriteLine($"{value1}, {value2} ");
-                        // Add the record to the list
-                        records.Add(record);
                     }
+                    //check lai recode
+                    //foreach(var item in records)
+                    //{
+                    //    Console.WriteLine(item);
+                    //}
 
                     //Write the extracted data to a new CSV file
                     using (var writer = new StreamWriter(output))
@@ -169,73 +147,30 @@ namespace _5GAutoTool
             }
         }
 
-    //private void createCSVFileFromSource(string input, string output, int dataFromLine, bool absConvert=false)
-    //{
-    //    try
-    //    {
-    //        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
-    //        {
-    //            HasHeaderRecord = false,
-    //            AllowComments = true
-    //        };
-
-    //        // Define multiple comment characters
-    //        csvConfig.Comment = '#';
-    //        csvConfig.Comment = '!'; // Overwrite the comment character to '!' (or add additional comments)
-
-    //        // Read all lines from the input CSV file using CsvHelper
-    //        using (var reader = new StreamReader(input))
-    //        using (var csv = new CsvReader(reader, csvConfig))
-    //        {
-    //            // Read to header row
-    //            csv.Read();
-
-    //            // Skip comment lines and header row
-    //            csv.ReadHeader();
-
-    //            // Read the records
-    //            var records = new List<string[]>();
-    //            while (csv.Read())
-    //            {
-    //                // Check if the current row indicates the end of data
-    //                if (IsEndOfData(csv))
-    //                {
-    //                    break;
-    //                }
-    //                // Extract the data from columns 1 and 2
-    //                var value1 = csv.GetField<double>(0).ToString();
-    //                var tmp = csv.GetField<double>(1);
-    //                var value2 = absConvert ? Math.Abs(tmp).ToString() : tmp.ToString(); // Take absolute value of column 2
-    //                var record = new string[] { value1, value2 };
-    //                Console.WriteLine($"{value1}, {value2} ");
-    //                // Add the record to the list
-    //                //records.Add(record);
-    //                records.Add(string.Join(";", record));
-    //            }
-
-    //            //Write the extracted data to a new CSV file
-    //            using (var writer = new StreamWriter(output))
-    //            using (var csvWriter = new CsvWriter(writer, csvConfig))
-    //            {
-    //                // Write the records to the output CSV file
-    //                csvWriter.WriteRecords(records);
-    //            }
-    //        }
-    //        MessageBox.Show("Files created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-    //    }
-    //    catch(Exception e)
-    //    {
-    //        MessageBox.Show("Files created Fail! " + e, "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
-    //    }
-
-    //}
-    static bool isNotNumericValue(CsvReader csv)
+        private bool importUCORtoSGS(VSG vsg,string source, string destination)
         {
-            return !csv.TryGetField<double>(0, out _) && !csv.TryGetField<double>(1, out _);
+            bool tmp = false;
+            //check if vsg is connected
+            //if(vsg.IsConnected)
+
+            return tmp;
+        }
+        private bool isNumericValue(CsvReader csv)
+        {
+            return csv.TryGetField<double>(0, out _) && csv.TryGetField<double>(1, out _); //1: numerric , 0: not numeric
         }
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void CreateATTFiles_Load(object sender, EventArgs e)
+        {
+            //Lay thong tin SGS100A
+            if(mainForm.VSG2.Model=="SGS100A")  //or VSG3 = SGS100A
+            {
+                chckImport.Text = $"Import to SGS100A: IP = {mainForm.VSG2.IpAddress} ({mainForm.VSG2.Status})";
+            }
         }
     }
 }

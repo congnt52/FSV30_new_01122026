@@ -18,8 +18,8 @@ namespace _5GAutoTool
         {
             sameMode = "";
         }
-        double[] tmp = new double [14];
-        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port,string setAtt, string setFreq, out string OffPower, out string TransPeriod)
+        double[] tmp = new double[14];
+        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string setAtt, string setFreq, out string OffPower, out string TransPeriod)
         {
             OffPower = "ERROR";
             TransPeriod = "ERROR";
@@ -29,23 +29,28 @@ namespace _5GAutoTool
                 if (Mode == sameMode)
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
+                    vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
+                    System.Threading.Thread.Sleep(5000);
+                    bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
+                    System.Threading.Thread.Sleep(3000);
+                    vsa.AdjustTiming();
+                    System.Threading.Thread.Sleep(5000);
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
                     vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
-
                 }
                 else
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
+                    System.Threading.Thread.Sleep(5000);
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
+                    System.Threading.Thread.Sleep(3000);
+                    vsa.AdjustTiming();
+                    System.Threading.Thread.Sleep(5000);
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++

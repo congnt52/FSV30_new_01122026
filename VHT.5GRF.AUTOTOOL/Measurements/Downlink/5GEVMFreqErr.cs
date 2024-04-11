@@ -19,7 +19,7 @@ namespace _5GAutoTool
         {
             oldNRTM = "";
         }
-        public void EVMFreqErrMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string [] evm , out string freqErrMeas)
+        public void EVMFreqErrMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string[] evm, out string freqErrMeas)
         {
             freqErrMeas = "ERROR";
             EVM[0] = "ERROR";
@@ -35,7 +35,7 @@ namespace _5GAutoTool
             EVM[10] = "ERROR";
             EVM[11] = "ERROR";
             EVM[12] = "ERROR";
-            evm = EVM;         
+            evm = EVM;
             try
             {
                 if (NRTM == oldNRTM)
@@ -47,7 +47,7 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm , out freqErrMeas); //Setup VSA do EVM
+                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM
                 }
                 else
                 {
@@ -60,15 +60,15 @@ namespace _5GAutoTool
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas ); //Setup VSA do EVM                    
+                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM                    
                     oldNRTM = NRTM;
-                }               
+                }
             }
             catch
             {
                 Console.WriteLine("EVM/ Frequency Error Measurement: FAIL");
             }
-                                   
+
         }
     }
 }
