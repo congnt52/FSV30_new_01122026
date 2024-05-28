@@ -255,3 +255,6 @@ D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 D:\Minhnt59\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\Minhnt59\Projects\Git\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\Minhnt59\Projects\Git\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\Minhnt59\Projects\Git\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources

@@ -19,6 +19,7 @@ using Application = System.Windows.Forms.Application;
 //using Microsoft.Office.Interop.Word;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
 using System.Threading.Tasks;
+using _5GAutoTool.Measurements;
 //using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
@@ -58,6 +59,8 @@ namespace _5GAutoTool
             connectionCheckTimer.Interval = 60000; // 1 minute interval
             connectionCheckTimer.Tick += ConnectionCheckTimer_Tick;
             instruments = new List<IInstrument>();
+            //test
+            portMappingFromExcel(portMappingFile);
 
             // Khai báo backgroundWorker
             measurementBackgroundWorker = new BackgroundWorker();
@@ -108,6 +111,7 @@ namespace _5GAutoTool
         string instrBBU, ipBBU, userBBU, passBBU;
         string rruSerial = ""; // thông tin RRU
         bool[] setPort = new bool[32];   //kiểm tra lại khai báo mảng này
+        List<int> portList = new List<int>();
         string fileReport = "";
 
         string[] getSN = new string[6];
@@ -183,6 +187,7 @@ namespace _5GAutoTool
         public string directionPathTemplate = @"C:\test3gpp\OQC\32T32R10W\templates\";
         public string directionPathLogs = @"C:\test3gpp\OQC\32T32R10W\logs\";
         public string directionPathResults = @"C:\test3gpp\OQC\32T32R10W\results\";
+        public string portMappingFile = @"C:\test3gpp\OQC\32T32R10W\templates\AntennaPort_Mapping.xlsx"; //Port Mapping - Redhat
 
 
         //khai bao thu muc / duong dan chua cac file CSV suy hao
@@ -194,14 +199,17 @@ namespace _5GAutoTool
         public string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
         public string RXspurFilePath = @"C:\test3gpp\Configurations\LossConfig\Receivers\RXSpurious";
         //ma tran port theo xran & stream
-        //column = stream#, row = xran#
-        int[,] arrPort = new int[,]
-        {
-            {1,2,9,10,17,18,25,26},
-            {3,4,11,12,19,20,27,28},
-            {5,6,13,14,21,22,29,30},
-            {7,8,15,16,23,24,31,32},
-        };
+        //column = stream#, row = xran# 
+        //int[,] arrPort = new int[,]
+        //{
+        //    {1,2,9,10,17,18,25,26},
+        //    {3,4,11,12,19,20,27,28},
+        //    {5,6,13,14,21,22,29,30},
+        //    {7,8,15,16,23,24,31,32},
+        //};
+        //========
+        // Port mapping format [xRan,stream]
+        List<PortMapping> portMappings = new List<PortMapping>();
 
         #region button event cick
         string ruIP = "192.168.120.3";
@@ -417,7 +425,7 @@ namespace _5GAutoTool
             RRU.Serial = rruSerial;
 
 
-            for (int i = 0; i < 32; i++)
+            for (int i = 0; i < setPort.Length; i++)
             {
                 string chkPortIndex = "chkPort" + (i + 1);
                 CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
@@ -425,6 +433,8 @@ namespace _5GAutoTool
                 if (checkbox.Checked)
                 {
                     numberPortChecked++;
+                    //26.5.2024 - update cho phan redhat
+                    portList.Add(i+1); //add port  (i + 1) to list of testing port
                 }
             }
             frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);
@@ -502,6 +512,8 @@ namespace _5GAutoTool
             {
                 Console.WriteLine("Load Clause : Fail");
             }
+            //===== 26.5.2024 - Port maping Redhat ====
+            //portMappingFromExcel(portMappingFile);
         }
 
         // VALUE CHANGED EVENT ======================================
@@ -1076,8 +1088,9 @@ namespace _5GAutoTool
                     #endregion
                     //BBU.CHG_RRU_POWER(int.Parse(setPower));
 
+                    //========= 25.5.2024 - Sửa code cho server Redhat ===========
                     for (int j = 0; j < setPort.Length; j++)
-                    {
+                    {                        
                         while (timeout < loopTime)
                         {
                             bool reTest = false;// Switch den port Nx
@@ -4977,6 +4990,66 @@ namespace _5GAutoTool
             if (VSG3.IsConnected)
             {
                 instruments.Add(VSG3);
+            }
+        }
+        //====== 26.5.2024 - Code cho he Redhat =============
+        private void portMappingFromExcel(string filename)
+        {
+            //xoa list
+            portMappings.Clear();
+            int xRan = -1;
+            int stream = -1;
+
+            Console.WriteLine($"Reading PortMapping from:{filename}");
+            Excel.Application xlApp = new Excel.Application();
+            Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
+            Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[1];
+            Excel.Range xlRange = xlWorksheet.UsedRange;
+            int rowCount = xlRange.Rows.Count;
+            int colCount = xlRange.Columns.Count;
+            Console.WriteLine($"Column Count = {colCount} / Row Count = {rowCount}");
+            //columnA is included name of xRan (xRan index in Row)
+            //row1 is included name of Stream (Stream index in column)
+            try
+            {
+                for (int i = 2; i <= rowCount; i++)
+                {
+                    for (int j = 2; j <= colCount; j++)
+                    {
+                        //Console.WriteLine(xlRange.Cells[i, j].Value);
+                        //int.TryParse(xlRange.Cells[i, j].Value, out int portNum);
+                        int portNum = int.Parse(xlRange.Cells[i, j].Value.ToString());
+                        if (portNum > 0)
+                        {
+                            //get xRan value and Stream Value
+                            string header1 = xlRange.Cells[1, j].Value.ToString();
+                            string header2 = xlRange.Cells[i, 1].Value.ToString();
+                            if (header1.Contains("Stream"))
+                            {
+                                xRan = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
+                                stream = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
+                            }
+                            else if (header2.Contains("Stream"))
+                            {
+                                xRan = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
+                                stream = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
+                            }
+
+                            PortMapping port = new PortMapping(portNum, xRan, stream);
+                            portMappings.Add(port);
+                        }
+
+                    }
+                }
+                //diagnostic
+                foreach (PortMapping port in portMappings)
+                {
+                    Console.WriteLine($"[{port.Port},{port.XRanIndex},{port.StreamIndex}]");
+                }
+            }
+            catch (Exception ex)
+            {
+                LogText($"Reading data got an error! {filename}" + ex.Message);
             }
         }
     }
