@@ -27,7 +27,7 @@ namespace _5GAutoTool
         {
             port = Port;
         }
-        public void Connection(string IP, string Cmd, out string manufacturer, out string model, out string serial)
+        public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
             manufacturer = "ERROR";
             model = "ERROR";
@@ -43,7 +43,7 @@ namespace _5GAutoTool
                 manufacturer = tmp[0].ToString();
                 model = tmp[1].ToString();
                 serial = tmp[2].ToString();
-                if (tmp[0].ToString() == "Agilent Technologies")
+                if (tmp[1].ToString() == Instrument)
                 {
                     mainForm.LogText("N9020A: connected to " + IP);
                 }
@@ -102,6 +102,63 @@ namespace _5GAutoTool
                 mainForm.LogText("N9020A select center frequency: FAIL");
             }
         }
+
+        public void SetTriggerSource(string TriggerSoure)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
+                //mainForm.LogText("N9020A select center frequency: " + freq);
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("N9020A set trigger source: FAIL");
+            }
+        }
+
+        public void SetEnableGate(int ONOFF)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
+                //mainForm.LogText("N9020A select center frequency: " + freq);
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("N9020A set Gate ONOFF: FAIL");
+            }
+        }
+
+        public void SetGateDelay(double GateDelay)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
+                //mainForm.LogText("N9020A select center frequency: " + freq);
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("N9020A set Gate delay: FAIL");
+            }
+        }
+
+        public void SetGateLength(double GateLength)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
+                //mainForm.LogText("N9020A select center frequency: " + freq);
+            }
+            catch (Exception)
+            {
+                mainForm.LogText("N9020A set Gate Length: FAIL");
+            }
+        }
+
         public void SetAtt(string att)
         {
             try
@@ -128,7 +185,8 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ACLR/ACLR_" + BW + "_Mhz" + TDDFDD + ".state" + "\"", true);
+                n9020a.WriteString($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\ACLR\ACLR_{BW}Mhz_{TDDFDD}.state'", true);
+                //n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ACLR/ACLR_" + BW + "_Mhz_" + TDDFDD + ".state" + "\"", true);
                 mainForm.LogText("N9020A  load ACLR measurement: ACLR_" + BW + "_" + TDDFDD);
             }
             catch (Exception)
@@ -186,7 +244,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(3000);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OBW_" + BW + "Mhz.state" + "\"", true);
+                n9020a.WriteString($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'", true);
                 mainForm.LogText("N9020A  load OBW measurement: OBW_" + BW + "Mhz");
             }
             catch

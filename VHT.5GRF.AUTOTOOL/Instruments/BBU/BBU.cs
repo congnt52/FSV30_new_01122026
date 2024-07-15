@@ -232,6 +232,10 @@ namespace _5GAutoTool
             }
             
         }
+        public void SwitchGroup(string i)
+        {
+            oam.SwitchGroup(i);
+        }
         public void AISGCheck(out bool flag)
         {
             oam.AISG(out flag);
@@ -327,18 +331,18 @@ namespace _5GAutoTool
             oam.CHG_RX_GAIN(port, gain);
         }
 
-        public void CAL_RRU_PWR(string port, string mode, string vsaPower)
+        public void CAL_RRU_PWR(string totalchn, string channarr, string mode, string vsaPower)
         {
-            oam.CAL_RRU_PWR(port, mode, vsaPower);
+            oam.CAL_RRU_PWR(totalchn, channarr, mode, vsaPower);
         }
-        public void CLB_XADC(string port)
+        public void CLB_XADC(string totalchn, string channarr)
         {
-            oam.CLB_XADC(port);
+            oam.CLB_XADC(totalchn, channarr);
         }
 
-        public void CALIB_RRU(string port, string lowRange, string highRange)
+        public void CALIB_RRU(string totalchn, string channarr, string lowRange, string highRange)
         {
-            oam.CALIB_RRU(port, lowRange, highRange);
+            oam.CALIB_RRU(totalchn, channarr, lowRange, highRange);
         }
         public void TDDMODE(string mode)
         {

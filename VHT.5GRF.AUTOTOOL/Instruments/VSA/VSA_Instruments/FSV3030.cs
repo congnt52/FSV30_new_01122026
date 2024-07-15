@@ -23,7 +23,7 @@ namespace _5GAutoTool
             name = "_ACLR_P" + "_" + DateTime.Now.ToString("MMdd_hhmm").ToString();
             fsv.WriteString("MMEM:NAME " + "\"" + "C:/R_S/Instr/user/NR5G/images/" + name + ".png" + "\"");
         }
-        public void Connection(string IP, string Cmd, out string manufacturer, out string model, out string serial)
+        public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
             manufacturer = "ERROR";
             model = "ERROR";
@@ -39,7 +39,7 @@ namespace _5GAutoTool
                 manufacturer = tmp[0].ToString();
                 model = tmp[1].ToString();
                 serial = tmp[2].ToString();
-                if (tmp[0].ToString() == "Rohde&Schwarz")
+                if (tmp[1].ToString() == Instrument)
                 {
                     mainForm.LogText("FSV3030: connected to " + IP);
                 }

@@ -20,6 +20,7 @@ using Application = System.Windows.Forms.Application;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
 using System.Threading.Tasks;
 using _5GAutoTool.Measurements;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Header;
 //using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
@@ -209,7 +210,8 @@ namespace _5GAutoTool
         //};
         //========
         // Port mapping format [xRan,stream]
-        List<PortMapping> portMappings = new List<PortMapping>();
+        public PortMapping currPort = new PortMapping();
+        public List<PortMapping> portMappings = new List<PortMapping>();
 
         #region button event cick
         string ruIP = "192.168.120.3";
@@ -337,6 +339,7 @@ namespace _5GAutoTool
                     VSAConnection(ipVSA, "*IDN?", instrVSA, out manufacturerVSA, out modelVSA, out serialVSA);
                     if (manufacturerVSA == "Rohde&Schwarz") { frmVSA.statusConnection(manufacturerVSA, modelVSA, serialVSA); }
                     else if (manufacturerVSA == "Agilent Technologies") { frmVSA.statusConnection(manufacturerVSA, modelVSA, serialVSA); }
+                    else if (manufacturerVSA == "Keysight Technologies") { frmVSA.statusConnection(manufacturerVSA, modelVSA, serialVSA); }
                 }
             }
             else if (testingMode == "RX")
@@ -1086,8 +1089,11 @@ namespace _5GAutoTool
                     //    }
                     //}
                     #endregion
-                    //BBU.CHG_RRU_POWER(int.Parse(setPower));
-
+                    if(testingMode=="TX")
+                    {
+                        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                    }
+                    
                     //========= 25.5.2024 - Sửa code cho server Redhat ===========
                     for (int j = 0; j < setPort.Length; j++)
                     {                        
@@ -1095,7 +1101,7 @@ namespace _5GAutoTool
                         {
                             bool reTest = false;// Switch den port Nx
                             if (setPort[j]) // checking Port J is checked or not , if Port J is checked the return value is true
-                            {
+                            {                                
                                 //when switch a new port, check if background worker is canceled.
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -1110,7 +1116,7 @@ namespace _5GAutoTool
                                     string powerExpected = txtPower.Text;
                                     limitMax = double.Parse(powerExpected) + 0.5;
                                     limitMin = double.Parse(powerExpected) - 0.5;
-                                    Measurement.calibTX(VSA, BBU, RRU, (j + 1).ToString(), mode, arrAttDL[j], setFrequency, gainDefault, powerExpected, out Result[0], out Result[1], out Result[2]);
+                                    Measurement.calibTX(VSA, BBU, RRU, "1", (j + 1).ToString(), mode, arrAttDL[j], setFrequency, gainDefault, powerExpected, out Result[0], out Result[1], out Result[2]);
                                     bool isSuccess = double.TryParse(Result[0], out RS);
                                     string gain;
                                     BBU.SHW_TX_GAIN((j + 1).ToString(), out gain);
@@ -2634,7 +2640,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
                                     double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
                                     if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(Power)))
                                     {
@@ -2662,7 +2668,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
                                     Measurement.oneVSGMode(VSG1, BBU, "DR", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, out tp);
                                     if (tp >= 95)
                                     {
@@ -2723,7 +2729,7 @@ namespace _5GAutoTool
                                     //dataICS[j, 3] = result;     // 4 Reading Value
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -2810,7 +2816,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
                                     dataACS[j, 0, 2] = tp.ToString();
 
@@ -2861,7 +2867,7 @@ namespace _5GAutoTool
                                     //code chay voi time sequence 10s
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -3078,7 +3084,7 @@ namespace _5GAutoTool
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
                                     string isLowerOffset = measClause[i, 10];
@@ -3201,7 +3207,7 @@ namespace _5GAutoTool
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     testCase = "Uplink";
                                     specName = "OBB";
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
                                     //code cu
                                     string wsPower = measClause[i, 8];
@@ -3263,7 +3269,7 @@ namespace _5GAutoTool
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     testCase = "Uplink";
                                     specName = "OOB1";
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
                                     //code cu
                                     string wsPower = measClause[i, 8];
@@ -3307,7 +3313,7 @@ namespace _5GAutoTool
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
                                     string wsPower = measClause[i, 8];
                                     string isPower = measClause[i, 9];
@@ -3398,7 +3404,7 @@ namespace _5GAutoTool
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
                                     //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
                                     //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
@@ -3533,7 +3539,7 @@ namespace _5GAutoTool
                                 {
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
-                                    BBU.Switch(j);
+                                    //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
 
 
                                     double.TryParse(measClause[i, 3], out limitMax);
@@ -3622,6 +3628,12 @@ namespace _5GAutoTool
             {
                 Console.WriteLine("Measurement Completed!");
             }
+
+            //dung phat 
+            VSG1.OnOffSignal(0);
+            VSG2.OnOffSignal(0);
+            VSG3.OnOffSignal(0);
+            BBU.StopProcess();
 
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
         }
@@ -4624,7 +4636,6 @@ namespace _5GAutoTool
         {
             RRU.Connection(IP, Username, Password, out flagCon);
         }
-
         private void RFSwitchRRUPort(string testcase, int port)
         {
             string response;
@@ -4657,7 +4668,6 @@ namespace _5GAutoTool
             {
                 rfSwitch1.SetSwitch(nodeA, "N" + (port + 1), out response);
             }
-
         }
         private void ShowTestcaseParametersInfo()
         {
@@ -4675,10 +4685,8 @@ namespace _5GAutoTool
             if (rfSwitch3 != null) rfSwitch3.ShowInfoCommand();
 
             RRU.ShowInfoCommand();
-
             //dashline footer
             LogTextDashedLine();
-
         }
 
         private void SetTestcaseParameters(int tcIndex, int port)
@@ -4688,7 +4696,7 @@ namespace _5GAutoTool
 
             RRU.CurrentTestingSpec = measClause[tcIndex, 0];
             RRU.CurrentTestingPort = port;
-            BBU.Switch(port);
+            //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
             //set parameters
             switch (RRU.CurrentTestingSpec)
             {

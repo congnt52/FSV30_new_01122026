@@ -1,4 +1,5 @@
-﻿using System;
+﻿using _5GAutoTool.Measurements;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,7 @@ namespace _5GAutoTool
         string[] tmpArr =null; //16.2.2024 - revise
         //26.2.2024 - khai bao header csv log
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "THROUGHPUT" };
+        PortMapping currPort;
 
         //TODO: Define Measurement function for SEN and DYN items
         // Parameters
@@ -33,10 +35,12 @@ namespace _5GAutoTool
         {                      
             TP = -1;
             string throughput = "";
+            //ServerRedhat - finding PortMapping
+            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());
+            //for debugging
+            Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
             //doc gia tri suy hao cua VSG
-
-
-            // double tmpPowerThreshold = double.Parse(setPower);  //code cu
             double.TryParse(setPower, out double wantedSignalLevel);
             double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
             try 
@@ -73,7 +77,9 @@ namespace _5GAutoTool
                 else // Do throughput tai 1 diem dat
                 {
                     mainForm.LogText($"DEBUG: Nhay vao phep do 1 diem");
-                    throughput = GetThroughput(bbu, mode, setPort);
+                    //Redhat - doc throughput
+                    //throughput = GetThroughput(bbu, mode, setPort); - cu
+                    throughput = GetThroughput(bbu, mode, currPort.StreamIndex);
                 }
                 //writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), TP);
                 //mainForm.csvRecord(mode, setPort.ToString(), setFreq, wantedSignalLevel.ToString(), null, null, null, null, TP.ToString());
@@ -81,7 +87,7 @@ namespace _5GAutoTool
             }
             catch( Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't geth throughtput {ex.Message}");
+                mainForm.LogText($"ERROR: Can't get throughtput {ex.Message}");
             }
 
             return tmpPowerThreshold - vsg1.Attenuators[setPort - 1];
@@ -421,10 +427,14 @@ namespace _5GAutoTool
         //}
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string throughput, out double TP)
         {
+            //for debugging
+            Console.WriteLine($"Throughput string = {throughput}");
             tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             //16.2.2024 - sua lai phan index
-            int index = (port - 1) % tmpArr.Length;
-            double.TryParse(tmpArr[index], out TP);
+            //int index = (port - 1) % tmpArr.Length;
+            //double.TryParse(tmpArr[index], out TP);
+            //Redhat - get throughput
+            double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
             //TP = double.Parse(tmpArr[index]);
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, TP.ToString() };

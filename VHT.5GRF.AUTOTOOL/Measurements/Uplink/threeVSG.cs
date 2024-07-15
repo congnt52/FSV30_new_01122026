@@ -1,4 +1,5 @@
-﻿using System;
+﻿using _5GAutoTool.Measurements;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,10 +21,15 @@ namespace _5GAutoTool
         }
         string[] tmpArr = null;
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "IS1 FREQ", "IS1 PWR LVL", "IS2 FREQ", "IS2 PWR LVL", "THROUGHPUT" };
+        PortMapping currPort;
         public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
         {
             TP = 0;
             string throughput;
+
+            //ServerRedhat - finding PortMapping
+            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());
 
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr);
@@ -71,6 +77,7 @@ namespace _5GAutoTool
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
                 bbu.NEW_RXSENS(out throughput);
+                //bbu.NEW_RXSENS(WsRBOffset, out throughput);
                 writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, isFreq, isPowerStr, cwFreq, isPowerStr, throughput, out TP);
                 //tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //int index = (setPort-1) % tmpArr.Length;
@@ -110,8 +117,12 @@ namespace _5GAutoTool
             int index;
             tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             //========== 16.2.2024 - sua lai doan code ======
-            index = (port - 1) % tmpArr.Length;
-            double.TryParse(tmpArr[index], out TP);
+            //index = (port - 1) % tmpArr.Length;
+            //double.TryParse(tmpArr[index], out TP);
+
+            //Redhat - get throughput
+            double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
+
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, wsRBOffset, isFreq, isPower, isRBOffset, TP.ToString() };
 

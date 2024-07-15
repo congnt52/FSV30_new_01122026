@@ -79,6 +79,16 @@ namespace _5GAutoTool
                     lblStatus.Text = "Connected";
                     lblStatus.ForeColor = System.Drawing.Color.Green;
                 }
+                else if (manufacturer == "Keysight Technologies" && instrument == "N9020B")
+                {
+                    connectionSTT = "VSA_Connected";
+                    lblMfrName.Text = manufacturer;
+                    lbSearialNumber.Text = model;
+                    lblModel.Text = serial;
+                    txtRespond.Text = manufacturer + '/' + model + '/' + serial;
+                    lblStatus.Text = "Connected";
+                    lblStatus.ForeColor = System.Drawing.Color.Green;
+                }
                 else if (manufacturer == "Rohde&Schwarz" && instrument == "FSW26")
                 {
                     connectionSTT = "VSA_Connected";
@@ -161,6 +171,10 @@ namespace _5GAutoTool
             if (cboVSAList.Text == "N9020A")
             {
                 cboIP.Text = "10.0.0.110";
+            }
+            if (cboVSAList.Text == "N9020B")
+            {
+                cboIP.Text = "192.168.100.10";
             }
             if (cboVSAList.Text == "FSW26")
             {

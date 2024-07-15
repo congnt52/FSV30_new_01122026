@@ -42,14 +42,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1691560">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1711016">
       <assemblyIdentity name="5GAutoTool" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>6Q1elDVPmSAz7kZrK8LcLeb0Ln+0KSZngRvlrKs1u28=</dsig:DigestValue>
+        <dsig:DigestValue>TabT3kXLldeRTspGOyFwvIZkvogBRWV9DPVSx6pWKOA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

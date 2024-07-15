@@ -38,31 +38,19 @@ namespace _5GAutoTool
             evm = EVM;
             try
             {
-                if (NRTM == oldNRTM)
+                System.Threading.Thread.Sleep(1000);
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;                
+
+                if (oldNRTM !=NRTM)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM                    
                     oldNRTM = NRTM;
                 }
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM 
             }
             catch
             {

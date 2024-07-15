@@ -15,9 +15,11 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
         string Mode = "", sameMode = "";
+        string sameOffset = "";
         public void Reset()
         {
             sameMode = "";
+            sameOffset = "";
         }
         string[] tmp = new string[2];
         string vsgFreq;
@@ -35,34 +37,27 @@ namespace _5GAutoTool
                 {
                     vsgFreq = Convert.ToString((double.Parse(setFreq)) - (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
                 }
-                if (Mode == sameMode)
+                if (Mode != sameMode || offSet !=sameOffset)
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    Thread.Sleep(1);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    Thread.Sleep(1);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
-                    vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
-                    vsa.SetParameter(setFreq, setAtt);
-                    bbu.Generate_NRTM(NRTM);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
                     sameMode = Mode;
+                    sameOffset = offSet;
                 }
+
+                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
+                vsa.SetParameter(setFreq, setAtt);
+                bbu.Generate_NRTM(NRTM);
+                vsa.AutoScale();
+                //===19.2.2024 change VSA to single mode ===
+                vsa.SingleSweepOnOff(0);
+                //++++++++++++++++++++++++++++++++++++++++++
+                vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
+
+
+
             }
             catch
             {
