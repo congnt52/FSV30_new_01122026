@@ -726,6 +726,78 @@ namespace _5GAutoTool
                 mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL");
             }
         }
+
+        //12.6.2024 - test Setup State bai do TSE
+        public void SetupIMDTSE(SpuriousRange rng)
+        {
+            try
+            {
+                //mode preset
+                n9020a.WriteString(":SYST:PRES", true);
+                //Set Spectrum Swept SA 
+                n9020a.WriteString(":INST:CONF:SA:SAN", true);
+                //set parameters                
+                n9020a.WriteString($":SENS:BAND {rng.ResBW}", true);           //set ResBW            
+                n9020a.WriteString($":SENS:BAND:VID {rng.VidBW}", true);     //set VidBW            
+                n9020a.WriteString($"FREQ:STOP {rng.StopFreq}", true);          //set stop freq                
+                n9020a.WriteString($":FREQ:STAR {rng.StartFreq}", true);    //set start freq
+                // set RF Coupling
+                n9020a.WriteString($":INP:COUP {rng.RFCoupling}", true);
+                // set trace1 type as average 
+                n9020a.WriteString($":TRAC1:TYPE {rng.TraceType}", true);
+                // set detector as RMS
+                n9020a.WriteString($":DET:TRAC1 {rng.Detector}", true);
+                //set limit value
+                n9020a.WriteString(":CALC:LLIN1:DISP ON", true); //display limit line 1
+                n9020a.WriteString(":CALC:LLIN:ALL:DEL", true); //delete all previous limit first
+                n9020a.WriteString($":CALC:LLIN1:DATA {rng.StartFreq}, {rng.ABSStartLim}, 0, {rng.StopFreq}, {rng.ABSStopLim}, 1", true);
+
+                //load complex correction
+                n9020a.WriteString($":MMEM:LOAD:CCOR 1, {rng.CorrectionFile}", true);
+                n9020a.WriteString(":CCOR:CSET:SEL 1", true);
+                n9020a.WriteString(":CCOR:CSET ON", true); //turn on correction
+                n9020a.WriteString("SENS:CORR:CSET:ALL ON", true); //apply correction
+                //turn on marker table 
+                System.Threading.Thread.Sleep(1000); //can thiet
+                n9020a.WriteString("CALC:MARK:TABL ON", true);
+                n9020a.WriteString(":CALC:MARK1:MODE POS", true);
+
+                //set Average/hold number
+                System.Threading.Thread.Sleep(1000); //can thiet
+                n9020a.WriteString($":SENS:AVER:COUN {rng.AveNum}", true);
+                n9020a.WriteString(":SENS:AVER:CLE", true); //start new counting
+
+                //waiting for measurement stable
+                System.Threading.Thread.Sleep(5000); //waiting for counting up to AverNum
+                n9020a.WriteString("CALC:MARK1:MAX", true); //set marker 1 peak search
+                System.Threading.Thread.Sleep(1000);
+                //change to single sweep
+                SingleSweepOnOff(0);
+                //get result                
+                n9020a.WriteString("CALC:MARK1:X? ", true);
+                object[] tseX = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                n9020a.WriteString("CALC:MARK1:Y? ", true);
+                object[] tseY = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                n9020a.WriteString(":CALC:TRAC1:FAIL? ", true);
+                object[] tsePF = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                rng.ResultFreq = tseX[0].ToString();
+                rng.ResultLevel = tseY[0].ToString();
+                rng.ResultPassFail = tsePF[0].ToString() =="0" ? "PASS" : "FAIL";
+
+                //save screenshoot + data
+                string folder = $@"D:\VHTSavedData\{DateTime.Now.ToString("ddMMyyyy")}\Spurious"; //test- update later
+                string dataPath = $@"{folder}\Suprious_2500MHz_P1_{rng.Name}_{DateTime.Now.ToString("HHmmss")}.csv";
+                string imagePath = $@"{folder}\Suprious_2500MHz_P1_{rng.Name}_{DateTime.Now.ToString("HHmmss")}.png";
+                SaveCSVFile(dataPath);
+                TakeScreenshot(imagePath);
+                //change to continuos sweep
+                SingleSweepOnOff(1);
+            }
+            catch
+            {
+                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL");
+            }
+        }
         public void IMDTSEMMeas(string mode, out double amp1, out double amp2, out double amp3)
         {
             amp1 = 0;
@@ -845,6 +917,21 @@ namespace _5GAutoTool
             catch (Exception ex)
             {
                 mainForm.LogText("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message);
+            }
+        }
+        //17.6.2024 - N9020A save measurement data
+        public void SaveCSVFile(string filePathVSA)
+        {
+            try
+            {
+                n9020a.WriteString($":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\""); //save the marker table
+
+
+                mainForm.LogText($"N9020A saved measurement data to: {filePathVSA}");
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText("[Error]N9020A Save data fail! " + ex.Message);
             }
         }
     }

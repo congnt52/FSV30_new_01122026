@@ -78,7 +78,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N5182B connect: fail");
+                mainForm.LogText($"CMW100 send command:{Cmd} fail");
             }
         }
         public void SetFreq(string freqSet)
@@ -90,7 +90,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"CMW100 set Frequency Fail! {e.Message}");
             }
         }
         public void SetPower(string setPower)
@@ -102,23 +102,97 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"CMW100 Set Power Fail! {e.Message}");
             }
         }
-        public void LoadGFR1A15(string freq)
+        //====== MinhNT sua 06.08.2024 ===================
+        //thay doi: load theo waveform .wv, khong load theo state .dfl
+        //public void LoadGFR1A15(string freq)
+        //{
+        //    LoadGFR1A15(freq, "0");
+        //}
+
+        public void LoadGFR1A15(string freq, string NRULSCHRBOffset = "0")
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                cmw100.WriteString("MMEM:RCL 'C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5-51rb_7d_" + freq.Substring(0, 4) + "MHz.dfl'");
-                mainForm.LogText("CMW Recell File: FRC-A1-5-51rb_7d_" + freq.Substring(0, 4) + "MHz.dfl'");
+                // select ARB mode
+                cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+                Console.WriteLine("CMW100: Select ARB mode");
+                //load waveform
+                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{freq}.wv";
+                cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+                mainForm.LogText($"CMW Load waveform: {path}");
+
+                //set trigger in
+                cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
+                Console.WriteLine("CMW100: Set trigger input: External TRIG A ");
             }
-            catch
+            catch (Exception e)
             {
-                mainForm.LogText("ERROR: CMW100 can not load file");
+                mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
             }
         }
+
+        ////============ DInhNH sua 05.08.2024 ============
+        //public void LoadGFR1A15(string freq)
+        //{
+        //    try
+        //    {
+        //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+        //        System.Threading.Thread.Sleep(100);
+        //        string path = "C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5.dfl";
+        //        cmw100.WriteString($"MMEM:RCL '{path}'");
+        //        mainForm.LogText($"CMW100 Recall File: {path}");
+
+        //        //// select ARB mode
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////load waveform
+        //        //string path = @"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset0.wv";                
+        //        //cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+
+        //        //mainForm.LogText($"CMW Recall File: {path}");
+        //        ////set external trigger input
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////set trigger in
+        //        //cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
+        //    }
+        //}
+
+        //public void LoadGFR1A15(string freq, string NRULSCHRBOffset)
+        //{
+        //    try
+        //    {
+        //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+        //        System.Threading.Thread.Sleep(100);
+        //        string path = $"C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5_offset{NRULSCHRBOffset}.dfl";
+        //        cmw100.WriteString($"MMEM:RCL '{path}'");
+        //        mainForm.LogText($"CMW100 Recall File: {path}");
+
+        //        //// select ARB mode
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////load waveform
+        //        //string path = @"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset0.wv";                
+        //        //cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+
+        //        //mainForm.LogText($"CMW Recall File: {path}");
+        //        ////set external trigger input
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////set trigger in
+        //        //cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
+        //    }
+        //}
+        ////============================================================================
         // Tín hiệu nhiêu AWGN signal
         public void SetAWGNSignal()
         {
@@ -126,9 +200,9 @@ namespace _5GAutoTool
             {
 
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText($"ERROR: CMW100 load file fail! {e.Message}");
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
@@ -152,7 +226,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail");
             }
         }
         // Inband Blocking signal OFDM 100RB - SCS 15Khz
@@ -164,7 +238,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail");
             }
         }
 
@@ -177,7 +251,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail");
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
@@ -265,7 +339,7 @@ namespace _5GAutoTool
             try
             {
                 cmw100.WriteString("MMEM:RCL 'C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRT_TM1.1_FDD.dfl'", true);
-                Console.WriteLine("CMW Recell File: FRT_TM1.1_FDD.dfl");
+                Console.WriteLine("CMW Recall File: FRT_TM1.1_FDD.dfl");
             }
             catch (Exception e)
             {
@@ -278,7 +352,8 @@ namespace _5GAutoTool
         {
             try
             {
-                cmw100.WriteString("SOURce:GPRF:GEN:STAT " + ON_OFF + "; *OPC?", true);
+                cmw100.WriteString("SOURce:GPRF:GEN:STAT " + ON_OFF, true);
+                cmw100.WriteString("*OPC?", true);
                 tmp = (object[])cmw100.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 mainForm.LogText("CMW100 RF State: " + ON_OFF + " " + tmp[0].ToString());
 

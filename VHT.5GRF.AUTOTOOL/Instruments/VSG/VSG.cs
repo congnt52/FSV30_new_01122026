@@ -204,7 +204,6 @@ public class VSG:IInstrument
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.SetPower(1, powerSet);
-                //smw200a.SetPower(2, powerSet);
             }
             else if (instrumentVSG == "SGS100A")
             {
@@ -313,7 +312,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                cmw100.LoadGFR1A15(freqSet);
+                cmw100.LoadGFR1A15(freqSet, RBOffset);
                 cmw100.SetFreq(freqSet);
                 cmw100.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -682,14 +681,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetNBUpperIMDWaveform(string powerSet, string freqSet)
+        public void SetNBUpperIMDWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if(instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowBandUpperIMDSignal();
+                N5182b.NarrowBandUpperIMDSignal(RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -708,14 +707,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetNBLowerIMDWaveform(string powerSet, string freqSet)
+        public void SetNBLowerIMDWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if(instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowBandLowerIMDSignal();
+                N5182b.NarrowBandLowerIMDSignal(RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);

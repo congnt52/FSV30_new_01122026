@@ -548,7 +548,7 @@ namespace _5GAutoTool
         }
 
         // phát tín hiệu Narrowband IMD upper edger
-        public void NarrowBandUpperIMDSignal()
+        public void NarrowBandUpperIMDSignal(string RBOffset)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
             try
@@ -569,7 +569,8 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
-                    SetRBOffset("0");
+                    SetRBOffset(RBOffset);
+                    mainForm.LogText($"LOG: Set RB Offset at {RBOffset}");
                     api.Generate();
                     api.Download();
                 }
@@ -582,7 +583,7 @@ namespace _5GAutoTool
         }
 
         // phát tín hiệu Narrowband IMD lower edger
-        public void NarrowBandLowerIMDSignal()
+        public void NarrowBandLowerIMDSignal(string RBOffset)
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
             try
@@ -603,7 +604,8 @@ namespace _5GAutoTool
                 else
                 {
                     mainForm.LogText("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
-                    SetRBOffset("50");
+                    SetRBOffset(RBOffset);
+                    mainForm.LogText($"LOG: Set RB Offset at {RBOffset}");
                     api.Generate();
                     api.Download();
                 }

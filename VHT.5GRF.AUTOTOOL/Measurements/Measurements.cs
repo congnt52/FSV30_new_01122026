@@ -159,9 +159,9 @@ namespace _5GAutoTool
             meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, isLowerFreqRange, isUpperFreqRange, out TP);
         }
 
-        public void threeVSGMode(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, out double TP)
+        public void threeVSGMode(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, out double TP)
         {
-            meas5GthreeVSG.Measurement(vsg1, vsg2, vsg3, bbu, mode, repeatNumber, spec, step, setAtt, setPort, wsPower, wsFreq, isPower, is1Freq, is2Freq, out TP);
+            meas5GthreeVSG.Measurement(vsg1, vsg2, vsg3, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, is1Freq, is2Freq, out TP);
         }
 
         // calib tool tx
@@ -174,5 +174,31 @@ namespace _5GAutoTool
             calibrx.Calibrx(bbu, sw1, sw2, sw3, vsg1, setFreq, power, out rxDeviation, out flag);
         }
         #endregion
+    }
+
+    //TODO: Add class SpuriousRange - 13.6.2024
+    public class SpuriousRange
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string StartFreq { get; set; } //Hz
+        public string StopFreq { get; set; }  //Hz
+        public string ResBW { get; set; }
+        public string VidBW { get; set; }
+        public string RFCoupling { get; set; }
+        public string SweepTime { get; set; }
+        public string TraceType { get; set; }
+        public string Detector { get; set; }
+        public int AveNum { get; set; }
+        public string Category { get; set; }
+        public string ABSStartLim { get; set; } //dBm
+        public string ABSStopLim { get; set; } //dBm
+        public string CorrectionFile { get; set; }
+        public string ResultFreq { get; set; }
+        public string ResultLevel { get; set; }
+        public string ResultPassFail { get; set; }
+        //public string RruFreq { get;set; }
+        //public string RruPower { get; set; }
+        //public string RruNRTM { get; set; }
     }
 }

@@ -22,7 +22,7 @@ namespace _5GAutoTool
         string[] tmpArr = null;
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "IS1 FREQ", "IS1 PWR LVL", "IS2 FREQ", "IS2 PWR LVL", "THROUGHPUT" };
         PortMapping currPort;
-        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
         {
             TP = 0;
             string throughput;
@@ -56,7 +56,7 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 //doc gia tri suy hao cua VSGs
 
-                vsg1.SetPsenWaveform(wsPower, wsFreq);
+                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
                 if (mode == "GenIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
                     vsg2.SetGeneralIMDWaveformLower(isPower, isFreq);
@@ -67,11 +67,11 @@ namespace _5GAutoTool
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq);
+                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq, IsRBOffset);
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq);
+                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset);
                 }                
                 vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);

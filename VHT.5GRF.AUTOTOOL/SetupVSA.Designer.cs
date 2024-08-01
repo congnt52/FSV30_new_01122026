@@ -364,7 +364,7 @@
             // 
             this.btnDisconnect.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDisconnect.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnDisconnect.Location = new System.Drawing.Point(353, 297);
+            this.btnDisconnect.Location = new System.Drawing.Point(350, 297);
             this.btnDisconnect.Margin = new System.Windows.Forms.Padding(4);
             this.btnDisconnect.Name = "btnDisconnect";
             this.btnDisconnect.Size = new System.Drawing.Size(97, 38);
@@ -399,6 +399,8 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SetupVSA";
             this.Text = "VSA SETUP";
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.SetupVSA_FormClosed);
+            this.Load += new System.EventHandler(this.SetupVSA_Load);
             this.grpVSA.ResumeLayout(false);
             this.grpVSA.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picVSA)).EndInit();

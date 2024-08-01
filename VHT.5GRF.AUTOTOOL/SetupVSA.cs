@@ -189,5 +189,16 @@ namespace _5GAutoTool
             lblStatus.Text = "Disconnected";
             lblStatus.ForeColor = System.Drawing.Color.Red;
         }
+
+        private void SetupVSA_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Properties.Settings.Default.VSAIp=cboIP.Text;
+            Properties.Settings.Default.Save();
+        }
+
+        private void SetupVSA_Load(object sender, EventArgs e)
+        {
+            cboIP.Text=Properties.Settings.Default.VSAIp;
+        }
     }
 }

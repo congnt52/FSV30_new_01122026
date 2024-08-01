@@ -20,6 +20,7 @@ namespace _5GAutoTool
         private List<string[]> oobCoISsweepRanges = new List<string[]>();
         private bool L1TestMacV2Start = false;
         private bool L1TestMacV3Start = false;
+        private int portIndex;
         public twoVSG(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -44,9 +45,11 @@ namespace _5GAutoTool
             string throughput = "ERROR";
             string isPower = "";
 
-            //ServerRedhat - finding PortMapping
+            //ServerRedhat - finding PortMapping and switch group port
             currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
-            bbu.SwitchGroup(currPort.XRanIndex.ToString());
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());            
+            //for debugging
+            Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
 
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr); 
@@ -152,9 +155,9 @@ namespace _5GAutoTool
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     case "OOB2":
-                        //25.3.2024 - viet lai bai do oob
+                        //25.3.2024 - viet lai bai do oob                        
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
-                        if(vsg1.Model=="SMW200A")
+                        if (vsg1.Model=="SMW200A")
                         {
                             vsg1.OffSignal(2); //off nguon 2
                         }
@@ -191,7 +194,7 @@ namespace _5GAutoTool
                             vsg1.OffSignal(2);
                         }
                         getISCoLocationRangeFromExcel();
-                        oobMeasurementInSequence(bbu,vsg2,mode,setPort,step,800,wsFreq,wsPowerStr,WsRBOffset,isFreq,isPowerStr,IsRBOffset, oobCoISsweepRanges, null,out TP);
+                        oobMeasurementInSequence(bbu,vsg2,mode, portIndex, step,800,wsFreq,wsPowerStr,WsRBOffset,isFreq,isPowerStr,IsRBOffset, oobCoISsweepRanges, null,out TP);
                         break;
                     
                     // Add cases for other modes
@@ -238,14 +241,15 @@ namespace _5GAutoTool
             bool runningMode = true; // mode 
             if (runningMode)
             {
-                L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+                //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+                L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);  
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     //waiting for 30s to restart L1TestMac again
                     countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                    L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);
+                    L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);
                 }
                 //start RxSen_V2 fail => Dung do
                 if (L1TestMacV3Start)
@@ -448,14 +452,14 @@ namespace _5GAutoTool
                 {
                     //Start RXSens_V2
                     //bbu.STR_RXSENS_V2();
-                    L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                    L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
                     //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                     if(!L1TestMacV2Start)
                     {
                         bbu.STOP_L1TESTMAC();
                         //waiting for 30s to restart L1TestMac again
                         countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                        L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                        L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
                     }
 
                     if (L1TestMacV2Start)

@@ -42,14 +42,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1679784">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1680808">
       <assemblyIdentity name="5GAutoTool" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>b9I0+Z+BK5HHUQ9u1mmrrblE7r8rpgyHDWUqlusSCOU=</dsig:DigestValue>
+        <dsig:DigestValue>eELqUWaLHtGI095Vz7OPTM6Xz227fiSukUG7qO/dT24=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -221,13 +221,13 @@
       </hash>
     </dependentAssembly>
   </dependency>
-  <file name="5GAutoTool.exe.config" size="1040">
+  <file name="5GAutoTool.exe.config" size="1735">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>rYd2eyqTtY54EfwkdEt51/93Kp0yoSrlNKdJAtyq4/A=</dsig:DigestValue>
+      <dsig:DigestValue>f/C/x/eyXN9TarRID7Z4d+C0XulxT9z+fmd5niLo/cA=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

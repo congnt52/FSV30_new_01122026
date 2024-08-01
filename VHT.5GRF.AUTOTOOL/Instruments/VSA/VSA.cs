@@ -1167,5 +1167,35 @@ namespace _5GAutoTool
                 fsw26.MakeDir(dir);
             }
         }
+
+        //public void Trace(string mode)
+        //{
+        //    if (instrumentVSA == "FSW26")
+        //    {
+        //        fsw26.Trace(mode);
+        //    }
+        //}
+
+        //14.6.2024 - setup bai do spurious theo mode Swept SA may do
+        public void SetupIMDTSE(SpuriousRange range)
+        {
+
+            if (instrumentVSA == "FSV3030")
+            {
+
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.SetupIMDTSE(range);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+            }
+        }
     }
 }
