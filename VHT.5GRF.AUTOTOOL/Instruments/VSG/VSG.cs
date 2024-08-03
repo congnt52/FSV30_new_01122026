@@ -40,6 +40,11 @@ public class VSG:IInstrument
         private double currentSetFrequency;
         public string Alias;
 
+        double currPLevel = 0;
+        double currFreq = 0;
+        int currRbOffset = 0;
+        string currWaveform = "";
+
 
         public N5182B N5182b;
         public CMW100 cmw100;
@@ -55,6 +60,7 @@ public class VSG:IInstrument
             sgs100a = new SGS100A(mainForm);
             smw200a = new SMW200A(mainForm);
         }
+
         // Lua chon loai may VSG (Bat buoc)
         /*
             - N5182B : Agilent Technologies N5182B 
@@ -145,6 +151,12 @@ public class VSG:IInstrument
             //TODO: Minhnt59 - VSG Disconnect
             Status = "No connection";
             IsConnected = false;
+        }
+
+        public void Reset()
+        {
+            //RF, IQ out change to OFF            
+
         }
         public void SendCmd(string Cmd, out string respond)
         {
@@ -826,18 +838,25 @@ public class VSG:IInstrument
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(OnOff);
                 N5182b.RFOnOff(OnOff);
+                N5182b.MODOnOff(OnOff);                
             }
             else if (instrumentVSG == "CMW100")
             {
+                if(OnOff==1)
+                {
+                    cmw100.RFOnOff("ON");
+                }
+                else
+                    cmw100.RFOnOff("OFF");
+
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.IQOnOff(1, OnOff);
-                smw200a.IQOnOff(2, OnOff);
                 smw200a.RFOnOff(1, OnOff);
                 smw200a.RFOnOff(2, OnOff);
+                smw200a.IQOnOff(1, OnOff);
+                smw200a.IQOnOff(2, OnOff);                
             }
             else if (instrumentVSG == "SGS100A")
             {

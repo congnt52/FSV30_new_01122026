@@ -121,8 +121,9 @@ namespace _5GAutoTool
                 // select ARB mode
                 cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
                 Console.WriteLine("CMW100: Select ARB mode");
+                double.TryParse(freq, out double tmpFreq);
                 //load waveform
-                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{freq}.wv";
+                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{tmpFreq/1e6}.wv";   //change freq to MHz
                 cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
                 mainForm.LogText($"CMW Load waveform: {path}");
 
@@ -352,7 +353,7 @@ namespace _5GAutoTool
         {
             try
             {
-                cmw100.WriteString("SOURce:GPRF:GEN:STAT " + ON_OFF, true);
+                cmw100.WriteString("SOUR:GPRF:GEN<i>:STAT " + ON_OFF, true);
                 cmw100.WriteString("*OPC?", true);
                 tmp = (object[])cmw100.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 mainForm.LogText("CMW100 RF State: " + ON_OFF + " " + tmp[0].ToString());

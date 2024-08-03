@@ -11,6 +11,11 @@ namespace _5GAutoTool
     {
         public Form5GAT mainForm;
         public string Alias;
+        string currLoadPath = "";
+
+
+
+
         public N5182B(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -127,19 +132,19 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                mainForm.LogText("LOG: N5182B open file G-FRC-A1-5.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {Alias} load Fail! {err}");
                 }
                 else
                 {
-                    mainForm.LogText("LOG: N5182B load file G-FRC-A1-5.scp");
+                    mainForm.LogText($"{Alias}: Open file {currLoadPath}");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
+                    currLoadPath = positionCmd;
                 }
             }
             catch
@@ -149,7 +154,7 @@ namespace _5GAutoTool
         }
 
         // TODO: Load G-FRC-A1-5 reference signal at freqSet Hz and RBOffset
-        public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset)
+        public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset = "0")
         {
             string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A1-5.scp";
             try
@@ -175,7 +180,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: N5182B can not load file");
+                mainForm.LogText($"{Alias}: Open file {currLoadPath}");
             }
         }
         // TODO: Tín hiệu nhiêu AWGN signal
