@@ -12,6 +12,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 cmw100 = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
         public string Alias;
+        string currWaveform="";
         public CMW100(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -34,6 +35,7 @@ namespace _5GAutoTool
                 if (tmp[1].ToString() == "CMW")
                 {
                     mainForm.LogText("CMW100: Connected IP: " + IP);
+                    currWaveform = "";
                 }
                 else
                 {
@@ -55,6 +57,7 @@ namespace _5GAutoTool
                 if (cmw100 != null)
                 {
                     cmw100.IO.Close();
+                    currWaveform="";
                 }
             }
             catch (Exception e)
@@ -113,27 +116,41 @@ namespace _5GAutoTool
         //}
 
         public void LoadGFR1A15(string freq, string NRULSCHRBOffset = "0")
-        {
+        {            
             try
             {
+                //path
+                double.TryParse(freq, out double tmpFreq);
+                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{tmpFreq/1e6}.wv";   //change freq to MHz
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                // select ARB mode
-                cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
-                Console.WriteLine("CMW100: Select ARB mode");
-                double.TryParse(freq, out double tmpFreq);
-                //load waveform
-                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{tmpFreq/1e6}.wv";   //change freq to MHz
-                cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
-                mainForm.LogText($"CMW Load waveform: {path}");
+                if(path!=currWaveform)
+                {
+                    // select ARB mode
+                    cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+                    Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
 
-                //set trigger in
-                cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
-                Console.WriteLine("CMW100: Set trigger input: External TRIG A ");
+                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+                    mainForm.LogText($"{Alias} CMW100 Load waveform: {path}");
+
+                    ////set trigger - tam thoi ngat bo
+                    //string trigName = "Base1: External TRIG IN";
+                    //double trigDelay = 9.9715e-3;
+                    //cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​SOUR '{trigName}'");
+                    //Console.WriteLine($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
+                    //cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​DEL {trigDelay}");
+                    //Console.WriteLine($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
+                    currWaveform = path;
+                }     
+                else
+                {
+                    Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
+                }
+
             }
             catch (Exception e)
             {
-                mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
+                mainForm.LogText($"ERROR: {Alias} CMW100 load file FAIL! {e.Message}");
             }
         }
 
@@ -353,10 +370,10 @@ namespace _5GAutoTool
         {
             try
             {
-                cmw100.WriteString("SOUR:GPRF:GEN<i>:STAT " + ON_OFF, true);
+                cmw100.WriteString("SOUR:GPRF:GEN:STAT " + ON_OFF, true);
                 cmw100.WriteString("*OPC?", true);
                 tmp = (object[])cmw100.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                mainForm.LogText("CMW100 RF State: " + ON_OFF + " " + tmp[0].ToString());
+                mainForm.LogText($"{Alias} RF State: " + ON_OFF + " " + tmp[0].ToString());
 
             }
             catch (Exception e)

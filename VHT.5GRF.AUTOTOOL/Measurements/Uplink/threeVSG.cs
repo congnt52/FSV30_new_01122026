@@ -76,8 +76,8 @@ namespace _5GAutoTool
                 vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
-                bbu.NEW_RXSENS(out throughput);
-                //bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                //bbu.NEW_RXSENS(out throughput);
+                bbu.NEW_RXSENS(WsRBOffset, out throughput);
                 writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, isFreq, isPowerStr, cwFreq, isPowerStr, throughput, out TP);
                 //tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //int index = (setPort-1) % tmpArr.Length;

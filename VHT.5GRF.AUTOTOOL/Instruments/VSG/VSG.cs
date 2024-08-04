@@ -40,11 +40,6 @@ public class VSG:IInstrument
         private double currentSetFrequency;
         public string Alias;
 
-        double currPLevel = 0;
-        double currFreq = 0;
-        int currRbOffset = 0;
-        string currWaveform = "";
-
 
         public N5182B N5182b;
         public CMW100 cmw100;
@@ -208,18 +203,22 @@ public class VSG:IInstrument
             if (instrumentVSG == "N5182B")
             {
                 N5182b.SetPower(powerSet);
+                N5182b.Alias = Name;
             }
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.SetPower(powerSet);
+                cmw100.Alias = Name;
             }
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.SetPower(1, powerSet);
+                smw200a.Alias = Name;
             }
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.SetPower(powerSet);
+                sgs100a.Alias = Name;
             }
         }
 
@@ -279,7 +278,7 @@ public class VSG:IInstrument
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(1000);
-                //N5182b.SetFreq(freqSet);                
+                //N5182b.SetFreq(freqSet);
                 N5182b.LoadGFR1A15(freqSet);
                 N5182b.SetPower(powerSet);
 
