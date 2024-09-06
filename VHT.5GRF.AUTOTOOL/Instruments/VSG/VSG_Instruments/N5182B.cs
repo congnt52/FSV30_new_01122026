@@ -25,13 +25,14 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 N5182b = new Ivi.Visa.Interop.FormattedIO488();
 
         //// TODO: Define a new api() using for N7631C.dll
-        private Keysight.SignalStudio.N7631.Api api = new Api();
+        private Keysight.SignalStudio.N7631.Api api;
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";
             Model = "ERROR";
             Serial = "ERROR";
             string ConnectCmd = "TCPIP0::" + IP + "::INSTR";
+            api = new Api();
             api.New();
             try
             {
@@ -44,16 +45,16 @@ namespace _5GAutoTool
                     Model = api.SignalGenerator.InstrumentModelNumber.ToString();
                     Manufacturer = "Keysight";
                     //Serial = api.SignalGenerator;
-                    mainForm.LogText("LOG: N5182B using N7631C API Connected!");
+                    mainForm.LogText("LOG: N5182B using N7631C API Connected!", LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: N7631C Connection fail");
+                    mainForm.LogText("ERROR: N7631C Connection fail", LogLevel.ERROR);
                 }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B Connection fail");
+                mainForm.LogText("ERROR: N5182B Connection fail", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -86,7 +87,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N5182B connect: fail");
+                mainForm.LogText("N5182B connect: fail", LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -104,7 +105,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B setup frequency fail");
+                mainForm.LogText("ERROR: N5182B setup frequency fail", LogLevel.ERROR);
             }
         }
         public void SetPower(string setPower)
@@ -121,7 +122,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N5182B setup power: Fail");
+                mainForm.LogText("N5182B setup power: Fail", LogLevel.ERROR);
             }
         }
 
@@ -169,7 +170,7 @@ namespace _5GAutoTool
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
                     {
-                        mainForm.LogText($"ERROR: {err}");
+                        mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                     }
                     else
                     {
@@ -207,7 +208,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
         
@@ -253,7 +254,7 @@ namespace _5GAutoTool
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
                     {
-                        mainForm.LogText($"ERROR: {err}");
+                        mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                     }
                     else
                     {
@@ -269,7 +270,7 @@ namespace _5GAutoTool
                 }
                 catch (Exception)
                 {
-                    mainForm.LogText("ERROR: N5182B load file fail");
+                    mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
                 }
             }
             else
@@ -312,7 +313,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B setups AWGN fail");
+                mainForm.LogText("ERROR: N5182B setups AWGN fail", LogLevel.ERROR);
                 throw;
             }
         }
@@ -357,7 +358,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -372,7 +373,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
 
@@ -402,7 +403,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
         // TODO: Load Intefering signal In-band blocking OFDM 100RB - SCS 15Khz
@@ -418,7 +419,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -431,7 +432,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
         public void InbandBlockingSignal(string freqSet, string RBOffset)
@@ -446,7 +447,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -461,7 +462,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
 
@@ -478,7 +479,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -493,7 +494,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
@@ -509,7 +510,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -523,7 +524,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
         // TODO: Phat song sin
@@ -538,7 +539,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
 
@@ -555,7 +556,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -588,7 +589,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -601,7 +602,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
 
         }
@@ -623,7 +624,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -636,7 +637,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
 
@@ -652,7 +653,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -663,7 +664,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
 
@@ -679,7 +680,7 @@ namespace _5GAutoTool
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
                 {
-                    mainForm.LogText($"ERROR: {err}");
+                    mainForm.LogText($"ERROR: {err}", LogLevel.ERROR);
                 }
                 else
                 {
@@ -692,7 +693,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
 
         }

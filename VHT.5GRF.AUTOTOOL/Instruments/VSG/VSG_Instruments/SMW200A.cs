@@ -39,21 +39,21 @@ namespace _5GAutoTool
                     //Thread.Sleep(500);
                     smw.WriteString("*RST", true);
                     smw.WriteString("*CLS", true); // *CLS; *OPC?
-                    mainForm.LogText($"{Model}: Connected IP: {IP}");
+                    mainForm.LogText($"{Model}: Connected IP: {IP}", LogLevel.SUCCESS);
                 }
                 else if (Model!="ERROR")
                 {
-                    mainForm.LogText($"WARN: SMW model is not compatible, {Model} is in connection ");
+                    mainForm.LogText($"WARN: SMW model is not compatible, {Model} is in connection ", LogLevel.WARN);
                 }
                 else
                 {
-                    mainForm.LogText($"WARN: SMW Unknown Model");
+                    mainForm.LogText($"WARN: SMW Unknown Model", LogLevel.WARN);
                 }
 
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: SMW200A Connection fail " + e.Message);
+                mainForm.LogText("ERROR: SMW200A Connection fail " + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -86,7 +86,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}" );
+                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}", LogLevel.ERROR);
             }
         }
         //09.4.2024 - send command and querry instrument status (short command)
@@ -106,12 +106,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText($"{Alias}: SMW is still busy!");
+                    mainForm.LogText($"{Alias}: SMW is still busy!", LogLevel.WARN);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}");
+                mainForm.LogText($"[SMW200A] {Alias} send command Fail! {e.Message}", LogLevel.ERROR);
             }
 
             return isDone;
@@ -191,7 +191,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText($"ERROR: {Alias} SMW can not load file");
+                mainForm.LogText($"ERROR: {Alias} SMW can not load file", LogLevel.ERROR);
             }
         }
         // Tín hiệu nhiêu AWGN signal
@@ -213,7 +213,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
@@ -236,7 +236,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
 
@@ -262,7 +262,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
         public void SetICSInterferenceSignalUpper(string rbOffset)
@@ -286,7 +286,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
 
@@ -309,7 +309,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
         // Inband Blocking signal OFDM 100RB - SCS 15Khz
@@ -332,7 +332,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
 
@@ -355,7 +355,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"ERROR: {Alias} SMW load file fail");
+                mainForm.LogText($"ERROR: {Alias} SMW load file fail", LogLevel.ERROR);
             }
         }
 
@@ -386,7 +386,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
         }
 
@@ -408,7 +408,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
         }
 
@@ -441,7 +441,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A set up CW signal fail");
+                mainForm.LogText("ERROR: SMW200A set up CW signal fail", LogLevel.ERROR);
             }
         }
 
@@ -458,7 +458,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
 
         }
@@ -473,7 +473,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
 
         }
@@ -490,7 +490,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
         }
 
@@ -506,7 +506,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
         }
 
@@ -523,7 +523,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: SMW200A load file fail");
+                mainForm.LogText("ERROR: SMW200A load file fail", LogLevel.ERROR);
             }
         }
 

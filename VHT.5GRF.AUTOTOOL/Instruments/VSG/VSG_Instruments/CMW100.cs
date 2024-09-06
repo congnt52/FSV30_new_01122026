@@ -34,12 +34,12 @@ namespace _5GAutoTool
                 Serial = tmp[2].ToString();
                 if (tmp[1].ToString() == "CMW")
                 {
-                    mainForm.LogText("CMW100: Connected IP: " + IP);
+                    mainForm.LogText("CMW100: Connected IP: " + IP, LogLevel.SUCCESS);
                     currWaveform = "";
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: CMW100 Connection fail");
+                    mainForm.LogText("ERROR: CMW100 Connection fail", LogLevel.ERROR);
                 }
                 Thread.Sleep(500);
                 cmw100.WriteString("*RST;", true);
@@ -47,7 +47,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: CMW100" + e.Message);
+                mainForm.LogText("ERROR: CMW100" + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -81,7 +81,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText($"CMW100 send command:{Cmd} fail");
+                mainForm.LogText($"CMW100 send command:{Cmd} fail", LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -150,7 +150,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText($"ERROR: {Alias} CMW100 load file FAIL! {e.Message}");
+                mainForm.LogText($"ERROR: {Alias} CMW100 load file FAIL! {e.Message}", LogLevel.ERROR);
             }
         }
 
@@ -220,7 +220,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText($"ERROR: CMW100 load file fail! {e.Message}");
+                mainForm.LogText($"ERROR: CMW100 load file fail! {e.Message}", LogLevel.ERROR);
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
@@ -244,7 +244,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: CMW100 load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
         // Inband Blocking signal OFDM 100RB - SCS 15Khz
@@ -256,7 +256,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: CMW100 load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
 
@@ -269,7 +269,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: CMW100 load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge

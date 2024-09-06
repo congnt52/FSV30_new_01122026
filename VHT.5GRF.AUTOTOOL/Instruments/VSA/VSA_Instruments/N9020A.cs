@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace _5GAutoTool
 {
     public class N9020A
     {
         public Form5GAT mainForm;
+        LogAdapter log = LogAdapter.Instance;
         public N9020A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -26,6 +28,14 @@ namespace _5GAutoTool
         public void Port(string Port)
         {
             port = Port;
+        }
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
         }
         public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
@@ -45,12 +55,13 @@ namespace _5GAutoTool
                 serial = tmp[2].ToString();
                 if (tmp[1].ToString() == Instrument)
                 {
-                    mainForm.LogText("N9020A: connected to " + IP);
+                    mainForm.LogText("N9020A: connected to " + IP, LogLevel.SUCCESS);
+                    Log("N9020A(1): connected to " + IP);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("N9020A connect: fail");
+                mainForm.LogText("N9020A connect: fail", LogLevel.ERROR);
             }
         }
 
@@ -85,7 +96,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A connect: fail");
+                mainForm.LogText("N9020A connect: fail", LogLevel.ERROR);
             }
         }
 
@@ -99,7 +110,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A select center frequency: FAIL");
+                mainForm.LogText("N9020A select center frequency: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -113,7 +124,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set trigger source: FAIL");
+                mainForm.LogText("N9020A set trigger source: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -127,7 +138,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate ONOFF: FAIL");
+                mainForm.LogText("N9020A set Gate ONOFF: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -141,7 +152,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate delay: FAIL");
+                mainForm.LogText("N9020A set Gate delay: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -155,7 +166,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate Length: FAIL");
+                mainForm.LogText("N9020A set Gate Length: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -171,7 +182,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A sets an external gain:  FAIL");
+                mainForm.LogText("N9020A sets an external gain:  FAIL", LogLevel.ERROR);
             }
         }
         public void AutoScale()
@@ -191,7 +202,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A Load ACLR Setup: FAIL");
+                mainForm.LogText("N9020A Load ACLR Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
@@ -234,7 +245,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A ACLR Measurement: FAIL");
+                mainForm.LogText("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -249,7 +260,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load OBW Setup: FAIL");
+                mainForm.LogText("N9020A Load OBW Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void OBWMeas(int port, out string OBWMeas)
@@ -270,7 +281,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A load OBW measurement: FAIL");
+                mainForm.LogText("N9020A load OBW measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -285,7 +296,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL");
+                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
         string[] evmN9020 = new string[13];
@@ -345,7 +356,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A EVM Measurement: FAIL");
+                mainForm.LogText("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void OFDMPower(out string power)
@@ -363,7 +374,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A EVM Measurement: FAIL");
+                mainForm.LogText("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -378,7 +389,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL");
+                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -393,7 +404,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL");
+                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -430,7 +441,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL");
+                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -454,7 +465,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020a OFDM Power measurement: FAIL");
+                mainForm.LogText("N9020a OFDM Power measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadSEMSetup(string BW, string TDDFDD)
@@ -468,7 +479,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load SEM Setup: FAIL");
+                mainForm.LogText("N9020A Load SEM Setup: FAIL", LogLevel.ERROR);
 
             }
         }
@@ -594,7 +605,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A SEM measurement: FAIL");
+                mainForm.LogText("N9020A SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadIMDACLR(string offset)
@@ -608,7 +619,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load ACLR Setup: FAIL");
+                mainForm.LogText("N9020A Load ACLR Setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -636,7 +647,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020a IMD ACLR Measurement: FAIL");
+                mainForm.LogText("N9020a IMD ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -651,7 +662,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL");
+                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void IMDSEM(string offset, out string semLimit)
@@ -693,7 +704,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A SEM measurement: FAIL");
+                mainForm.LogText("N9020A SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadIMDTSE(string mode, string Freq)
@@ -723,7 +734,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL");
+                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -795,7 +806,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL");
+                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void IMDTSEMMeas(string mode, out double amp1, out double amp2, out double amp3)
@@ -830,7 +841,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Spurious emission measurement: FAIL");
+                mainForm.LogText("N9020A Spurious emission measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -868,7 +879,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A ACLR Measurement: FAIL");
+                mainForm.LogText("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -879,20 +890,7 @@ namespace _5GAutoTool
             double tmp3 = Math.Max(tmp1, tmp2);
             return tmp3;
         }
-
-        public void TakeScreenshot(string filePathVSA)
-        {
-            try
-            {
-                n9020a.WriteString($":MMEM:STOR:SCR \"{filePathVSA}\"");
-
-                mainForm.LogText($"N9020A Screenshot saved to: {filePathVSA}");
-            }
-            catch (Exception ex)
-            {
-                mainForm.LogText("[Error]N9020A:Save Screenshot got an error! " + ex.Message);
-            }
-        }
+        
         public void SingleSweepOnOff(int onOff)
         {
             try
@@ -911,28 +909,56 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid");
+                    mainForm.LogText("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message);
+                mainForm.LogText("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message, LogLevel.ERROR);
             }
         }
-        //17.6.2024 - N9020A save measurement data
+        public void TakeScreenshot(string filePathVSA)
+        {
+            try
+            {
+                n9020a.WriteString($":MMEM:STOR:SCR \"{filePathVSA}\"");
+
+                mainForm.LogText($"N9020A Screenshot saved to: {filePathVSA}");
+                //save to remote PC
+                TransferFileToPC(filePathVSA);
+            }
+            catch (Exception ex)
+            {
+                mainForm.LogText("[Error]N9020A:Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
+            }
+        }
         public void SaveCSVFile(string filePathVSA)
         {
             try
             {
                 n9020a.WriteString($":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\""); //save the marker table
-
-
                 mainForm.LogText($"N9020A saved measurement data to: {filePathVSA}");
+                //save to remote PC
+                TransferFileToPC(filePathVSA);
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]N9020A Save data fail! " + ex.Message);
+                mainForm.LogText("[Error]N9020A Save data fail! " + ex.Message, LogLevel.ERROR);
             }
+        }
+
+        public void TransferFileToPC(string filename)
+        {
+            string dir = Path.GetDirectoryName(filename);
+            if (!Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            n9020a.WriteString($":MMEM:DATA? \"{filename}\"");
+            byte[] data = (byte[])n9020a.ReadIEEEBlock(Ivi.Visa.Interop.IEEEBinaryType.BinaryType_UI1);
+            File.WriteAllBytes(filename, data);
+
         }
     }
 }

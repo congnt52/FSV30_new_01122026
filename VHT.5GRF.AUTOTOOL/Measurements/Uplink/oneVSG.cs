@@ -87,7 +87,7 @@ namespace _5GAutoTool
             }
             catch( Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughtput {ex.Message}");
+                mainForm.LogText($"ERROR: Can't get throughtput {ex.Message}", LogLevel.ERROR);
             }
 
             return tmpPowerThreshold - vsg1.Attenuators[setPort - 1];
@@ -293,7 +293,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}");
+                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}", LogLevel.ERROR);
                 throw;
             }
             return throughput;
@@ -316,7 +316,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}");
+                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}", LogLevel.ERROR);
                 throw;
             }
             return throughput;
@@ -440,11 +440,11 @@ namespace _5GAutoTool
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, TP.ToString() };
             if (TP < 95)
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
             //write to CSV
             mainForm.ULCsvRecord(mode, csvHeader, data);

@@ -207,7 +207,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: Can not find throughput! " + ex.Message);
+                mainForm.LogText("ERROR: Can not find throughput! " + ex.Message, LogLevel.ERROR);
                 //stop cacs testmac
                 if (L1TestMacV2Start) bbu.STOP_L1TESTMAC();
                 if (L1TestMacV3Start) bbu.STOP_L1TESTMAC_V3();
@@ -398,8 +398,8 @@ namespace _5GAutoTool
                     mainForm.LogTextDashedLine();
                     mainForm.LogText("Measurement finished!");
                     TP = minTP;
-                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.ERROR);
+                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
                     mainForm.LogText("========================================");
 
                     if (isOAMsyncFail)
@@ -412,7 +412,7 @@ namespace _5GAutoTool
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     L1TestMacV3Start = false;
-                    mainForm.LogText("Start RXSENS_V3 Fail! Wait for a while before next measurement!");
+                    mainForm.LogText("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
                 }
             }
         }
@@ -545,7 +545,7 @@ namespace _5GAutoTool
                                                     freqIS = sFreqChange;
                                                 }
                                                 mainForm.LogText($"[OVERALL] Min throughput = {minTP}% @ CW Freq. = {freqIS / 1e6} MHz");
-                                                mainForm.LogText("------------------------------------------------------------");
+                                                mainForm.LogTextDashedLine("-----------------------------------");
                                                 mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", (sFreqChange / 1e6).ToString(), TP.ToString(), "95", "100");
                                                 //Change CW frequency for next step                            
                                                 sFreqChange += step;
@@ -607,8 +607,8 @@ namespace _5GAutoTool
                         mainForm.LogTextDashedLine();
                         mainForm.LogText("Measurement finished!");
                         TP = minTP;
-                        if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                        else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                        if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.FAILED);
+                        else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
                         mainForm.LogTextDashedLine();
                         //28.3.2024
                         if (isOAMsyncFail)
@@ -640,11 +640,11 @@ namespace _5GAutoTool
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV

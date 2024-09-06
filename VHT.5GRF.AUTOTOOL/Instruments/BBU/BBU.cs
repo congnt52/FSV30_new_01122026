@@ -13,6 +13,7 @@ namespace _5GAutoTool
         Server sever;
         string bbuVersion = "0";
         public Form5GAT mainForm;
+        private LogAdapter log = LogAdapter.Instance;
         public BBU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -223,7 +224,7 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
+                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel", LogLevel.WARN);
                     }
                     break;
 

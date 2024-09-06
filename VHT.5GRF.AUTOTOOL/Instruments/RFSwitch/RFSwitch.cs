@@ -96,7 +96,7 @@ namespace _5GAutoTool
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
     }
 }

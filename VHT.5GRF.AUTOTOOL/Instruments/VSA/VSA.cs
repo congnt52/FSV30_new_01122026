@@ -86,6 +86,7 @@ namespace _5GAutoTool
                     Console.WriteLine("Kiem tra ma loai may VSA");
                     break;
             }
+            Name = instrumentVSA + $"[S/N:{Serial}]";
         }
 
         public void Disconnect()
@@ -1119,7 +1120,7 @@ namespace _5GAutoTool
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)

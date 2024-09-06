@@ -108,7 +108,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: Can not find throughput");
+                mainForm.LogText("ERROR: Can not find throughput", LogLevel.ERROR);
             }
         }
 
@@ -128,11 +128,11 @@ namespace _5GAutoTool
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV

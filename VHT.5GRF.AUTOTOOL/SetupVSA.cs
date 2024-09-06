@@ -12,6 +12,7 @@ namespace _5GAutoTool
 {
     public partial class SetupVSA : Form
     {
+        private LogAdapter log = LogAdapter.Instance;
         public SetupVSA()
         {
             InitializeComponent();           

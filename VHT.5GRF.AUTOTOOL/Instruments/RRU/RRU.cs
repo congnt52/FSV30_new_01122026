@@ -111,7 +111,7 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText("RRU 32T32R: Connected: " + IpAddress);
+                    mainForm.LogText("RRU 32T32R: Connected: " + IpAddress, LogLevel.SUCCESS);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -125,12 +125,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: RRU 32T32R connection fail");
+                    mainForm.LogText("ERROR: RRU 32T32R connection fail", LogLevel.ERROR);
                 }
             }
             catch
             {
-                mainForm.LogText("RRU connection fail");
+                mainForm.LogText("RRU connection fail", LogLevel.ERROR);
             }
         }
         //==========================================
@@ -146,7 +146,7 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully");
+                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully", LogLevel.SUCCESS);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -205,7 +205,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: RRU set frequency fail");
+                mainForm.LogText("ERROR: RRU set frequency fail", LogLevel.ERROR);
             }
         }
         //===================================
@@ -386,7 +386,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: RRU Set Gain Fail" + "\n" + e.Message);
+                mainForm.LogText("ERROR: RRU Set Gain Fail" + "\n" + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -409,7 +409,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: send measurement power Fail");
+                mainForm.LogText("ERROR: send measurement power Fail", LogLevel.ERROR);
             }
         }
         public void calib(string port, string lowRange, string highRange)
@@ -432,7 +432,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: RRU calib Fail");
+                mainForm.LogText("ERROR: RRU calib Fail", LogLevel.ERROR);
             }
         }
 
@@ -460,7 +460,7 @@ namespace _5GAutoTool
         }
         private void Error(Exception ex, string message="")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
     }

@@ -30,17 +30,17 @@ namespace _5GAutoTool
                 statusConnection = xeonD.IsConnected;
                 if (statusConnection == true)
                 {
-                    mainForm.LogText("XEON D: Connected: " + IP);
+                    mainForm.LogText("XEON D: Connected: " + IP, LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: XEON connection fail");
+                    mainForm.LogText("ERROR: XEON connection fail", LogLevel.ERROR);
                 }
 
             }
             catch
             {
-                mainForm.LogText("ERROR: XEON Dconnection fail");
+                mainForm.LogText("ERROR: XEON Dconnection fail", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -50,7 +50,7 @@ namespace _5GAutoTool
                 if (xeonD.IsConnected)
                 {
                     xeonD.Disconnect();
-                    mainForm.LogText("XEON D Disconnected");
+                    mainForm.LogText("XEON D Disconnected", LogLevel.WARN);
                 }
             }
             catch
@@ -157,7 +157,7 @@ namespace _5GAutoTool
             }
             else
             {
-                mainForm.LogText("ERROR: Generate NRTM: FAIL");
+                mainForm.LogText("ERROR: Generate NRTM: FAIL", LogLevel.ERROR);
             }
         }
         public void GenerateTAEdata(object sender, DoWorkEventArgs e)
@@ -174,7 +174,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run TAE data");
+                mainForm.LogText("ERROR: can not run TAE data", LogLevel.ERROR);
             }
         }
         public void GenerateNRTM11(object sender, DoWorkEventArgs e)
@@ -191,7 +191,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM11");
+                mainForm.LogText("ERROR: can not run NR-TM11", LogLevel.ERROR);
             }
         }
 
@@ -210,7 +210,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM12");
+                mainForm.LogText("ERROR: can not run NR-TM12", LogLevel.ERROR);
             }
         }
         public void GenerateNRTM20(object sender, DoWorkEventArgs e)
@@ -227,7 +227,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM20");
+                mainForm.LogText("ERROR: can not run NR-TM20", LogLevel.ERROR);
             }
         }
 
@@ -245,7 +245,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM20a");
+                mainForm.LogText("ERROR: can not run NR-TM20a", LogLevel.ERROR);
             }
         }
 
@@ -263,7 +263,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM31");
+                mainForm.LogText("ERROR: can not run NR-TM31", LogLevel.ERROR);
             }
         }
 
@@ -281,7 +281,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM31a");
+                mainForm.LogText("ERROR: can not run NR-TM31a", LogLevel.ERROR);
             }
         }
 
@@ -299,7 +299,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM32");
+                mainForm.LogText("ERROR: can not run NR-TM32", LogLevel.ERROR);
             }
         }
 
@@ -317,7 +317,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM33");
+                mainForm.LogText("ERROR: can not run NR-TM33", LogLevel.ERROR);
             }
         }
 
@@ -335,7 +335,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: XEON kill pcie fail");
+                mainForm.LogText("ERROR: XEON kill pcie fail", LogLevel.ERROR);
             }
         }
         #endregion
@@ -383,7 +383,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("Mode Error");
+                    mainForm.LogText("Mode Error", LogLevel.ERROR);
                 }
 
             }
@@ -408,7 +408,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh" + "\n" + ex.Message);
+                mainForm.LogText("ERROR: can not run L1.sh" + "\n" + ex.Message, LogLevel.ERROR);
             }
         }
         public void L1sh_Port2(object sender, DoWorkEventArgs e)
@@ -427,7 +427,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh");
+                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
         public void L1sh_Port3(object sender, DoWorkEventArgs e)
@@ -446,7 +446,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh");
+                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
         public void L1sh_Port4(object sender, DoWorkEventArgs e)
@@ -465,7 +465,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh");
+                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
 
@@ -492,7 +492,7 @@ namespace _5GAutoTool
             }
             catch(Exception ex)
             {
-                mainForm.LogText("ERROR: Xeon D: Can not find throughput: " + ex.Message);
+                mainForm.LogText("ERROR: Xeon D: Can not find throughput: " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -528,7 +528,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: XEON pkill fail");
+                mainForm.LogText("ERROR: XEON pkill fail", LogLevel.ERROR);
             }
         }
 
@@ -547,7 +547,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: Xeon D switch port fail");
+                mainForm.LogText("ERROR: Xeon D switch port fail", LogLevel.ERROR);
             }
         }
 
@@ -568,7 +568,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: Xeon D config L1.sh Tae fail");
+                mainForm.LogText("ERROR: Xeon D config L1.sh Tae fail", LogLevel.ERROR);
             }
         }
         public void L2Tae()
@@ -587,7 +587,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: Xeon D Config L2.sh Tae fail");
+                mainForm.LogText("ERROR: Xeon D Config L2.sh Tae fail", LogLevel.ERROR);
             }
         }
 
@@ -604,7 +604,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("BBU and RRU are out of sync");
+                mainForm.LogText("BBU and RRU are out of sync", LogLevel.WARN);
             }
         }
         public void cmd(string cmd)
@@ -635,7 +635,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText( e.Message);
+                mainForm.LogText( e.Message, LogLevel.ERROR);
             }
         }
     }

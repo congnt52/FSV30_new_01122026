@@ -171,7 +171,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void cliCommand(string cli)
@@ -194,7 +194,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -231,7 +231,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
             return rruSync;
         }
@@ -294,7 +294,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void RRUVER(out string buidDate)
@@ -324,7 +324,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -350,7 +350,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -378,7 +378,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -405,7 +405,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -448,7 +448,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -506,7 +506,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -540,7 +540,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -573,7 +573,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void NEW_RXSENS(out string TP)
@@ -604,7 +604,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -636,7 +636,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void NEW_RXDYN(out string TP)
@@ -667,7 +667,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -699,7 +699,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void STPTRX()
@@ -724,7 +724,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -752,7 +752,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -785,7 +785,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp = new string[8];
@@ -825,7 +825,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -852,7 +852,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -871,7 +871,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -901,7 +901,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp1 = new string[6];
@@ -943,7 +943,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void SwitchChip(string i)
@@ -968,7 +968,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         //8.7.2024 - Swwitch group Redhat
@@ -995,7 +995,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1035,7 +1035,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1066,7 +1066,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1098,7 +1098,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp3 = new string[8];
@@ -1135,7 +1135,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1163,7 +1163,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1199,7 +1199,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1235,7 +1235,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1266,7 +1266,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1292,7 +1292,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1306,7 +1306,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1357,7 +1357,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1383,7 +1383,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void CHG_RX_GAIN(string port, string gain)
@@ -1408,7 +1408,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1434,7 +1434,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1453,7 +1453,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1472,7 +1472,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1499,7 +1499,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1567,7 +1567,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public int Init_DFE()
@@ -1603,7 +1603,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
             return i;
         }
@@ -1667,13 +1667,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("command RXSENS_V2: FAIL");
+                        mainForm.LogText("command RXSENS_V2: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void RXSENS_V3(out string TP)
@@ -1700,13 +1700,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("command RXSENS_V3: FAIL");
+                        mainForm.LogText("command RXSENS_V3: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message);
+                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1751,18 +1751,18 @@ namespace _5GAutoTool
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        mainForm.LogText("command STR_RXSENS_V2: PASS");
+                        mainForm.LogText("command STR_RXSENS_V2: PASS", LogLevel.SUCCESS);
                         isSuccess = true;
                     }
                     else
                     {
-                        mainForm.LogText("command STR_RXSENS_V2: FAIL");
+                        mainForm.LogText("command STR_RXSENS_V2: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("<STR_RXSENS_V2> OAM Exception: " + e.Message);
+                mainForm.LogText("<STR_RXSENS_V2> OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
             return isSuccess;
@@ -1799,18 +1799,18 @@ namespace _5GAutoTool
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        mainForm.LogText("command STR_RXSENS_V3: PASS");
+                        mainForm.LogText("command STR_RXSENS_V3: PASS", LogLevel.SUCCESS);
                         isSuccess = true;
                     }
                     else
                     {
-                        mainForm.LogText("command STR_RXSENS_V3: FAIL");
+                        mainForm.LogText("command STR_RXSENS_V3: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("<STR_RXSENS_V3> OAM Exception: " + e.Message);
+                mainForm.LogText("<STR_RXSENS_V3> OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
             return isSuccess;
