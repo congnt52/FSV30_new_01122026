@@ -27,7 +27,7 @@ namespace _5GAutoTool
         {
             port = Port;
         }
-        public void Connection(string IP, string Cmd, out string manufacturer, out string model, out string serial)
+        public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
             manufacturer = "ERROR";
             model = "ERROR";
@@ -43,7 +43,7 @@ namespace _5GAutoTool
                 manufacturer = tmp[0].ToString();
                 model = tmp[1].ToString();
                 serial = tmp[2].ToString();
-                if (tmp[0].ToString() == "Agilent Technologies")
+                if (tmp[1].ToString() == Instrument)
                 {
                     mainForm.LogText("N9020A: connected to " + IP);
                 }
@@ -354,25 +354,39 @@ namespace _5GAutoTool
                 n9020a.WriteString("MEAS:PVT?", true);
                 object[] n9020a_TransONOFF;
                 n9020a_TransONOFF = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                offPower = n9020a_TransONOFF[7].ToString();
-                Rising_Period = n9020a_TransONOFF[5].ToString();
-                Falling_Period = n9020a_TransONOFF[6].ToString();
+                offPower = Math.Round(double.Parse(n9020a_TransONOFF[7].ToString()), 3).ToString();
+                Rising_Period = Math.Round(double.Parse(n9020a_TransONOFF[5].ToString())*1e6, 3).ToString();
+                Falling_Period = Math.Round(double.Parse(n9020a_TransONOFF[6].ToString())*1e6, 3).ToString();
                 string[] OnOff9020a = new string[]
                 {
                     n9020a_TransONOFF[2].ToString(),
-                    n9020a_TransONOFF[7].ToString(),
+                    n9020a_TransONOFF[7].ToString(), 
                     n9020a_TransONOFF[8].ToString(),
                     n9020a_TransONOFF[9].ToString(),
                     n9020a_TransONOFF[5].ToString(),
                     n9020a_TransONOFF[6].ToString(),
                 };
-                transPeriod = Math.Max(int.Parse(Rising_Period), int.Parse(Falling_Period)).ToString();
+                double tmpTransperiod = -1;
+                if(double.TryParse(Rising_Period,out double on_period))
+                {
+                    tmpTransperiod = Math.Max(on_period,tmpTransperiod);
+                }
+                if (double.TryParse(Falling_Period, out double off_period))
+                {
+                    if(off_period < 9.91e+37)
+                    {
+                        tmpTransperiod = Math.Max(off_period, tmpTransperiod);
+                    }                    
+                }
+                //transPeriod = Math.Max(int.Parse(Rising_Period), int.Parse(Falling_Period)).ToString();
+                transPeriod = (tmpTransperiod >= 0) ? tmpTransperiod.ToString() : "ERROR";
+
                 string[] result = new string[] {offPower, transPeriod };
                 mainForm.DLCsvRecord(data, OnOff9020a, result, mode, TM, OnOff9020a.Length, result.Length, port);
             }
             catch
             {
-                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL");
+                mainForm.LogText("N9020A TransON/OFF measurement: FAIL");
             }
         }
 
@@ -565,15 +579,15 @@ namespace _5GAutoTool
                 n9020a.WriteString("READ:ACP?", true);
                 object[] obj;
                 obj = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                if (offset == "25" || offset == "-15" || offset == "-5")
+                if (offset == "-25" || offset == "-15" || offset == "-5")
                 {
-                    aclr = Math.Min(Math.Abs(double.Parse(obj[6].ToString())), Math.Abs(double.Parse(obj[8].ToString())));
-                    mainForm.LogText(obj[6] + "\n" + obj[8]);
+                    aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
+                    mainForm.LogText(obj[4] + "\n" + obj[14]);
                 }
-                else if (offset == "-25" || offset == "15" || offset == "5")
+                else if (offset == "25" || offset == "15" || offset == "5")
                 {
-                    aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[10].ToString())));
-                    mainForm.LogText(obj[4] + "\n" + obj[10]);
+                    aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
+                    mainForm.LogText(obj[4] + "\n" + obj[14]);
                 }
             }
             catch (Exception)

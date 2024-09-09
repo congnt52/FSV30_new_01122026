@@ -971,6 +971,33 @@ namespace _5GAutoTool
                 mainForm.LogText("OAM Exception: " + e.Message);
             }
         }
+        //8.7.2024 - Swwitch group Redhat
+        public void SwitchGroup(string GroupId)
+        {
+            try
+            {
+                if (oam.IsConnected)
+                {                    
+                    oam.Send($"SWT RXGRP: DUId=1, GroupId={GroupId};");
+                    Console.WriteLine($"SWT RXGRP: DUId=1, GroupId={GroupId};");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        Console.WriteLine("Switch to RX_group " + GroupId);
+                    }
+                    else
+                    {
+                        Console.WriteLine("CLI Switch group: FAIL");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                mainForm.LogText("OAM Exception: " + e.Message);
+            }
+        }
 
         public void AISG(out bool flag)
         {
@@ -1385,13 +1412,13 @@ namespace _5GAutoTool
             }
         }
 
-        public void CAL_RRU_PWR(string port, string mode, string vsaPower)
+        public void CAL_RRU_PWR(string totalchn, string channarr, string mode, string vsaPower)
         {
             try
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send("CAL RRU_PWR: CellId=1, channel_index=" + port + ", mode=" + mode + ", vsa_power=" + vsaPower + ";");
+                    oam.Send("CAL RRU_PWR: CellId=1" + ", mode=" + mode + ", total_channel=" + totalchn + ", channel_arr=" + channarr + ", vsa_power=" + vsaPower + ";");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -1411,13 +1438,13 @@ namespace _5GAutoTool
             }
         }
 
-        public void CLB_XADC(string port)
+        public void CLB_XADC(string totalchn, string channarr)
         {
             try
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send("CLB XADC: CellId=1, channel_index=" + port + ";");
+                    oam.Send("CLB XADC: CellId=1" + ", total_channel=" + totalchn + ", channel_arr=" + channarr + "; ");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -1430,13 +1457,13 @@ namespace _5GAutoTool
             }
         }
 
-        public void CALIB_RRU(string port, string lowRange, string highRange)
+        public void CALIB_RRU(string totalchn, string channarr, string lowRange, string highRange)
         {
             try
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send("CALIB RRU: CellId=1, channel_index=" + port + ", gain_low_range=" + lowRange + ", gain_high_range=" + highRange + ";");
+                    oam.Send("CALIB RRU: CellId=1" + ", total_channel=" + totalchn + ", channel_arr=" + channarr + ", gain_low_range=" + lowRange + ", gain_high_range=" + highRange + ";");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);

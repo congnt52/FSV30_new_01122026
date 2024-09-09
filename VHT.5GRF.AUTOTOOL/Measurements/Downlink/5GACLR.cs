@@ -33,7 +33,6 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(3000);
-                    vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     //===19.2.2024 change VSA to single mode ===
@@ -47,7 +46,7 @@ namespace _5GAutoTool
 
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
-                    vsa.LoadMeasurementSetup("ACLR", setFreq);
+                    vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
                     bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();

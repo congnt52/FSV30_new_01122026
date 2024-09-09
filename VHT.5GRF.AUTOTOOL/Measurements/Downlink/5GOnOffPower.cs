@@ -31,7 +31,7 @@ namespace _5GAutoTool
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
                     System.Threading.Thread.Sleep(5000);
-                    bbu.Generate_NRTM(NRTM);
+                    //bbu.Generate_NRTM(NRTM);
                     vsa.SetParameter(setFreq, setAtt);
                     System.Threading.Thread.Sleep(3000);
                     vsa.AdjustTiming();

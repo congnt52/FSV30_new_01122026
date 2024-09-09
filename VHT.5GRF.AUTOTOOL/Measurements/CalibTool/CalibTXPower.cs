@@ -23,7 +23,7 @@ namespace _5GAutoTool
         double lowRange, highRange, lowPower, highPower, gainLimit, lowGainLimit;
         double lowGain, highGain;
         int dfe = 1;
-        public void calibTX(VSA vsa, BBU bbu, RRU rru, string port, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
+        public void calibTX(VSA vsa, BBU bbu, RRU rru, string totalchn, string channarr, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
         {
             rruReadingPower = "";
             gainTX = ""; 
@@ -129,21 +129,23 @@ namespace _5GAutoTool
                 lowGainLimit = 40000;
             }
             highRange = double.Parse(powerExpected) * 1000;
+            bbu.Calib_RRU("STR");
             if (sameMode != mode)
             {
                 vsa.LoadMeasurementSetup(NRTM, setFreq);
                 vsa.SetParameter(setFreq, setAtt);
                 bbu.Generate_NRTM(NRTM);
-                VSAPower(bbu, vsa, port, double.Parse(gainDefault), out lowPower);
+                
+                VSAPower(bbu, vsa, totalchn, channarr, double.Parse(gainDefault), out lowPower);
                 if (lowPower <= ((double.Parse(powerExpected)*1000) + gainLimit - double.Parse(gainDefault)) || lowPower >= highRange)
                 {
                     powerMeas = (lowPower / 1000).ToString();
                 }
                 else if (lowPower >= (lowRange - 1000) && lowPower <= (lowRange + 1000))
                 {
-                    bbu.CAL_RRU_PWR(port, "low", lowPower.ToString());
+                    bbu.CAL_RRU_PWR(totalchn, channarr, "LOW", lowPower.ToString());
                     double highGain = double.Parse(gainDefault) - (highRange - lowPower);
-                    VSAPower(bbu, vsa, port, highGain, out highPower);
+                    VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                     while (true)
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -160,13 +162,13 @@ namespace _5GAutoTool
                                 flagCalib = false;
                                 break;
                             }
-                            VSAPower(bbu, vsa, port, highGain, out highPower);
+                            VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                         }
                     }
                     if (flagCalib)
                     {
-                        bbu.CAL_RRU_PWR(port, "high", highPower.ToString());
-                        Calib(bbu, vsa, port, lowRange.ToString(), highRange.ToString(), out powerMeas);
+                        bbu.CAL_RRU_PWR(totalchn, channarr, "HIGH", highPower.ToString());
+                        Calib(bbu, vsa, totalchn, channarr, lowRange.ToString(), highRange.ToString(), out powerMeas);
                     }
                     else
                     {
@@ -190,13 +192,13 @@ namespace _5GAutoTool
                         {
                             break;
                         }
-                        VSAPower(bbu, vsa, port, newGain, out lowPower);
+                        VSAPower(bbu, vsa, totalchn, channarr, newGain, out lowPower);
                     }
                     if (flagCalib)
                     {
-                        bbu.CAL_RRU_PWR(port, "low", lowPower.ToString());
+                        bbu.CAL_RRU_PWR(totalchn, channarr, "LOW", lowPower.ToString());
                         double highGain = double.Parse(gainDefault) - (highRange - lowPower);
-                        VSAPower(bbu, vsa, port, highGain, out highPower);
+                        VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                         while (true)
                         {
                             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -213,13 +215,13 @@ namespace _5GAutoTool
                                     flagCalib = false;
                                     break;
                                 }
-                                VSAPower(bbu, vsa, port, highGain, out highPower);
+                                VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                             }
                         }
                         if (flagCalib)
                         {
-                            bbu.CAL_RRU_PWR(port, "high", highPower.ToString());
-                            Calib(bbu, vsa, port, lowRange.ToString(), highRange.ToString(), out powerMeas);
+                            bbu.CAL_RRU_PWR(totalchn, channarr, "HIGH", highPower.ToString());
+                            Calib(bbu, vsa, totalchn, channarr, lowRange.ToString(), highRange.ToString(), out powerMeas);
                         }
                         else
                         {
@@ -236,16 +238,16 @@ namespace _5GAutoTool
             else
             {
                 vsa.SetParameter(setFreq, setAtt);
-                VSAPower(bbu, vsa, port, double.Parse(gainDefault), out lowPower);
+                VSAPower(bbu, vsa, totalchn, channarr, double.Parse(gainDefault), out lowPower);
                 if (lowPower <= ((double.Parse(powerExpected) * 1000) + gainLimit - double.Parse(gainDefault)) || lowPower >= highRange)
                 {
                     powerMeas = (lowPower / 1000).ToString();
                 }
                 else if (lowPower >= (lowRange - 1000) && lowPower <= (lowRange + 1000))
                 {
-                    bbu.CAL_RRU_PWR(port, "low", lowPower.ToString());
+                    bbu.CAL_RRU_PWR(totalchn, channarr, "LOW", lowPower.ToString());
                     double highGain = double.Parse(gainDefault) - (highRange - lowPower);
-                    VSAPower(bbu, vsa, port, highGain, out highPower);
+                    VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                     while (true)
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -262,13 +264,13 @@ namespace _5GAutoTool
                                 flagCalib = false;
                                 break;
                             }
-                            VSAPower(bbu, vsa, port, highGain, out highPower);
+                            VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                         }
                     }
                     if (flagCalib)
                     {
-                        bbu.CAL_RRU_PWR(port, "high", highPower.ToString());
-                        Calib(bbu, vsa, port, lowRange.ToString(), highRange.ToString(), out powerMeas);
+                        bbu.CAL_RRU_PWR(totalchn, channarr, "HIGH", highPower.ToString());
+                        Calib(bbu, vsa, totalchn, channarr, lowRange.ToString(), highRange.ToString(), out powerMeas);
                     }
                     else
                     {
@@ -292,13 +294,13 @@ namespace _5GAutoTool
                         {
                             break;
                         }
-                        VSAPower(bbu, vsa, port, newGain, out lowPower);
+                        VSAPower(bbu, vsa, totalchn, channarr, newGain, out lowPower);
                     }
                     if (flagCalib)
                     {
-                        bbu.CAL_RRU_PWR(port, "low", lowPower.ToString());
+                        bbu.CAL_RRU_PWR(totalchn, channarr, "LOW", lowPower.ToString());
                         double highGain = double.Parse(gainDefault) - (highRange - lowPower);
-                        VSAPower(bbu, vsa, port, highGain, out highPower);
+                        VSAPower(bbu, vsa, totalchn, channarr, highGain, out highPower);
                         while (true)
                         {
                             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -315,13 +317,13 @@ namespace _5GAutoTool
                                     flagCalib = false;
                                     break;
                                 }
-                                VSAPower(bbu, vsa, port, highGain,out highPower);
+                                VSAPower(bbu, vsa, totalchn, channarr, highGain,out highPower);
                             }
                         }
                         if (flagCalib)
                         {
-                            bbu.CAL_RRU_PWR(port, "high", highPower.ToString());
-                            Calib(bbu, vsa,port, lowRange.ToString(), highRange.ToString(), out powerMeas);
+                            bbu.CAL_RRU_PWR(totalchn, channarr, "high", highPower.ToString());
+                            Calib(bbu, vsa,totalchn, channarr, lowRange.ToString(), highRange.ToString(), out powerMeas);
                         }
                         else
                         {
@@ -333,15 +335,16 @@ namespace _5GAutoTool
                         powerMeas = (lowPower / 1000).ToString();
                     }
                 }
+                bbu.Calib_RRU("STP");
             }
         }
-        public void VSAPower(BBU bbu, VSA vsa, string port, double gain, out double power)
+        public void VSAPower(BBU bbu, VSA vsa, string totalchn, string channarr, double gain, out double power)
         {
-            bbu.CHG_TX_GAIN(port, gain.ToString());
+            bbu.CHG_TX_GAIN(channarr, gain.ToString());
             string tmp;
             vsa.AutoScale();
             System.Threading.Thread.Sleep(3000);
-            vsa.OutputPowerMeasurement(int.Parse(port), bbu, out tmp);
+            vsa.OutputPowerMeasurement(int.Parse(channarr), bbu, out tmp);
             double.TryParse(tmp, out power);
             power = Math.Round(power,1) * 1000;
             Console.WriteLine(power);
@@ -360,13 +363,13 @@ namespace _5GAutoTool
 
         //    return retVal;
         //}
-        public void Calib(BBU bbu, VSA vsa, string port, string lowRange, string highRange, out string powerMeas)
+        public void Calib(BBU bbu, VSA vsa, string totalchn, string channarr, string lowRange, string highRange, out string powerMeas)
         {
             powerMeas = "";
-            bbu.CLB_XADC(port);
-            bbu.CALIB_RRU(port, lowRange, highRange);
+            bbu.CLB_XADC(totalchn, channarr);
+            bbu.CALIB_RRU(totalchn, channarr, lowRange, highRange);
             vsa.AutoScale();
-            vsa.OutputPowerMeasurement(int.Parse(port), bbu, out powerMeas);
+            vsa.OutputPowerMeasurement(int.Parse(channarr), bbu, out powerMeas);
         }
     }
 }

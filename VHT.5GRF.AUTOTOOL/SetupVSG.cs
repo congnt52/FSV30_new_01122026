@@ -85,7 +85,7 @@ namespace _5GAutoTool
                 if(connectionSTT1 != "VSG1_Connected")
                 {
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B"|| model1 == "M9410A")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;
@@ -109,7 +109,7 @@ namespace _5GAutoTool
                 {
                     VSG1.Instrument(instrument1);
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || manufacturer1 == "Keysight" || model1 == "N5182B" || model1 == "M9410A")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;
@@ -126,7 +126,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
+                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz" || model2 == "M9410A")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -165,7 +165,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG2Connection(IP2, Cmd2, instrument2, out manufacturer2, out model2, out serial2);
-                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz")
+                    if (model2 == "CMW" || model2 == "SGS" || model2 == "N5182B" || manufacturer2 == "Agilent Technologies" || manufacturer2 == "Rohde&Schwarz" || model2 == "M9410A")
                     {
                         connectionSTT2 = "VSG2_Connected";
                         lblMfrName2.Text = manufacturer2;
@@ -182,7 +182,7 @@ namespace _5GAutoTool
                     }
                     System.Threading.Thread.Sleep(300);
                     this.mainForm.VSG3Connection(IP3, Cmd3, instrument3, out manufacturer3, out model3, out serial3);
-                    if (model3 == "CMW" || model3 == "SGS" || model3 == "N5182B" || manufacturer3 == "Agilent Technologies" || manufacturer3 == "Rohde&Schwarz")
+                    if (model3 == "CMW" || model3 == "SGS" || model3 == "N5182B" || manufacturer3 == "Agilent Technologies" || manufacturer3 == "Rohde&Schwarz" || model3 == "M9410A")
                     {
                         connectionSTT3 = "VSG3_Connected";
                         lblMfrName3.Text = manufacturer3;

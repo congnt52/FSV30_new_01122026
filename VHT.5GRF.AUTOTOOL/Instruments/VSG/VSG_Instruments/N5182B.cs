@@ -11,6 +11,7 @@ namespace _5GAutoTool
     {
         public Form5GAT mainForm;
         public string Alias;
+        public Keysight.SignalStudio.N7631.Api api;
         public N5182B(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -19,9 +20,9 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 N5182b = new Ivi.Visa.Interop.FormattedIO488();
 
         //// TODO: Define a new api() using for N7631C.dll
-        private Keysight.SignalStudio.N7631.Api api = new Api();
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
+            api = new Api();
             Manufacturer = "ERROR";
             Model = "ERROR";
             Serial = "ERROR";
@@ -36,6 +37,7 @@ namespace _5GAutoTool
                 if (api.ConnectInstrument(ConnectCmd))
                 {
                     Model = api.SignalGenerator.InstrumentModelNumber.ToString();
+                    
                     Manufacturer = "Keysight";
                     //Serial = api.SignalGenerator;
                     mainForm.LogText("LOG: N5182B using N7631C API Connected!");

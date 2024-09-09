@@ -300,8 +300,10 @@
             this.cboVSAList.FormattingEnabled = true;
             this.cboVSAList.Items.AddRange(new object[] {
             "N9020A",
+            "N9020B",
             "FSW26",
-            "FSV3030"});
+            "FSV3030",
+            "M9410A"});
             this.cboVSAList.Location = new System.Drawing.Point(247, 31);
             this.cboVSAList.Margin = new System.Windows.Forms.Padding(4);
             this.cboVSAList.Name = "cboVSAList";

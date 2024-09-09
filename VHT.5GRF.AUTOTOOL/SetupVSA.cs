@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Office.Interop.Excel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -47,47 +48,31 @@ namespace _5GAutoTool
             cboIP.Text = ipVSA;
             Console.WriteLine(VSA_name + " IP: " + ipVSA);
         }
+        private void setConnectedState(string manufacturer, string model, string serial)
+        {
+            connectionSTT = "VSA_Connected";
+            lblMfrName.Text = manufacturer;
+            lbSearialNumber.Text = model;
+            lblModel.Text = serial;
+            txtRespond.Text = manufacturer + '/' + model + '/' + serial;
+            lblStatus.Text = "Connected";
+            lblStatus.ForeColor = System.Drawing.Color.Green;
+        }
         private void btnCheckInfo_Click(object sender, EventArgs e)
         {
             if (connectionSTT != "VSA_Connected")
             {
                 btnSend.Enabled = true;
-                string manufacturer = "";
+                string manufacturer = "ERROR";
                 string model = "";
                 string serial = "";
                 string Cmd = "*IDN?";
                 string IP = cboIP.Text;
                 string instrument = cboVSAList.Text;
                 this.mainForm.VSAConnection(IP, Cmd, instrument, out manufacturer, out model, out serial);
-                if (manufacturer == "Rohde&Schwarz" && instrument =="FSV3030")
+                if (instrument == model)
                 {
-                    connectionSTT = "VSA_Connected";
-                    lblMfrName.Text = manufacturer;
-                    lbSearialNumber.Text = model;
-                    lblModel.Text = serial;
-                    txtRespond.Text = manufacturer + '/' + model + '/' + serial;
-                    lblStatus.Text = "Connected";
-                    lblStatus.ForeColor = System.Drawing.Color.Green;
-                }
-                else if(manufacturer == "Agilent Technologies" && instrument == "N9020A")
-                {
-                    connectionSTT = "VSA_Connected";
-                    lblMfrName.Text = manufacturer;
-                    lbSearialNumber.Text = model;
-                    lblModel.Text = serial;
-                    txtRespond.Text = manufacturer + '/' + model + '/' + serial;
-                    lblStatus.Text = "Connected";
-                    lblStatus.ForeColor = System.Drawing.Color.Green;
-                }
-                else if (manufacturer == "Rohde&Schwarz" && instrument == "FSW26")
-                {
-                    connectionSTT = "VSA_Connected";
-                    lblMfrName.Text = manufacturer;
-                    lbSearialNumber.Text = model;
-                    lblModel.Text = serial;
-                    txtRespond.Text = manufacturer + '/' + model + '/' + serial;
-                    lblStatus.Text = "Connected";
-                    lblStatus.ForeColor = System.Drawing.Color.Green;
+                    setConnectedState(manufacturer, model, serial);
                 }
                 else
                 {
@@ -154,17 +139,20 @@ namespace _5GAutoTool
 
         private void cboInstrument_TextChanged(object sender, EventArgs e)
         {
-            if (cboVSAList.Text == "FSV3030")
+            switch(cboVSAList.Text)
             {
-                cboIP.Text = "192.168.185.212";
-            }
-            if (cboVSAList.Text == "N9020A")
-            {
-                cboIP.Text = "10.0.0.110";
-            }
-            if (cboVSAList.Text == "FSW26")
-            {
-                cboIP.Text = "10.0.0.111";
+                case "FSV3030":
+                    cboIP.Text = "192.168.185.212";
+                    break;
+                case "N9020A":
+                    cboIP.Text = "10.0.0.110";
+                    break;
+                case "N9020B":
+                    cboIP.Text = "192.168.100.10";
+                    break;
+                case "M9410A":
+                    cboIP.Text = "4";
+                    break;
             }
         }
 

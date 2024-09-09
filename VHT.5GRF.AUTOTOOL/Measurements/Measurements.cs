@@ -165,9 +165,9 @@ namespace _5GAutoTool
         }
 
         // calib tool tx
-        public void calibTX(VSA vsa, BBU bbu, RRU rru, string port, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
+        public void calibTX(VSA vsa, BBU bbu, RRU rru, string totalchn, string channarr, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
         {
-            calibTXPower.calibTX(vsa, bbu, rru, port, NRTM, setAtt, setFreq, gainDefault, powerExpected, out powerMeas, out rruReadingPower, out gainTX);
+            calibTXPower.calibTX(vsa, bbu, rru, totalchn, channarr, NRTM, setAtt, setFreq, gainDefault, powerExpected, out powerMeas, out rruReadingPower, out gainTX);
         }
         public void calibRX(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string setFreq, string power, out double rxDeviation, out bool flag)
         {

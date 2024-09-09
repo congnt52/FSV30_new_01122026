@@ -1,4 +1,6 @@
-﻿using System;
+﻿using _5GAutoTool.Measurements;
+using Microsoft.Office.Interop.Word;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -31,6 +33,7 @@ namespace _5GAutoTool
         //string[] tmpArr = new string[4]; // 16.2.2024 - bo
         string[] tmpArr = null; //16.2.2024 - them moi
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "WS RBOFS", "IS FREQ", "IS PWR LVL", "IS RBOFS", "THROUGHPUT" };
+        PortMapping currPort;
         /// <summary>
         /// THỰC HIỆN CÁC BÀI ĐO CHƯỜNG 7 SỬ DỤNG 1 VSG TẠO TÍN HIỆU WANTED VÀ 1 VSG TẠO TÍN HIỆU NHIỄU
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
@@ -40,6 +43,10 @@ namespace _5GAutoTool
             TP = -1;
             string throughput = "ERROR";
             string isPower = "";
+
+            //ServerRedhat - finding PortMapping
+            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());
 
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr); 
@@ -647,8 +654,10 @@ namespace _5GAutoTool
             //28.3.2024 - sua lai code xu ly neu tra ve chuoi null
             if(tmpArr!=null && tmpArr.Length > 0)
             {
-                int index = (port - 1) % tmpArr.Length;
-                double.TryParse(tmpArr[index], out tmpTP);
+                //int index = (port - 1) % tmpArr.Length;
+                //double.TryParse(tmpArr[index], out tmpTP);
+                //Redhat - get throughput
+                double.TryParse(tmpArr[currPort.StreamIndex], out tmpTP);
             }            
             return tmpTP;
         }

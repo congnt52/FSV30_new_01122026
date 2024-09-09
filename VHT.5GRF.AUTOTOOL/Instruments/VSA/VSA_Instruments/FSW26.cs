@@ -31,7 +31,7 @@ namespace _5GAutoTool
         {
             port = Port;
         }
-        public void Connection(string IP, string Cmd, out string manufacturer, out string model, out string serial)
+        public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
             manufacturer = "ERROR";
             model = "ERROR";
@@ -46,7 +46,7 @@ namespace _5GAutoTool
                 manufacturer = tmp[0].ToString();
                 model = tmp[1].ToString();
                 serial = tmp[2].ToString();
-                if (tmp[0].ToString() == "Rohde&Schwarz")
+                if (tmp[1].ToString() == Instrument)
                 {
                     mainForm.LogText("FSW26: connected to " + IP);
                     //Preset configuration

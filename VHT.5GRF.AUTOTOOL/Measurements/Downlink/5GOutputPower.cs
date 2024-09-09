@@ -42,13 +42,13 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
+                    System.Threading.Thread.Sleep(5000);
                     bbu.Generate_NRTM(NRTM);
                     Console.WriteLine(setFreq);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1000);
+                    System.Threading.Thread.Sleep(1);
                     //===19.2.2024 change VSA to single mode ===
                     vsa.SingleSweepOnOff(0);
                     //++++++++++++++++++++++++++++++++++++++++++

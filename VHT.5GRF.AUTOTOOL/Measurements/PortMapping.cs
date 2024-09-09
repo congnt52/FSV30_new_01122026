@@ -18,6 +18,12 @@ namespace _5GAutoTool.Measurements
             Port=port;
             XRanIndex=xRanIndex;
             StreamIndex=streamIndex;
-        }   
+        }  
+        public PortMapping()
+        {
+            Port=0;
+            XRanIndex=0;
+            StreamIndex=0;
+        }
     }
 }

@@ -45,6 +45,7 @@ public class VSG:IInstrument
         public CMW100 cmw100;
         private SMW200A smw200a;
         private SGS100A sgs100a;
+        public M9410a m9410a;
         string instrumentVSG = "0";
         public Form5GAT mainForm;
         public VSG(Form5GAT mMainForm)
@@ -54,6 +55,7 @@ public class VSG:IInstrument
             cmw100 = new CMW100(mainForm);
             sgs100a = new SGS100A(mainForm);
             smw200a = new SMW200A(mainForm);
+            m9410a = new M9410a(mainForm);
         }
         // Lua chon loai may VSG (Bat buoc)
         /*
@@ -93,6 +95,11 @@ public class VSG:IInstrument
                 sgs100a.Connection(ip, cmd, out manufacturer, out model, out serial);
                 Model = "SGS100A";
             }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.Connect(ip, cmd, out manufacturer, out model, out serial);
+                Model = "M9410A";
+            }
             //TODO: Minhnt59 - VSG Connection 
             IpAddress = ip;
             Manufacturer = manufacturer;
@@ -121,6 +128,10 @@ public class VSG:IInstrument
             {
                 sgs100a.SendCmd("*IDN?", out tmp);
             }
+            else if (instrumentVSG == "SGS100A")
+            {
+                m9410a.SendCmd("*IDN?", out tmp);
+            }
 
             return tmp;
         }
@@ -141,6 +152,10 @@ public class VSG:IInstrument
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.Disconnect();
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.Disconnect();
             }
             //TODO: Minhnt59 - VSG Disconnect
             Status = "No connection";
@@ -165,6 +180,10 @@ public class VSG:IInstrument
             {
                 sgs100a.SendCmd(Cmd, out respond);
             }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.SendCmd(Cmd, out respond);
+            }
         }
         public void SetFreq(string freqSet)
         {
@@ -184,6 +203,10 @@ public class VSG:IInstrument
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.SetFreq(freqSet);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.SetFreq(freqSet);
             }
             //TODO: Minhnt59 - setfrequency
             double.TryParse(freqSet, out SetFrequencyValue);
@@ -209,6 +232,10 @@ public class VSG:IInstrument
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.SetPower(powerSet);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.SetPower(powerSet);
             }
         }
 
@@ -255,6 +282,16 @@ public class VSG:IInstrument
                 System.Threading.Thread.Sleep(500);
                 sgs100a.RFOnOff(1);
             }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.RFOnOff(0);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.SetFreq(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.RFOnOff(1);
+            }
         }
         /// <summary>
         /// Setup bài đo Reference sensitivity
@@ -294,6 +331,17 @@ public class VSG:IInstrument
                 System.Threading.Thread.Sleep(500);
                 smw200a.RFOnOff(1, 1);
             }
+            else if (instrumentVSG == "M9410A")
+            {
+                string filename = "FRC-A1-5-51rb_7d1s2u_oran";
+                m9410a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.SetFreq(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(2000);
+                m9410a.RFOnOff(1);
+            }
         }
 
         public void SetPsenWaveform(string powerSet, string freqSet, string RBOffset)
@@ -328,6 +376,15 @@ public class VSG:IInstrument
                 smw200a.SetPower(1, powerSet);
                 System.Threading.Thread.Sleep(500);
                 smw200a.RFOnOff(1, 1);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                string filename = "FRC-A1-5-51rb_7d1s2u_oran.state";
+                m9410a.LoadGFR1A15(freqSet);
+                m9410a.SetFreq(freqSet);
+                m9410a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                m9410a.RFOnOff(1);
             }
         }
         // TODO: Load test vector Dynamic Range
@@ -757,6 +814,15 @@ public class VSG:IInstrument
                 smw200a.SetPower(1, powerSet);
                 smw200a.RFOnOff(1, 1);
                 System.Threading.Thread.Sleep(500);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.TXIMDSignal();
+                m9410a.SetFreq(freqSet);
+                m9410a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                m9410a.MODOnOff(1);
+                m9410a.RFOnOff(1);
             }
         }
 

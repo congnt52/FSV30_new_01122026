@@ -7,14 +7,14 @@
     <framework targetVersion="4.7.2" profile="Full" supportedRuntime="4.0.30319" />
   </compatibleFrameworks>
   <dependency>
-    <dependentAssembly dependencyType="install" codebase="5GAutoTool.exe.manifest" size="13085">
+    <dependentAssembly dependencyType="install" codebase="5GAutoTool.exe.manifest" size="14457">
       <assemblyIdentity name="5GAutoTool.exe" version="1.0.0.3" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>1h52AIozyuDn5M5RTUStrwzZcwzkqhvkeY/Y4WPnCzE=</dsig:DigestValue>
+        <dsig:DigestValue>g5EqEo6qbdGz0cIRX3t27YjBfM/V7joYGjuEedzVLe4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

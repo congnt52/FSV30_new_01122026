@@ -41,7 +41,7 @@ namespace _5GAutoTool
                 if (NRTM == oldNRTM)
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
+                    System.Threading.Thread.Sleep(1);
                     vsa.SetParameter(setFreq, setAtt);
                     vsa.AutoScale();
                     //===19.2.2024 change VSA to single mode ===
