@@ -19,6 +19,20 @@ namespace _5GAutoTool
         SSH.SshClient xeonD;
         BackgroundWorker backgroundWorker_NRTM, backgroundWorker_RX;
         string ThroughputValue = "0";
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void Connection(string IP, string Username, string Password, out bool statusConnection)
         {
             statusConnection = false;

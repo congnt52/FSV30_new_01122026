@@ -22,6 +22,20 @@ namespace _5GAutoTool
         string[] tmpArr = null;
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "IS1 FREQ", "IS1 PWR LVL", "IS2 FREQ", "IS2 PWR LVL", "THROUGHPUT" };
         PortMapping currPort;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
         {
             TP = 0;

@@ -16,6 +16,20 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 fsv = new Ivi.Visa.Interop.FormattedIO488();
         //Form5GAT MainForm = new Form5GAT();
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         /*...........................................Connection...................................................................................*/
         public void takephoto()
         {

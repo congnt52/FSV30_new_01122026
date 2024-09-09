@@ -29,6 +29,20 @@ namespace _5GAutoTool
             public string sn_ant { get; set; }
         }
         string[] tmp = new string[5];
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void Connect(string sn_rru, out string[] sn)
         {
             sn = tmp;

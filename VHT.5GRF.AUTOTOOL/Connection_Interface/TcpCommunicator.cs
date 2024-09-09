@@ -32,6 +32,19 @@ namespace _5GAutoTool
             RemoteSocket = new Socket(IpAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         }
 
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public virtual void Connect()
         {
             try

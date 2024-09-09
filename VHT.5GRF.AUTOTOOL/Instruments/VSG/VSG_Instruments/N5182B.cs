@@ -14,15 +14,22 @@ namespace _5GAutoTool
         string currLoadPath = "";
         string currFreq = "";
 
-
-
-
         public N5182B(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
         }
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 N5182b = new Ivi.Visa.Interop.FormattedIO488();
+
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
 
         //// TODO: Define a new api() using for N7631C.dll
         private Keysight.SignalStudio.N7631.Api api;

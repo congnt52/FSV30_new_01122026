@@ -32,6 +32,20 @@ namespace _5GAutoTool
             fsw26 = new FSW26(mainForm);
             n9020b = new N9020B(mainForm);
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         // Lua chon loai may VSA (Bat buoc)
         /*
             - fsv3030 : R&S FSV3030

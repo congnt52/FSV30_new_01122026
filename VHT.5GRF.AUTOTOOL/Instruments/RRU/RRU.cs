@@ -90,6 +90,20 @@ namespace _5GAutoTool
         }
 
         SSH.SshClient evt1;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         string path = "export PATH=\"/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:/nr_sw/rru/running/bin:/nr_sw/rru/running/cfg:/nr_sw/rru/running/scripts:/nr_sw/rru/running/lib:/nr_sw/rru/running/inc:/tmp\"";
         public void RRUVersion(string Version_RRU)
         {

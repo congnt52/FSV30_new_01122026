@@ -160,6 +160,20 @@ namespace _5GAutoTool
         }
         private string IP = "192.168.120.187";
         private int Port = 1969;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void connection(string host, int port, out bool flagConnected)
         {
             flagConnected = false;

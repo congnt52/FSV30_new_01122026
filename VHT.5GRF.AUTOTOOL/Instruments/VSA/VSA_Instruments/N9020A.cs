@@ -10,7 +10,6 @@ namespace _5GAutoTool
     public class N9020A
     {
         public Form5GAT mainForm;
-        LogAdapter log = LogAdapter.Instance;
         public N9020A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -29,6 +28,7 @@ namespace _5GAutoTool
         {
             port = Port;
         }
+        LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
             log.Log(text, logLevel);

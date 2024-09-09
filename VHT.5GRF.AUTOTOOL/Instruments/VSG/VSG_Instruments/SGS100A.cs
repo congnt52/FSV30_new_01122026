@@ -24,6 +24,15 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
         object[] tmp;
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";

@@ -18,6 +18,20 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
         object[] tmp;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";
@@ -133,13 +147,13 @@ namespace _5GAutoTool
                     cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
                     mainForm.LogText($"{Alias} CMW100 Load waveform: {path}");
 
-                    ////set trigger - tam thoi ngat bo
-                    //string trigName = "Base1: External TRIG IN";
-                    //double trigDelay = 9.9715e-3;
-                    //cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​SOUR '{trigName}'");
-                    //Console.WriteLine($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
-                    //cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​DEL {trigDelay}");
-                    //Console.WriteLine($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
+                    //set trigger - tam thoi ngat bo
+                    string trigName = "Base1: External TRIG IN";
+                    double trigDelay = 9.99883e-3;
+                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​SOUR '{trigName}'");
+                    Console.WriteLine($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
+                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​DEL {trigDelay}");
+                    Console.WriteLine($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
                     currWaveform = path;
                 }     
                 else

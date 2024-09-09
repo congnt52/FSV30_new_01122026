@@ -56,6 +56,20 @@ public class VSG:IInstrument
             smw200a = new SMW200A(mainForm);
         }
 
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+
         // Lua chon loai may VSG (Bat buoc)
         /*
             - N5182B : Agilent Technologies N5182B 

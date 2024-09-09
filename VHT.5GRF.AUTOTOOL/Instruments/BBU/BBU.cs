@@ -13,7 +13,6 @@ namespace _5GAutoTool
         Server sever;
         string bbuVersion = "0";
         public Form5GAT mainForm;
-        private LogAdapter log = LogAdapter.Instance;
         public BBU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -21,6 +20,20 @@ namespace _5GAutoTool
             xeonD = new XeonD(mainForm);
             sever = new Server(mainForm);
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
 
         public void BBUVersion(string Version_BBU)
         {
