@@ -16,6 +16,20 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.ResourceManager rm = new Ivi.Visa.Interop.ResourceManager();
         Ivi.Visa.Interop.FormattedIO488 fsv = new Ivi.Visa.Interop.FormattedIO488();
         //Form5GAT MainForm = new Form5GAT();
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         /*...........................................Connection...................................................................................*/
         public void takephoto()
         {
@@ -41,16 +55,16 @@ namespace _5GAutoTool
                 serial = tmp[2].ToString();
                 if (tmp[1].ToString() == Instrument)
                 {
-                    mainForm.LogText("FSV3030: connected to " + IP);
+                    mainForm.LogText("FSV3030: connected to " + IP, LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: FSV3030 connection fail");
+                    mainForm.LogText("ERROR: FSV3030 connection fail", LogLevel.ERROR);
                 }
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 connection fail");
+                mainForm.LogText("ERROR: FSV3030 connection fail", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -75,7 +89,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("fsv3030 connect: fail");
+                mainForm.LogText("fsv3030 connect: fail", LogLevel.ERROR);
             }
         }
         /*....................................................Config FSV3030................................................................*/
@@ -91,7 +105,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 select center frequency fail");
+                mainForm.LogText("ERROR: FSV3030 select center frequency fail", LogLevel.ERROR);
             }
         }
 
@@ -105,7 +119,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 ref lever fail");
+                mainForm.LogText("ERROR: FSV3030 ref lever fail", LogLevel.ERROR);
             }
         }
         public void AutoScale()
@@ -131,7 +145,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 ref lever Offset fail");
+                mainForm.LogText("ERROR: FSV3030 ref lever Offset fail", LogLevel.ERROR);
             }
         }
         public void PHASECOMP(string ONorOFF)
@@ -144,7 +158,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Phase Compensation: FAIL");
+                mainForm.LogText("FSV3030 Phase Compensation: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -159,7 +173,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 ref lever Offset fail");
+                mainForm.LogText("ERROR: FSV3030 ref lever Offset fail", LogLevel.ERROR);
             }
         }
         /*....................................................Hàm thực hiện các bài đo................................................................*/
@@ -176,7 +190,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Load NRTM measurement: FAIL");
+                mainForm.LogText("FSV3030 Load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void OFDMPower(out string power)
@@ -195,7 +209,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Total power dynamic range Measurement: FAIL");
+                mainForm.LogText("FSV3030 Total power dynamic range Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -215,7 +229,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Total power dynamic range Measurement: FAIL");
+                mainForm.LogText("FSV3030 Total power dynamic range Measurement: FAIL", LogLevel.ERROR);
             }
         }
         string[] EVM = new string[13];
@@ -302,7 +316,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 EVM Measurement fail");
+                mainForm.LogText("ERROR: FSV3030 EVM Measurement fail", LogLevel.ERROR);
             }
         }
         public void LoadACLRSetup(string BW, string TDDFDD)
@@ -317,12 +331,12 @@ namespace _5GAutoTool
                 //fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/ACLR/ACLR_" + BW + "MHz_" + TDDFDD + "'", true);
                 fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/ACLR/ACLR_100MHz_TDD'", true);
                 System.Threading.Thread.Sleep(5000);
-                mainForm.LogText("LOG: Tai cai dat do ACLR tren VSA!");
+                //mainForm.LogText("LOG: Tai cai dat do ACLR tren VSA!");
                 mainForm.LogText("FSV3030: Recall state: ACLR_" + BW + "_" + TDDFDD);
             }
             catch
             {
-                mainForm.LogText("ERROR: FSV3030 recall state ACLR fail");
+                mainForm.LogText("ERROR: FSV3030 recall state ACLR fail", LogLevel.ERROR);
             }
         }
         public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
@@ -367,7 +381,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 ACLR Measurement: FAIL");
+                mainForm.LogText("FSV3030 ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*........................................................OBW mesurement.....................................................................*/
@@ -392,7 +406,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 load OBW measurement: FAIL");
+                mainForm.LogText("FSV3030 load OBW measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*..................................................................Transmitter ON/OFF Power.............................................................................*/
@@ -408,7 +422,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Load ON/OFF Power setup: FAIL");
+                mainForm.LogText("FSV3030 Load ON/OFF Power setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -446,7 +460,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 load TransON/OFF measurement: FAIL");
+                mainForm.LogText("FSV3030 load TransON/OFF measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -481,7 +495,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 TAE measurement: FAIL");
+                mainForm.LogText("FSV3030 TAE measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadTAESetup(string BW)
@@ -513,7 +527,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030: Load TAE Setup: FAIL");
+                mainForm.LogText("FSV3030: Load TAE Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void TAEMeas(out string taeMeas)
@@ -531,7 +545,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 TAE measurement: FAIL");
+                mainForm.LogText("FSV3030 TAE measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -616,7 +630,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030: SEM measurement: FAIL");
+                mainForm.LogText("FSV3030: SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*...............................................................................................................................................*/
@@ -656,7 +670,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSV3030 Spurious emission measurement: FAIL");
+                mainForm.LogText("FSV3030 Spurious emission measurement: FAIL", LogLevel.ERROR);
             }
         }
     }

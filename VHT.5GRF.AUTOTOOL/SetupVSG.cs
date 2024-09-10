@@ -93,6 +93,7 @@ namespace _5GAutoTool
                         lblModel1.Text = serial1;
                         lblStatus1.Text = "Connected";
                         lblStatus1.ForeColor = System.Drawing.Color.Green;
+                        
                     }
                     else
                     {

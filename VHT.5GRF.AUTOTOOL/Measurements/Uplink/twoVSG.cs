@@ -20,6 +20,7 @@ namespace _5GAutoTool
         private List<string[]> oobCoISsweepRanges = new List<string[]>();
         private bool L1TestMacV2Start = false;
         private bool L1TestMacV3Start = false;
+        private int portIndex;
         public twoVSG(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -34,6 +35,19 @@ namespace _5GAutoTool
         string[] tmpArr = null; //16.2.2024 - them moi
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "WS RBOFS", "IS FREQ", "IS PWR LVL", "IS RBOFS", "THROUGHPUT" };
         PortMapping currPort;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
         /// <summary>
         /// THỰC HIỆN CÁC BÀI ĐO CHƯỜNG 7 SỬ DỤNG 1 VSG TẠO TÍN HIỆU WANTED VÀ 1 VSG TẠO TÍN HIỆU NHIỄU
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
@@ -43,10 +57,11 @@ namespace _5GAutoTool
             TP = -1;
             string throughput = "ERROR";
             string isPower = "";
-
-            //ServerRedhat - finding PortMapping
+            //ServerRedhat - finding PortMapping and switch group port
             currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
-            bbu.SwitchGroup(currPort.XRanIndex.ToString());
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());            
+            //for debugging
+            Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
 
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr); 
@@ -95,7 +110,7 @@ namespace _5GAutoTool
                         vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
                         vsg1.setParameter(1, wsPower, wsFreq);
                         vsg2.setParameter(2, isPower, isFreq);
-                        bbu.NEW_RXSENS(out throughput);
+                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
@@ -114,7 +129,7 @@ namespace _5GAutoTool
                         vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
                         vsg1.setParameter(1, wsPower, wsFreq); //smw200a
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
-                        bbu.NEW_RXSENS(out throughput);
+                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
@@ -147,14 +162,14 @@ namespace _5GAutoTool
                         //System.Threading.Thread.Sleep(2000);
                         vsg2.setParameter(2, isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
-                        bbu.NEW_RXSENS(out throughput);
+                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     case "OOB2":
-                        //25.3.2024 - viet lai bai do oob
+                        //25.3.2024 - viet lai bai do oob                        
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
-                        if(vsg1.Model=="SMW200A")
+                        if (vsg1.Model=="SMW200A")
                         {
                             vsg1.OffSignal(2); //off nguon 2
                         }
@@ -191,7 +206,7 @@ namespace _5GAutoTool
                             vsg1.OffSignal(2);
                         }
                         getISCoLocationRangeFromExcel();
-                        oobMeasurementInSequence(bbu,vsg2,mode,setPort,step,800,wsFreq,wsPowerStr,WsRBOffset,isFreq,isPowerStr,IsRBOffset, oobCoISsweepRanges, null,out TP);
+                        oobMeasurementInSequence(bbu,vsg2,mode, portIndex, step,800,wsFreq,wsPowerStr,WsRBOffset,isFreq,isPowerStr,IsRBOffset, oobCoISsweepRanges, null,out TP);
                         break;
                     
                     // Add cases for other modes
@@ -204,7 +219,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: Can not find throughput! " + ex.Message);
+                mainForm.LogText("ERROR: Can not find throughput! " + ex.Message, LogLevel.ERROR);
                 //stop cacs testmac
                 if (L1TestMacV2Start) bbu.STOP_L1TESTMAC();
                 if (L1TestMacV3Start) bbu.STOP_L1TESTMAC_V3();
@@ -238,14 +253,15 @@ namespace _5GAutoTool
             bool runningMode = true; // mode 
             if (runningMode)
             {
-                L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+                //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
+                L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);  
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     //waiting for 30s to restart L1TestMac again
                     countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                    L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);
+                    L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);
                 }
                 //start RxSen_V2 fail => Dung do
                 if (L1TestMacV3Start)
@@ -394,8 +410,8 @@ namespace _5GAutoTool
                     mainForm.LogTextDashedLine();
                     mainForm.LogText("Measurement finished!");
                     TP = minTP;
-                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.ERROR);
+                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
                     mainForm.LogText("========================================");
 
                     if (isOAMsyncFail)
@@ -408,7 +424,7 @@ namespace _5GAutoTool
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     L1TestMacV3Start = false;
-                    mainForm.LogText("Start RXSENS_V3 Fail! Wait for a while before next measurement!");
+                    mainForm.LogText("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
                 }
             }
         }
@@ -448,14 +464,14 @@ namespace _5GAutoTool
                 {
                     //Start RXSens_V2
                     //bbu.STR_RXSENS_V2();
-                    L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                    L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
                     //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                     if(!L1TestMacV2Start)
                     {
                         bbu.STOP_L1TESTMAC();
                         //waiting for 30s to restart L1TestMac again
                         countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                        L1TestMacV2Start = bbu.STR_RXSENS_V2(setPort);
+                        L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
                     }
 
                     if (L1TestMacV2Start)
@@ -541,7 +557,7 @@ namespace _5GAutoTool
                                                     freqIS = sFreqChange;
                                                 }
                                                 mainForm.LogText($"[OVERALL] Min throughput = {minTP}% @ CW Freq. = {freqIS / 1e6} MHz");
-                                                mainForm.LogText("------------------------------------------------------------");
+                                                mainForm.LogTextDashedLine("-----------------------------------");
                                                 mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", (sFreqChange / 1e6).ToString(), TP.ToString(), "95", "100");
                                                 //Change CW frequency for next step                            
                                                 sFreqChange += step;
@@ -603,8 +619,8 @@ namespace _5GAutoTool
                         mainForm.LogTextDashedLine();
                         mainForm.LogText("Measurement finished!");
                         TP = minTP;
-                        if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                        else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
+                        if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.FAILED);
+                        else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
                         mainForm.LogTextDashedLine();
                         //28.3.2024
                         if (isOAMsyncFail)
@@ -636,11 +652,11 @@ namespace _5GAutoTool
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV
@@ -657,7 +673,7 @@ namespace _5GAutoTool
                 //int index = (port - 1) % tmpArr.Length;
                 //double.TryParse(tmpArr[index], out tmpTP);
                 //Redhat - get throughput
-                double.TryParse(tmpArr[currPort.StreamIndex], out tmpTP);
+                double.TryParse(tmpArr[(currPort.StreamIndex -1)%tmpArr.Length], out tmpTP);
             }            
             return tmpTP;
         }

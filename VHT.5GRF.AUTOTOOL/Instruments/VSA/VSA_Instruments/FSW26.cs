@@ -31,6 +31,18 @@ namespace _5GAutoTool
         {
             port = Port;
         }
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
         public void Connection(string IP, string Cmd, string Instrument, out string manufacturer, out string model, out string serial)
         {
             manufacturer = "ERROR";
@@ -48,7 +60,7 @@ namespace _5GAutoTool
                 serial = tmp[2].ToString();
                 if (tmp[1].ToString() == Instrument)
                 {
-                    mainForm.LogText("FSW26: connected to " + IP);
+                    mainForm.LogText("FSW26: connected to " + IP, LogLevel.SUCCESS);
                     //Preset configuration
                     fsw.WriteString("HCOP:DEV:COL ON"); //turn color printing on_use to save screenshot
                     fsw.WriteString("HCOP:DEV:LANG PNG");//file format for  a print job_use to save screenshot
@@ -57,7 +69,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 connection fail");
+                mainForm.LogText("ERROR: FSW26 connection fail", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -95,7 +107,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 select center frequency fail");
+                mainForm.LogText("ERROR: FSW26 select center frequency fail", LogLevel.ERROR);
 
             }
         }
@@ -110,7 +122,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 ref lever fail");
+                mainForm.LogText("ERROR: FSW26 ref lever fail", LogLevel.ERROR);
             }
         }
 
@@ -125,7 +137,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 ref lever Offset fail");
+                mainForm.LogText("ERROR: FSW26 ref lever Offset fail", LogLevel.ERROR);
             }
         }
         public void Swetime(string time)
@@ -139,7 +151,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 ref lever Offset fail");
+                mainForm.LogText("ERROR: FSW26 ref lever Offset fail", LogLevel.ERROR);
             }
         }
         public void PHASECOMP(string ONorOFF)
@@ -153,7 +165,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Phase Compensation: FAIL");
+                mainForm.LogText("FSW26 Phase Compensation: FAIL", LogLevel.ERROR);
             }
         }
         public void AutoScale()
@@ -186,7 +198,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load NRTM measurement: FAIL");
+                mainForm.LogText("FSW26 Load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void OFDMPower(out string power)
@@ -203,7 +215,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 OFDM Power Measurement: FAIL");
+                mainForm.LogText("FSW26 OFDM Power Measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void TXPower(int port, BBU bbu, out string power)
@@ -225,7 +237,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TX Power Measurement: FAIL");
+                mainForm.LogText("FSW26 TX Power Measurement: FAIL", LogLevel.ERROR);
             }
         }
         string[] EVM = new string[13];
@@ -313,7 +325,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 EVM Measurement fail");
+                mainForm.LogText("ERROR: FSW26 EVM Measurement fail", LogLevel.ERROR);
             }
         }
         public void LoadACLRSetup(string BW, string TDDFDD)
@@ -328,7 +340,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: FSW26 recall state ACLR fail");
+                mainForm.LogText("ERROR: FSW26 recall state ACLR fail", LogLevel.ERROR);
             }
         }
 
@@ -374,7 +386,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*........................................................OBW mesurement.....................................................................*/
@@ -390,7 +402,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load OBW Setup: FAIL");
+                mainForm.LogText("FSW26 Load OBW Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void OBWMeas(int port, out string OBWMeas)
@@ -410,7 +422,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 load OBW measurement: FAIL");
+                mainForm.LogText("FSW26 load OBW measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*..................................................................Transmitter ON/OFF Power.............................................................................*/
@@ -428,7 +440,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load ON/OFF Setup: FAIL");
+                mainForm.LogText("FSW26 Load ON/OFF Setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -467,7 +479,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL");
+                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -501,7 +513,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26: Load TAE Setup: FAIL");
+                mainForm.LogText("FSW26: Load TAE Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void TAEMeas(out string taeMeas)
@@ -520,7 +532,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TAE measurement: FAIL");
+                mainForm.LogText("FSW26 TAE measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void newTAEMeas(string mode, string testmodel, int port, ref string taeref, ref string[] tae)
@@ -554,7 +566,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TAE measurement: FAIL");
+                mainForm.LogText("FSW26 TAE measurement: FAIL", LogLevel.ERROR);
             }
         }
         #endregion
@@ -571,7 +583,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("FSW26: Load SEM setup: fail");
+                mainForm.LogText("FSW26: Load SEM setup: fail", LogLevel.ERROR);
             }
         }
         public void SEMMeas(int port, string TM, out double absPwr1, out double absPwr2, out double absPwr3, out double semLimit)
@@ -627,7 +639,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26: SEM measurement: FAIL");
+                mainForm.LogText("FSW26: SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         /*...............................................................................................................................................*/
@@ -675,7 +687,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL");
+                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         double?[] tmp = new double?[20];
@@ -724,7 +736,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Spurious emission measurement: FAIL");
+                mainForm.LogText("FSW26 Spurious emission measurement: FAIL", LogLevel.ERROR);
             }
         }
         //........................................ TX IMD...................................................
@@ -745,7 +757,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load ACLR Setup: FAIL");
+                mainForm.LogText("FSW26 Load ACLR Setup: FAIL", LogLevel.ERROR);
             }
         }
         string[] tmp1 = new string[2];
@@ -777,7 +789,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -793,7 +805,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load SEM Setup: FAIL");
+                mainForm.LogText("FSW26 Load SEM Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void IMDSEMMeas(string offSet, out string semLimit, string TM, int port)
@@ -886,7 +898,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 IMD SEM measurement: FAIL");
+                mainForm.LogText("FSW26 IMD SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -902,7 +914,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL");
+                mainForm.LogText("FSW26 Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         double?[] tmp5 = new double?[20];
@@ -950,7 +962,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TSE Measurement: FAIL");
+                mainForm.LogText("FSW26 TSE Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -967,7 +979,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]Save Screen Shot: " + ex.Message);
+                mainForm.LogText("[Error]Save Screen Shot: " + ex.Message, LogLevel.ERROR);
             }
         }
         public void SingleSweepOnOff(int onOff)
@@ -988,12 +1000,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("Error: Init SingleSweep/ContinousSweep parameter invalid");
+                    mainForm.LogText("Error: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error] Single Sweep: " + ex.Message);
+                mainForm.LogText("[Error] Single Sweep: " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -1034,7 +1046,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 ACLR Measurement: FAIL");
+                mainForm.LogText("FSW26 ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -1057,7 +1069,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]Save CSV File: " + ex.Message);
+                mainForm.LogText("[Error]Save CSV File: " + ex.Message, LogLevel.ERROR);
             }
         }
         public void MakeDir(string dir)
@@ -1069,7 +1081,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]: " + ex.Message);
+                mainForm.LogText("[Error]: " + ex.Message, LogLevel.ERROR);
             }
         }
         public void AdjustTiming()

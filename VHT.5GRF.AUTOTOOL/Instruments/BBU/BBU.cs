@@ -21,6 +21,20 @@ namespace _5GAutoTool
             sever = new Server(mainForm);
         }
 
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+
         public void BBUVersion(string Version_BBU)
         {
             bbuVersion = Version_BBU;
@@ -223,7 +237,7 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel");
+                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel", LogLevel.WARN);
                     }
                     break;
 

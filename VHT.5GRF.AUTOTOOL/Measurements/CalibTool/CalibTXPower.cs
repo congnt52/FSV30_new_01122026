@@ -23,6 +23,19 @@ namespace _5GAutoTool
         double lowRange, highRange, lowPower, highPower, gainLimit, lowGainLimit;
         double lowGain, highGain;
         int dfe = 1;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
         public void calibTX(VSA vsa, BBU bbu, RRU rru, string totalchn, string channarr, string NRTM, string setAtt, string setFreq, string gainDefault, string powerExpected, out string powerMeas, out string rruReadingPower, out string gainTX)
         {
             rruReadingPower = "";

@@ -97,11 +97,11 @@
             this.cboIP1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboIP1.FormattingEnabled = true;
             this.cboIP1.Items.AddRange(new object[] {
-            "10.0.0.101"});
+            "10.0.0.222"});
             this.cboIP1.Location = new System.Drawing.Point(372, 62);
             this.cboIP1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboIP1.Name = "cboIP1";
-            this.cboIP1.Size = new System.Drawing.Size(180, 28);
+            this.cboIP1.Size = new System.Drawing.Size(180, 24);
             this.cboIP1.TabIndex = 41;
             this.cboIP1.Text = "3";
             this.cboIP1.SelectedIndexChanged += new System.EventHandler(this.cboIP1_SelectedIndexChanged);
@@ -172,7 +172,7 @@
             this.lblStatus3.ForeColor = System.Drawing.Color.Red;
             this.lblStatus3.Location = new System.Drawing.Point(351, 266);
             this.lblStatus3.Name = "lblStatus3";
-            this.lblStatus3.Size = new System.Drawing.Size(121, 25);
+            this.lblStatus3.Size = new System.Drawing.Size(98, 20);
             this.lblStatus3.TabIndex = 7;
             this.lblStatus3.Text = "Not Connect";
             // 
@@ -182,7 +182,7 @@
             this.lblStatus2.ForeColor = System.Drawing.Color.Red;
             this.lblStatus2.Location = new System.Drawing.Point(351, 174);
             this.lblStatus2.Name = "lblStatus2";
-            this.lblStatus2.Size = new System.Drawing.Size(121, 25);
+            this.lblStatus2.Size = new System.Drawing.Size(98, 20);
             this.lblStatus2.TabIndex = 7;
             this.lblStatus2.Text = "Not Connect";
             // 
@@ -192,7 +192,7 @@
             this.lblStatus1.ForeColor = System.Drawing.Color.Red;
             this.lblStatus1.Location = new System.Drawing.Point(351, 84);
             this.lblStatus1.Name = "lblStatus1";
-            this.lblStatus1.Size = new System.Drawing.Size(121, 25);
+            this.lblStatus1.Size = new System.Drawing.Size(98, 20);
             this.lblStatus1.TabIndex = 7;
             this.lblStatus1.Text = "Not Connect";
             // 
@@ -201,7 +201,7 @@
             this.lblConnStatus3.AutoSize = true;
             this.lblConnStatus3.Location = new System.Drawing.Point(225, 266);
             this.lblConnStatus3.Name = "lblConnStatus3";
-            this.lblConnStatus3.Size = new System.Drawing.Size(74, 25);
+            this.lblConnStatus3.Size = new System.Drawing.Size(60, 20);
             this.lblConnStatus3.TabIndex = 7;
             this.lblConnStatus3.Text = "Status:";
             // 
@@ -210,7 +210,7 @@
             this.lblConnStatus2.AutoSize = true;
             this.lblConnStatus2.Location = new System.Drawing.Point(225, 174);
             this.lblConnStatus2.Name = "lblConnStatus2";
-            this.lblConnStatus2.Size = new System.Drawing.Size(74, 25);
+            this.lblConnStatus2.Size = new System.Drawing.Size(60, 20);
             this.lblConnStatus2.TabIndex = 7;
             this.lblConnStatus2.Text = "Status:";
             // 
@@ -219,7 +219,7 @@
             this.lblConnStatus1.AutoSize = true;
             this.lblConnStatus1.Location = new System.Drawing.Point(225, 84);
             this.lblConnStatus1.Name = "lblConnStatus1";
-            this.lblConnStatus1.Size = new System.Drawing.Size(74, 25);
+            this.lblConnStatus1.Size = new System.Drawing.Size(60, 20);
             this.lblConnStatus1.TabIndex = 7;
             this.lblConnStatus1.Text = "Status:";
             // 
@@ -228,7 +228,7 @@
             this.lbSearialNumber3.AutoSize = true;
             this.lbSearialNumber3.Location = new System.Drawing.Point(351, 246);
             this.lbSearialNumber3.Name = "lbSearialNumber3";
-            this.lbSearialNumber3.Size = new System.Drawing.Size(52, 25);
+            this.lbSearialNumber3.Size = new System.Drawing.Size(39, 20);
             this.lbSearialNumber3.TabIndex = 7;
             this.lbSearialNumber3.Text = "*****";
             // 
@@ -237,7 +237,7 @@
             this.lbSearialNumber2.AutoSize = true;
             this.lbSearialNumber2.Location = new System.Drawing.Point(351, 154);
             this.lbSearialNumber2.Name = "lbSearialNumber2";
-            this.lbSearialNumber2.Size = new System.Drawing.Size(52, 25);
+            this.lbSearialNumber2.Size = new System.Drawing.Size(39, 20);
             this.lbSearialNumber2.TabIndex = 7;
             this.lbSearialNumber2.Text = "*****";
             // 
@@ -246,7 +246,7 @@
             this.lbSearialNumber1.AutoSize = true;
             this.lbSearialNumber1.Location = new System.Drawing.Point(351, 64);
             this.lbSearialNumber1.Name = "lbSearialNumber1";
-            this.lbSearialNumber1.Size = new System.Drawing.Size(52, 25);
+            this.lbSearialNumber1.Size = new System.Drawing.Size(39, 20);
             this.lbSearialNumber1.TabIndex = 7;
             this.lbSearialNumber1.Text = "*****";
             // 
@@ -255,7 +255,7 @@
             this.lblSerial3.AutoSize = true;
             this.lblSerial3.Location = new System.Drawing.Point(225, 246);
             this.lblSerial3.Name = "lblSerial3";
-            this.lblSerial3.Size = new System.Drawing.Size(142, 25);
+            this.lblSerial3.Size = new System.Drawing.Size(113, 20);
             this.lblSerial3.TabIndex = 7;
             this.lblSerial3.Text = "Serial Number:";
             // 
@@ -264,7 +264,7 @@
             this.lblSerial2.AutoSize = true;
             this.lblSerial2.Location = new System.Drawing.Point(225, 154);
             this.lblSerial2.Name = "lblSerial2";
-            this.lblSerial2.Size = new System.Drawing.Size(142, 25);
+            this.lblSerial2.Size = new System.Drawing.Size(113, 20);
             this.lblSerial2.TabIndex = 7;
             this.lblSerial2.Text = "Serial Number:";
             // 
@@ -273,7 +273,7 @@
             this.lblSerial1.AutoSize = true;
             this.lblSerial1.Location = new System.Drawing.Point(225, 64);
             this.lblSerial1.Name = "lblSerial1";
-            this.lblSerial1.Size = new System.Drawing.Size(142, 25);
+            this.lblSerial1.Size = new System.Drawing.Size(113, 20);
             this.lblSerial1.TabIndex = 7;
             this.lblSerial1.Text = "Serial Number:";
             // 
@@ -282,7 +282,7 @@
             this.lblModel3.AutoSize = true;
             this.lblModel3.Location = new System.Drawing.Point(351, 227);
             this.lblModel3.Name = "lblModel3";
-            this.lblModel3.Size = new System.Drawing.Size(52, 25);
+            this.lblModel3.Size = new System.Drawing.Size(39, 20);
             this.lblModel3.TabIndex = 7;
             this.lblModel3.Text = "*****";
             // 
@@ -291,7 +291,7 @@
             this.lblModel2.AutoSize = true;
             this.lblModel2.Location = new System.Drawing.Point(351, 135);
             this.lblModel2.Name = "lblModel2";
-            this.lblModel2.Size = new System.Drawing.Size(52, 25);
+            this.lblModel2.Size = new System.Drawing.Size(39, 20);
             this.lblModel2.TabIndex = 7;
             this.lblModel2.Text = "*****";
             // 
@@ -300,7 +300,7 @@
             this.lblModel1.AutoSize = true;
             this.lblModel1.Location = new System.Drawing.Point(351, 45);
             this.lblModel1.Name = "lblModel1";
-            this.lblModel1.Size = new System.Drawing.Size(52, 25);
+            this.lblModel1.Size = new System.Drawing.Size(39, 20);
             this.lblModel1.TabIndex = 7;
             this.lblModel1.Text = "*****";
             // 
@@ -309,7 +309,7 @@
             this.lblModelText3.AutoSize = true;
             this.lblModelText3.Location = new System.Drawing.Point(225, 227);
             this.lblModelText3.Name = "lblModelText3";
-            this.lblModelText3.Size = new System.Drawing.Size(72, 25);
+            this.lblModelText3.Size = new System.Drawing.Size(56, 20);
             this.lblModelText3.TabIndex = 7;
             this.lblModelText3.Text = "Model:";
             // 
@@ -318,7 +318,7 @@
             this.lblModelText2.AutoSize = true;
             this.lblModelText2.Location = new System.Drawing.Point(225, 135);
             this.lblModelText2.Name = "lblModelText2";
-            this.lblModelText2.Size = new System.Drawing.Size(72, 25);
+            this.lblModelText2.Size = new System.Drawing.Size(56, 20);
             this.lblModelText2.TabIndex = 7;
             this.lblModelText2.Text = "Model:";
             // 
@@ -327,7 +327,7 @@
             this.lblModelText1.AutoSize = true;
             this.lblModelText1.Location = new System.Drawing.Point(225, 45);
             this.lblModelText1.Name = "lblModelText1";
-            this.lblModelText1.Size = new System.Drawing.Size(72, 25);
+            this.lblModelText1.Size = new System.Drawing.Size(56, 20);
             this.lblModelText1.TabIndex = 7;
             this.lblModelText1.Text = "Model:";
             // 
@@ -336,7 +336,7 @@
             this.lblMfrName3.AutoSize = true;
             this.lblMfrName3.Location = new System.Drawing.Point(351, 207);
             this.lblMfrName3.Name = "lblMfrName3";
-            this.lblMfrName3.Size = new System.Drawing.Size(52, 25);
+            this.lblMfrName3.Size = new System.Drawing.Size(39, 20);
             this.lblMfrName3.TabIndex = 7;
             this.lblMfrName3.Text = "*****";
             // 
@@ -345,7 +345,7 @@
             this.lblMfrName2.AutoSize = true;
             this.lblMfrName2.Location = new System.Drawing.Point(351, 115);
             this.lblMfrName2.Name = "lblMfrName2";
-            this.lblMfrName2.Size = new System.Drawing.Size(52, 25);
+            this.lblMfrName2.Size = new System.Drawing.Size(39, 20);
             this.lblMfrName2.TabIndex = 7;
             this.lblMfrName2.Text = "*****";
             // 
@@ -354,7 +354,7 @@
             this.lblMfrName1.AutoSize = true;
             this.lblMfrName1.Location = new System.Drawing.Point(351, 25);
             this.lblMfrName1.Name = "lblMfrName1";
-            this.lblMfrName1.Size = new System.Drawing.Size(52, 25);
+            this.lblMfrName1.Size = new System.Drawing.Size(39, 20);
             this.lblMfrName1.TabIndex = 7;
             this.lblMfrName1.Text = "*****";
             // 
@@ -363,7 +363,7 @@
             this.lblManufacturer3.AutoSize = true;
             this.lblManufacturer3.Location = new System.Drawing.Point(225, 207);
             this.lblManufacturer3.Name = "lblManufacturer3";
-            this.lblManufacturer3.Size = new System.Drawing.Size(133, 25);
+            this.lblManufacturer3.Size = new System.Drawing.Size(108, 20);
             this.lblManufacturer3.TabIndex = 7;
             this.lblManufacturer3.Text = "Manufacturer:";
             // 
@@ -372,7 +372,7 @@
             this.lblManufacturer2.AutoSize = true;
             this.lblManufacturer2.Location = new System.Drawing.Point(225, 115);
             this.lblManufacturer2.Name = "lblManufacturer2";
-            this.lblManufacturer2.Size = new System.Drawing.Size(133, 25);
+            this.lblManufacturer2.Size = new System.Drawing.Size(108, 20);
             this.lblManufacturer2.TabIndex = 7;
             this.lblManufacturer2.Text = "Manufacturer:";
             // 
@@ -381,7 +381,7 @@
             this.lblManufacturer1.AutoSize = true;
             this.lblManufacturer1.Location = new System.Drawing.Point(225, 25);
             this.lblManufacturer1.Name = "lblManufacturer1";
-            this.lblManufacturer1.Size = new System.Drawing.Size(133, 25);
+            this.lblManufacturer1.Size = new System.Drawing.Size(108, 20);
             this.lblManufacturer1.TabIndex = 7;
             this.lblManufacturer1.Text = "Manufacturer:";
             // 
@@ -433,7 +433,7 @@
             this.txtRespond.Location = new System.Drawing.Point(198, 264);
             this.txtRespond.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtRespond.Name = "txtRespond";
-            this.txtRespond.Size = new System.Drawing.Size(356, 26);
+            this.txtRespond.Size = new System.Drawing.Size(356, 22);
             this.txtRespond.TabIndex = 35;
             // 
             // lblResponse
@@ -444,7 +444,7 @@
             this.lblResponse.Location = new System.Drawing.Point(29, 263);
             this.lblResponse.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblResponse.Name = "lblResponse";
-            this.lblResponse.Size = new System.Drawing.Size(117, 29);
+            this.lblResponse.Size = new System.Drawing.Size(92, 24);
             this.lblResponse.TabIndex = 25;
             this.lblResponse.Text = "Respond:";
             // 
@@ -456,7 +456,7 @@
             this.lblConnPort.Location = new System.Drawing.Point(305, 186);
             this.lblConnPort.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConnPort.Name = "lblConnPort";
-            this.lblConnPort.Size = new System.Drawing.Size(63, 29);
+            this.lblConnPort.Size = new System.Drawing.Size(48, 24);
             this.lblConnPort.TabIndex = 28;
             this.lblConnPort.Text = "Port:";
             // 
@@ -468,7 +468,7 @@
             this.lblCmdText.Location = new System.Drawing.Point(29, 225);
             this.lblCmdText.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCmdText.Name = "lblCmdText";
-            this.lblCmdText.Size = new System.Drawing.Size(207, 29);
+            this.lblCmdText.Size = new System.Drawing.Size(164, 24);
             this.lblCmdText.TabIndex = 27;
             this.lblCmdText.Text = "Verify Connection:";
             // 
@@ -480,7 +480,7 @@
             this.lblInterface.Location = new System.Drawing.Point(30, 186);
             this.lblInterface.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblInterface.Name = "lblInterface";
-            this.lblInterface.Size = new System.Drawing.Size(111, 29);
+            this.lblInterface.Size = new System.Drawing.Size(86, 24);
             this.lblInterface.TabIndex = 26;
             this.lblInterface.Text = "Interface:";
             // 
@@ -494,7 +494,7 @@
             this.cboPort.Location = new System.Drawing.Point(372, 186);
             this.cboPort.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboPort.Name = "cboPort";
-            this.cboPort.Size = new System.Drawing.Size(180, 28);
+            this.cboPort.Size = new System.Drawing.Size(180, 24);
             this.cboPort.TabIndex = 31;
             // 
             // cboInterface
@@ -507,7 +507,7 @@
             this.cboInterface.Location = new System.Drawing.Point(199, 186);
             this.cboInterface.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboInterface.Name = "cboInterface";
-            this.cboInterface.Size = new System.Drawing.Size(94, 28);
+            this.cboInterface.Size = new System.Drawing.Size(94, 24);
             this.cboInterface.TabIndex = 32;
             // 
             // cboVSGList1
@@ -517,11 +517,12 @@
             this.cboVSGList1.Items.AddRange(new object[] {
             "M9410A",
             "N5182B",
-            "SMW200A"});
+            "SMW200A",
+            "CMW100"});
             this.cboVSGList1.Location = new System.Drawing.Point(198, 62);
             this.cboVSGList1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboVSGList1.Name = "cboVSGList1";
-            this.cboVSGList1.Size = new System.Drawing.Size(93, 28);
+            this.cboVSGList1.Size = new System.Drawing.Size(93, 24);
             this.cboVSGList1.TabIndex = 33;
             this.cboVSGList1.Text = "M9410A";
             this.cboVSGList1.TextChanged += new System.EventHandler(this.cboInstrument_TextChanged);
@@ -534,7 +535,7 @@
             this.lblAddress1.Location = new System.Drawing.Point(303, 62);
             this.lblAddress1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAddress1.Name = "lblAddress1";
-            this.lblAddress1.Size = new System.Drawing.Size(60, 29);
+            this.lblAddress1.Size = new System.Drawing.Size(46, 24);
             this.lblAddress1.TabIndex = 29;
             this.lblAddress1.Text = "IP 1:";
             // 
@@ -546,7 +547,7 @@
             this.lblVSGName1.Location = new System.Drawing.Point(29, 62);
             this.lblVSGName1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVSGName1.Name = "lblVSGName1";
-            this.lblVSGName1.Size = new System.Drawing.Size(87, 29);
+            this.lblVSGName1.Size = new System.Drawing.Size(69, 24);
             this.lblVSGName1.TabIndex = 30;
             this.lblVSGName1.Text = "VSG 1:";
             // 
@@ -572,7 +573,7 @@
             this.lblVSGName2.Location = new System.Drawing.Point(29, 102);
             this.lblVSGName2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVSGName2.Name = "lblVSGName2";
-            this.lblVSGName2.Size = new System.Drawing.Size(87, 29);
+            this.lblVSGName2.Size = new System.Drawing.Size(69, 24);
             this.lblVSGName2.TabIndex = 30;
             this.lblVSGName2.Text = "VSG 2:";
             // 
@@ -583,12 +584,11 @@
             this.cboVSGList2.Items.AddRange(new object[] {
             "N5182B",
             "SMW200A",
-            "SGS100A",
-            "M9410A"});
+            "SGS100A"});
             this.cboVSGList2.Location = new System.Drawing.Point(198, 102);
             this.cboVSGList2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboVSGList2.Name = "cboVSGList2";
-            this.cboVSGList2.Size = new System.Drawing.Size(93, 28);
+            this.cboVSGList2.Size = new System.Drawing.Size(93, 24);
             this.cboVSGList2.TabIndex = 33;
             this.cboVSGList2.Text = "N5182B";
             this.cboVSGList2.TextChanged += new System.EventHandler(this.cboInstrument_TextChanged);
@@ -601,7 +601,7 @@
             this.lblAddress2.Location = new System.Drawing.Point(303, 102);
             this.lblAddress2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAddress2.Name = "lblAddress2";
-            this.lblAddress2.Size = new System.Drawing.Size(60, 29);
+            this.lblAddress2.Size = new System.Drawing.Size(46, 24);
             this.lblAddress2.TabIndex = 29;
             this.lblAddress2.Text = "IP 2:";
             // 
@@ -616,7 +616,7 @@
             this.cboIP2.Location = new System.Drawing.Point(372, 102);
             this.cboIP2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboIP2.Name = "cboIP2";
-            this.cboIP2.Size = new System.Drawing.Size(178, 28);
+            this.cboIP2.Size = new System.Drawing.Size(178, 24);
             this.cboIP2.TabIndex = 41;
             this.cboIP2.Text = "10.0.0.244";
             this.cboIP2.SelectedIndexChanged += new System.EventHandler(this.cboIP2_SelectedIndexChanged);
@@ -629,7 +629,7 @@
             this.lblVSGName3.Location = new System.Drawing.Point(31, 144);
             this.lblVSGName3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblVSGName3.Name = "lblVSGName3";
-            this.lblVSGName3.Size = new System.Drawing.Size(87, 29);
+            this.lblVSGName3.Size = new System.Drawing.Size(69, 24);
             this.lblVSGName3.TabIndex = 30;
             this.lblVSGName3.Text = "VSG 3:";
             // 
@@ -641,12 +641,11 @@
             this.cboVSGList3.Items.AddRange(new object[] {
             "N5182B",
             "SMW200A",
-            "SGS100A",
-            "M9410A"});
+            "SGS100A"});
             this.cboVSGList3.Location = new System.Drawing.Point(200, 144);
             this.cboVSGList3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboVSGList3.Name = "cboVSGList3";
-            this.cboVSGList3.Size = new System.Drawing.Size(93, 28);
+            this.cboVSGList3.Size = new System.Drawing.Size(93, 24);
             this.cboVSGList3.TabIndex = 33;
             this.cboVSGList3.Text = "N5182B";
             this.cboVSGList3.TextChanged += new System.EventHandler(this.cboInstrument_TextChanged);
@@ -659,7 +658,7 @@
             this.lblAddress3.Location = new System.Drawing.Point(305, 144);
             this.lblAddress3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAddress3.Name = "lblAddress3";
-            this.lblAddress3.Size = new System.Drawing.Size(60, 29);
+            this.lblAddress3.Size = new System.Drawing.Size(46, 24);
             this.lblAddress3.TabIndex = 29;
             this.lblAddress3.Text = "IP 3:";
             // 
@@ -675,7 +674,7 @@
             this.cboIP3.Location = new System.Drawing.Point(372, 144);
             this.cboIP3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboIP3.Name = "cboIP3";
-            this.cboIP3.Size = new System.Drawing.Size(180, 28);
+            this.cboIP3.Size = new System.Drawing.Size(180, 24);
             this.cboIP3.TabIndex = 41;
             this.cboIP3.SelectedIndexChanged += new System.EventHandler(this.cboIP3_SelectedIndexChanged);
             // 
@@ -687,7 +686,7 @@
             this.label1.Location = new System.Drawing.Point(29, 22);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(115, 29);
+            this.label1.Size = new System.Drawing.Size(91, 24);
             this.label1.TabIndex = 30;
             this.label1.Text = "Số lượng:";
             // 
@@ -697,7 +696,7 @@
             this.SL_1VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_1VSG.Location = new System.Drawing.Point(198, 21);
             this.SL_1VSG.Name = "SL_1VSG";
-            this.SL_1VSG.Size = new System.Drawing.Size(97, 29);
+            this.SL_1VSG.Size = new System.Drawing.Size(80, 24);
             this.SL_1VSG.TabIndex = 45;
             this.SL_1VSG.Text = "1 VSG";
             this.SL_1VSG.UseVisualStyleBackColor = true;
@@ -710,7 +709,7 @@
             this.SL_2VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_2VSG.Location = new System.Drawing.Point(307, 21);
             this.SL_2VSG.Name = "SL_2VSG";
-            this.SL_2VSG.Size = new System.Drawing.Size(97, 29);
+            this.SL_2VSG.Size = new System.Drawing.Size(80, 24);
             this.SL_2VSG.TabIndex = 45;
             this.SL_2VSG.TabStop = true;
             this.SL_2VSG.Text = "2 VSG";
@@ -723,7 +722,7 @@
             this.SL_3VSG.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SL_3VSG.Location = new System.Drawing.Point(416, 21);
             this.SL_3VSG.Name = "SL_3VSG";
-            this.SL_3VSG.Size = new System.Drawing.Size(97, 29);
+            this.SL_3VSG.Size = new System.Drawing.Size(80, 24);
             this.SL_3VSG.TabIndex = 45;
             this.SL_3VSG.Text = "3 VSG";
             this.SL_3VSG.UseVisualStyleBackColor = true;

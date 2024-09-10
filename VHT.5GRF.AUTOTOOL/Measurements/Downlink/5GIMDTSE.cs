@@ -20,6 +20,20 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double?[] tmp = new double?[100];
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void IMDTSEmissionMeasurement(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string offSet, string isPower, out double?[] imdTSE)
         {
             imdTSE = tmp;

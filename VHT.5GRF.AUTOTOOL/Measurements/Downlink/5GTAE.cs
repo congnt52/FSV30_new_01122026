@@ -19,6 +19,20 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double[] tmp = new double[14];
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, out string tae)
         {
             tae = "ERROR";

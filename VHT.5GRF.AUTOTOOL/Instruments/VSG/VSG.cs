@@ -57,6 +57,21 @@ public class VSG:IInstrument
             smw200a = new SMW200A(mainForm);
             m9410a = new M9410a(mainForm);
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+
         // Lua chon loai may VSG (Bat buoc)
         /*
             - N5182B : Agilent Technologies N5182B 
@@ -161,6 +176,12 @@ public class VSG:IInstrument
             Status = "No connection";
             IsConnected = false;
         }
+
+        public void Reset()
+        {
+            //RF, IQ out change to OFF            
+
+        }
         public void SendCmd(string Cmd, out string respond)
         {
             respond = "";
@@ -219,19 +240,22 @@ public class VSG:IInstrument
             if (instrumentVSG == "N5182B")
             {
                 N5182b.SetPower(powerSet);
+                N5182b.Alias = Name;
             }
             else if (instrumentVSG == "CMW100")
             {
                 cmw100.SetPower(powerSet);
+                cmw100.Alias = Name;
             }
             else if (instrumentVSG == "SMW200A")
             {
                 smw200a.SetPower(1, powerSet);
-                //smw200a.SetPower(2, powerSet);
+                smw200a.Alias = Name;
             }
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.SetPower(powerSet);
+                sgs100a.Alias = Name;
             }
             else if (instrumentVSG == "M9410A")
             {
@@ -305,7 +329,7 @@ public class VSG:IInstrument
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(1000);
-                //N5182b.SetFreq(freqSet);                
+                //N5182b.SetFreq(freqSet);
                 N5182b.LoadGFR1A15(freqSet);
                 N5182b.SetPower(powerSet);
 
@@ -361,7 +385,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                cmw100.LoadGFR1A15(freqSet);
+                cmw100.LoadGFR1A15(freqSet, RBOffset);
                 cmw100.SetFreq(freqSet);
                 cmw100.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -403,7 +427,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                mainForm.LogText($"CMW100 not supported");
+                mainForm.LogText($"CMW100 not supported", LogLevel.WARN);
             }
             else if (instrumentVSG == "SMW200A")
             {
@@ -432,7 +456,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                mainForm.LogText($"CMW100 not supported");
+                mainForm.LogText($"CMW100 not supported", LogLevel.WARN);
             }
         }
         // Load test vector In-channel selectivity
@@ -739,14 +763,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetNBUpperIMDWaveform(string powerSet, string freqSet)
+        public void SetNBUpperIMDWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if(instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowBandUpperIMDSignal();
+                N5182b.NarrowBandUpperIMDSignal(RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -765,14 +789,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetNBLowerIMDWaveform(string powerSet, string freqSet)
+        public void SetNBLowerIMDWaveform(string powerSet, string freqSet, string RBOffset)
         {
             if(instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowBandLowerIMDSignal();
+                N5182b.NarrowBandLowerIMDSignal(RBOffset);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -893,18 +917,25 @@ public class VSG:IInstrument
         {
             if (instrumentVSG == "N5182B")
             {
-                N5182b.MODOnOff(OnOff);
                 N5182b.RFOnOff(OnOff);
+                N5182b.MODOnOff(OnOff);                
             }
             else if (instrumentVSG == "CMW100")
             {
+                if(OnOff==1)
+                {
+                    cmw100.RFOnOff("ON");
+                }
+                else
+                    cmw100.RFOnOff("OFF");
+
             }
             else if (instrumentVSG == "SMW200A")
             {
-                smw200a.IQOnOff(1, OnOff);
-                smw200a.IQOnOff(2, OnOff);
                 smw200a.RFOnOff(1, OnOff);
                 smw200a.RFOnOff(2, OnOff);
+                smw200a.IQOnOff(1, OnOff);
+                smw200a.IQOnOff(2, OnOff);                
             }
             else if (instrumentVSG == "SGS100A")
             {
@@ -1035,7 +1066,7 @@ public class VSG:IInstrument
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public async Task<bool> IsConnectedAsync()

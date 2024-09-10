@@ -12,6 +12,7 @@ using CsvHelper;
 using CsvHelper.Configuration;
 using Agilent.SA.Vsa;
 using System.Net;
+using CsvHelper.Configuration.Attributes;
 
 namespace _5GAutoTool
 {
@@ -89,6 +90,20 @@ namespace _5GAutoTool
         }
 
         SSH.SshClient evt1;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         string path = "export PATH=\"/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:/nr_sw/rru/running/bin:/nr_sw/rru/running/cfg:/nr_sw/rru/running/scripts:/nr_sw/rru/running/lib:/nr_sw/rru/running/inc:/tmp\"";
         public void RRUVersion(string Version_RRU)
         {
@@ -110,7 +125,7 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText("RRU 32T32R: Connected: " + IpAddress);
+                    mainForm.LogText("RRU 32T32R: Connected: " + IpAddress, LogLevel.SUCCESS);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -124,12 +139,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: RRU 32T32R connection fail");
+                    mainForm.LogText("ERROR: RRU 32T32R connection fail", LogLevel.ERROR);
                 }
             }
             catch
             {
-                mainForm.LogText("RRU connection fail");
+                mainForm.LogText("RRU connection fail", LogLevel.ERROR);
             }
         }
         //==========================================
@@ -145,7 +160,7 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully");
+                    mainForm.LogText($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully", LogLevel.SUCCESS);
                     var Cmd = evt1.CreateCommand(path + "&&" +" echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
@@ -204,7 +219,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: RRU set frequency fail");
+                mainForm.LogText("ERROR: RRU set frequency fail", LogLevel.ERROR);
             }
         }
         //===================================
@@ -245,8 +260,7 @@ namespace _5GAutoTool
                 for (int j = 1; j <= list.Count(); j++)
                 {
                     string path = $@"{dir}\{format}{j}.csv";
-                    Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));
-                    //Log($"RRU ATT_port{j}={Attennuators[j - 1]}");
+                    Attenuators.Add(ReadATTfromCSVFile(path, FindFreq));                    
                 }
                 //LogDashedLine();
 
@@ -256,48 +270,51 @@ namespace _5GAutoTool
             }
         }
         //=====================================
-        //TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
+        //TODO: 24.07.2024 - MINHNT59 - update function read att from csv with variable delimiters
         public double ReadATTfromCSVFile(string path, double FindFreq)
         {
             double tempVal = 0.0;
+            double min = 1.0, max = 100.0;
             if (File.Exists(path))
             {                
                 try
                 {
+                    double tmp = 10.0;
                     var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
                     {
                         HasHeaderRecord = true,
                         Comment = '#',
                         AllowComments = true,
-                        Delimiter = ",",
+                        //Delimiter = ",",
+                        DetectDelimiter = true,
+                        DetectDelimiterValues = new[] {",",";","\t","|"},
                     };
-                    var streamReader = new StreamReader(path, Encoding.UTF8);
-                    var CSV = new CsvReader(streamReader, csvConfig);
-                    double min = 1.0, tmp = 10.0, max=100.0;
-
-                    for (int i = 0; i < 3; i++)
+                    using (var streamReader = new StreamReader(path, Encoding.UTF8))
+                    using (var csv = new CsvReader(streamReader, csvConfig))
                     {
-                        if (!CSV.Read()) break;
-                    }
+                        
+                        var records = csv.GetRecords<dynamic>();
+                        foreach (var record in records)
+                        {
+                            if(double.TryParse(csv.GetField(0), out double freq))
+                            {
+                                tmp = Math.Abs((FindFreq - freq) / 1000000);
+                                if (tmp < min)
+                                {
+                                    double.TryParse(csv.GetField(1), out tempVal);
+                                    tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+                                    break;
+                                }
+                                else if (tmp<=max)
+                                {
+                                    double.TryParse(csv.GetField(1), out tempVal);
+                                    tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+                                    max = tmp;
+                                }
 
-                    while (CSV.Read())
-                    {
-                        double.TryParse(CSV.GetField(0), out double freq); //first column contains range of Frequency
-                        tmp = Math.Abs((FindFreq - freq) / 1000000);
-                        if (tmp < min)
-                        {
-                            double.TryParse(CSV.GetField(1), out tempVal);
-                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
-                            break;
+                            }
                         }
-                        else if(tmp<=max)
-                        {
-                            double.TryParse(CSV.GetField(1), out tempVal);
-                            tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
-                            max = tmp;
-                        }
-                    }
-                    CSV.Dispose();
+                    }                    
                 }
                 catch (Exception ex)
                 {
@@ -309,6 +326,61 @@ namespace _5GAutoTool
             return tempVal;
         }
         //=====================================
+        ////=====================================
+        ////TODO: MINHNT59 - Read Attenuator of specific port from CSV File (separated CSVfile)
+        //public double ReadATTfromCSVFile(string path, double FindFreq)
+        //{
+        //    double tempVal = 0.0;
+        //    if (File.Exists(path))
+        //    {                
+        //        try
+        //        {                   
+        //            var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+        //            {
+        //                HasHeaderRecord = true,
+        //                Comment = '#',
+        //                AllowComments = true,
+        //                //Delimiter = ",",
+        //            };
+        //            var streamReader = new StreamReader(path, Encoding.UTF8);
+        //            var CSV = new CsvReader(streamReader, csvConfig);
+        //            var delimiters = new List<string> { ",", ";", "\t", "|"};
+        //            double min = 1.0, tmp = 10.0, max=100.0;
+
+        //            for (int i = 0; i < 3; i++)
+        //            {
+        //                if (!CSV.Read()) break;
+        //            }
+
+        //            while (CSV.Read())
+        //            {
+        //                double.TryParse(CSV.GetField(0), out double freq); //first column contains range of Frequency
+        //                tmp = Math.Abs((FindFreq - freq) / 1000000);
+        //                if (tmp < min)
+        //                {
+        //                    double.TryParse(CSV.GetField(1), out tempVal);
+        //                    tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+        //                    break;
+        //                }
+        //                else if(tmp<=max)
+        //                {
+        //                    double.TryParse(CSV.GetField(1), out tempVal);
+        //                    tempVal = Math.Abs(Math.Round(tempVal, 3));  //lay ve gia tri duong
+        //                    max = tmp;
+        //                }
+        //            }
+        //            CSV.Dispose();
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            Error(ex, $"[RRU ReadATTfromCSVFile] Read ATT from CSVFile:{path} got error!");
+        //        }
+        //    }
+        //    else Log($"[RRU ReadATTfromCSVFile] CSVFile:{path} not exist!");
+
+        //    return tempVal;
+        //}
+        ////=====================================
         public void SetGainTX(string port, double gain)
         {
             try
@@ -328,7 +400,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: RRU Set Gain Fail" + "\n" + e.Message);
+                mainForm.LogText("ERROR: RRU Set Gain Fail" + "\n" + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -351,7 +423,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: send measurement power Fail");
+                mainForm.LogText("ERROR: send measurement power Fail", LogLevel.ERROR);
             }
         }
         public void calib(string port, string lowRange, string highRange)
@@ -374,7 +446,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: RRU calib Fail");
+                mainForm.LogText("ERROR: RRU calib Fail", LogLevel.ERROR);
             }
         }
 
@@ -402,7 +474,7 @@ namespace _5GAutoTool
         }
         private void Error(Exception ex, string message="")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
     }

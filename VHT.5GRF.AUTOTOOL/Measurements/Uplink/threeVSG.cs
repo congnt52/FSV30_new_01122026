@@ -22,7 +22,22 @@ namespace _5GAutoTool
         string[] tmpArr = null;
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "IS1 FREQ", "IS1 PWR LVL", "IS2 FREQ", "IS2 PWR LVL", "THROUGHPUT" };
         PortMapping currPort;
-        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, int repeatNumber, string spec, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
+
         {
             TP = 0;
             string throughput;
@@ -56,7 +71,7 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 //doc gia tri suy hao cua VSGs
 
-                vsg1.SetPsenWaveform(wsPower, wsFreq);
+                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
                 if (mode == "GenIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
                     vsg2.SetGeneralIMDWaveformLower(isPower, isFreq);
@@ -67,16 +82,17 @@ namespace _5GAutoTool
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq);
+                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq, IsRBOffset);
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq);
+                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset);
                 }                
                 vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
-                bbu.NEW_RXSENS(out throughput);
+                //bbu.NEW_RXSENS(out throughput);
+                bbu.NEW_RXSENS(WsRBOffset, out throughput);
                 writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, isFreq, isPowerStr, cwFreq, isPowerStr, throughput, out TP);
                 //tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //int index = (setPort-1) % tmpArr.Length;
@@ -107,7 +123,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("ERROR: Can not find throughput");
+                mainForm.LogText("ERROR: Can not find throughput", LogLevel.ERROR);
             }
         }
 
@@ -120,18 +136,18 @@ namespace _5GAutoTool
             //double.TryParse(tmpArr[index], out TP);
 
             //Redhat - get throughput
-            double.TryParse(tmpArr[currPort.StreamIndex], out TP);
+            double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
 
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, wsRBOffset, isFreq, isPower, isRBOffset, TP.ToString() };
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!");
+                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV

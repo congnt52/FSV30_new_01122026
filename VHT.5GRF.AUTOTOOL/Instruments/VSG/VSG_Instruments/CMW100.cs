@@ -12,11 +12,26 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 cmw100 = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
         public string Alias;
+        string currWaveform="";
         public CMW100(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
         }
         object[] tmp;
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";
@@ -33,11 +48,12 @@ namespace _5GAutoTool
                 Serial = tmp[2].ToString();
                 if (tmp[1].ToString() == "CMW")
                 {
-                    mainForm.LogText("CMW100: Connected IP: " + IP);
+                    mainForm.LogText("CMW100: Connected IP: " + IP, LogLevel.SUCCESS);
+                    currWaveform = "";
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: CMW100 Connection fail");
+                    mainForm.LogText("ERROR: CMW100 Connection fail", LogLevel.ERROR);
                 }
                 Thread.Sleep(500);
                 cmw100.WriteString("*RST;", true);
@@ -45,7 +61,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR: CMW100" + e.Message);
+                mainForm.LogText("ERROR: CMW100" + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -55,6 +71,7 @@ namespace _5GAutoTool
                 if (cmw100 != null)
                 {
                     cmw100.IO.Close();
+                    currWaveform="";
                 }
             }
             catch (Exception e)
@@ -78,7 +95,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N5182B connect: fail");
+                mainForm.LogText($"CMW100 send command:{Cmd} fail", LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -90,7 +107,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"CMW100 set Frequency Fail! {e.Message}");
             }
         }
         public void SetPower(string setPower)
@@ -102,23 +119,112 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Console.WriteLine($"CMW100 Set Power Fail! {e.Message}");
             }
         }
-        public void LoadGFR1A15(string freq)
-        {
+        //====== MinhNT sua 06.08.2024 ===================
+        //thay doi: load theo waveform .wv, khong load theo state .dfl
+        //public void LoadGFR1A15(string freq)
+        //{
+        //    LoadGFR1A15(freq, "0");
+        //}
+
+        public void LoadGFR1A15(string freq, string NRULSCHRBOffset = "0")
+        {            
             try
             {
+                //path
+                double.TryParse(freq, out double tmpFreq);
+                string path = $@"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset{NRULSCHRBOffset}_{tmpFreq/1e6}.wv";   //change freq to MHz
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                cmw100.WriteString("MMEM:RCL 'C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5-51rb_7d_" + freq.Substring(0, 4) + "MHz.dfl'");
-                mainForm.LogText("CMW Recell File: FRC-A1-5-51rb_7d_" + freq.Substring(0, 4) + "MHz.dfl'");
+                if(path!=currWaveform)
+                {
+                    // select ARB mode
+                    cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+                    Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
+
+                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+                    mainForm.LogText($"{Alias} CMW100 Load waveform: {path}");
+
+                    //set trigger - tam thoi ngat bo
+                    string trigName = "Base1: External TRIG IN";
+                    double trigDelay = 9.99883e-3;
+                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​SOUR '{trigName}'");
+                    Console.WriteLine($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
+                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​DEL {trigDelay}");
+                    Console.WriteLine($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
+                    currWaveform = path;
+                }     
+                else
+                {
+                    Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
+                }
+
             }
-            catch
+            catch (Exception e)
             {
-                mainForm.LogText("ERROR: CMW100 can not load file");
+                mainForm.LogText($"ERROR: {Alias} CMW100 load file FAIL! {e.Message}", LogLevel.ERROR);
             }
         }
+
+        ////============ DInhNH sua 05.08.2024 ============
+        //public void LoadGFR1A15(string freq)
+        //{
+        //    try
+        //    {
+        //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+        //        System.Threading.Thread.Sleep(100);
+        //        string path = "C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5.dfl";
+        //        cmw100.WriteString($"MMEM:RCL '{path}'");
+        //        mainForm.LogText($"CMW100 Recall File: {path}");
+
+        //        //// select ARB mode
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////load waveform
+        //        //string path = @"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset0.wv";                
+        //        //cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+
+        //        //mainForm.LogText($"CMW Recall File: {path}");
+        //        ////set external trigger input
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////set trigger in
+        //        //cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
+        //    }
+        //}
+
+        //public void LoadGFR1A15(string freq, string NRULSCHRBOffset)
+        //{
+        //    try
+        //    {
+        //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+        //        System.Threading.Thread.Sleep(100);
+        //        string path = $"C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRC-A1-5_offset{NRULSCHRBOffset}.dfl";
+        //        cmw100.WriteString($"MMEM:RCL '{path}'");
+        //        mainForm.LogText($"CMW100 Recall File: {path}");
+
+        //        //// select ARB mode
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////load waveform
+        //        //string path = @"C:\test3gpp\waveforms\VSG_RohdeSchwarz\G_FRC_A1-5_offset0.wv";                
+        //        //cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+
+        //        //mainForm.LogText($"CMW Recall File: {path}");
+        //        ////set external trigger input
+        //        //cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+        //        ////set trigger in
+        //        //cmw100.WriteString("TRIG:​GPRF:​GEN<i>:​ARB:​CAT:​SOUR 'Base1: External TRIG A'");
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        mainForm.LogText($"ERROR: CMW100 load file FAIL! {e.Message}");
+        //    }
+        //}
+        ////============================================================================
         // Tín hiệu nhiêu AWGN signal
         public void SetAWGNSignal()
         {
@@ -126,9 +232,9 @@ namespace _5GAutoTool
             {
 
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText($"ERROR: CMW100 load file fail! {e.Message}", LogLevel.ERROR);
             }
         }
         // Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
@@ -152,7 +258,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
         // Inband Blocking signal OFDM 100RB - SCS 15Khz
@@ -164,7 +270,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
 
@@ -177,7 +283,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: N5182B load file fail");
+                mainForm.LogText("ERROR: CMW100 load file fail", LogLevel.ERROR);
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
@@ -265,7 +371,7 @@ namespace _5GAutoTool
             try
             {
                 cmw100.WriteString("MMEM:RCL 'C:/ProgramData/Rohde-Schwarz/CMW/Data/Save/FRT_TM1.1_FDD.dfl'", true);
-                Console.WriteLine("CMW Recell File: FRT_TM1.1_FDD.dfl");
+                Console.WriteLine("CMW Recall File: FRT_TM1.1_FDD.dfl");
             }
             catch (Exception e)
             {
@@ -278,9 +384,10 @@ namespace _5GAutoTool
         {
             try
             {
-                cmw100.WriteString("SOURce:GPRF:GEN:STAT " + ON_OFF + "; *OPC?", true);
+                cmw100.WriteString("SOUR:GPRF:GEN:STAT " + ON_OFF, true);
+                cmw100.WriteString("*OPC?", true);
                 tmp = (object[])cmw100.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                mainForm.LogText("CMW100 RF State: " + ON_OFF + " " + tmp[0].ToString());
+                mainForm.LogText($"{Alias} RF State: " + ON_OFF + " " + tmp[0].ToString());
 
             }
             catch (Exception e)

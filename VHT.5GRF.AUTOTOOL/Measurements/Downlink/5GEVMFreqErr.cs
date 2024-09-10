@@ -19,6 +19,20 @@ namespace _5GAutoTool
         {
             oldNRTM = "";
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         public void EVMFreqErrMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string[] evm, out string freqErrMeas)
         {
             freqErrMeas = "ERROR";
@@ -38,7 +52,10 @@ namespace _5GAutoTool
             evm = EVM;
             try
             {
-                if (NRTM == oldNRTM)
+                System.Threading.Thread.Sleep(1000);
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;                
+
+                if (oldNRTM == NRTM)
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(1);
@@ -55,14 +72,12 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM                    
                     oldNRTM = NRTM;
                 }
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM 
             }
             catch
             {

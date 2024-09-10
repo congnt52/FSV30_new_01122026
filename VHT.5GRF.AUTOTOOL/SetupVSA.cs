@@ -13,6 +13,7 @@ namespace _5GAutoTool
 {
     public partial class SetupVSA : Form
     {
+        private LogAdapter log = LogAdapter.Instance;
         public SetupVSA()
         {
             InitializeComponent();           
@@ -162,6 +163,17 @@ namespace _5GAutoTool
             connectionSTT = "VSA_Disconnected";
             lblStatus.Text = "Disconnected";
             lblStatus.ForeColor = System.Drawing.Color.Red;
+        }
+
+        private void SetupVSA_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Properties.Settings.Default.VSAIp=cboIP.Text;
+            Properties.Settings.Default.Save();
+        }
+
+        private void SetupVSA_Load(object sender, EventArgs e)
+        {
+            cboIP.Text=Properties.Settings.Default.VSAIp;
         }
     }
 }

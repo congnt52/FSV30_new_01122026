@@ -24,6 +24,15 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
         object[] tmp;
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
         public void Connection(string IP, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";
@@ -40,11 +49,11 @@ namespace _5GAutoTool
                 Serial = tmp[2].ToString();
                 if (tmp[1].ToString() == "SGS100A")
                 {
-                    mainForm.LogText("SGS100A: Connected IP: " + IP);
+                    mainForm.LogText("SGS100A: Connected IP: " + IP, LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: SGS100A Connection fail");
+                    mainForm.LogText("ERROR: SGS100A Connection fail", LogLevel.ERROR);
                 }
                 Thread.Sleep(500);
                 sgs100a.WriteString("*RST;", true);
@@ -52,7 +61,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR:<SGS100A> Connection Request error! " + e.Message);
+                mainForm.LogText("ERROR:<SGS100A> Connection Request error! " + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -85,7 +94,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR:<SGS100A> Cannot send command to device! " + e.Message);
+                mainForm.LogText("ERROR:<SGS100A> Cannot send command to device! " + e.Message, LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -106,7 +115,7 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText($"SGS100A: isBusy!");
+                        mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
                     }
                 }
                 
@@ -134,7 +143,7 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText($"SGS100A: isBusy!");
+                        mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
                     }
                 }                    
             }
@@ -156,7 +165,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText($"SGS100A: isBusy!");
+                    mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
                 }
 
             }
@@ -181,7 +190,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText($"SGS100A: isBusy!");
+                    mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
                 }
             }
             catch (Exception e)

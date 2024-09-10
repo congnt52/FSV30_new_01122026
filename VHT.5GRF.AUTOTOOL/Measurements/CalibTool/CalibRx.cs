@@ -14,6 +14,20 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
 
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+
         // TODO: CalibRx function to calibrate Rx gain
         public void Calibrx(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string freqSet, string power, out double rxDeviation, out bool flagrx)
         {

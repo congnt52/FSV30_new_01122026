@@ -19,8 +19,10 @@ using Application = System.Windows.Forms.Application;
 //using Microsoft.Office.Interop.Word;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 using _5GAutoTool.Measurements;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Header;
+using System.Security;
 //using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
@@ -31,9 +33,14 @@ namespace _5GAutoTool
     [Guid("5BB4EA84-AD3E-4597-8A47-4D996AC0D3F2")]
     public partial class Form5GAT : Form
     {
+        public LogAdapter log;
         public Form5GAT()
         {
             InitializeComponent();
+            //create log first
+            log = new LogAdapter(lvwLog);
+            log.setInstance(log);
+
             BBU = new BBU(this);
             RRU = new RRU(this);
             VSA = new VSA(this);
@@ -60,8 +67,6 @@ namespace _5GAutoTool
             connectionCheckTimer.Interval = 60000; // 1 minute interval
             connectionCheckTimer.Tick += ConnectionCheckTimer_Tick;
             instruments = new List<IInstrument>();
-            //test
-            //portMappingFromExcel(portMappingFile);
 
             // Khai báo backgroundWorker
             measurementBackgroundWorker = new BackgroundWorker();
@@ -168,6 +173,7 @@ namespace _5GAutoTool
         string[,] dataOnOffPower = new string[32, 3];
         string[,] dataTransient = new string[32, 3];
         string[,] dataTAE = new string[32, 3];
+        List<SpuriousRange> spurRanges;
         // data uplink
         string[] dataCalibRx = new string[5];
         string[,] dataPsen = new string[32, 4];     // 8 port || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
@@ -199,17 +205,6 @@ namespace _5GAutoTool
         public string isCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Interfersignal";
         public string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
         public string RXspurFilePath = @"C:\test3gpp\Configurations\LossConfig\Receivers\RXSpurious";
-        //ma tran port theo xran & stream
-        //column = stream#, row = xran# 
-        //int[,] arrPort = new int[,]
-        //{
-        //    {1,2,9,10,17,18,25,26},
-        //    {3,4,11,12,19,20,27,28},
-        //    {5,6,13,14,21,22,29,30},
-        //    {7,8,15,16,23,24,31,32},
-        //};
-        //========
-        // Port mapping format [xRan,stream]
         public PortMapping currPort = new PortMapping();
         public List<PortMapping> portMappings = new List<PortMapping>();
 
@@ -222,54 +217,49 @@ namespace _5GAutoTool
         {
             rruSerial = txtRRUSerial.Text;
             frmBBU.infor(out instrBBU, out ipBBU, out port, out userBBU, out passBBU);
+
+            //Step 1 Login BBU
             BBU.loginOAM(ipBBU, port, out flagConnectedtoOAM);
             if (flagConnectedtoOAM)
             {
-                LogText($@"Socket connected to {ipBBU}");
+                LogText($@"Socket connected to {ipBBU}", LogLevel.SUCCESS);
             }
             if (rruSerial.Contains("RU") || rruSerial.Contains("AIO")) //&& rruSerial.Length == 10
             {
-                if (txtStation.Text == "" || txtTestName.Text == "")
+                //Measurement.Reset(); //da co trong Config()
+                Config();                
+                if (numberMeasClause != 0 && numberPortChecked != 0)
                 {
-                    MessageBox.Show("Vui lòng nhập thông tin trạm đo và người đo kiểm", "Thông báo");
-                }
-                else
-                {
-                    Config();
-                    Measurement.Reset();
-                    if (numberMeasClause != 0 && numberPortChecked != 0)
+                    if (clearFlag)
                     {
-                        if (clearFlag)
+                        DialogResult deleteResult = MessageBox.Show("Xóa dữ liệu hiển thị trên màn hình ?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        if (deleteResult == DialogResult.Yes)
                         {
-                            DialogResult deleteResult = MessageBox.Show("Xóa dữ liệu hiển thị trên màn hình ?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                            if (deleteResult == DialogResult.Yes)
-                            {
-                                ClearResult();
-                            }
-                            clearFlag = false;
+                            ClearResult();
                         }
-                        rruSerial = txtRRUSerial.Text;
-                        if (measurementBackgroundWorker.IsBusy)
-                        {
-                            measurementBackgroundWorker.CancelAsync();
-                            measurementBackgroundWorker.RunWorkerAsync();
-                        }
-                        else
-                        {
-                            measurementBackgroundWorker.RunWorkerAsync();
-
-                        }
-                        timerProcess.Start();
-                        connectionCheckTimer.Start();
-                        btnStop.Enabled = true;
-                        prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
-                        //add instrument list
-                        addInstrumenttoList();
+                        clearFlag = false;
+                    }
+                    rruSerial = txtRRUSerial.Text;
+                    if (measurementBackgroundWorker.IsBusy)
+                    {
+                        measurementBackgroundWorker.CancelAsync();
+                        measurementBackgroundWorker.RunWorkerAsync();
                     }
                     else
                     {
-                        MessageBox.Show("Chưa chọn port hoặc chỉ tiêu cần đo", "Thông báo", MessageBoxButtons.OK);
+                        measurementBackgroundWorker.RunWorkerAsync();
+
                     }
+                    timerProcess.Start();
+                    connectionCheckTimer.Start();
+                    btnStop.Enabled = true;
+                    prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
+                    //add instrument list
+                    addInstrumenttoList();
+                }
+                else
+                {
+                    MessageBox.Show("Chưa chọn port hoặc chỉ tiêu cần đo", "Thông báo", MessageBoxButtons.OK);
                 }
             }
             else
@@ -307,7 +297,7 @@ namespace _5GAutoTool
             BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
             if (flagConnectedtoOAM)
             {
-                LogText($@"Socket connected to {ipBBU}");
+                LogText($@"Socket connected to {ipBBU}", LogLevel.SUCCESS);
                 BBU.StopProcess();
                 lblStatusProgress.Text = "Đã đồng bộ";
                 btnConnect.Enabled = false;
@@ -326,7 +316,7 @@ namespace _5GAutoTool
             else
             {
                 lblStatusProgress.Text = "Chưa đồng bộ";
-                LogText("Connection refuse: Please run !!" + "\n" + "/nr_sw/running/scripts/sw_start.sh)");
+                LogText("Connection refuse: Please run !!" + "\n" + "/nr_sw/running/scripts/sw_start.sh)", LogLevel.WARN);
             }
             if (testingMode == "TX")
             {
@@ -408,6 +398,7 @@ namespace _5GAutoTool
             double.TryParse(setFrequency, out RRU.SetFrequencyValue);
             double.TryParse(txtPower.Text, out RRU.SetPowerLevel);
             double.TryParse(setBandwidth, out RRU.SetBandWidth);
+
             //20.2.2024 - bandwidth edges - depend on setFrequency => n41 or n78 (tam thoi, do chua co cai dat tu giao dien)
             if (RRU.SetFrequencyValue >= 2496e6 & RRU.SetFrequencyValue <= 2690e6)
             {
@@ -424,6 +415,9 @@ namespace _5GAutoTool
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = rruSerial;
 
+            //Readhat - Mapping port:Read matrix
+            portMappingFromExcel(portMappingFile);
+
 
             for (int i = 0; i < setPort.Length; i++)
             {
@@ -439,6 +433,7 @@ namespace _5GAutoTool
             }
             frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);
             Array.Clear(measClause, 0, measClause.Length);
+            //=== tam comment lai=======
             try
             {
                 int l = 0, m = 0;
@@ -511,9 +506,9 @@ namespace _5GAutoTool
             catch
             {
                 Console.WriteLine("Load Clause : Fail");
+                LogText("Load Clause : Fail", LogLevel.ERROR);
             }
-            //===== 26.5.2024 - Port maping Redhat ====
-            //portMappingFromExcel(portMappingFile);
+            //=========================
         }
 
         // VALUE CHANGED EVENT ======================================
@@ -595,118 +590,19 @@ namespace _5GAutoTool
             testingMode = "RX";
             OpenFileData(filename);
         }
-        //====== code cu ==============
-        //public void OpenFileData(string filename)
-        //{
-        //    //try
-        //    //{
-        //    //// Open file bai do
-        //    string content = "";
-        //    Excel.Application xlApp = new Excel.Application();
-        //    Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
-        //    Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[1];
-        //    Excel.Range xlRange = xlWorksheet.UsedRange;
-        //    int rowCount = xlRange.Rows.Count;
-        //    int colCount = xlRange.Columns.Count;
-        //    //Load noi dung bai do tu file excel vao mang loadExcel
-        //    Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
-        //    //code cu - tam xoa
-        //    //for (int i = 2; i <= rowCount; i++)
-        //    //{
-        //    //    if (xlRange.Cells[i, 1].Value != null)
-        //    //    {
-        //    //        content += xlRange.Cells[i, 1].Value.ToString() + '\n';
-        //    //    }
-        //    //    for (int j = 1; j <= 20; j++)
-        //    //    {
-        //    //        if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
-        //    //        {
-        //    //            string str = xlRange.Cells[i, j].Value.ToString();
-        //    //            loadExcelClause[i - 1, j - 1] = str;
-        //    //        }
-        //    //    }
-        //    //}
-        //    //04.4.2024 - Sua lai phan doc du lieu tu file excel
-        //    for (int i = 2; i <= rowCount; i++)
-        //    {
-        //        //string tmp = xlRange.Cells[i, 1].Value.ToString(); && xlRange.Cells[i, 1].Value.StartsWith("+ ")
-        //        if (xlRange.Cells[i, 1].Value != null)
-        //        {
-        //            string tmp = xlRange.Cells[i, 1].Value.ToString();
-        //            if (tmp.StartsWith("+ "))
-        //            {
-        //                Console.WriteLine($"tmp{i}= {tmp}");
-        //            }
 
-        //            content += xlRange.Cells[i, 1].Value.ToString() + '\n';
-        //        }
-        //        for (int j = 1; j <= 20; j++)
-        //        {
-        //            if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
-        //            {
-        //                string str = xlRange.Cells[i, j].Value.ToString();
-        //                loadExcelClause[i - 1, j - 1] = str;
-        //            }
-        //        }
-        //    }
-
-        //    // Xu ly noi dung tren Treeview
-        //    trvTestCases.Nodes.Clear();
-        //    string file_contents = content;
-        //    //Console.WriteLine(content);
-        //    string[] lines = file_contents.Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        //    int node, root;
-        //    Dictionary<int, TreeNode> parents = new Dictionary<int, TreeNode>();
-        //    foreach (string text_line in lines)
-        //    {
-        //        // See how many tabs are at the start of the line.
-        //        int level = text_line.Length - text_line.TrimStart('+').Length;
-        //        node = level;
-        //        root = level - 1;
-        //        // Add the new node.
-        //        if (level == 0)
-        //        {
-        //            parents[level] = trvTestCases.Nodes.Add(text_line.Trim());
-        //        }
-        //        else
-        //        {
-        //            parents[level] = parents[level - 1].Nodes.Add(text_line.Trim());
-        //        }
-        //        parents[level].EnsureVisible();
-        //        parents[level].Checked = true;
-        //    }
-        //    if (trvTestCases.Nodes.Count > 0)
-        //        trvTestCases.Nodes[0].EnsureVisible();
-        //    System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
-        //    System.Diagnostics.Process[] process = System.Diagnostics.Process.GetProcessesByName("Excel");
-        //    foreach (System.Diagnostics.Process p in process)
-        //    {
-        //        if (!string.IsNullOrEmpty(p.ProcessName))
-        //        {
-        //            try
-        //            {
-        //                p.Kill();
-        //            }
-        //            catch { }
-        //        }
-        //    }
-        //    Console.WriteLine("Load Setup File: " + filename);
-        //    //}
-        //    //catch(Exception e)
-        //    //{
-        //    //    Console.WriteLine("Load Setup File: FAIL");
-        //    //}
-        //}
-
-        //
-        // File -> Exit
-        //
         public void OpenFileData(string filename)
         {
             // Create Excel application instance
             Excel.Application xlApp = new Excel.Application();
             Excel.Workbook xlWorkbook = null;
             string content = "";
+            // Check if file exists
+            if (!File.Exists(filename))
+            {
+                LogText("File does not exist.", LogLevel.ERROR);
+                return;
+            }
             try
             {
                 // Open the Excel file
@@ -900,6 +796,12 @@ namespace _5GAutoTool
         {
             // mở file theo đường dẫn
             string filename = directionPathTemplate + "Autotool_manual.doc";
+            // Check if file exists
+            if (!File.Exists(filename))
+            {
+                MessageBox.Show("File does not exist.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             Process.Start(filename);
         }
 
@@ -1006,9 +908,10 @@ namespace _5GAutoTool
 
             // Set frequency for RRU
             LogText($"LOG: Set frequency to RRU: {setFrequency} MHz");
+            //set tan so cho thiet bi
             BBU.CHG_Freq(setFrequency);
             OOBexcludeColocationRange = chckExcludeCoLoRange.Checked; //27.3.2024 - OOB option - include/exclude Co-location Bands
-            //BBU.TDD_MODE("CALIB");
+            //BBU.TDDMODE("CALIB");
 
             //TODO: Assign Role
             VSG1.Name = "Wanted Signal";
@@ -1026,9 +929,10 @@ namespace _5GAutoTool
 
 
             //start time 
-            LogText("-----------------------------------------------------------");
-            LogText("MEASUREMENT START: " + DateTime.Now.ToString("f"));
-            LogText("-----------------------------------------------------------");
+            //LogText("-----------------------------------------------------------");
+            //LogText("MEASUREMENT START: " + DateTime.Now.ToString("f"));
+            //LogText("-----------------------------------------------------------");
+            LogTextDashedLine($"MEASUREMENT START: {DateTime.Now.ToString("f")}");
 
             for (int i = 0; i < numberMeasClause; i++) //    measClause.GetLength(0)    
             {
@@ -1085,7 +989,16 @@ namespace _5GAutoTool
                     //    }
                     //}
                     #endregion
-                    BBU.CHG_RRU_POWER(int.Parse(setPower));
+                    if(testingMode=="TX")
+                    {
+                        //set cong xuat dau ra cho thiet bi
+                        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                    }
+                    if (testingMode=="RX")
+                    {
+                        //chuyen RRU ve mode RX_Only
+                        BBU.TDDMODE("RX_ONLY");
+                    }
 
                     //========= 25.5.2024 - Sửa code cho server Redhat ===========
                     for (int j = 0; j < setPort.Length; j++)
@@ -1094,7 +1007,7 @@ namespace _5GAutoTool
                         {
                             bool reTest = false;// Switch den port Nx
                             if (setPort[j]) // checking Port J is checked or not , if Port J is checked the return value is true
-                            {
+                            {                                
                                 //when switch a new port, check if background worker is canceled.
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -1239,24 +1152,26 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 2], out limitMin);
 
                                     Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
-                                    double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
-                                    bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
-                                    if (isSuccess)
+
+                                    if (double.TryParse(aclrAdjLower, out double tmp))
                                     {
-                                        double tmp1, tmp2, tmp3, tmp4, tmp5, tmp6;
-                                        double.TryParse(aclrAdjLower, out tmp1);
-                                        double.TryParse(aclrAdjUpper, out tmp2);
-                                        double.TryParse(aclrAlt1Lower, out tmp3);
-                                        double.TryParse(aclrAlt1Upper, out tmp4);
-                                        tmp5 = Math.Max(tmp1, tmp2);
-                                        tmp6 = Math.Max(tmp3, tmp4);
+                                        double.TryParse(aclrAdjLower, out double tmp1);
+                                        double.TryParse(aclrAdjUpper, out double tmp2);
+                                        double.TryParse(aclrAlt1Lower, out double tmp3);
+                                        double.TryParse(aclrAlt1Upper, out double tmp4);
+                                        double tmp5 = Math.Max(tmp1, tmp2);
+                                        double tmp6 = Math.Max(tmp3, tmp4);
                                         RS = Math.Abs(Math.Max(tmp5, tmp6));
                                         RS = Math.Round(RS, 1);
                                         if (RS < limitMin)
                                         {
-                                            BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                            //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
+                                            if (timeout == loopTime-1)
+                                            {
+                                                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                            }
                                         }
                                         else
                                         {
@@ -1284,28 +1199,27 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 2], out limitMin);
 
                                     Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
-                                    //==============19.2.2024 save screen shot =====================
-                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
-                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                    double tmp; // Biến chứa giá trị kết quả khi ép kiểu thành công
-                                    bool isSuccess = double.TryParse(aclrAdjLower, out tmp);
-                                    if (isSuccess)
+;
+                                    if (double.TryParse(aclrAdjLower, out double tmp))
                                     {
-                                        double tmp1, tmp2, tmp3, tmp4, tmp5, tmp6;
-                                        double.TryParse(aclrAdjLower, out tmp1);
-                                        double.TryParse(aclrAdjUpper, out tmp2);
-                                        double.TryParse(aclrAlt1Lower, out tmp3);
-                                        double.TryParse(aclrAlt1Upper, out tmp4);
-                                        tmp5 = Math.Max(tmp1, tmp2);
-                                        tmp6 = Math.Max(tmp3, tmp4);
+                                        double.TryParse(aclrAdjLower, out double tmp1);
+                                        double.TryParse(aclrAdjUpper, out double tmp2);
+                                        double.TryParse(aclrAlt1Lower, out double tmp3);
+                                        double.TryParse(aclrAlt1Upper, out double tmp4);
+                                        double tmp5 = Math.Max(tmp1, tmp2);
+                                        double tmp6 = Math.Max(tmp3, tmp4);
                                         RS = Math.Abs(Math.Max(tmp5, tmp6));
                                         RS = Math.Round(RS, 1);
                                         if (RS < limitMin)
                                         {
-                                            BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                            //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
-                                        }
+                                            if (timeout == loopTime-1)
+                                            {
+                                                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                            }
+                                        }                                        
                                         else
                                         {
                                             TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
@@ -1810,6 +1724,7 @@ namespace _5GAutoTool
                                 else if (measClause[i, 0] == "+ Total power dynamic range")
                                 {
                                     mode = "NRTM_31";
+                                    //code hien tai bai do nay chua chay doc lap duoc 
                                     GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
@@ -2632,6 +2547,18 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 2], out limitMin);
                                     string Power = measClause[i, 8]; //gia tri cong suat theo 3gpp
 
+                                    //kiem tra neu dang khai bao vsg2 va vsg3 thi tat RF out
+
+                                    if (VSG2 != null)
+                                    {
+                                        VSG2.OnOffSignal(0);
+                                    }
+
+                                    if (VSG3 != null)
+                                    {
+                                        VSG3.OnOffSignal(0);
+                                    }
+
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
                                     //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
@@ -2682,45 +2609,7 @@ namespace _5GAutoTool
                                 }
                                 else if (measClause[i, 0] == "+ In-Channel Selectivity (ICS)")
                                 {
-                                    //VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                    //GeneralDataSetupRX(measClause[i, 0], j);
-                                    //double.TryParse(measClause[i, 3], out limitMax);
-                                    //double.TryParse(measClause[i, 2], out limitMin);
-                                    //string wsPower = measClause[i, 8];
-                                    //string isPower = measClause[i, 9];
-                                    //string offset = measClause[i, 11];
-                                    //string isFreq="";                                    
 
-                                    //if (measurementBackgroundWorker.CancellationPending) return;
-                                    //System.Threading.Thread.Sleep(1);
-                                    //BBU.Switch(j);
-                                    //if (VSG2 != null)
-                                    //{
-                                    //    VSG2.SetFrequencyValue = double.Parse(setFrequency) + double.Parse(offset)*1000000;
-                                    //    isFreq = VSG2.SetFrequencyValue.ToString();
-                                    //    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
-                                    //    LogText($"{VSG2.Name}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue/1000000}MHz");
-                                    //    LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
-                                    //}
-
-                                    //if (measurementBackgroundWorker.CancellationPending) return;
-                                    //System.Threading.Thread.Sleep(1);
-                                    //Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", measClause[i, 6], "51", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
-                                    //if (tp >= 95)
-                                    //{
-                                    //    PassFail = pass;
-                                    //}
-                                    //else
-                                    //{
-                                    //    PassFail = fail;
-                                    //    reTest = true;
-                                    //}
-                                    //result = measClause[i, 9];
-                                    //mode = tp.ToString();
-                                    //dataICS[j, 0] = PassFail;  // 0 Result
-                                    //dataICS[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                    //dataICS[j, 2] = tp.ToString();     // 3 Reading Value
-                                    //dataICS[j, 3] = result;     // 4 Reading Value
                                     VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                     GeneralDataSetupRX(measClause[i, 0], j);
                                     //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
@@ -2904,35 +2793,6 @@ namespace _5GAutoTool
 
                                     }
                                     Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), out tp);
-                                    //da test chay - tam thoi comment lai
-                                    //Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerFrom.ToString(), isFreqLowerTo.ToString(), out tp);
-                                    //isThroughputMinL = tp;
-                                    ////right side
-                                    ////WS set RbOffset = 223
-                                    //if (measurementBackgroundWorker.CancellationPending) return;
-                                    //System.Threading.Thread.Sleep(1);
-
-                                    //double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6;
-                                    //double isFreqUpperFrom = double.Parse(setFrequency) + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
-                                    //double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
-                                    //isFreq = isFreqUpperFrom;
-                                    //wsRbOffset = measClause[i, 15];
-                                    //isRbOffset = measClause[i, 17];
-
-                                    //if (VSG2 != null)
-                                    //{
-                                    //    VSG2.SetFrequencyValue = isFreqUpperFrom;
-                                    //    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreqUpperFrom);
-                                    //    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                    //    LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                    //    VSG2.AssignAlias("Interfering Signal");
-                                    //}
-                                    ////from edge
-                                    //Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqUpperFrom.ToString(), isFreqUpperTo.ToString(), out tp);
-                                    //isThroughputMinR = tp;                                                                       
-
-                                    ////get the minimum throughput to evaluate
-                                    //tp = (isThroughputMinR < isThroughputMinL) ? isThroughputMinR : isThroughputMinL;
                                     if (tp >= 95 && tp <= 100)
                                     {
                                         PassFail = pass;
@@ -2948,131 +2808,6 @@ namespace _5GAutoTool
                                     dataINB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
                                     dataINB[j, 0, 2] = tp.ToString();     // 3 Reading Value
                                     dataINB[j, 0, 3] = result;     // 4 Reading Value
-                                    //++++++++++++++ code cu (chay NEW_RXSENS) +++++++++++++++
-                                    //VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                    //GeneralDataSetupRX(measClause[i, 0], j);
-                                    //BBU.Switch(j);
-                                    //string wsPower = measClause[i, 8];
-                                    //string isPower = measClause[i, 9];
-                                    //double.TryParse(measClause[i, 3], out limitMax);
-                                    //double.TryParse(measClause[i, 2], out limitMin);
-                                    //double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
-                                    //delta_Foob *= 1e6; //MHz to Hz
-                                    //LogText($"Delta FOOB: {delta_Foob / 1e6} MHz");
-                                    //double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
-                                    ////define temp variables to store the worst case
-                                    //double isFrequencyMinL = 0;
-                                    //double isFrequencyMinR = 0;
-                                    //double isThroughputMinL = 110;
-                                    //double isThroughputMinR = 110;
-
-                                    ////right side
-                                    ////WS set RbOffset = 223
-                                    //if (measurementBackgroundWorker.CancellationPending) return;
-                                    //System.Threading.Thread.Sleep(1);
-
-                                    //double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6;
-                                    //double isFreqUpperFrom = double.Parse(setFrequency) + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
-                                    //double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
-                                    //double isFreq = isFreqUpperFrom;
-                                    //string wsRbOffset = measClause[i, 15];
-                                    //string isRbOffset = measClause[i, 17];
-                                    //while (isFreq <= isFreqUpperTo)
-                                    //{
-                                    //    if (measurementBackgroundWorker.CancellationPending) return;
-                                    //    System.Threading.Thread.Sleep(1);
-
-                                    //    LogText($"Change IS frequency to {isFreq / 1e6} MHz");
-                                    //    if (VSG2 != null)
-                                    //    {
-
-                                    //        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreq);
-                                    //        VSG2.SetFrequencyValue = isFreq;
-                                    //        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at {VSG2.SetFrequencyValue / 1e6} MHz");
-                                    //        //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
-                                    //    }
-
-                                    //    if (measurementBackgroundWorker.CancellationPending) return;
-                                    //    System.Threading.Thread.Sleep(1);
-                                    //    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", wsRbOffset, isRbOffset, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), null, null, out tp);
-
-                                    //    if (tp < isThroughputMinR)
-                                    //    {
-                                    //        isThroughputMinR = tp;
-                                    //        isFrequencyMinR = isFreq;
-                                    //    }
-                                    //    LogText($"[INB](Upper): Minimum Throughput= {isThroughputMinR}% when IS Fc at {isFrequencyMinR / 1e6} MHz");
-                                    //    //TODO: Add value to chart
-                                    //    PopulateMeasurementChart($"{measClause[i, 0]}: Port {j + 1}", (isFreq/1e6).ToString("N3"), tp.ToString("N3"), "95", "100");
-                                    //    //next step
-                                    //    isFreq += 1e6; //sweep 1MHz                                        
-                                    //    LogTextDashedLine();
-                                    //}
-
-                                    ////Left side
-                                    ////WS set RbOffset = 223
-                                    //if (measurementBackgroundWorker.CancellationPending) return;
-                                    //System.Threading.Thread.Sleep(1);
-
-                                    //double isLowerOffset = double.Parse(measClause[i, 10]) * 1e6; //=30MHz = 30*1e6 Hz
-                                    //double isFreqLowerTo = double.Parse(setFrequency) - double.Parse(setBandwidth) * 1000000 / 2 - isLowerOffset;
-                                    //double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;
-
-                                    //isFreq = isFreqLowerFrom;
-                                    //wsRbOffset = measClause[i, 14];
-                                    //isRbOffset = measClause[i, 16];
-                                    //while (isFreq <= isFreqLowerTo)
-                                    //{
-                                    //    if (measurementBackgroundWorker.CancellationPending) return;
-                                    //    System.Threading.Thread.Sleep(1);
-
-                                    //    LogText($"Change IS frequency to {isFreq / 1e6} MHz");
-                                    //    if (VSG2 != null)
-                                    //    {
-
-                                    //        VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreq);
-                                    //        VSG2.SetFrequencyValue = isFreq;
-                                    //        LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at {VSG2.SetFrequencyValue / 1e6} MHz");
-                                    //        //LogText($"{VSG2.Name}: CSV Path:{VSG2.VSGConfigurationPath}");
-                                    //    }
-
-                                    //    if (measurementBackgroundWorker.CancellationPending) return;
-                                    //    System.Threading.Thread.Sleep(1);
-
-                                    //    Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", wsRbOffset, isRbOffset, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), null, null, out tp);
-
-                                    //    if (tp < isThroughputMinL)
-                                    //    {
-                                    //        isThroughputMinL = tp;
-                                    //        isFrequencyMinL = isFreq;
-                                    //    }
-                                    //    LogText($"[INB](Lower): Minimum Throughput= {isThroughputMinL}% when IS Fc at {isFrequencyMinL / 1e6} MHz");
-                                    //    //TODO: Add value to chart
-                                    //    PopulateMeasurementChart($"{measClause[i, 0]}: Port {j + 1}", (isFreq/1e6).ToString("N3"), tp.ToString("N3"), "95", "100");
-
-                                    //    //next step
-                                    //    isFreq += 1000000; //sweep 1MHz
-                                    //    LogTextDashedLine();
-                                    //}
-
-                                    ////get the minimum throughput to evaluate
-                                    //tp = (isThroughputMinR < isThroughputMinL) ? isThroughputMinR : isThroughputMinL;
-                                    //if (tp >= 95 && tp <= 100)
-                                    //{
-                                    //    PassFail = pass;
-                                    //}
-                                    //else
-                                    //{
-                                    //    PassFail = fail;
-                                    //    reTest = true;
-                                    //}
-                                    //result = measClause[i, 9];
-                                    //mode = tp.ToString();
-                                    //dataINB[j, 0, 0] = PassFail;  // 0 Result
-                                    //dataINB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                    //dataINB[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                    //dataINB[j, 0, 3] = result;     // 4 Reading Value
-                                    //=====================================
                                 }
                                 else if (measClause[i, 0] == "+ Narrow band blocking")
                                 {
@@ -3238,7 +2973,7 @@ namespace _5GAutoTool
                                     }
                                     else
                                     {
-                                        LogText("ERROR: You don't config these parameters for Out-of-band");
+                                        LogText("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
                                     }
 
                                     if (tp >= 95)
@@ -3344,7 +3079,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
                                     dataRXIMD[0, j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -3366,7 +3101,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
                                     dataRXIMD[0, j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataRXIMD[0, j, 0, 2]) > double.Parse(dataRXIMD[0, j, 1, 2]))
@@ -3437,7 +3172,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
                                     dataRXIMD[1, j, 0, 2] = tp.ToString();
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
@@ -3463,7 +3198,7 @@ namespace _5GAutoTool
 
                                     if (measurementBackgroundWorker.CancellationPending) return;
                                     System.Threading.Thread.Sleep(1);
-                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                    Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
                                     dataRXIMD[1, j, 1, 2] = tp.ToString();
 
                                     if (double.Parse(dataRXIMD[1, j, 0, 2]) > double.Parse(dataRXIMD[1, j, 1, 2]))
@@ -3575,7 +3310,6 @@ namespace _5GAutoTool
                                         }
 
                                     }
-
                                     timeout = 0;
                                     break;
                                 }
@@ -3588,8 +3322,6 @@ namespace _5GAutoTool
                                 {
                                     PopulateMeasurementChart(measClause[i, 0], $"PORT{j + 1}", result, limitMin.ToString("N3"), limitMax.ToString("N3"));
                                 }
-
-
                                 timeout = 0;
                                 break;
                             }
@@ -3598,6 +3330,10 @@ namespace _5GAutoTool
                 }
             }
             clearFlag = true;
+            //dung phat 
+            VSG1.OnOffSignal(0);
+            VSG2.OnOffSignal(0);
+            VSG3.OnOffSignal(0);
             BBU.StopProcess();
             measurementBackgroundWorker.CancelAsync();
             endingTime = lblRuntime.Text;
@@ -3623,6 +3359,12 @@ namespace _5GAutoTool
             {
                 Console.WriteLine("Measurement Completed!");
             }
+
+            //dung phat 
+            VSG1.OnOffSignal(0);
+            VSG2.OnOffSignal(0);
+            VSG3.OnOffSignal(0);
+            BBU.StopProcess();
 
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
         }
@@ -3722,7 +3464,6 @@ namespace _5GAutoTool
                 string resultFile = "";
                 string filename = "";
                 string time = DateTime.Now.ToString("ddMMyyyy");
-                //string directoryPath = @"C:\test3gpp\results\Downlink";
                 string directoryPath = @"C:\test3gpp\OQC\32T32R10W\Report";
                 DirectoryInfo directory = new DirectoryInfo(directoryPath);
                 directory.Create();
@@ -3885,75 +3626,6 @@ namespace _5GAutoTool
                 lblStatusProgress_TextChanged("Save Results: FAIL");
             }
         }
-        public void ExportListViewReport()
-        {
-            try
-            {
-                string resultFile = "", filename;
-                string directoryPath = @"C:\test3gpp\OQC\32T32R10W\results";
-                //directoryPath = directoryPath + DateTime.Now.ToString("ddMMyyyy");
-                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
-                DirectoryInfo directory = new DirectoryInfo(directoryPath);
-                directory.Create();
-                resultFile = System.IO.Path.Combine(directoryPath, filename);
-                resultFile = resultFile + ".xlsx";
-                if (!File.Exists(resultFile))
-                {
-                    System.IO.File.Copy(@"C:\test3gpp\OQC\32T32R10W\Templates\MRU32T32R_Report_Template_v1.0.xlsx", resultFile);
-                }
-                //Cursor.Current = Cursors.WaitCursor;
-                Application.UseWaitCursor = true; //09.01.2024
-                Excel.Application xlApp = new Excel.Application();
-                xlApp.Visible = false;
-                xlApp.DisplayAlerts = false;
-                xlApp.UserControl = false;
-                Excel.Workbook xlWorkbook = xlApp.Workbooks.Add(Type.Missing);
-                Excel._Worksheet workSheet6 = xlWorkbook.Sheets[6];
-                workSheet6 = (Excel._Worksheet)xlWorkbook.ActiveSheet;
-                Excel.Range xlRange = workSheet6.UsedRange;
-                workSheet6.Name = "TXRESULT";
-
-                int i = 1;
-                int j = 2;
-                foreach (ColumnHeader ch in lvwResult.Columns)
-                {
-                    workSheet6.Cells[1, i] = ch.Text;
-                    i++;
-                }
-                lvwResult.Invoke(new MethodInvoker(delegate ()
-                {
-                    foreach (ListViewItem lvi in lvwResult.Items)
-                    {
-                        i = 1;
-                        foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                        {
-                            workSheet6.Cells[j, i] = lvs.Text;
-                            i++;
-                        }
-                        j++;
-                    }
-                }));
-                workSheet6.Cells.Select();
-                workSheet6.Cells.EntireColumn.AutoFit();
-                xlWorkbook.SaveAs(resultFile);
-                xlApp.Quit();
-                Console.WriteLine(resultFile);
-                //cleanup
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                Marshal.ReleaseComObject(xlRange);
-                Marshal.ReleaseComObject(workSheet6);
-                Marshal.ReleaseComObject(xlWorkbook);
-                Marshal.ReleaseComObject(xlApp);
-                //Set cursor as default arrow
-                //Cursor.Current = Cursors.Default;
-                Application.UseWaitCursor = false; //09.01.2024
-            }
-            catch
-            {
-                LogText("Export file fail");
-            }
-        }
         private void FileToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
@@ -4015,24 +3687,6 @@ namespace _5GAutoTool
                             }
                             j++;
                         }
-                        //workSheet1.Cells.Select();
-                        //workSheet1.Cells.EntireColumn.AutoFit();
-                        //xlWorkbook.SaveAs(resultFile);
-                        //xlApp.Quit();
-                        //Console.WriteLine(resultFile);
-                        ////cleanup
-                        //GC.Collect();
-                        //GC.WaitForPendingFinalizers();
-                        //Marshal.ReleaseComObject(xlRange);
-                        //Marshal.ReleaseComObject(workSheet1);
-                        //Marshal.ReleaseComObject(xlWorkbook);
-                        //Marshal.ReleaseComObject(xlApp);
-                        //foreach (ListViewItem.ListViewSubItem lvs in lvi.SubItems)
-                        //{
-                        //    workSheet1.Cells[j, i] = lvs.Text;
-                        //    i++;
-                        //}
-                        //j++;
                     }
                 }));
                 workSheet1.Cells.Select();
@@ -4053,42 +3707,48 @@ namespace _5GAutoTool
             }
             catch
             {
-                LogText("Export file fail");
+                LogText("Export file fail", LogLevel.ERROR);
             }
         }
 
-        public void LogText(string text)
+        public void LogText(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            Console.WriteLine(text);
-            string time = DateTime.Now.ToString("ddMMyyyy");
-            string directoryPath = directionPathTemplate + "logs" + "\\" + time;
-            DirectoryInfo directory = new DirectoryInfo(directoryPath);
-            directory.Create();
-            string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
-            FileStream fs = new FileStream(filepath, FileMode.Append);
-            StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
-            sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + ": " + text);
-            sWriter.Flush();
-            fs.Close();
+            log.Log(text,logLevel);
+            //Console.WriteLine(text);
+            //Log(text,logLevel);
+            //string time = DateTime.Now.ToString("ddMMyyyy");
+            //string directoryPath = directionPathTemplate + "logs" + "\\" + time;
+            //DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            //directory.Create();
+            //string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
+            //FileStream fs = new FileStream(filepath, FileMode.Append);
+            //StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+            //sWriter.WriteLine(DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + ": " + text);
+            //sWriter.Flush();
+            //fs.Close();
         }
         public void LogTextDashedLine(string title = "")
         {
-            string tmpTitle = $"----------{title}----------";
-            Console.WriteLine(tmpTitle);
-            string time = DateTime.Now.ToString("ddMMyyyy");
-            string directoryPath = directionPathTemplate + "logs" + "\\" + time;
-            DirectoryInfo directory = new DirectoryInfo(directoryPath);
-            directory.Create();
-            string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
-            FileStream fs = new FileStream(filepath, FileMode.Append);
-            StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
-            sWriter.WriteLine(tmpTitle);
-            sWriter.Flush();
-            fs.Close();
+            log.Log(title, LogLevel.DASH);
+            //string tmpTitle = $"----------{title}----------";
+            //Console.WriteLine(tmpTitle);
+            //log.LogTextDashedLine(tmpTitle);
+            //string time = DateTime.Now.ToString("ddMMyyyy");
+            //string directoryPath = directionPathTemplate + "logs" + "\\" + time;
+            //DirectoryInfo directory = new DirectoryInfo(directoryPath);
+            //directory.Create();
+            //string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
+            //FileStream fs = new FileStream(filepath, FileMode.Append);
+            //StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+            //sWriter.WriteLine(tmpTitle);
+            //sWriter.Flush();
+            //fs.Close();
         }
+
         public void LogTextWithoutTime(string message)
         {
             Console.WriteLine(message);
+            LogText(message, LogLevel.DASH);
             string directoryPath = directionPathTemplate + "logs" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
@@ -4480,7 +4140,16 @@ namespace _5GAutoTool
 
         private void Form5GAT_Load(object sender, EventArgs e)
         {
-            Console.WriteLine("Loading Main Window...");
+            //log view
+            lvwLog.Clear();
+            lvwLog.View = System.Windows.Forms.View.Details;
+            lvwLog.HeaderStyle = ColumnHeaderStyle.None;
+            lvwLog.Columns.Add("Timestamp");
+            lvwLog.Columns.Add("Level");
+            lvwLog.Columns.Add("Message");
+            log.setInstance(log);
+            LogText("Start measurement", LogLevel.WARN);
+
             string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
             string textFile = directionPathTemplate + "config.txt";
             testingMode = "TX";
@@ -4644,7 +4313,7 @@ namespace _5GAutoTool
                         rfSwitch3.SetSwitch("A1", "N" + node, out response);
                         break;
                     default:
-                        LogText("ERROR: (RFSwitches) Port Number is out of range!");
+                        LogText("ERROR: (RFSwitches) Port Number is out of range!", LogLevel.ERROR);
                         break;
                 }
             }
@@ -4718,13 +4387,14 @@ namespace _5GAutoTool
             RRU.CurrentTestingPort = portIndex + 1;
             RRU.CurrentTestingSpec = clause;
             RRU.TestModel = mode;
-            LogTextDashedLine(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
-            //LogText(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
+            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex+1} ++++++++");
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
             //doc csv
-            RRU.ReadATTfromCSVdir(losspath, "TX", double.Parse(setFrequency));
+            RRU.ReadATTfromCSVdir(rruCSVFilePathTX, "TX", double.Parse(setFrequency));  //23.7.2024 - dang co van de o ham nay
             LogText($"RRU {RRU.Serial}: Set ATT Level={RRU.Attenuators[portIndex]} dB at f={RRU.SetFrequencyValue / 1000000} MHz");
             LogText($"RRU {RRU.Serial}: Path = {RRU.AttenuatorCSVpath}");
+
+
 
             //Update vao AttDL[] - tam thoi, sau se bo
             for (int i = 0; i < RRU.Attenuators.Count; i++)
@@ -4749,7 +4419,7 @@ namespace _5GAutoTool
             testCase = "Uplink";
             RRU.CurrentTestingPort = portIndex + 1;
             RRU.CurrentTestingSpec = clause;
-            LogTextDashedLine(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
+            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex+1} ++++++++");
             //LogText(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
             //doc csv
@@ -4993,57 +4663,302 @@ namespace _5GAutoTool
             int xRan = -1;
             int stream = -1;
 
-            Console.WriteLine($"Reading PortMapping from:{filename}");
+            LogText($"Reading PortMapping from:{filename}");
             Excel.Application xlApp = new Excel.Application();
             Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
             Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[1];
             Excel.Range xlRange = xlWorksheet.UsedRange;
             int rowCount = xlRange.Rows.Count;
             int colCount = xlRange.Columns.Count;
-            Console.WriteLine($"Column Count = {colCount} / Row Count = {rowCount}");
-            //columnA is included name of xRan (xRan index in Row)
-            //row1 is included name of Stream (Stream index in column)
+
+            //List<string> mappingPortHeaders = new List<string>() { "Stream Index", "Group 1", "Group 2", "Group 3", "Group 4" };
+            List<string> mappingPortHeaders = new List<string>();
+            List<string[]> mappingData = new List<string[]>();
             try
             {
-                for (int i = 2; i <= rowCount; i++)
+                for (int i = 1; i <= rowCount; i++)
                 {
-                    for (int j = 2; j <= colCount; j++)
+                    string[] tmpData = new string[colCount];
+                    for (int j = 1; j <= colCount; j++)
                     {
-                        //Console.WriteLine(xlRange.Cells[i, j].Value);
-                        //int.TryParse(xlRange.Cells[i, j].Value, out int portNum);
-                        int portNum = int.Parse(xlRange.Cells[i, j].Value.ToString());
-                        if (portNum > 0)
+                        //doc header
+                        if (i==1)
                         {
-                            //get xRan value and Stream Value
-                            string header1 = xlRange.Cells[1, j].Value.ToString();
-                            string header2 = xlRange.Cells[i, 1].Value.ToString();
-                            if (header1.Contains("Stream"))
-                            {
-                                xRan = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
-                                stream = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
-                            }
-                            else if (header2.Contains("Stream"))
-                            {
-                                xRan = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
-                                stream = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
-                            }
-
-                            PortMapping port = new PortMapping(portNum, xRan, stream);
-                            portMappings.Add(port);
+                            mappingPortHeaders.Add(xlRange.Cells[1, j].Value.ToString());
                         }
+                        else
+                        {
+                            //add mapping data
+                            tmpData[j-1] = xlRange.Cells[i, j].Value.ToString();
 
+                            if (j>1)
+                            {
+                                int portNum = int.Parse(xlRange.Cells[i, j].Value.ToString());
+                                if (portNum > 0)
+                                {
+                                    //get xRan value and Stream Value
+                                    string header1 = xlRange.Cells[1, j].Value.ToString();
+                                    string header2 = xlRange.Cells[i, 1].Value.ToString();
+                                    if (header1.Contains("Stream") || header1.Contains("Index"))
+                                    {
+                                        xRan = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
+                                        stream = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
+                                    }
+                                    else if (header2.Contains("Stream") || header2.Contains("Index"))
+                                    {
+                                        xRan = int.Parse(string.Join("", header1.Where(Char.IsDigit)));
+                                        stream = int.Parse(string.Join("", header2.Where(Char.IsDigit)));
+                                    }
+
+                                    PortMapping port = new PortMapping(portNum, xRan, stream);
+                                    portMappings.Add(port);
+                                }                                
+                            }
+                        }                       
+                    }
+                    if(i >1)
+                    {
+                        //add data to list
+                        mappingData.Add(tmpData);
                     }
                 }
-                //diagnostic
-                foreach (PortMapping port in portMappings)
-                {
-                    Console.WriteLine($"[{port.Port},{port.XRanIndex},{port.StreamIndex}]");
-                }
+                    
+
+                //print data to console
+                PrintTable(mappingPortHeaders, mappingData);
             }
             catch (Exception ex)
             {
-                LogText($"Reading data got an error! {filename}" + ex.Message);
+                LogText($"Reading data got an error! {filename}" + ex.Message, LogLevel.ERROR);
+            }
+            finally
+            {
+                // Close Excel workbook and quit Excel application
+                xlWorkbook?.Close(false);
+                xlApp?.Quit();
+                // Release COM objects
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlWorkbook);
+                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
+                // Force garbage collection to release memory
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
             }
         }
+
+        //TODO:Read data from XML - 13.6.2024
+        private List<SpuriousRange> ReadSpurRangeFromXML(string filePath)
+        {
+            List<SpuriousRange> ranges = new List<SpuriousRange>();
+            try
+            {
+                //Đọc file XML
+                //log.Info("Load XML file from: " + filePath);
+                LogText("Load XML file from: " + filePath);
+                XDocument document = XDocument.Load(filePath);
+                // Query CorrectionFile path
+                string correctionFileValue = document
+                    .Descendants("Specification")
+                    .Where(spec => (string)spec.Attribute("Name") == "Transmitter Spurious Emissions")
+                    .Elements("CorrectionFile")
+                    .Select(cf => (string)cf)
+                    .FirstOrDefault();
+
+                // Query the data and populate the list
+                ranges = document
+                    .Descendants("Specification")
+                    .Where(spec => ((string)spec.Attribute("Name")).Contains("Transmitter Spurious Emissions"))
+                    .Elements("RangeList")
+                    .Elements("Range")
+                    .Select(r => new SpuriousRange
+                    {
+                        Id = (int)r.Attribute("Id"),
+                        Name = (string)r.Attribute("Name"),
+                        StartFreq = (string)r.Attribute("StartFreq"),
+                        StopFreq = (string)r.Attribute("StopFreq"),
+                        ResBW = (string)r.Attribute("ResBW"),
+                        VidBW = (string)r.Attribute("VidBW"),
+                        RFCoupling = (string)r.Attribute("RFCoupling"),
+                        SweepTime = (string)r.Attribute("sweepTime"),
+                        TraceType = (string)r.Attribute("TraceType"),
+                        Detector = (string)r.Attribute("Detector"),
+                        AveNum = (int)r.Attribute("AveNum"),
+                        Category = (string)r.Attribute("Category"),
+                        ABSStartLim = (string)r.Attribute("ABSStartLim"),
+                        ABSStopLim = (string)r.Attribute("ABSStopLim"),
+                        CorrectionFile = correctionFileValue
+                        //RruFreq = (string)r.Attribute("RruFreq"),
+                        //RruNRTM = (string)r.Attribute("RruNRTM"),
+                    }).ToList();
+
+                //// Print the data
+                //Console.WriteLine("Id\tStartFreq\tStopFreq\tResBW\tRFCoupling\tSweepTime\tDetector\tCategory\tABSStartLim\tABSStopLim");
+                //foreach (var range in spurRanges)
+                //{
+                //    Console.WriteLine($"{range.Id}\t{range.StartFreq}\t{range.StopFreq}\t{range.ResBW}\t{range.RFCoupling}\t{range.SweepTime}\t{range.Detector}\t{range.Category}\t{range.ABSStartLim}\t{range.ABSStopLim}");
+                //}
+            }
+            catch (Exception ew)
+            {
+                //log.Error(ew.Message);
+                LogText($"[Read Xml]: {ew.Message}");
+            }
+            return ranges;
+        }
+
+        private void NewSpuriousMeasurement()
+        {
+            List<SpuriousRange> resultList = new List<SpuriousRange>();
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "XML Files|*.xml";
+            openFileDialog.Title = "Chọn tệp tin XML";
+            //openFileDialog.InitialDirectory = "..\\..\\XmlTestPlans";
+
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string filePath = openFileDialog.FileName;
+                string fileName = System.IO.Path.GetFileName(filePath);
+                spurRanges = ReadSpurRangeFromXML(filePath);
+            }
+
+            //test - chay ham setup Swept SA bai do Spurious emissions
+            foreach (var rng in spurRanges)
+            {
+                //phat RRU
+                //MessageBox.Show("Đổi sang Port" + (j + 1));
+                if (measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+
+                //if (submeasClause[i1, 0] == "++ General")
+                //{
+                //    limitMax = double.Parse(submeasClause[i1, 3]);
+                //    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                //    // Spurious General 
+                //    Measurement.Spur5G(VSA, BBU, "General", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
+                //    //==============19.2.2024 save screen shot =====================
+                //    SaveCSVdata(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+                //    TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+                //    BBU.CHG_RRU_POWER(1000);
+                //    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                //    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                //    {
+                //        if (tseRS[i2] != null)
+                //        {
+                //            TSE[0, i2] = tseRS[i2];
+                //            if (TSE[0, i2] > 0)
+                //            {
+                //                reTest = true;
+                //            }
+                //            else { reTest = false; }
+                //        }
+                //    }
+                //}
+                //delay time
+                System.Threading.Thread.Sleep(3000);
+
+                //get result and save data to csv
+                VSA.SetupIMDTSE(rng);
+                resultList.Add(rng);
+                // Luu ket qua vao file csv tren may tinh
+                List<string> csvHeader = new List<string> { "RangeID", "RangeName", "StartFreq", "StopFreq", "LimStart", "LimStop", "ResultFreq", "ResultLevel", "Pass/Fail" };
+                List<string> csvData = new List<string> { rng.Id.ToString(), rng.Name, rng.StartFreq, rng.StopFreq, rng.ABSStartLim, rng.ABSStopLim, rng.ResultFreq, rng.ResultLevel, rng.ResultPassFail };
+
+                ULCsvRecord("Transmitter Spurious Emission - General", csvHeader, csvData);
+            }
+            //test doc ket qua - sau thay bang ham luu csv file
+            Console.WriteLine("Ket qua do bai do Spurious:");
+            string line = string.Format("|{0,-10}|{1,-10}|{2,-10}|{3,-10}|{4,-10}|{5,-10}|{6,-15}|{7,-10}|{8,-10}|", "RangeID", "RangeName", "StartFreq", "StopFreq", "LimStart", "LimStop", "ResultFreq", "ResultLevel", "Pass/Fail");
+            //Console.WriteLine($"RangeID\tRangeName\tStartFreq\tStopFreq\tLimStart\tLimStop\tResultFreq\tResultLevel\tPass/Fail");
+            //Console.WriteLine("{0,10}|{1,10}|{2,10}|{3,10}|{4,10}|{5,10}|{6,15}|{7,10}|{8,10}", "RangeID", "RangeName", "StartFreq", "StopFreq", "LimStart", "LimStop", "ResultFreq", "ResultLevel", "Pass/Fail");
+            for (int i = 0; i < line.Length; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+            Console.WriteLine(line);
+            for (int i = 0; i < line.Length; i++)
+            {
+                Console.Write("-");
+            }
+            Console.WriteLine();
+
+            foreach (SpuriousRange r in resultList)
+            {
+                //Console.WriteLine($"{r.Id}\t{r.Name}\t{r.StartFreq}\t{r.StopFreq}\t{r.ABSStartLim}\t{r.ABSStopLim}\t{r.ResultFreq}\t{r.ResultLevel}\t{r.ResultPassFail}");
+                //Console.WriteLine("{0,10}|{1,10}|{2,10}|{3,10}|{4,10}|{5,10}|{6,15}|{7,10}|{8,10}", r.Id, r.Name, r.StartFreq, r.StopFreq, r.ABSStartLim, r.ABSStopLim,r.ResultFreq,r.ResultLevel,r.ResultPassFail);
+                Console.WriteLine("{0,-10}|{1,-10}|{2,-10}|{3,-10}|{4,-10}|{5,-10}|{6,-15}|{7,-10}|{8,-10}", r.Id, r.Name, r.StartFreq, r.StopFreq, r.ABSStartLim, r.ABSStopLim, r.ResultFreq, r.ResultLevel, r.ResultPassFail);
+            }
+
+        }
+
+        private void PrintTable(List<string> headers, List<string[]> data)
+        {
+            log.PrintTable(headers, data);  
+        }
+        ////print table to consle - da chay, tam thoi comment lai
+        //private void PrintTable(List<string> headers, List<string[]> data)
+        //{
+        //    // Calculate column widths
+        //    int[] columnWidths = GetColumnWidths(headers, data);
+
+        //    // Print headers
+        //    PrintRow(headers.ToArray(), columnWidths);
+
+        //    // Print separator
+        //    PrintSeparator(columnWidths);
+
+        //    // Print data rows
+        //    foreach (var row in data)
+        //    {
+        //        PrintRow(row, columnWidths);
+        //    }
+        //}
+
+        //static int[] GetColumnWidths(List<string> headers, List<string[]> data)
+        //{
+        //    int numberOfColumns = headers.Count;
+        //    int[] columnWidths = new int[numberOfColumns];
+
+        //    // Initialize column widths to header lengths
+        //    for (int i = 0; i < numberOfColumns; i++)
+        //    {
+        //        columnWidths[i] = headers[i].Length;
+        //    }
+
+        //    // Adjust column widths based on data
+        //    foreach (var row in data)
+        //    {
+        //        for (int i = 0; i < numberOfColumns; i++)
+        //        {
+        //            columnWidths[i] = Math.Max(columnWidths[i], row[i].Length);
+        //        }
+        //    }
+
+        //    return columnWidths;
+        //}
+
+        //private void PrintRow(string[] row, int[] columnWidths)
+        //{
+        //    string rowData = "";
+        //    for (int i = 0; i < row.Length; i++)
+        //    {
+        //        //Console.Write(row[i].PadRight(columnWidths[i] + 2));
+        //        rowData += row[i].PadRight(columnWidths[i] + 2);
+        //    }
+        //    //Console.WriteLine(rowData);
+        //    Log(rowData, LogLevel.DASH);
+        //}
+
+        //private void PrintSeparator(int[] columnWidths)
+        //{
+        //    string separator = "";
+        //    foreach (var width in columnWidths)
+        //    {
+        //        Console.Write(new string('-', width + 2));
+        //        separator = new string('-', width + 2);
+        //    }
+        //    Console.WriteLine();
+        //    Log(separator,LogLevel.DASH);
+        //}
     }
 }

@@ -19,6 +19,21 @@ namespace _5GAutoTool
             sameMode = "";
         }
         double[] tmp = new double[14];
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
+
         public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string setAtt, string setFreq, out string OffPower, out string TransPeriod)
         {
             OffPower = "ERROR";

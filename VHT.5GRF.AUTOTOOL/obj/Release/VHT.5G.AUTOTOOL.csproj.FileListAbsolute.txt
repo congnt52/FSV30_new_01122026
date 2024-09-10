@@ -206,6 +206,7 @@ E:\Minhnt59\git\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.application
 E:\Minhnt59\git\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.CopyComplete
 E:\Minhnt59\git\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
 E:\Minhnt59\git\Pluto\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
+<<<<<<< HEAD
 E:\hieuvn1\Tool 32\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe.config
 E:\hieuvn1\Tool 32\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.exe.manifest
 E:\hieuvn1\Tool 32\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\bin\Release\5GAutoTool.application
@@ -317,3 +318,5 @@ C:\Users\hieuvn1\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5
 C:\Users\hieuvn1\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.exe
 C:\Users\hieuvn1\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\obj\Release\5GAutoTool.pdb
 C:\Users\hieuvn1\Pluto-Ban test N9020B + PXI\VHT.5GRF.AUTOTOOL\obj\Release\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+=======
+>>>>>>> 42a2810551db9bb84b480e7426df26772c803882

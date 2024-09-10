@@ -34,6 +34,20 @@ namespace _5GAutoTool
             n9020b = new N9020B(mainForm);
             m9410a = new M9410A(mainForm);
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
         // Lua chon loai may VSA (Bat buoc)
         /*
             - fsv3030 : R&S FSV3030
@@ -91,6 +105,7 @@ namespace _5GAutoTool
                     Console.WriteLine("Kiem tra ma loai may VSA");
                     break;
             }
+            Name = instrumentVSA + $"[S/N:{Serial}]";
         }
 
         public void Disconnect()
@@ -118,28 +133,21 @@ namespace _5GAutoTool
         public void SendCmd(string Cmd, out string respond)
         {
             respond = "";
-            if (instrumentVSA == "FSV3030")
-            {
-                fsv3030.SendCmd(Cmd, out respond);
-            }
-            else if (instrumentVSA == "N9020A")
-            {
-                n9020a.SendCmd(Cmd, out respond);
-            }
-            else if (instrumentVSA == "N9020B")
-            {
-                n9020b.SendCmd(Cmd, out respond);
-            }
-            else if (instrumentVSA == "M9410A")
-            {
-            }
-            else if (instrumentVSA == "FSW26")
-            {
-                fsw26.SendCmd(Cmd, out respond);
-            }
-            else
+            switch (instrumentVSA)
             {
 
+                case "FSV3030":
+                    fsv3030.SendCmd(Cmd, out respond);
+                    break;
+                case "N9020A":
+                    n9020a.SendCmd(Cmd, out respond);
+                    break;
+                case "FSW26":
+                    fsw26.SendCmd(Cmd, out respond);
+                    break;
+                case "N9020B":
+                    n9020b.SendCmd(Cmd, out respond);
+                    break;
             }
         }
         /*..............................................Setup tham số................................................................*/
@@ -352,6 +360,7 @@ namespace _5GAutoTool
                 else if (selectmeasurement == "OBW_100MHz_TDD")
                 {
                     n9020a.LoadOBWSetup("100", "TDD");
+                    n9020a.SetFreqCent(Freq);
                 }
                 else if (selectmeasurement == "SEM_100MHz_TDD")
                 {
@@ -400,6 +409,7 @@ namespace _5GAutoTool
                 else if (selectmeasurement == "OBW_100MHz_TDD")
                 {
                     n9020b.LoadOBWSetup("100", "TDD");
+                    n9020b.SetFreqCent(Freq);
                 }
                 else if (selectmeasurement == "SEM_100MHz_TDD")
                 {
@@ -722,7 +732,6 @@ namespace _5GAutoTool
                 {
                     n9020b.LoadTransONOFFSetup("100", "3D");
                 }
-
             }
             else if (instrumentVSA == "M9410A")
             {
@@ -1330,7 +1339,7 @@ namespace _5GAutoTool
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString());
+            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)
@@ -1380,6 +1389,36 @@ namespace _5GAutoTool
             if (instrumentVSA == "FSW26")
             {
                 fsw26.MakeDir(dir);
+            }
+        }
+
+        //public void Trace(string mode)
+        //{
+        //    if (instrumentVSA == "FSW26")
+        //    {
+        //        fsw26.Trace(mode);
+        //    }
+        //}
+
+        //14.6.2024 - setup bai do spurious theo mode Swept SA may do
+        public void SetupIMDTSE(SpuriousRange range)
+        {
+
+            if (instrumentVSA == "FSV3030")
+            {
+
+            }
+            else if (instrumentVSA == "FSW26")
+            {
+
+            }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.SetupIMDTSE(range);
+            }
+            else
+            {
+                Console.WriteLine("VSA select measurement for ACRL: FAIL");
             }
         }
     }
