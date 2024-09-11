@@ -1,94 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\",
+  "WorkspaceRootPath": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\instruments\\bbu\\bbu_version\\oam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\bbu\\bbu_version\\oam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\uplink\\onevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\onevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\log\\logadapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\log\\logadapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\downlink\\5gevmfreqerr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5gevmfreqerr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\downlink\\5gaclr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5gaclr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\calibtool\\calibtxpower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\calibtool\\calibtxpower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\instruments\\vsg\\vsg_instruments\\n5182b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsg\\vsg_instruments\\n5182b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\uplink\\threevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\threevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\measurements\\uplink\\twovsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\twovsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\fsw26.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\fsw26.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\instruments\\vsa\\vsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\setupvsg.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\setupvsg.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\setupvsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\setupvsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\form5gat.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\setupvsa.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\setupvsa.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|d:\\hieuvn1\\pluto-ban test n9020b \u002B pxi\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m9410a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m9410a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m9410a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\form5gat.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\vht.5grf.autotool\\setupvsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\setupvsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m941x.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m941x.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -98,290 +26,63 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 2,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "OAM.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
-              "ViewState": "AQIAAPYDAAAAAAAAAAAAwBgEAAARAAAA",
+              "DocumentIndex": 1,
+              "Title": "N9020B.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:29:43.189Z",
+              "WhenOpened": "2024-09-11T13:13:39.604Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "5GACLR.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GACLR.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GACLR.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GACLR.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GACLR.cs",
-              "ViewState": "AQIAACsAAAAAAAAAAAD4vzAAAAARAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:21:57.644Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "CalibTXPower.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\CalibTool\\CalibTXPower.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\CalibTool\\CalibTXPower.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\CalibTool\\CalibTXPower.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\CalibTool\\CalibTXPower.cs",
-              "ViewState": "AQIAABEAAAAAAAAAAAAWwCUAAAAJAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:21:34.94Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "N5182B.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\N5182B.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\N5182B.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\N5182B.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\N5182B.cs",
-              "ViewState": "AQIAABEAAAAAAAAAAAAtwA0AAAAKAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:20:38.127Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 0,
               "Title": "N9020A.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "ViewState": "AQIAALoBAAAAAAAAAAD4v8kBAABYAAAA",
+              "ViewState": "AQIAAN4AAAAAAAAAAAAAAOQAAAANAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:20:11.091Z",
+              "WhenOpened": "2024-09-11T13:13:10.571Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "oneVSG.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
-              "ViewState": "AQIAAEgBAAAAAAAAAAD4vz8BAAAqAAAA",
+              "Title": "M941x.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:18:11.631Z",
+              "WhenOpened": "2024-09-11T13:13:06.027Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "threeVSG.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
-              "ViewState": "AQIAAH8AAAAAAAAAAIAwwI4AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:17:41.077Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "twoVSG.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
-              "ViewState": "AQIAAJYCAAAAAAAAAIAwwKMCAABcAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:16:50.596Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Form5GAT.cs [Design]",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:47.018Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Form5GAT.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "ViewState": "AQIAAIoCAAAAAAAAAAAcwKACAAAMAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:47.018Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "5GEVMFreqErr.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GEVMFreqErr.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GEVMFreqErr.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GEVMFreqErr.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GEVMFreqErr.cs",
-              "ViewState": "AQIAADUAAAAAAAAAAAD4vzoAAAARAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:22:24.417Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "LogAdapter.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
-              "ViewState": "AQIAAB8AAAAAAAAAAAAQwEwAAAAyAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T10:27:51.737Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "SetupVSG.Designer.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSG.Designer.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\SetupVSG.Designer.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSG.Designer.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\SetupVSG.Designer.cs",
-              "ViewState": "AQIAAEYDAAAAAAAAAAD4v6QCAABAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T09:13:42.369Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Form5GAT.Designer.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.Designer.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.Designer.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.Designer.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.Designer.cs",
-              "ViewState": "AQIAAHEFAAAAAAAAAAAAAFsFAAA2AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T09:11:11.406Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "SetupVSA.resx",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.resx",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\SetupVSA.resx",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.resx",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\SetupVSA.resx",
-              "ViewState": "AQIAAGwAAAAAAAAAAAArwHsAAABYAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2024-09-09T09:07:47.572Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "N9020B.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "ViewState": "AQIAAPQCAAAAAAAAAAASwPgCAAAJAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:57:49.673Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 2,
               "Title": "M9410A.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
-              "ViewState": "AQIAAMEBAAAAAAAAAAAAwGIBAAA0AAAA",
+              "ViewState": "AQIAAGMAAAAAAAAAAAAmwIQAAAAmAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:46.937Z",
+              "WhenOpened": "2024-09-11T12:20:32.227Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "SetupVSA.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "ViewState": "AQIAAIUAAAAAAAAAAAAgwI8AAAANAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:47.02Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "VSA.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
-              "ViewState": "AQIAAH4FAAAAAAAAAAAewFQFAAANAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:46.837Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "FSW26.cs",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\FSW26.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\FSW26.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\FSW26.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\FSW26.cs",
-              "ViewState": "AQIAAB0AAAAAAAAAAIA0wCAAAAAJAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:46.839Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Form5GAT.resx",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.resx",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.resx",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\Form5GAT.resx",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.resx",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2024-09-09T08:54:46.813Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "SetupVSA.cs [Design]",
-              "DocumentMoniker": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\SetupVSA.cs",
-              "ToolTip": "D:\\hieuvn1\\Pluto-Ban test N9020B \u002B PXI\\VHT.5GRF.AUTOTOOL\\SetupVSA.cs [Design]",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\SetupVSA.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-09T08:54:47.019Z",
-              "EditorCaption": " [Design]"
             }
           ]
         }

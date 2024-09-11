@@ -52,7 +52,8 @@ namespace _5GAutoTool
                 if (connReturn > 0)
                 {
                     flagcon = true;
-                    Log($"[RFSwitch] IP:{ip} is connected successfully");
+                    Log($"[RFSwitch] IP:{ip} is connected successfully", LogLevel.SUCCESS);
+
 
                     Status = "Connected";
                     IpAddress = ip;
@@ -62,12 +63,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"[RFSwitch] IP:{ip} is no connection");
+                    Log($"[RFSwitch] IP:{ip} is no connection", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                Error(ex,$"[RFSwitch] IP:{ip} connection.");
+                Log($"[RFSwitch] IP:{ip} connection FAIL!" + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -87,7 +88,7 @@ namespace _5GAutoTool
             }
             catch(Exception ex)
             {
-                Error(ex, $"[RFSwitch]IP:{IpAddress} switch port fail");
+                Log($"[RFSwitch]IP:{IpAddress} switch port FAIL!" + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -97,20 +98,6 @@ namespace _5GAutoTool
             Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
             Log($"IP:{IpAddress}\tStatus:{Status}");
             Log($"Current Path: {CurrentNodeA} - {CurrentNodeN}");
-        }
-
-        //TODO: MINHNT59 - Format Log & error message
-        private void Log(string message)
-        {
-            mainForm.LogText(message);
-        }
-        private void LogDashedLine(string message = "")
-        {
-            mainForm.LogTextDashedLine(message);
-        }
-        private void Error(Exception ex, string message = "")
-        {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
     }
 }

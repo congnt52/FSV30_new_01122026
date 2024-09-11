@@ -37,7 +37,7 @@ namespace _5GAutoTool
             Mode = "";
         }
         //string[] tmpArr = new string[4];
-        string[] tmpArr =null; //16.2.2024 - revise
+        string[] tmpArr = null; //16.2.2024 - revise
         //26.2.2024 - khai bao header csv log
         List<string> csvHeader = new List<string> { "DATE", "TIME", "TYPE", "SPEC", "PORT", "WS FREQ", "WS PWR LVL", "THROUGHPUT" };
         PortMapping currPort;
@@ -62,18 +62,10 @@ namespace _5GAutoTool
         }
         //==============
         public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
-        {                      
+        {
             TP = -1;
             string throughput = "";
             //ServerRedhat - finding PortMapping
-            if(mainForm.RruType != "8T8R")
-            {
-                currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
-
-                bbu.SwitchGroup(currPort.XRanIndex.ToString());
-                //for debugging
-                Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
-            }
             currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
             bbu.SwitchGroup(currPort.XRanIndex.ToString());
             //for debugging
@@ -81,14 +73,9 @@ namespace _5GAutoTool
             //doc gia tri suy hao cua VSG
             double.TryParse(setPower, out double wantedSignalLevel);
             double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
-            try 
+            try
             {
-                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 Thread.Sleep(1);
-
-                // Phat tin hieu mong muon tai vsg
-                //23/02 HCM
-                //if (setPort == 1)
                 {
                     if (mode == "SEN")
                     {
@@ -99,36 +86,23 @@ namespace _5GAutoTool
                         vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq);
                     }
                 }
-                //23/02 HCM
-                //else
-                //{
-                //    vsg1.SetPower(tmpPowerThreshold.ToString());
-                //}
 
                 mainForm.LogText($"DEBUG: Gia tri step = {step} dB.");
                 mainForm.LogText($"LOG: Gia tri cong suat khoi tao: {wantedSignalLevel} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
-                    mainForm.LogText($"DEBUG: Nhay vao vong lap tim kiem threshold");
-                    //tmpPowerThreshold =  FindThresholdLevel(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, out TP);
-                    //test ham tim threshold
                     double initPwr = double.Parse(spec);
                     double freq = double.Parse(setFreq);
-                    FindThhreshold(bbu, setPort, initPwr, step, freq, 5000);
-                    
+                    double threshold = FindThresholdLevel(bbu, vsg1, setPort, freq, initPwr, step, out throughput);
+                    writeCSVThroughputValue(mode, setPort, setFreq, threshold.ToString(), throughput, out TP);
                 }
-                else // Do throughput tai 1 diem dat
+                else
                 {
-                    mainForm.LogText($"DEBUG: Nhay vao phep do 1 diem");
-                    //Redhat - doc throughput
-                    //throughput = GetThroughput(bbu, mode, setPort); - cu
                     throughput = GetThroughput(bbu, mode, currPort.StreamIndex);
+                    writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), throughput, out TP);
                 }
-                //writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), TP);
-                //mainForm.csvRecord(mode, setPort.ToString(), setFreq, wantedSignalLevel.ToString(), null, null, null, null, TP.ToString());
-                writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), throughput, out TP);
             }
-            catch( Exception ex)
+            catch (Exception ex)
             {
                 mainForm.LogText($"ERROR: Can't get throughtput {ex.Message}", LogLevel.ERROR);
             }
@@ -136,322 +110,112 @@ namespace _5GAutoTool
             return tmpPowerThreshold - vsg1.Attenuators[setPort - 1];
         }
 
-        // TODO: Find threshold of Ref Sen
-        public double FindThresholdLevel(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        public double FindThresholdLevel(BBU bbu, VSG vsg, int port, double freq, double initLevel, double step, out string throughput)
         {
-            TP = 0.0;
-            string throughput = "";
-            double tmpPower = double.Parse(setPower);
-            //throughput=GetThroughput(bbu, mode, setPort);
-            //writeCSVThroughputValue(mode, setPort, setFreq, setPower, throughput, out TP);
-            //if ((TP >= 95.0) && (TP <= 100.0)) // TP > 95% thi giam cong suat
-            //{
-            //    // Thuc hien giam cong suat WS cho den khi TP < 95%
-            //    // Cong suat WS khong the nho hon -100 dBm
-            //    // Neu giam den < -100 dBm, thoat khoi chuong trinh
-            //    do
-            //    {
-            //        tmpPower -= step;
-            //        vsg1.SetPower(tmpPower.ToString());
-            //        Thread.Sleep(2000);
-            //        GetThroughput(bbu, mode, setPort, out TP);
-            //        mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - vsg1.AttenuatorLevel} dBm.");
-            //        if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
-            //        else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
-            //        mainForm.LogText("===========================================");
-            //        // if power lower than -100, stop the loop
-            //        if (tmpPower <= -100.0)
-            //        {
-            //            mainForm.LogText($"ERROR: REF SEN is lower than -100 dBm");
-            //            mainForm.LogText("ERROR: Can't find the threshold level");
-            //            break;
-            //        }
-            //    }
-            //    while (TP >= 95.0);
-            //    mainForm.LogText($"LOG: Ket thuc qua trinh tim kiem REF SEN:");                
-            //    tmpPower += (step + 0.1); // Tang cong suat WS tai diem truoc do
-            //    mainForm.LogText($"INFO: Threshold of {mode}: {tmpPower - vsg1.AttenuatorLevel} dBm.");
-            //    vsg1.SetPower(tmpPower.ToString());
-            //    GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
-
-            //}
-            //else if ((TP >= 0.0) && (TP < 95.0))// 0.0 <= TP < 95% thi tang cong suat
-            //{
-            //    // Thuc hien tang cong suat WS cho den khi TP < 95%
-            //    // Cong suat WS khong the lon hon -95.6 dBm
-            //    // Neu tang cong suat den -95.6 dBm ma TP < 95% thi thoat chuong trinh
-            //    do
-            //    {
-            //        tmpPower += step;
-            //        vsg1.SetPower(tmpPower.ToString());
-            //        Thread.Sleep(2000);
-            //        GetThroughput(bbu, mode, setPort, out TP);
-            //        mainForm.LogText($"LOG: Throughput is {TP}% at {tmpPower - vsg1.AttenuatorLevel} dBm.");
-            //        if (TP < 95) mainForm.LogText($"LOG: Throughput is {TP}% < 95% => FAILED!");
-            //        else mainForm.LogText($"LOG: Throughput is {TP}% > 95% => PASSED!");
-            //        mainForm.LogText("========================================");
-                    
-            //        // if power higher than limit, stop the loop
-            //        if (tmpPower > -95.6)
-            //        {
-            //            mainForm.LogText($"ERROR: REF SEN is higher than -95.6 dBm");
-            //            mainForm.LogText("ERROR: Can't find the threshold level.");
-            //            break;
-            //        }
-            //    }
-            //    while (TP < 95.0);
-            //    mainForm.LogText($"LOG: Ket thuc qua trinh tim kiem REF SEN:");
-            //    //tmpPower -= step; // Giam cong suat WS tai diem truoc do
-            //    GetThroughputNtime(bbu, mode, setPort, repeatNumber, out TP);
-            //}
-            return tmpPower;
-        }
-
-        public double FindThresholdLevel(BBU bbu, VSG vsg, int port, double freq, double initLevel, double step)
-        {
+            throughput = "";
+            double tmpThroughput = -1;
             double threshold = 0;
-            double TP = -1;
-            ///B1: VSG phat tin hieu tai cong suat ban dau
-            ///chay L1Testmac cau hinh V2
-            ///Vong lap dieu chinh cong suat theo step
-            ///Kiem tra tai nguong TP = 95% va out ra ket qua
+            bool firstStep = true;
+            bool currentTestPass;
+            bool previousTestPass = false;
+            int repeatCheck = 1;
+            double factor = 0.0; // -1 => TP at initial Power is Pass, decrease Power Level / 1 => TP at initial Power is Fail, increase Power Level;  
 
-            //Doc suy hao va phat VSG
+            // Read attenuation and set VSG power level
             string path = $@"{AttenuatorPath}/ISRX{port}.csv";
             double attVal = vsg.ReadATTfromCSVFile(path, freq);
             mainForm.LogText($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
-            mainForm.LogText($"[{vsg.Alias}] CSV Path:{vsg.AttenuatorCSVpath}");
-            double outputVSG = initLevel - attVal;
-            vsg.SetPsenWaveform(outputVSG.ToString(), freq.ToString());
+            double currentPowerLevel = initLevel - attVal;
+            vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString());
 
-            //Chay testmac
-            bool isRunTM = StartL1TestMac(L1TestMacMode.RXSENS_V2, bbu,port);
+            double limLow = currentPowerLevel - 0.1 * Math.Abs(initLevel);
+            double limHigh = currentPowerLevel + 0.1 * Math.Abs(initLevel);
 
-
-            //start loop                
-            mainForm.LogTextDashedLine();
-            //======== Setup Cycle ======
-            //int stepTime = 10000; // 10s
-            System.Threading.Thread.Sleep(10);
-            System.Threading.Timer timerSequence = new System.Threading.Timer(NRFrequencyLoop, null, 0, 800); //800ms
-            bool firstStep = true; //28.3.2024 - check if first step
-            bool isPassFail = false;
-            bool lastPassFail = false;
-            bool isThreshold = false;
-            int cPass = 1;
-            int cFail = 1;
-            int errCount = 0;
-            double sweepLevel = initLevel;
-            bool isPass = true;
-            double resultLevel = sweepLevel;
-            double lastPassPowerLevel = sweepLevel;
-            bool lastIsPass = true;
-
-            while (isRunTM)
+            // Start TestMac
+            bool isRunTM = StartL1TestMac(L1TestMacMode.RXSENS_V2, bbu, port);
+            DashedLineLog("--- Start PSens Threshold Investigation ---");
+            System.Threading.Timer timerSequence = new System.Threading.Timer(TimeCycle, null, 0, 800);
+            while (isRunTM && currentPowerLevel >= limLow && currentPowerLevel <= limHigh)
             {
-                mainForm.LogTextDashedLine("--- Start PSens Threshold Investigation ---");
-                mainForm.LogText($"Set VSG Power Level = {sweepLevel} dBm at frequency = {freq/1e6}MHz");
-
                 if (flagStep)
                 {
-                    if (!firstStep)
+                    // Check if the background worker has been canceled
+                    if (mainForm.measurementBackgroundWorker.CancellationPending)
                     {
-                        //check background worker
-                        if (mainForm.measurementBackgroundWorker.CancellationPending)
-                        {
-                            //TP = (minTP <= 100 && minTP >= 0) ? minTP : -1; //minTP out of range 100 ==> TP=0;
-                            Log("Measurement Background worker has been stopped!", LogLevel.WARN);
-                            break; //nhay khoi vong lap
-                        }
-                        System.Threading.Thread.Sleep(1);
+                        mainForm.LogText("Measurement Background worker has been stopped!", LogLevel.WARN);
+                        break;
+                    }
 
-                        //doc throughput
-                        bbu.RXSENS_V2(out string throughput); //sua sau khi update OAM
-                        System.Threading.Thread.Sleep(1);
-                        TP = GetthroughputFromString(throughput, port);
-                        string str = $"Throughput = {TP} at wanted signal Level = {sweepLevel}dBm / frequency = {freq/1e6}MHz";
-                        
-                        if (TP >=95 && sweepLevel <= initLevel)
+                    //print log
+                    DashedLineLog("-----");
+                    Log($"Expected Power Level = {currentPowerLevel + attVal} dBm");
+                    Log($"Set VSG Output Power = {currentPowerLevel}dBm [ATT:{attVal}dB] at frequency = {freq / 1e6}MHz");
+
+                    //get throughput
+                    bbu.RXSENS_V2(out string throughputString);
+                    tmpThroughput = GetthroughputFromString(throughputString, port);
+                    string tmpLog = $"Throughput[Port{port}] = {throughput}% at Expected Power Level = {currentPowerLevel + attVal}dBm / frequency = {freq / 1e6} MHz";
+
+                    currentTestPass = tmpThroughput >= 95;
+
+                    if (currentTestPass)
+                    {
+                        Log($"{tmpLog} => PASS!  [Test Count = {repeatCheck}]", LogLevel.SUCCESS);
+                    }
+                    else
+                    {
+                        Log($"{tmpLog} => FAIL!  [Test Count = {repeatCheck}]", LogLevel.FAILED);
+                    }
+
+                    //DETECT THRESHOLD========
+                    if (firstStep)
+                    {
+                        previousTestPass = currentTestPass;
+                        factor = (currentTestPass) ? -1.0 : 1.0;
+                        // Adjust sweep level
+                        currentPowerLevel += (factor * step);
+                        firstStep = false;
+                    }
+
+                    else
+                    {
+                        if (currentTestPass != previousTestPass)
                         {
-                            Log($"{str} => PASS!  [Test Count = {cPass}]", LogLevel.SUCCESS);
-                            isPass = true;
-                            resultLevel = sweepLevel;
-                            lastPassPowerLevel = sweepLevel;
-                            lastIsPass = true;
-                            sweepLevel-=step;
-                        }
-                        else if (TP < 95 && sweepLevel <= initLevel)
-                        {
-                            if (lastIsPass)
+                            repeatCheck+=1;
+                            if (repeatCheck ==5)
                             {
-                                bool stillBelowThreshold = true;
-                                for (int i = 0; i < 3; i++)
+                                if (currentTestPass)
                                 {
-                                    //bbu.RXSENS_V2(out throughput);
-                                    //value = GetthroughputFromString(throughput, port);
-                                    TP = ReadMeasurement();
-                                    Log($"Throughput = {TP}% at Power Level = {sweepLevel}dBm");
-                                    if (TP >=95)
-                                    {
-                                        stillBelowThreshold = false;
-                                    }
+                                    Log($"At Threshold[Port{port}] = {currentPowerLevel + attVal}dBm, throughput = {throughput}%");
+                                    Log("Threshold Investigation done!", LogLevel.SUCCESS);
+                                    threshold = currentPowerLevel + attVal;
                                     break;
                                 }
-                                if (stillBelowThreshold)
+                                else
                                 {
-                                    bool finalPass = false;
-                                    for (int i = 0; i < 5; i++)
-                                    {
-                                        //bbu.RXSENS_V2(out throughput);
-                                        //value = GetthroughputFromString(throughput, port);
-                                        TP = ReadMeasurement();
-                                        //0909 comment
-                                        //Log($"Throughput = {value}% at Power Level = {swpPwr}dBm");
-                                        //if (value >=95)
-                                        {
-                                            finalPass = true;
-                                            break;
-                                        }
-                                    }
-                                    if (finalPass)
-                                    {
-                                        resultLevel = lastPassPowerLevel;
-                                        mainForm.LogText($"Reference Sensitivity Port{port} Threshold = {resultLevel}dBm", LogLevel.SUCCESS);
-                                        //return;
-                                    }
+                                    //check previous point
+                                    currentPowerLevel -= (factor * step);
+                                    previousTestPass = currentTestPass;
+                                    repeatCheck =1;
                                 }
                             }
-                            lastIsPass = false;
-                            //swpPwr -= step; 0909 comment
-
-                        }
-
-
-
-
-                        //set VSG power
-                        vsg.SetPower(sweepLevel.ToString());
-                        mainForm.LogTextDashedLine("----");
-                        mainForm.LogText($"Set VSG Power Level = {sweepLevel} dBm at frequency = {freq/1e6}MHz");
-
-
-                    }
-                    else  //first step
-                    {
-                        //EvaluationThroughput();
-
-                        //doc throughput
-                        bbu.RXSENS_V2(out string throughput); //sua sau khi update OAM
-                        System.Threading.Thread.Sleep(1);                        
-                        double tempTP = GetthroughputFromString(throughput, port);
-                        string str = $"Throughput = {tempTP} at wanted signal Level = {sweepLevel}dBm / frequency = {freq/1e6}MHz";
-                        if(tempTP >= 95)
-                        {
-                            Log($"{str} => PASS!  [Test Count = {cPass}]", LogLevel.SUCCESS);
-                            isPassFail = true;
-                            cPass = 1;
-                            //set VSG power
-                            sweepLevel-=step;
                         }
                         else
                         {
-                            Log($"{str} => FAILED! [Test Count = {cFail}]", LogLevel.FAILED);
-                            isPassFail = false;
-                            cFail+=1;
+                            previousTestPass = currentTestPass;
+                            currentPowerLevel += (factor * step);
+                            repeatCheck = 1;
                         }
-                        //set VSG power
-                        vsg.SetPower(sweepLevel.ToString());
-                        mainForm.LogTextDashedLine("----");
-                        mainForm.LogText($"Set VSG Power Level = {sweepLevel} dBm at frequency = {freq/1e6}MHz");
-                        firstStep = false;
                     }
-                    //xoa flag
+
+                    //set VSG level
+                    vsg.SetPower(currentPowerLevel.ToString());
+                    // Reset flag
                     flagStep = false;
                 }
-
-                //break while
-                isRunTM = false;
             }
+            throughput = tmpThroughput.ToString();
             return threshold;
-        }
-
-        public async Task FindThhreshold(BBU bbu,int port, double initPwr, double step, double frequency, int sweepTime) 
-        {
-            double swpPwr = initPwr;
-            double resultLevel = 0;
-            bool isPass = false;
-            double lastPassPowerLevel = 0;
-            bool lastIsPass = false;
-            string throughput = "";
-            while (swpPwr < 0)
-            {
-                //bbu.RXSENS_V2(out throughput);
-                //value = GetthroughputFromString(throughput, port);
-                double value = ReadMeasurement();
-                Log($"Throughput = {value}% at Power Level = {swpPwr}dBm");
-                if (value >=95 && swpPwr <= initPwr)
-                {
-                    isPass = true;
-                    resultLevel = swpPwr;
-                    lastPassPowerLevel = swpPwr;
-                    lastIsPass = true;
-                    swpPwr-=step;
-                }
-                else if(value < 95 && swpPwr <= initPwr)
-                {
-                    if(lastIsPass)
-                    {
-                        bool stillBelowThreshold = true;
-                        for(int i = 0; i < 3; i++)
-                        {
-                            //bbu.RXSENS_V2(out throughput);
-                            //value = GetthroughputFromString(throughput, port);
-                            value = ReadMeasurement();
-                            Log($"Throughput = {value}% at Power Level = {swpPwr}dBm");
-                            if (value >=95)
-                            {
-                                stillBelowThreshold = false;
-                            }
-                            break;
-                        }
-                        await Task.Delay(sweepTime);
-                        if (stillBelowThreshold)
-                        {
-                            bool finalPass = false;
-                            for(int i = 0; i < 5; i++)
-                            {
-                                //bbu.RXSENS_V2(out throughput);
-                                //value = GetthroughputFromString(throughput, port);
-                                value = ReadMeasurement();
-                                Log($"Throughput = {value}% at Power Level = {swpPwr}dBm");
-                                if (value >=95)
-                                {
-                                    finalPass = true;
-                                    break;
-                                }
-                                await Task.Delay(sweepTime);
-                            }
-                            if(finalPass)
-                            {
-                                resultLevel = lastPassPowerLevel;
-                                mainForm.LogText($"Reference Sensitivity Port{port} Threshold = {resultLevel}dBm", LogLevel.SUCCESS);
-                                return;
-                            }
-                        }
-                    }
-                    lastIsPass = false;
-                    swpPwr -= step;
-                    
-                }
-                await Task.Delay(sweepTime);
-            }
-            mainForm.LogText("No threshold found!", LogLevel.ERROR);
-        }
-       //test
-       private double ReadMeasurement()
-        {
-            Random rand = new Random();
-            return Math.Round(rand.NextDouble() *100,2);           
         }
 
         //+++++++++++++ moi ++++++++++++++++++
@@ -592,45 +356,20 @@ namespace _5GAutoTool
             //    throw;
             //}
         }
-        //private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, double TP)
-        //{
-        //    mainForm.csvRecord(mode, port.ToString(), wsFreq, wsPower, null, null, null, null, TP.ToString());
-        //    if (TP < 95)
-        //    {
-        //        mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!");
-        //    }
-        //    else
-        //    {
-        //        mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!");
-        //    }
-        //    //mainForm.LogText("-----------------------------------------------------------");
-        //}
+
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string throughput, out double TP)
         {
-            //for debugging
-            Console.WriteLine($"Throughput string = {throughput}");
             tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            //16.2.2024 - sua lai phan index
-            int index = 0;
-            if(mainForm.RruType != "8T8R")
-            {
-                index = currPort.StreamIndex - 1;
-            }
-            else
-            {
-                index = (port - 1) % tmpArr.Length;
-            }
             double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
-            //TP = double.Parse(tmpArr[index]);
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, TP.ToString() };
             if (TP < 95)
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
+                Log($"LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
+                Log($"LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
             //write to CSV
             mainForm.ULCsvRecord(mode, csvHeader, data);
@@ -661,16 +400,16 @@ namespace _5GAutoTool
                         mainForm.LogText("Setting Measurement Environment...");
                         //waiting for 25s to restart L1TestMac again
                         countdownTimerInSecond(20, $"Waiting for preseting {tm}");
-                        while (!bbu.VALIDATEFILEOUT_RXSENS_V2()) 
+                        while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
                         {
                             if (mainForm.measurementBackgroundWorker.CancellationPending)
                             {
                                 break;
                             }
                             System.Threading.Thread.Sleep(1);
-                        }                   
+                        }
                         mainForm.LogText("Start Measurement!");
-                        isStart = true;               
+                        isStart = true;
                     }
                     else
                     {
@@ -714,8 +453,6 @@ namespace _5GAutoTool
                 default:
                     return false;
             }
-
-            //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
         }
         private double GetthroughputFromString(string tp, int port)
         {
@@ -741,7 +478,7 @@ namespace _5GAutoTool
             }
         }
 
-        private static void NRFrequencyLoop(object state)
+        private static void TimeCycle(object state)
         {
             flagStep = true;
         }

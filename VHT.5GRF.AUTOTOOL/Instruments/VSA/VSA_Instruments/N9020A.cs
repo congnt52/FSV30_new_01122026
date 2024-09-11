@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using System.Net;
+using CsvHelper.Configuration;
 
 namespace _5GAutoTool
 {
@@ -55,13 +57,12 @@ namespace _5GAutoTool
                 serial = tmp[2].ToString();
                 if (tmp[1].ToString() == Instrument)
                 {
-                    mainForm.LogText("N9020A: connected to " + IP, LogLevel.SUCCESS);
-                    Log("N9020A(1): connected to " + IP);
+                    Log("[N9020A] connected to " + IP, LogLevel.SUCCESS);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("N9020A connect: fail", LogLevel.ERROR);
+                Log("N9020A connect: FAIL! " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -96,7 +97,37 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A connect: fail", LogLevel.ERROR);
+                Log("N9020A connect: fail", LogLevel.ERROR);
+            }
+        }
+        public void SendCommand(string cmd)
+        {
+            try
+            {
+                n9020a.WriteString("*CLS", true);
+                Log($"[N9020A]: [ClearErrors] SEND: *CLS");
+
+                if(!cmd.Contains("*OPC?"))
+                {
+                    cmd = cmd.Trim() +  ";*OPC?";
+                }
+                n9020a.WriteString(cmd, true);
+                Log($"[N9020A]: [Querry] SEND: {cmd}");
+                int response = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                Log($"[N9020A]: [Querry] RECV: {response}");
+
+                n9020a.WriteString("*ESR?", true);
+                Log($"[N9020A]: [CheckErrors] SEND: *CLS");
+                int error = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                Log($"[N9020A]: [CheckErrors] RECV: {error}");
+                if(error != 0)
+                {
+                    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
+                }
+            }
+            catch(Exception ex)
+            {
+                Log($"[N9020A] Send command:{cmd} FAIL! "+ ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -105,12 +136,12 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
-                mainForm.LogText("N9020A select center frequency: " + freq);
+                SendCommand("CCAR:REF " + freq + "Hz");
+                Log("[N9020A] Set center frequency: " + freq);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("N9020A select center frequency: FAIL", LogLevel.ERROR);
+                Log($"[N9020A] Set center frequency: {freq} FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -120,11 +151,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
-                //mainForm.LogText("N9020A select center frequency: " + freq);
+                //Log("N9020A select center frequency: " + freq);
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set trigger source: FAIL", LogLevel.ERROR);
+                Log("N9020A set trigger source: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -134,11 +165,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
-                //mainForm.LogText("N9020A select center frequency: " + freq);
+                //Log("N9020A select center frequency: " + freq);
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate ONOFF: FAIL", LogLevel.ERROR);
+                Log("N9020A set Gate ONOFF: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -148,11 +179,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
-                //mainForm.LogText("N9020A select center frequency: " + freq);
+                //Log("N9020A select center frequency: " + freq);
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate delay: FAIL", LogLevel.ERROR);
+                Log("N9020A set Gate delay: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -162,11 +193,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //n9020a.WriteString("CCAR:REF " + freq + "Hz", true);
-                //mainForm.LogText("N9020A select center frequency: " + freq);
+                //Log("N9020A select center frequency: " + freq);
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020A set Gate Length: FAIL", LogLevel.ERROR);
+                Log("N9020A set Gate Length: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -175,34 +206,35 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                n9020a.WriteString("CORR:BTS:GAIN -" + att + " dB", true);
+                string cmd = $"CORR:BTS:GAIN -{att} dB";
+                SendCommand(cmd);
+                Log("[N9020A] SSet External Gain: " + att);
                 System.Threading.Thread.Sleep(200);
-                n9020a.WriteString("DISP:CHP:WIND:TRAC:Y:RLEV 50 dBm", true);
-                mainForm.LogText("N9020A ref lever Offset: " + att);
+                SendCommand("DISP:CHP:WIND:TRAC:Y:RLEV 50 dBm");
+                Log("[N9020A] Set Reference Level Offset: 50 dBm");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("N9020A sets an external gain:  FAIL", LogLevel.ERROR);
+                Log("[N9020A] Set External Gain:  FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void AutoScale()
         {
-            n9020a.WriteString("POW:RANG:OPT IMM", true); // auto scale window
-            System.Threading.Thread.Sleep(7000);
+            SendCommand("POW:RANG:OPT IMM");
+            //System.Threading.Thread.Sleep(7000);
         }
         public void LoadACLRSetup(string BW, string TDDFDD)
         {
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(1000);
-                n9020a.WriteString($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\ACLR\ACLR_{BW}Mhz_{TDDFDD}.state'", true);
-                //n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ACLR/ACLR_" + BW + "_Mhz_" + TDDFDD + ".state" + "\"", true);
-                mainForm.LogText("N9020A  load ACLR measurement: ACLR_" + BW + "_" + TDDFDD);
+                //System.Threading.Thread.Sleep(1000);
+                SendCommand($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\ACLR\ACLR_{BW}Mhz_{TDDFDD}.state'");
+                Log("[N9020A]  Load ACLR Measurement State: ACLR_" + BW + "_" + TDDFDD);
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                mainForm.LogText("N9020A Load ACLR Setup: FAIL", LogLevel.ERROR);
+                Log("[N9020A] Load ACLR Measurement State: FAIL! " + e.Message, LogLevel.ERROR);
             }
         }
         public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
@@ -229,7 +261,7 @@ namespace _5GAutoTool
                 string aclrAdjabsUpper = aclr[7].ToString();
                 string aclrAdtabsLower = aclr[9].ToString();
                 string aclrAdtabsUpper = aclr[11].ToString();
-                mainForm.LogText("N9020A: ACLR measurement" + "\n"
+                Log("N9020A: ACLR measurement" + "\n"
                                 + "ADJ lower: " + aclrAdjLower + "\n"
                                 + "ADJ upper: " + aclrAdjUpper + "\n"
                                 + "ALT lower: " + aclrAlt1Lower + "\n"
@@ -241,11 +273,11 @@ namespace _5GAutoTool
                 string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3, tmp4).ToString() };
                 object[] n9020a_aclr = new object[] { aclr[1], aclr[5], aclr[7], aclr[4], aclr[6], aclr[9], aclr[11], aclr[8], aclr[10] };
                 mainForm.DLCsvRecord(data, n9020a_aclr, result, "ACLR", TM, n9020a_aclr.Length, result.Length, port);
-                mainForm.LogText(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
+                Log(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
             }
             catch
             {
-                mainForm.LogText("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -256,11 +288,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(3000);
                 n9020a.WriteString($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'", true);
-                mainForm.LogText("N9020A  load OBW measurement: OBW_" + BW + "Mhz");
+                Log("N9020A  load OBW measurement: OBW_" + BW + "Mhz");
             }
             catch
             {
-                mainForm.LogText("N9020A Load OBW Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load OBW Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void OBWMeas(int port, out string OBWMeas)
@@ -277,11 +309,11 @@ namespace _5GAutoTool
                 OBWMeas = obw[0].ToString();
                 object[] n9020b_obw = new object[] { obw[0] };
                 mainForm.DLCsvRecord(data, n9020b_obw, null, "OBW", "TM1.1", n9020b_obw.Length, 0, port);
-                mainForm.LogText(OBWMeas);
+                Log(OBWMeas);
             }
             catch
             {
-                mainForm.LogText("N9020A load OBW measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A load OBW measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -292,11 +324,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"", true);
-                mainForm.LogText("N9020A load NRTM measurement: " + NRTMxx);
+                Log("N9020A load NRTM measurement: " + NRTMxx);
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
         string[] evmN9020 = new string[13];
@@ -352,11 +384,11 @@ namespace _5GAutoTool
                 }
                 freqErr = n9020A_EVM[3].ToString();
                 mainForm.DLCsvRecord(data, evmN9020A, null, "EVM_FreqError", NRTM, evmN9020A.Length, 0, port);
-                mainForm.LogText("OFDM Power: " + evmN9020[10] + "\n" + "Freq " + freqErr + "\n" + "EVM: " + n9020A_EVM[1].ToString());
+                Log("OFDM Power: " + evmN9020[10] + "\n" + "Freq " + freqErr + "\n" + "EVM: " + n9020A_EVM[1].ToString());
             }
             catch
             {
-                mainForm.LogText("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void OFDMPower(out string power)
@@ -374,7 +406,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A EVM Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -385,11 +417,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OSTP_POWER.state" + "\"", true);
-                mainForm.LogText("N9020A Chanel Power measurement: ");
+                Log("N9020A Chanel Power measurement: ");
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -400,11 +432,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"", true);
-                mainForm.LogText("N9020A ONOFF Power measurement: ");
+                Log("N9020A ONOFF Power measurement: ");
             }
             catch
             {
-                mainForm.LogText("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -455,7 +487,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("FSW26 TransON/OFF measurement: FAIL", LogLevel.ERROR);
+                Log("FSW26 TransON/OFF measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -475,11 +507,11 @@ namespace _5GAutoTool
                 power = n9020A_Power[22].ToString();
                 string[] powerresult = new string[] { power, bbu.SHW_TX_GAIN(port.ToString(), out gain) };
                 mainForm.DLCsvRecord(data, powerresult, null, "POWER", "NRTM1.1", powerresult.Length, 0, port);
-                mainForm.LogText("OFDM Power: " + power);
+                Log("OFDM Power: " + power);
             }
             catch
             {
-                mainForm.LogText("N9020a OFDM Power measurement: FAIL", LogLevel.ERROR);
+                Log("N9020a OFDM Power measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadSEMSetup(string BW, string TDDFDD)
@@ -489,11 +521,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "\"", true);
-                mainForm.LogText("N9020A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
+                Log("N9020A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
             }
             catch
             {
-                mainForm.LogText("N9020A Load SEM Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load SEM Setup: FAIL", LogLevel.ERROR);
 
             }
         }
@@ -538,7 +570,7 @@ namespace _5GAutoTool
                 int Freq3 = Math.Max(Math.Abs(int.Parse(FreqNegative3)), Math.Abs(int.Parse(FreqPositive3)));
                 int[] Freq = new int[] { Freq1, Freq2, Freq3 };
                 #endregion
-                mainForm.LogText(absPower1 + "\n" + absPower2 + "\n" + absPower3 + "\n" + absPower4 + "\n" + absPower5 + "\n" + absPower6 + "\n");
+                Log(absPower1 + "\n" + absPower2 + "\n" + absPower3 + "\n" + absPower4 + "\n" + absPower5 + "\n" + absPower6 + "\n");
                 double tmp1 = Math.Max(double.Parse(limit1), double.Parse(limit2));
                 double tmp2 = Math.Max(double.Parse(limit3), double.Parse(limit4));
                 double tmp3 = Math.Max(double.Parse(limit5), double.Parse(limit6));
@@ -619,7 +651,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A SEM measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadIMDACLR(string offset)
@@ -629,11 +661,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\"", true);
-                mainForm.LogText("D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
+                Log("D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
             }
             catch
             {
-                mainForm.LogText("N9020A Load ACLR Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load ACLR Setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -651,17 +683,17 @@ namespace _5GAutoTool
                 if (offset == "-25" || offset == "-15" || offset == "-5")
                 {
                     aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
-                    mainForm.LogText(obj[4] + "\n" + obj[14]);
+                    Log(obj[4] + "\n" + obj[14]);
                 }
                 else if (offset == "25" || offset == "15" || offset == "5")
                 {
                     aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
-                    mainForm.LogText(obj[4] + "\n" + obj[14]);
+                    Log(obj[4] + "\n" + obj[14]);
                 }
             }
             catch (Exception)
             {
-                mainForm.LogText("N9020a IMD ACLR Measurement: FAIL", LogLevel.ERROR);
+                Log("N9020a IMD ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -672,11 +704,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\"", true);
-                mainForm.LogText("Load File: " + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
+                Log("Load File: " + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void IMDSEM(string offset, out string semLimit)
@@ -707,7 +739,7 @@ namespace _5GAutoTool
                 limit6 = n9020a_SEM[75].ToString();
                 limit7 = n9020a_SEM[76].ToString();
                 limit8 = n9020a_SEM[77].ToString();
-                mainForm.LogText(limit1 + "\n" + limit2 + "\n" + limit3 + "\n" + limit4 + "\n" + limit5 + "\n" + limit6 + "\n" + limit7 + "\n" + limit8);
+                Log(limit1 + "\n" + limit2 + "\n" + limit3 + "\n" + limit4 + "\n" + limit5 + "\n" + limit6 + "\n" + limit7 + "\n" + limit8);
                 string tmp1 = (Math.Max(double.Parse(limit1), double.Parse(limit2))).ToString();
                 string tmp2 = (Math.Max(double.Parse(limit3), double.Parse(limit4))).ToString();
                 string tmp3 = (Math.Max(double.Parse(limit5), double.Parse(limit6))).ToString();
@@ -718,7 +750,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A SEM measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A SEM measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadIMDTSE(string mode, string Freq)
@@ -744,11 +776,11 @@ namespace _5GAutoTool
                     }
                 }
                 n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + filename + "\"", true);
-                mainForm.LogText("N9020A load: " + filename);
+                Log("N9020A load: " + filename);
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -820,7 +852,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
+                Log("N9020A Load Transmitter Spurious Emission Setup: FAIL", LogLevel.ERROR);
             }
         }
         public void IMDTSEMMeas(string mode, out double amp1, out double amp2, out double amp3)
@@ -844,18 +876,18 @@ namespace _5GAutoTool
                     amp2 = double.Parse(transmitterSpuriousEmission[10].ToString());
                     amp3 = double.Parse(transmitterSpuriousEmission[16].ToString());
                     //amp4 = double.Parse(transmitterSpuriousEmission[22].ToString()); 
-                    mainForm.LogText(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString() + "\n" + transmitterSpuriousEmission[16].ToString());
+                    Log(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString() + "\n" + transmitterSpuriousEmission[16].ToString());
                 }
                 else if (mode == "DC")
                 {
                     amp1 = double.Parse(transmitterSpuriousEmission[4].ToString());
                     amp2 = double.Parse(transmitterSpuriousEmission[10].ToString());
-                    mainForm.LogText(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString());
+                    Log(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString());
                 }
             }
             catch
             {
-                mainForm.LogText("N9020A Spurious emission measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A Spurious emission measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -879,7 +911,7 @@ namespace _5GAutoTool
                 string aclrAdjabsUpper = aclr[7].ToString();
                 string aclrAdtabsLower = aclr[9].ToString();
                 string aclrAdtabsUpper = aclr[11].ToString();
-                mainForm.LogText("N9020A: ACLR measurement" + "\n"
+                Log("N9020A: ACLR measurement" + "\n"
                                 + "ADJ lower: " + aclrAdjLower + "\n"
                                 + "ADJ upper: " + aclrAdjUpper + "\n"
                                 + "ALT lower: " + aclrAlt1Lower + "\n"
@@ -889,11 +921,11 @@ namespace _5GAutoTool
                 string[] result = new string[] { intraACLR.ToString(), WorstabsACLR.ToString() };
                 object[] n9020a_aclr = new object[] { aclr[1], aclr[5], aclr[7], aclr[4], aclr[6], aclr[9], aclr[11], aclr[8], aclr[10] };
                 mainForm.DLCsvRecord(data, n9020a_aclr, result, mode, TM, n9020a_aclr.Length, result.Length, port);
-                mainForm.LogText(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
+                Log(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
             }
             catch
             {
-                mainForm.LogText("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
+                Log("N9020A ACLR Measurement: FAIL", LogLevel.ERROR);
             }
         }
 
@@ -913,22 +945,22 @@ namespace _5GAutoTool
                 {
                     n9020a.WriteString("INIT:CONT OFF");
                     System.Threading.Thread.Sleep(5000); //time for VSA change to Ready
-                    mainForm.LogText("N9020A: Changed to Single Sweep");
+                    Log("N9020A: Changed to Single Sweep");
                 }
                 else if (onOff == 1)
                 {
                     n9020a.WriteString($"INIT:CONT ON");
                     //System.Threading.Thread.Sleep(2000); //time for VSA change to Ready
-                    mainForm.LogText("N9020A: Changed to Continous Sweep");
+                    Log("N9020A: Changed to Continous Sweep");
                 }
                 else
                 {
-                    mainForm.LogText("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
+                    Log("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message, LogLevel.ERROR);
+                Log("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void TakeScreenshot(string filePathVSA)
@@ -937,13 +969,13 @@ namespace _5GAutoTool
             {
                 n9020a.WriteString($":MMEM:STOR:SCR \"{filePathVSA}\"");
 
-                mainForm.LogText($"N9020A Screenshot saved to: {filePathVSA}");
+                Log($"N9020A Screenshot saved to: {filePathVSA}");
                 //save to remote PC
                 TransferFileToPC(filePathVSA);
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]N9020A:Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
+                Log("[Error]N9020A:Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void SaveCSVFile(string filePathVSA)
@@ -951,13 +983,13 @@ namespace _5GAutoTool
             try
             {
                 n9020a.WriteString($":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\""); //save the marker table
-                mainForm.LogText($"N9020A saved measurement data to: {filePathVSA}");
+                Log($"N9020A saved measurement data to: {filePathVSA}");
                 //save to remote PC
                 TransferFileToPC(filePathVSA);
             }
             catch (Exception ex)
             {
-                mainForm.LogText("[Error]N9020A Save data fail! " + ex.Message, LogLevel.ERROR);
+                Log("[Error]N9020A Save data fail! " + ex.Message, LogLevel.ERROR);
             }
         }
 

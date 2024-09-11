@@ -21,6 +21,19 @@ namespace _5GAutoTool
         int xApp;
         //Ivi.Visa.Interop.ResourceManager rm1 = new Ivi.Visa.Interop.ResourceManager();
         //Ivi.Visa.Interop.FormattedIO488 m9410a = new Ivi.Visa.Interop.FormattedIO488();
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+
         public void Connect(string hislipaddr, string Cmd, out string Manufacturer, out string Model, out string Serial)
         {
             Manufacturer = "ERROR";
@@ -84,9 +97,9 @@ namespace _5GAutoTool
                     respond += tmp[i].ToString();
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("M9410A connect: fail");
+                Log("M9410A connect: FAIl!" + ex.Message, LogLevel.ERROR);
             }
         }
         // This d=function for RF input frequency
@@ -96,11 +109,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 AgVisa32.viPrintf(xApp, ":CCAR:REF " + freq + " Hz \n");//Set Frequency
-                mainForm.LogText("M9410A select center frequency: " + freq);
+                Log("M9410A select center frequency: " + freq);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("M9410A select center frequency: FAIL");
+                Log("M9410A select center frequency: FAIL! " + ex.Message);
             }
         }
         // This function for RF output frequency
@@ -110,11 +123,11 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 AgVisa32.viPrintf(xApp, ":SOUR:FREQ " + freq + "\n");//Set Frequency
-                mainForm.LogText("M9410A setup output frequency: " + freq);
+                Log("M9410A setup output frequency: " + freq);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("M9410A setup output frequency: FAIL");
+                Log("M9410A setup output frequency: FAIL!" + ex.Message, LogLevel.ERROR);
             }
         }
         public void SetAtt(string att)
@@ -124,18 +137,18 @@ namespace _5GAutoTool
                 string queryResult;
                 AgVisa32.viPrintf(xApp, ":CORR:BTS:GAIN -" + att + " \n");  //:CORRection:BTS[:RF]:GAIN <rel_ampl>
                 System.Threading.Thread.Sleep(200);
-                mainForm.LogText("M9410A ref lever Offset: " + att);
+                Log("M9410A ref lever Offset: " + att);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                mainForm.LogText("M9410A sets an external gain:  FAIL");
+                Log("M9410A sets an external gain: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void AutoScale()
         {
             AgVisa32.viPrintf(xApp, ":POW:RANG:OPT IMM \n");  //[:SENSe]:POWer[:RF]:RANGe:OPTimize IMMediate
             System.Threading.Thread.Sleep(10000);
-            mainForm.LogText("M9410A Scaled");            
+            Log("M9410A Scaled");            
         }
         public void LoadACLRSetup(string BW, string TDDFDD)
         {
@@ -144,11 +157,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/ACLR/ACLR_" + BW + "Mhz_" + TDDFDD + ".state" + "' \n ");
-                mainForm.LogText("M9410A  load ACLR measurement: ACLR_" + BW + "_" + TDDFDD);
+                Log("M9410A  load ACLR measurement: ACLR_" + BW + "_" + TDDFDD);
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Load ACLR Setup: FAIL");
+                Log("M9410A Load ACLR Setup: FAIL");
             }
         }
         public void ACLRPower(int port, string TM, out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
@@ -176,7 +189,7 @@ namespace _5GAutoTool
                 string aclrAdjabsUpper = aclr[7].ToString();
                 string aclrAdtabsLower = aclr[9].ToString();
                 string aclrAdtabsUpper = aclr[11].ToString();
-                mainForm.LogText("M9410A: ACLR measurement" + "\n"
+                Log("M9410A: ACLR measurement" + "\n"
                                 + "ADJ lower: " + aclrAdjLower + "\n"
                                 + "ADJ upper: " + aclrAdjUpper + "\n"
                                 + "ALT lower: " + aclrAlt1Lower + "\n"
@@ -188,11 +201,11 @@ namespace _5GAutoTool
                 string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3, tmp4).ToString() };
                 object[] m9410a_aclr = new object[] { aclr[1], aclr[5], aclr[7], aclr[4], aclr[6], aclr[9], aclr[11], aclr[8], aclr[10] };
                 mainForm.DLCsvRecord(data, m9410a_aclr, result, "ACLR", TM, m9410a_aclr.Length, result.Length, port);
-                mainForm.LogText(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
+                Log(aclrAdjLower + "\n" + aclrAdjUpper + "\n" + aclrAlt1Lower + "\n" + aclrAlt1Upper);
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A ACLR Measurement: FAIL " + e);
+                Log("M9410A ACLR Measurement: FAIL " + e);
             }
         }
 
@@ -202,12 +215,12 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OBW_" + BW + "Mhz.state" + "' \n");
-                mainForm.LogText("M9410A  load OBW measurement: OBW_" + BW + "Mhz");
+                Log("M9410A  load OBW measurement: OBW_" + BW + "Mhz");
                 bool Flag = true;
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Load OBW Setup: FAIL");
+                Log("M9410A Load OBW Setup: FAIL");
             }
         }
         public void OBWMeas(int port, out string OBWMeas)
@@ -224,11 +237,11 @@ namespace _5GAutoTool
                 string[] n9020b_obw = queryResult.Split(',');
                 OBWMeas = n9020b_obw[0].ToString();
                 mainForm.DLCsvRecord(data, n9020b_obw, null, "OBW", "TM1.1", n9020b_obw.Length, 0, port);
-                mainForm.LogText(OBWMeas);
+                Log(OBWMeas);
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A reading OBW measurement: FAIL");
+                Log("M9410A reading OBW measurement: FAIL");
             }
         }
 
@@ -240,11 +253,11 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "'\n");
                 System.Threading.Thread.Sleep(10000);
-                mainForm.LogText("M9410A load " + NRTMxx + " SUCCESSFULLY");
+                Log("M9410A load " + NRTMxx + " SUCCESSFULLY");
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A load NRTM measurement: FAIL" + e);
+                Log("M9410A load NRTM measurement: FAIL" + e);
             }
         }
         string[] evmN9020 = new string[13];
@@ -300,11 +313,11 @@ namespace _5GAutoTool
                 }
                 freqErr = m9410A_evm[3].ToString();
                 mainForm.DLCsvRecord(data, evmM9410A, null, "EVM_FreqError", NRTM, evmM9410A.Length, 0, port);
-                mainForm.LogText("OFDM Power: " + evmN9020[10] + "\n" + "Freq " + freqErr + "\n" + "EVM: " + m9410A_evm[1].ToString());
+                Log("OFDM Power: " + evmN9020[10] + "\n" + "Freq " + freqErr + "\n" + "EVM: " + m9410A_evm[1].ToString());
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A EVM Measurement: FAIL");
+                Log("M9410A EVM Measurement: FAIL");
             }
         }
         public void OFDMPower(out string power)
@@ -323,7 +336,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A OFDM Power: FAIL");
+                Log("M9410A OFDM Power: FAIL");
             }
         }
 
@@ -334,11 +347,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OSTP_POWER.state" + "\" \n");
-                mainForm.LogText("M9410A Chanel Power measurement: ");
+                Log("M9410A Chanel Power measurement: ");
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A load NRTM measurement: FAIL");
+                Log("M9410A load NRTM measurement: FAIL");
             }
         }
         public void TXPower(int port, BBU bbu, out string power)
@@ -358,11 +371,11 @@ namespace _5GAutoTool
                 power = m9410A_Power[22].ToString();
                 string[] powerresult = new string[] { power, bbu.SHW_TX_GAIN(port.ToString(), out gain) };
                 mainForm.DLCsvRecord(data, powerresult, null, "POWER", "NRTM1.1", powerresult.Length, 0, port);
-                mainForm.LogText("OFDM Power: " + power);
+                Log("OFDM Power: " + power);
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A OFDM Power measurement: fail" + e);
+                Log("M9410A OFDM Power measurement: fail" + e);
             }
         }
         public void LoadSEMSetup(string BW, string TDDFDD)
@@ -372,11 +385,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "' \n");
-                mainForm.LogText("M9410A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
+                Log("M9410A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Load SEM Setup: FAIL");
+                Log("M9410A Load SEM Setup: FAIL");
 
             }
         }
@@ -423,7 +436,7 @@ namespace _5GAutoTool
                 string FreqPositive3 = m9410A_SEM[39].ToString();
                 double Freq3 = Math.Max(Math.Abs(double.Parse(FreqNegative3)), Math.Abs(double.Parse(FreqPositive3)));
                 double[] Freq = new double[] { Freq1, Freq2, Freq3 };
-                mainForm.LogText(absPower1 + "\n" + absPower2 + "\n" + absPower3 + "\n" + absPower4 + "\n" + absPower5 + "\n" + absPower6 + "\n");
+                Log(absPower1 + "\n" + absPower2 + "\n" + absPower3 + "\n" + absPower4 + "\n" + absPower5 + "\n" + absPower6 + "\n");
                 double tmp1 = Math.Max(double.Parse(absPower1), double.Parse(absPower2));
                 double tmp2 = Math.Max(double.Parse(absPower3), double.Parse(absPower4));
                 double tmp3 = Math.Max(double.Parse(absPower5), double.Parse(absPower6));
@@ -504,7 +517,7 @@ namespace _5GAutoTool
             }
             catch (Exception e )
             {
-                mainForm.LogText("M9410A reading SEM : FAIL "+ "\n" + e );
+                Log("M9410A reading SEM : FAIL "+ "\n" + e );
             }
         }
 
@@ -515,11 +528,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\" \n");
-                mainForm.LogText("C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
+                Log("C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A load ACLR Setup: FAIL");
+                Log("M9410A load ACLR Setup: FAIL");
             }
         }
 
@@ -540,17 +553,17 @@ namespace _5GAutoTool
                 if (offset == "25" || offset == "-15" || offset == "-5")
                 {
                     aclr = Math.Min(Math.Abs(double.Parse(obj[6].ToString())), Math.Abs(double.Parse(obj[8].ToString())));
-                    mainForm.LogText(obj[6] + "\n" + obj[8]);
+                    Log(obj[6] + "\n" + obj[8]);
                 }
                 else if (offset == "-25" || offset == "15" || offset == "5")
                 {
                     aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[10].ToString())));
-                    mainForm.LogText(obj[4] + "\n" + obj[10]);
+                    Log(obj[4] + "\n" + obj[10]);
                 }
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A IMD ACLR Measurement: FAIL");
+                Log("M9410A IMD ACLR Measurement: FAIL");
             }
         }
 
@@ -561,12 +574,12 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\" \n");
-                mainForm.LogText("Load File: " + "\"C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
+                Log("Load File: " + "\"C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
                 bool Flag = true;
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Load Transmitter OBUE Setup: FAIL");
+                Log("M9410A Load Transmitter OBUE Setup: FAIL");
             }
         }
         public void IMDSEM(string offset, out string semLimit)
@@ -598,7 +611,7 @@ namespace _5GAutoTool
                 limit6 = m9410A_SEM[75].ToString();
                 limit7 = m9410A_SEM[76].ToString();
                 limit8 = m9410A_SEM[77].ToString();
-                mainForm.LogText(limit1 + "\n" + limit2 + "\n" + limit3 + "\n" + limit4 + "\n" + limit5 + "\n" + limit6 + "\n" + limit7 + "\n" + limit8);
+                Log(limit1 + "\n" + limit2 + "\n" + limit3 + "\n" + limit4 + "\n" + limit5 + "\n" + limit6 + "\n" + limit7 + "\n" + limit8);
                 string tmp1 = (Math.Max(double.Parse(limit1), double.Parse(limit2))).ToString();
                 string tmp2 = (Math.Max(double.Parse(limit3), double.Parse(limit4))).ToString();
                 string tmp3 = (Math.Max(double.Parse(limit5), double.Parse(limit6))).ToString();
@@ -609,7 +622,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A SEM measurement: FAIL");
+                Log("M9410A SEM measurement: FAIL");
             }
         }
         public void LoadIMDTSE(string mode, string Freq)
@@ -635,11 +648,11 @@ namespace _5GAutoTool
                     }
                 }
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + filename + "\" \n");
-                mainForm.LogText("M9410A load: " + filename);
+                Log("M9410A load: " + filename);
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Load Transmitter Spurious Emission Setup: FAIL");
+                Log("M9410A Load Transmitter Spurious Emission Setup: FAIL");
             }
         }
         public void IMDTSEMMeas(string mode, out double amp1, out double amp2, out double amp3, out double amp4)
@@ -664,18 +677,18 @@ namespace _5GAutoTool
                     amp2 = double.Parse(transmitterSpuriousEmission[10].ToString());
                     amp3 = double.Parse(transmitterSpuriousEmission[16].ToString());
                     amp4 = double.Parse(transmitterSpuriousEmission[22].ToString());
-                    mainForm.LogText(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString() + "\n" + transmitterSpuriousEmission[16].ToString() + "\n" + transmitterSpuriousEmission[22].ToString());
+                    Log(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString() + "\n" + transmitterSpuriousEmission[16].ToString() + "\n" + transmitterSpuriousEmission[22].ToString());
                 }
                 if (mode == "DC")
                 {
                     amp1 = double.Parse(transmitterSpuriousEmission[4].ToString());
                     amp2 = double.Parse(transmitterSpuriousEmission[10].ToString());
-                    mainForm.LogText(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString());
+                    Log(transmitterSpuriousEmission[4].ToString() + "\n" + transmitterSpuriousEmission[10].ToString());
                 }
             }
             catch (Exception)
             {
-                mainForm.LogText("M9410A Spurious emission measurement: FAIL");
+                Log("M9410A Spurious emission measurement: FAIL");
             }
         }
         public void SetOutputPower(string power)
@@ -685,11 +698,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":SOUR:POW " + power + "\n");
-                mainForm.LogText("M9410A set output power: " + power);
+                Log("M9410A set output power: " + power);
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A set output power: FAIL" + e);
+                Log("M9410A set output power: FAIL" + e);
             }
         }
 
@@ -700,11 +713,11 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":OUTP " + ON_OFF + "\n");
-                mainForm.LogText("M9410A set RFONOff: OK"+ ON_OFF);
+                Log("M9410A set RFONOff: OK"+ ON_OFF);
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A set RFOnOff: FAIL" + e);
+                Log("M9410A set RFOnOff: FAIL" + e);
             }
         }
         public void LoadFileSetup(string filename)
@@ -715,11 +728,11 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/RXWaveform/" + filename + ".state" + "'\n");
                 System.Threading.Thread.Sleep(5000);
-                mainForm.LogText("M9410A load " + filename + " SUCCESSFULLY");
+                Log("M9410A load " + filename + " SUCCESSFULLY");
             }
             catch (Exception e)
             {
-                mainForm.LogText("M9410A load " + filename + " : FAIL" + e);
+                Log("M9410A load " + filename + " : FAIL" + e);
             }
         }
     }
