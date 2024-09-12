@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
@@ -84,16 +79,16 @@ namespace _5GAutoTool
             Manufacturer = "ERROR";
             Model = "ERROR";
             Serial = "ERROR";
-            switch(instrumentVSA)
+            switch (instrumentVSA)
             {
                 case "FSV3030":
-                        fsv3030.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
+                    fsv3030.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
                     break;
                 case "N9020A":
-                        n9020a.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
+                    n9020a.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
                     break;
                 case "N9020B":
-                        n9020b.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
+                    n9020b.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
                     break;
                 case "FSW26":
                     fsw26.Connection(IP, Cmd, instrumentVSA, out Manufacturer, out Model, out Serial);
@@ -110,7 +105,7 @@ namespace _5GAutoTool
 
         public void Disconnect()
         {
-            switch(instrumentVSA)
+            switch (instrumentVSA)
             {
                 case "FSV3030":
                     fsv3030.Disconnect();
@@ -153,7 +148,7 @@ namespace _5GAutoTool
         /*..............................................Setup tham số................................................................*/
         public void SetParameter(string freq, string att)
         {
-            switch(instrumentVSA)
+            switch (instrumentVSA)
             {
                 case "FSV3030":
                     fsv3030.FreqCent(freq);
@@ -1325,21 +1320,29 @@ namespace _5GAutoTool
             {
                 fsw26.SingleSweepOnOff(onOff);
             }
+            else if (instrumentVSA == "N9020A")
+            {
+                n9020a.SingleSweepOnOff(onOff);
+            }
+            else if (instrumentVSA == "N9020B")
+            {
+                n9020b.SingleSweepOnOff(onOff);
+            }
         }
 
 
         //TODO: MINHNT59 - Format Log & error message
         private void Log(string message)
         {
-            mainForm.LogText(message);
+            Log(message);
         }
         private void LogDashedLine(string message = "")
         {
-            mainForm.LogTextDashedLine(message);
+            LogDashedLine(message);
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
+            Log($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)
@@ -1381,7 +1384,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                
+
             }
         }
         public void MakeDir(string dir)

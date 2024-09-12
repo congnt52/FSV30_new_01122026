@@ -1,9 +1,7 @@
 ﻿
-using System;
-using System.Threading;
-using SSH = Renci.SshNet;
-using System.Collections.Generic;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
 
 namespace _5GAutoTool
 {
@@ -185,7 +183,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void cliCommand(string cli)
@@ -199,16 +197,16 @@ namespace _5GAutoTool
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     dynamic js = JsonConvert.DeserializeObject(received);
-                    Console.WriteLine(js);
+                    Log(js);
                     if (json.status == 0)
                     {
-                        Console.WriteLine(json.status);
+                        Log(json.status.ToString());
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -226,7 +224,7 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            Console.WriteLine("RRU sync stage :" + item.RRSyncState);
+                            Log("RRU sync stage :" + item.RRSyncState);
                             if (item.RRSyncState == "LOCKED")
                             {
                                 rruSync = true;
@@ -239,13 +237,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("cli RRU sync stage status: " + json.status);
+                        Log("cli RRU sync stage status: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
             return rruSync;
         }
@@ -263,7 +261,7 @@ namespace _5GAutoTool
                     {
                         foreach (Root item in json.data)
                         {
-                            Console.WriteLine("DU sync stage :" + item.SyncState);
+                            Log("DU sync stage :" + item.SyncState);
                             if (item.SyncState == "LOCKED")
                             {
                                 duSync = true;
@@ -276,13 +274,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("cli DUSynCheck status: " + json.status);
+                        Log("cli DUSynCheck status: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM DUSynCheck Exception: " + e.Message);
+                Log("OAM DUSynCheck Exception: " + e.Message);
             }
             return duSync;
         }
@@ -297,7 +295,7 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("Status: " + json.status);
+                    Log("Status: " + json.status);
                     if (json.status == 0)
                     {
                         foreach (Root item in json.data)
@@ -308,7 +306,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void RRUVER(out string buidDate)
@@ -333,12 +331,12 @@ namespace _5GAutoTool
                     }
                     arr = buidDate.Split(' ');
                     buidDate = arr[0];
-                    Console.WriteLine("Firmware release date :" + buidDate);
+                    Log("Firmware release date :" + buidDate);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -352,7 +350,7 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("tatus: " + json.status);
+                    Log("tatus: " + json.status);
                     if (json.status == 0)
                     {
                         foreach (Root item in json.data)
@@ -364,7 +362,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -379,20 +377,20 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("tatus: " + json.status);
+                    Log("tatus: " + json.status);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("CLI CHG Freq status: " + Freq + " " + json.status);
+                        Log("CLI CHG Freq status: " + Freq + " " + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("CLI CHG Freq status: " + json.status);
+                        Log("CLI CHG Freq status: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -406,20 +404,20 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("tatus: " + json.status);
+                    Log("tatus: " + json.status);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Switch Mode CALIB: " + mode + ": " + json.status);
+                        Log("Switch Mode CALIB: " + mode + ": " + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("Switch Mode CALIB status: " + json.status);
+                        Log("Switch Mode CALIB status: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -433,11 +431,11 @@ namespace _5GAutoTool
                 Data json = JsonConvert.DeserializeObject<Data>(received);
                 if (json.status == 0)
                 {
-                    Console.WriteLine("CHG RRU_PWR : " + power + "mW");
+                    Log("CHG RRU_PWR : " + power + "mW");
                 }
                 else
                 {
-                    Console.WriteLine("CLI CHG RRU_PWR status : " + json.status);
+                    Log("CLI CHG RRU_PWR status : " + json.status);
                 }
             }
         }
@@ -462,7 +460,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -506,21 +504,21 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Run :" + NRTM);
+                        Log("Run :" + NRTM);
                         foreach (Root item in json.data)
                         {
-                            Console.WriteLine(item.Sample0 + "\n" + item.Sample1 + "\n" + item.Sample2);
+                            Log(item.Sample0 + "\n" + item.Sample1 + "\n" + item.Sample2);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("CLI NRTM command: FAIL");
+                        Log("CLI NRTM command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
         }
@@ -548,13 +546,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXSENS: FAIL");
+                        Log("command RXSENS: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -581,13 +579,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXDYN: FAIL");
+                        Log("command RXDYN: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void NEW_RXSENS(out string TP)
@@ -611,14 +609,14 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXSENS: FAIL");
+                        Log("command RXSENS: FAIL");
                     }
-                    Console.WriteLine(TP);
+                    Log(TP);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -643,14 +641,14 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXSENS: FAIL");
+                        Log("command RXSENS: FAIL");
                     }
-                    Console.WriteLine(TP);
+                    Log(TP);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void NEW_RXDYN(out string TP)
@@ -674,14 +672,14 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXSENS: FAIL");
+                        Log("command RXSENS: FAIL");
                     }
-                    Console.WriteLine(TP);
+                    Log(TP);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -706,14 +704,14 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("command RXSENS: FAIL");
+                        Log("command RXSENS: FAIL");
                     }
-                    Console.WriteLine(TP);
+                    Log(TP);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void STPTRX()
@@ -728,17 +726,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Kill TRX process");
+                        Log("Kill TRX process");
                     }
                     else
                     {
-                        Console.WriteLine("command kill process: FAIL");
+                        Log("command kill process: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -753,20 +751,20 @@ namespace _5GAutoTool
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     dynamic js = JsonConvert.DeserializeObject(received);
-                    Console.WriteLine(js);
+                    Log(js);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Set gain TX" + port + " " + gainDefault);
+                        Log("Set gain TX" + port + " " + gainDefault);
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -786,20 +784,20 @@ namespace _5GAutoTool
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     dynamic js = JsonConvert.DeserializeObject(received);
-                    Console.WriteLine(js);
+                    Log(js);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("CALIB RRU: CellId=1, expected_power=" + tmp + ", measured_power=" + tmp1 + ";");
+                        Log("CALIB RRU: CellId=1, expected_power=" + tmp + ", measured_power=" + tmp1 + ";");
                     }
                     else
                     {
-                        Console.WriteLine("CLI Send command CALIB RRU: FAIL");
+                        Log("CLI Send command CALIB RRU: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp = new string[8];
@@ -815,7 +813,7 @@ namespace _5GAutoTool
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     dynamic js = JsonConvert.DeserializeObject(received);
-                    Console.WriteLine(js);
+                    Log(js);
                     if (json.status == 0)
                     {
                         foreach (Root item in json.data)
@@ -833,13 +831,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -849,24 +847,24 @@ namespace _5GAutoTool
             {
                 if (oam.IsConnected)
                 {
-                    Console.WriteLine("CHG RRU_SN: CellId=1, device_name=" + Component + ", position=" + pos + ", new_serial=" + serial + ";");
+                    Log("CHG RRU_SN: CellId=1, device_name=" + Component + ", position=" + pos + ", new_serial=" + serial + ";");
                     oam.Send("CHG RRU_SN: CellId=1, device_name=" + Component + ", position=" + pos + ", new_serial=" + serial + ";");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("write " + Component + " Serial: " + serial);
+                        Log("write " + Component + " Serial: " + serial);
                     }
                     else
                     {
-                        Console.WriteLine("CLI command wite " + Component + ": FAIL");
+                        Log("CLI command wite " + Component + ": FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -880,12 +878,12 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("write Mac: " + index + " " + newMac + " " + json.status);
+                    Log("write Mac: " + index + " " + newMac + " " + json.status);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -907,15 +905,15 @@ namespace _5GAutoTool
                         {
                             mac0 = item.Mac0;
                             mac1 = item.Mac1;
-                            mainForm.LogText("mac0: " + mac0);
-                            mainForm.LogText("mac1: " + mac1);
+                            Log("mac0: " + mac0);
+                            Log("mac1: " + mac1);
                         }
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp1 = new string[6];
@@ -939,25 +937,25 @@ namespace _5GAutoTool
                             {
                                 serial1 = item.SerialNum0;
                                 serial2 = item.SerialNum1;
-                                Console.WriteLine("Serial PA1 " + serial1);
-                                Console.WriteLine("Serial PA2 " + serial2);
+                                Log("Serial PA1 " + serial1);
+                                Log("Serial PA2 " + serial2);
                             }
                             else
                             {
                                 serial1 = item.SerialNum0;
-                                Console.WriteLine("Serial " + device + " :" + serial1);
+                                Log("Serial " + device + " :" + serial1);
                             }
                         }
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void SwitchChip(string i)
@@ -972,17 +970,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Switch chip" + i);
+                        Log("Switch chip" + i);
                     }
                     else
                     {
-                        Console.WriteLine("CLI Switch chip: FAIL");
+                        Log("CLI Switch chip: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         //8.7.2024 - Swwitch group Redhat
@@ -991,25 +989,25 @@ namespace _5GAutoTool
             try
             {
                 if (oam.IsConnected)
-                {                    
+                {
                     oam.Send($"SWT RXGRP: DUId=1, GroupId={GroupId};");
-                    Console.WriteLine($"SWT RXGRP: DUId=1, GroupId={GroupId};");
+                    Log($"SWT RXGRP: DUId=1, GroupId={GroupId};");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Switch to RX_group " + GroupId);
+                        Log("Switch to RX_group " + GroupId);
                     }
                     else
                     {
-                        Console.WriteLine("CLI Switch group: FAIL");
+                        Log("CLI Switch group: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         //8.7.2024 - Swwitch group Redhat
@@ -1020,23 +1018,23 @@ namespace _5GAutoTool
         //        if (oam.IsConnected)
         //        {                    
         //            oam.Send($"SWT RXGRP: DUId=1, GroupId={GroupId};");
-        //            Console.WriteLine($"SWT RXGRP: DUId=1, GroupId={GroupId};");
+        //            Log($"SWT RXGRP: DUId=1, GroupId={GroupId};");
         //            var header = new OamHeader();
         //            var received = oam.Receive(header);
         //            Data json = JsonConvert.DeserializeObject<Data>(received);
         //            if (json.status == 0)
         //            {
-        //                Console.WriteLine("Switch to RX_group " + GroupId);
+        //                Log("Switch to RX_group " + GroupId);
         //            }
         //            else
         //            {
-        //                Console.WriteLine("CLI Switch group: FAIL");
+        //                Log("CLI Switch group: FAIL");
         //            }
         //        }
         //    }
         //    catch (Exception e)
         //    {
-        //        mainForm.LogText("OAM Exception: " + e.Message);
+        //        Log("OAM Exception: " + e.Message);
         //    }
         //}
 
@@ -1052,7 +1050,7 @@ namespace _5GAutoTool
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     dynamic js = JsonConvert.DeserializeObject(received);
-                    //Console.WriteLine(js);
+                    //Log(js);
                     if (json.status == 0)
                     {
                         foreach (Root item in json.data)
@@ -1065,18 +1063,18 @@ namespace _5GAutoTool
                             {
                                 flag = false;
                             }
-                            Console.WriteLine("Aisg State: " + item.AISG);
+                            Log("Aisg State: " + item.AISG);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1101,13 +1099,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("CLI TaeAVG command: " + json.status);
+                        Log("CLI TaeAVG command: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1129,17 +1127,17 @@ namespace _5GAutoTool
                         {
                             TAE += Math.Round(double.Parse(item.TAE)).ToString() + " ";
                         }
-                        Console.WriteLine(TAE);
+                        Log(TAE);
                     }
                     else
                     {
-                        Console.WriteLine("CLI TaeAVG command: " + json.status);
+                        Log("CLI TaeAVG command: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         string[] tmp3 = new string[8];
@@ -1170,13 +1168,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1194,17 +1192,17 @@ namespace _5GAutoTool
                     if (json.status == 0)
                     {
                         flag = true;
-                        Console.WriteLine("Starting RRU RX calibration");
+                        Log("Starting RRU RX calibration");
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1230,17 +1228,17 @@ namespace _5GAutoTool
                             RxPowerMean = (tmp / 1000);
                             RxPowerMean = Math.Round(RxPowerMean, 2);
                         }
-                        Console.WriteLine("RX MeanPower " + port.ToString() + ":" + RxPowerMean.ToString());
+                        Log("RX MeanPower " + port.ToString() + ":" + RxPowerMean.ToString());
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1264,19 +1262,19 @@ namespace _5GAutoTool
                             if (flag)
                             {
                                 rxMinPower = (tmp / 1000);
-                                Console.WriteLine("RxMinPower: " + rxMinPower + "dbfs");
+                                Log("RxMinPower: " + rxMinPower + "dbfs");
                             }
                         }
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1301,13 +1299,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: Status " + json.status);
+                        Log("CLI command: Status " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1323,17 +1321,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("Reset software");
+                        Log("Reset software");
                     }
                     else
                     {
-                        Console.WriteLine("CLI command: FAIL");
+                        Log("CLI command: FAIL");
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1347,7 +1345,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1362,12 +1360,12 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    mainForm.LogText(mode + " CalibTx Status :" + json.status);
+                    Log(mode + " CalibTx Status :" + json.status);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText(mode + " CalibTx Status: " + e.Message);
+                Log(mode + " CalibTx Status: " + e.Message);
             }
         }
 
@@ -1387,18 +1385,18 @@ namespace _5GAutoTool
                         foreach (Root item in json.data)
                         {
                             gainTX = item.gain;
-                            mainForm.LogText("Gain Tx" + port + " = " + gainTX);
+                            Log("Gain Tx" + port + " = " + gainTX);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("CLI SHW_TX_GAIN Status :" + json.status);
+                        Log("CLI SHW_TX_GAIN Status :" + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1414,17 +1412,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("CLI CHG_TX_GAIN Status :" + json.status);
+                        Log("CLI CHG_TX_GAIN Status :" + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("CLI CHG_TX_GAIN Status :" + json.status);
+                        Log("CLI CHG_TX_GAIN Status :" + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void CHG_RX_GAIN(string port, string gain)
@@ -1439,17 +1437,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("CLI CHG_RX_GAIN Status :" + json.status);
+                        Log("CLI CHG_RX_GAIN Status :" + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("CLI CHG_RX_GAIN Status :" + json.status);
+                        Log("CLI CHG_RX_GAIN Status :" + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1465,17 +1463,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("CLI CAL RRU_PWR Status :" + json.status);
+                        Log("CLI CAL RRU_PWR Status :" + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("CLI CAL RRU_PWR Status :" + json.status);
+                        Log("CLI CAL RRU_PWR Status :" + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1489,12 +1487,12 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("CLI CLB_XADC Status :" + json.status);
+                    Log("CLI CLB_XADC Status :" + json.status);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1508,12 +1506,12 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("CLI CALIB_RRU Status :" + json.status);
+                    Log("CLI CALIB_RRU Status :" + json.status);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1530,17 +1528,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("TDD_MODE :" + mode + "  " + json.status);
+                        Log("TDD_MODE :" + mode + "  " + json.status);
                     }
                     else
                     {
-                        Console.WriteLine("Switch TDD_MODE :" + json.status);
+                        Log("Switch TDD_MODE :" + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -1554,12 +1552,12 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Console.WriteLine("TEMP_CONTROL :" + mode + "  " + json.status);
+                    Log("TEMP_CONTROL :" + mode + "  " + json.status);
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("CHG TEMP_CONTROL: " + e.Message);
+                Log("CHG TEMP_CONTROL: " + e.Message);
             }
         }
 
@@ -1579,18 +1577,18 @@ namespace _5GAutoTool
                         foreach (Root item in json.data)
                         {
                             type = item.type;
-                            Console.WriteLine("PA type: " + type);
+                            Log("PA type: " + type);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("SHOW PA_VERSION: " + json.status);
+                        Log("SHOW PA_VERSION: " + json.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("SHOW PA_VERSION: " + e.Message);
+                Log("SHOW PA_VERSION: " + e.Message);
             }
         }
 
@@ -1603,12 +1601,12 @@ namespace _5GAutoTool
                     oam.Send("ACT FW: UnitType=RRU, UnitIndex=1;");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
-                    Console.WriteLine("ACT FW: UnitType=RRU, UnitIndex=1;");
+                    Log("ACT FW: UnitType=RRU, UnitIndex=1;");
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public int Init_DFE()
@@ -1628,7 +1626,7 @@ namespace _5GAutoTool
                         {
                             i = 1;
                         }
-                        Console.WriteLine("status dfe 1: " + item.status);
+                        Log("status dfe 1: " + item.status);
                     }
                     oam.Send("SHW INIT_DFE_STATUS: CellId=1, dfe=2;");
                     json = JsonConvert.DeserializeObject<Data>(received);
@@ -1638,13 +1636,13 @@ namespace _5GAutoTool
                         {
                             i = 1;
                         }
-                        Console.WriteLine("status dfe 2: " + item.status);
+                        Log("status dfe 2: " + item.status);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
             return i;
         }
@@ -1667,7 +1665,7 @@ namespace _5GAutoTool
                             {
                                 i = 1;
                             }
-                            Console.WriteLine("state core" + x + " :" + item.state);
+                            Log("state core" + x + " :" + item.state);
                         }
                     }
                     else
@@ -1679,7 +1677,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log(e.Message);
             }
             return i;
         }
@@ -1693,7 +1691,7 @@ namespace _5GAutoTool
                 {
                     string cli = "SHW RXSENS_V2: DUId=1;";
                     oam.Send(cli);
-                    mainForm.LogText("Send command: " + cli);
+                    Log("Send command: " + cli);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -1708,13 +1706,13 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("command RXSENS_V2: FAIL", LogLevel.ERROR);
+                        Log("command RXSENS_V2: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
         public void RXSENS_V3(out string TP)
@@ -1726,7 +1724,7 @@ namespace _5GAutoTool
                 {
                     string cli = "SHW RXSENS_V3: DUId=1;";
                     oam.Send(cli);
-                    mainForm.LogText("Send command: " + cli);
+                    Log("Send command: " + cli);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
@@ -1741,31 +1739,31 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("command RXSENS_V3: FAIL", LogLevel.ERROR);
+                        Log("command RXSENS_V3: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
 
         public bool STR_RXSENS_V2(int AntPort)
         {
-            bool isSuccess = false;            
+            bool isSuccess = false;
 
             try
             {
-                int ConvertPort=0;
+                int ConvertPort = 0;
                 string rruType = mainForm.RruType;
-                Console.WriteLine($"PORT={AntPort}, RRU TYPE={rruType}");
+                Log($"PORT={AntPort}, RRU TYPE={rruType}");
                 if (oam.IsConnected)
                 {
-                    switch(rruType)
+                    switch (rruType)
                     {
                         case "8T8R":
-                            ConvertPort = (AntPort % 4==0)? 4:(AntPort % 4);
+                            ConvertPort = (AntPort % 4 == 0) ? 4 : (AntPort % 4);
                             break;
                         case "32T32R":
                             ConvertPort = (AntPort % 8 == 0) ? 8 : (AntPort % 8);
@@ -1773,7 +1771,7 @@ namespace _5GAutoTool
                         default:
                             break;
                     }
-                    
+
                     //if (AntPort < 8)
                     //{
                     //    ConvertPort = AntPort;
@@ -1785,25 +1783,25 @@ namespace _5GAutoTool
 
                     string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + ";";
                     oam.Send(cli);
-                    mainForm.LogText($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort};");
+                    Log($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort};");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        mainForm.LogText("command STR_RXSENS_V2: PASS", LogLevel.SUCCESS);
+                        Log("command STR_RXSENS_V2: PASS", LogLevel.SUCCESS);
                         isSuccess = true;
                     }
                     else
                     {
-                        mainForm.LogText("command STR_RXSENS_V2: FAIL", LogLevel.ERROR);
+                        Log("command STR_RXSENS_V2: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("<STR_RXSENS_V2> OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("<STR_RXSENS_V2> OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
             return isSuccess;
@@ -1816,13 +1814,13 @@ namespace _5GAutoTool
             {
                 int ConvertPort = 0;
                 string rruType = mainForm.RruType;
-                Console.WriteLine($"PORT={AntPort}, RRU TYPE={rruType}");
+                Log($"PORT={AntPort}, RRU TYPE={rruType}");
                 if (oam.IsConnected)
                 {
                     switch (rruType)
                     {
                         case "8T8R":
-                            ConvertPort = (AntPort % 4==0) ? 4 : (AntPort % 4);
+                            ConvertPort = (AntPort % 4 == 0) ? 4 : (AntPort % 4);
                             break;
                         case "32T32R":
                             ConvertPort = (AntPort % 8 == 0) ? 8 : (AntPort % 8);
@@ -1833,25 +1831,25 @@ namespace _5GAutoTool
 
                     string cli = "STR RXSENS_V3: DUId=1, AntennaPort=" + ConvertPort.ToString() + ";";
                     oam.Send(cli);
-                    mainForm.LogText($"Send command: STR RXSENS_V3: DUId=1, AntennaPort={ConvertPort};");
+                    Log($"Send command: STR RXSENS_V3: DUId=1, AntennaPort={ConvertPort};");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        mainForm.LogText("command STR_RXSENS_V3: PASS", LogLevel.SUCCESS);
+                        Log("command STR_RXSENS_V3: PASS", LogLevel.SUCCESS);
                         isSuccess = true;
                     }
                     else
                     {
-                        mainForm.LogText("command STR_RXSENS_V3: FAIL", LogLevel.ERROR);
+                        Log("command STR_RXSENS_V3: FAIL", LogLevel.ERROR);
                     }
                 }
             }
             catch (Exception e)
             {
-                mainForm.LogText("<STR_RXSENS_V3> OAM Exception: " + e.Message, LogLevel.ERROR);
+                Log("<STR_RXSENS_V3> OAM Exception: " + e.Message, LogLevel.ERROR);
             }
 
             return isSuccess;
@@ -1866,18 +1864,18 @@ namespace _5GAutoTool
                 if (oam.IsConnected)
                 {
                     string cli = "SHW RXSENS_V2: DUId=1;";
-                    oam.Send(cli,false);
+                    oam.Send(cli, false);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        isExist=true;
+                        isExist = true;
                     }
                     else
                     {
-                        isExist=false;
+                        isExist = false;
                     }
                 }
             }
@@ -1902,11 +1900,11 @@ namespace _5GAutoTool
                     string json1 = JsonConvert.SerializeObject(json);
                     if (json.status == 0)
                     {
-                        isExist=true;
+                        isExist = true;
                     }
                     else
                     {
-                        isExist=false;
+                        isExist = false;
                     }
                 }
             }
@@ -1929,17 +1927,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("STOP_L1_TESTMAC: Done!");
+                        Log("STOP_L1_TESTMAC: Done!");
                     }
                     else
                     {
-                        Console.WriteLine("STOP_L1_TESTMAC: Fail!");
+                        Log("STOP_L1_TESTMAC: Fail!");
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("STOP_L1_TESTMAC: Fail! " + ex.Message);
+                Log("STOP_L1_TESTMAC: Fail! " + ex.Message);
             }
         }
 
@@ -1955,17 +1953,17 @@ namespace _5GAutoTool
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Console.WriteLine("STOP_L1_TESTMAC_V3: Done!");
+                        Log("STOP_L1_TESTMAC_V3: Done!");
                     }
                     else
                     {
-                        Console.WriteLine("STOP_L1_TESTMAC_V3: Fail!");
+                        Log("STOP_L1_TESTMAC_V3: Fail!");
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("STOP_L1_TESTMAC_V3: Fail! " + ex.Message);
+                Log("STOP_L1_TESTMAC_V3: Fail! " + ex.Message);
             }
         }
     }

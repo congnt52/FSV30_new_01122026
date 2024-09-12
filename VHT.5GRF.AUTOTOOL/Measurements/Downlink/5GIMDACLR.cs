@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Threading;
 
 namespace _5GAutoTool
 {
@@ -43,17 +38,16 @@ namespace _5GAutoTool
             IMDACLR = 0;
             try
             {
-                if (double.Parse(offSet) > 0)
+                double offsetVal = double.Parse(offSet) * 1e6;
+                double factor = (offsetVal > 0) ? 1 : -1;
+                vsgFreq = Convert.ToString((double.Parse(setFreq)) + factor * ((double.Parse(setBW)) / 2) * 1e6 + offsetVal);
+
+                if (Mode != sameMode || offSet != sameOffset)
                 {
-                    vsgFreq = Convert.ToString((double.Parse(setFreq)) + (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
-                }
-                else
-                {
-                    vsgFreq = Convert.ToString((double.Parse(setFreq)) - (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
-                }
-                if (Mode != sameMode || offSet !=sameOffset)
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                    if (Mode != sameMode)
+                    {
+                        bbu.Generate_NRTM(NRTM);
+                    }
 
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
                     sameMode = Mode;
@@ -61,21 +55,16 @@ namespace _5GAutoTool
                 }
 
                 vsg1.SetTXIMDWaveform(isPower, vsgFreq);
-                vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
                 vsa.SetParameter(setFreq, setAtt);
-                bbu.Generate_NRTM(NRTM);
+
                 vsa.AutoScale();
-                //===19.2.2024 change VSA to single mode ===
                 vsa.SingleSweepOnOff(0);
-                //++++++++++++++++++++++++++++++++++++++++++
                 vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
 
-
-
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("ACLR Measurement: FAIL");
+                Log("IMD/ACLR Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -85,41 +74,22 @@ namespace _5GAutoTool
             Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsg1.SetNRTM11FDD(isPower, setFreq);
-                    //vsa.LoadMeasurementSetup("ACLR", setFreq);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");
-
-                }
-                else
-                {
-
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsg1.SetNRTM11FDD(isPower, setFreq);
                     vsa.LoadMeasurementSetup("ACLR", setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");
                     sameMode = Mode;
                 }
+
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("ACLR Measurement: FAIL");
+                Log("IMD/ACLR(Intra System) Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }

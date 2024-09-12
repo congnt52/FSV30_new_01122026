@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
@@ -41,37 +37,22 @@ namespace _5GAutoTool
             Mode = NRTM;
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    System.Threading.Thread.Sleep(2000);
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup("SEM_100MHz_TDD", setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
                     sameMode = Mode;
                 }
 
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);
+
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("SEM Measurement: FAIL");
+                Log("SEM Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }

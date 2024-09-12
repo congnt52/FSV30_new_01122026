@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace _5GAutoTool
+﻿namespace _5GAutoTool
 {
     public class BBU
     {
@@ -49,7 +43,7 @@ namespace _5GAutoTool
             }
             else
             {
-                mainForm.LogText("Kiem tra phien ban BBU");
+                Log("Kiem tra phien ban BBU");
             }
 
         }
@@ -147,7 +141,7 @@ namespace _5GAutoTool
             oam.RXDYN(port, out TP);
         }
 
-        public void NEW_RXDYN (out string TP)
+        public void NEW_RXDYN(out string TP)
         {
             oam.NEW_RXDYN(out TP);
         }
@@ -205,7 +199,7 @@ namespace _5GAutoTool
         }
         public void Switch(int port)
         {
-            switch(mainForm.RruType)
+            switch (mainForm.RruType)
             {
                 case "8T8R":
                     if (port < 4)
@@ -237,14 +231,14 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        mainForm.LogText("WARN: RRU is not supported higher than 32 channel", LogLevel.WARN);
+                        Log("WARN: RRU is not supported higher than 32 channel", LogLevel.WARN);
                     }
                     break;
 
                 default:
                     break;
             }
-            
+
         }
         public void SwitchGroup(string i)
         {
@@ -367,7 +361,7 @@ namespace _5GAutoTool
             int i = oam.SYNC_CPRI();
             int j = oam.Init_DFE();
             int x = 0;
-            if (i == 1 || j == 1) 
+            if (i == 1 || j == 1)
             { x = 1; }
             return x;
         }

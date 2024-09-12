@@ -1,4 +1,4 @@
-﻿using Agilent.SA.VsaImplementation;
+﻿using _5GAutoTool.Measurements;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,21 +8,15 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 using System.Windows.Forms.DataVisualization.Charting;
-using Excel = Microsoft.Office.Interop.Excel;
+using System.Xml.Linq;
 //using Microsoft.Office.Interop.Excel;
-using Agilent.SA.Vsa;
-using Newtonsoft.Json.Linq;
 using Application = System.Windows.Forms.Application;
+using Excel = Microsoft.Office.Interop.Excel;
 //using Microsoft.Office.Interop.Word;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-using _5GAutoTool.Measurements;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Header;
-using System.Security;
 //using CheckBox = System.Windows.Forms.CheckBox;
 
 namespace _5GAutoTool
@@ -147,8 +141,8 @@ namespace _5GAutoTool
         string rfs1Ax, rfs2Ax, rfs3Ax;
 
         //TreeView_Cac bai do
-        string[,] loadExcelClause = new string[50, 20];
-        string[,] measClause = new string[50, 20];
+        string[,] loadExcelClause = new string[50, 25];
+        string[,] measClause = new string[50, 25];
         string[,] submeasClause = new string[50, 30];
         int numbersubmeasClause = 0;
         int numberMeasClause = 0; // số bài đo đã chọn
@@ -227,7 +221,7 @@ namespace _5GAutoTool
             if (rruSerial.Contains("RU") || rruSerial.Contains("AIO")) //&& rruSerial.Length == 10
             {
                 //Measurement.Reset(); //da co trong Config()
-                Config();                
+                Config();
                 if (numberMeasClause != 0 && numberPortChecked != 0)
                 {
                     if (clearFlag)
@@ -621,7 +615,7 @@ namespace _5GAutoTool
                         string tmp = xlRange.Cells[i, 1].Value.ToString();
                         if (tmp.StartsWith("+ "))
                         {
-                           // Console.WriteLine($"tmp{i}= {tmp}");
+                            // Console.WriteLine($"tmp{i}= {tmp}");
                         }
 
                         content += xlRange.Cells[i, 1].Value.ToString() + '\n';
@@ -989,12 +983,12 @@ namespace _5GAutoTool
                     //    }
                     //}
                     #endregion
-                    if(testingMode=="TX")
+                    if (testingMode == "TX")
                     {
                         //set cong xuat dau ra cho thiet bi
                         BBU.CHG_RRU_POWER(int.Parse(setPower));
                     }
-                    if (testingMode=="RX")
+                    if (testingMode == "RX")
                     {
                         //chuyen RRU ve mode RX_Only
                         BBU.TDDMODE("RX_ONLY");
@@ -1007,7 +1001,7 @@ namespace _5GAutoTool
                         {
                             bool reTest = false;// Switch den port Nx
                             if (setPort[j]) // checking Port J is checked or not , if Port J is checked the return value is true
-                            {                                
+                            {
                                 //when switch a new port, check if background worker is canceled.
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -1168,7 +1162,7 @@ namespace _5GAutoTool
                                             //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
-                                            if (timeout == loopTime-1)
+                                            if (timeout == loopTime - 1)
                                             {
                                                 TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                             }
@@ -1199,7 +1193,7 @@ namespace _5GAutoTool
                                     double.TryParse(measClause[i, 2], out limitMin);
 
                                     Measurement.ACLRPower5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
-;
+                                    ;
                                     if (double.TryParse(aclrAdjLower, out double tmp))
                                     {
                                         double.TryParse(aclrAdjLower, out double tmp1);
@@ -1215,11 +1209,11 @@ namespace _5GAutoTool
                                             //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                             PassFail = fail;
                                             reTest = true;
-                                            if (timeout == loopTime-1)
+                                            if (timeout == loopTime - 1)
                                             {
                                                 TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                             }
-                                        }                                        
+                                        }
                                         else
                                         {
                                             TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
@@ -3713,7 +3707,7 @@ namespace _5GAutoTool
 
         public void LogText(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text,logLevel);
+            log.Log(text, logLevel);
             //Console.WriteLine(text);
             //Log(text,logLevel);
             //string time = DateTime.Now.ToString("ddMMyyyy");
@@ -4387,7 +4381,7 @@ namespace _5GAutoTool
             RRU.CurrentTestingPort = portIndex + 1;
             RRU.CurrentTestingSpec = clause;
             RRU.TestModel = mode;
-            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex+1} ++++++++");
+            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex + 1} ++++++++");
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
             //doc csv
             RRU.ReadATTfromCSVdir(rruCSVFilePathTX, "TX", double.Parse(setFrequency));  //23.7.2024 - dang co van de o ham nay
@@ -4419,7 +4413,7 @@ namespace _5GAutoTool
             testCase = "Uplink";
             RRU.CurrentTestingPort = portIndex + 1;
             RRU.CurrentTestingSpec = clause;
-            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex+1} ++++++++");
+            LogTextDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex + 1} ++++++++");
             //LogText(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
             //doc csv
@@ -4682,16 +4676,16 @@ namespace _5GAutoTool
                     for (int j = 1; j <= colCount; j++)
                     {
                         //doc header
-                        if (i==1)
+                        if (i == 1)
                         {
                             mappingPortHeaders.Add(xlRange.Cells[1, j].Value.ToString());
                         }
                         else
                         {
                             //add mapping data
-                            tmpData[j-1] = xlRange.Cells[i, j].Value.ToString();
+                            tmpData[j - 1] = xlRange.Cells[i, j].Value.ToString();
 
-                            if (j>1)
+                            if (j > 1)
                             {
                                 int portNum = int.Parse(xlRange.Cells[i, j].Value.ToString());
                                 if (portNum > 0)
@@ -4712,17 +4706,17 @@ namespace _5GAutoTool
 
                                     PortMapping port = new PortMapping(portNum, xRan, stream);
                                     portMappings.Add(port);
-                                }                                
+                                }
                             }
-                        }                       
+                        }
                     }
-                    if(i >1)
+                    if (i > 1)
                     {
                         //add data to list
                         mappingData.Add(tmpData);
                     }
                 }
-                    
+
 
                 //print data to console
                 PrintTable(mappingPortHeaders, mappingData);
@@ -4893,7 +4887,7 @@ namespace _5GAutoTool
 
         private void PrintTable(List<string> headers, List<string[]> data)
         {
-            log.PrintTable(headers, data);  
+            log.PrintTable(headers, data);
         }
         ////print table to consle - da chay, tam thoi comment lai
         //private void PrintTable(List<string> headers, List<string[]> data)

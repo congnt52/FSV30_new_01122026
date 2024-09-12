@@ -1,16 +1,8 @@
 ﻿using _5GAutoTool.Measurements;
-using Microsoft.Office.Interop.Excel;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.Composition.Primitives;
-using System.Diagnostics.PerformanceData;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace _5GAutoTool
 {
@@ -69,7 +61,7 @@ namespace _5GAutoTool
             currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
             bbu.SwitchGroup(currPort.XRanIndex.ToString());
             //for debugging
-            Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
+            Log($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
             //doc gia tri suy hao cua VSG
             double.TryParse(setPower, out double wantedSignalLevel);
             double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
@@ -87,8 +79,7 @@ namespace _5GAutoTool
                     }
                 }
 
-                mainForm.LogText($"DEBUG: Gia tri step = {step} dB.");
-                mainForm.LogText($"LOG: Gia tri cong suat khoi tao: {wantedSignalLevel} dBm");
+                Log($"Expected Power Level: {wantedSignalLevel} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
                     double initPwr = double.Parse(spec);
@@ -104,7 +95,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughtput {ex.Message}", LogLevel.ERROR);
+                Log($"Cannot get throughtput! {ex.Message}", LogLevel.ERROR);
             }
 
             return tmpPowerThreshold - vsg1.Attenuators[setPort - 1];
@@ -124,7 +115,7 @@ namespace _5GAutoTool
             // Read attenuation and set VSG power level
             string path = $@"{AttenuatorPath}/ISRX{port}.csv";
             double attVal = vsg.ReadATTfromCSVFile(path, freq);
-            mainForm.LogText($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
+            Log($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
             double currentPowerLevel = initLevel - attVal;
             vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString());
 
@@ -142,7 +133,7 @@ namespace _5GAutoTool
                     // Check if the background worker has been canceled
                     if (mainForm.measurementBackgroundWorker.CancellationPending)
                     {
-                        mainForm.LogText("Measurement Background worker has been stopped!", LogLevel.WARN);
+                        Log("Measurement Background worker has been stopped!", LogLevel.WARN);
                         break;
                     }
 
@@ -181,8 +172,8 @@ namespace _5GAutoTool
                     {
                         if (currentTestPass != previousTestPass)
                         {
-                            repeatCheck+=1;
-                            if (repeatCheck ==5)
+                            repeatCheck += 1;
+                            if (repeatCheck == 5)
                             {
                                 if (currentTestPass)
                                 {
@@ -196,7 +187,7 @@ namespace _5GAutoTool
                                     //check previous point
                                     currentPowerLevel -= (factor * step);
                                     previousTestPass = currentTestPass;
-                                    repeatCheck =1;
+                                    repeatCheck = 1;
                                 }
                             }
                         }
@@ -237,7 +228,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}", LogLevel.ERROR);
+                Log($"Cannot get throughput! {ex.Message}", LogLevel.ERROR);
                 throw;
             }
             return throughput;
@@ -260,7 +251,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}", LogLevel.ERROR);
+                Log($"Cannot get throughput! {ex.Message}", LogLevel.ERROR);
                 throw;
             }
             return throughput;
@@ -273,10 +264,10 @@ namespace _5GAutoTool
             double tmpTP, minTP = 100.0; // 100%            
             //try
             //{
-            //    mainForm.LogText($"LOG: Get throughput in {repeatNumber} times");
+            //    Log($"LOG: Get throughput in {repeatNumber} times");
             //    for (int iCount = 0; iCount < repeatNumber; iCount++)
             //    {
-            //        mainForm.LogText($"Get throughput in {iCount + 1} times.");
+            //        Log($"Get throughput in {iCount + 1} times.");
             //        GetThroughput(bbu, mode, RBoffset, setPort, out tmpTP);
             //        // Find the lowest throughput in N times
             //        if (tmpTP < minTP)
@@ -284,12 +275,12 @@ namespace _5GAutoTool
             //            minTP = tmpTP;
             //        }
             //    }
-            //    mainForm.LogText($"LOG: Minimum throughput in {repeatNumber} times: {minTP}%");
+            //    Log($"LOG: Minimum throughput in {repeatNumber} times: {minTP}%");
             //    TP = minTP;
             //}
             //catch (Exception ex)
             //{
-            //    mainForm.LogText($"ERROR: Can't get throughput. {ex.Message}");
+            //    Log($"ERROR: Can't get throughput. {ex.Message}");
             //    throw;
             //}
         }
@@ -324,23 +315,23 @@ namespace _5GAutoTool
             //    }
             //    do
             //    {
-            //        mainForm.LogText($"Setting gain Rx to {gainRx} dB");
+            //        Log($"Setting gain Rx to {gainRx} dB");
             //        while (!flagStopProcess)
             //        {
             //            GetThroughput(bbu, mode, setPort, out TP);
-            //            mainForm.LogText($"INFO: Throughput in {mode} is: {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
-            //            mainForm.LogText("====================================================");
+            //            Log($"INFO: Throughput in {mode} is: {TP}% at {tmpPower - double.Parse(setAtt)} dBm.");
+            //            Log("====================================================");
             //            if (TP > 0.0)
             //            {
             //                // flagStopProcess = true;
             //                tmpPower -= step;
-            //                mainForm.LogText($"INFO: Change power to {tmpPower - double.Parse(setAtt)} dBm with step {step} dB");
+            //                Log($"INFO: Change power to {tmpPower - double.Parse(setAtt)} dBm with step {step} dB");
             //                vsg1.SetPower(tmpPower.ToString());
             //            }
             //            else
             //            {
             //                // Stop process and change other port
-            //                mainForm.LogText($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
+            //                Log($"INFOR: Investigating process is stopped at {tmpPower} dBm.");
             //                flagStopProcess = true;
             //            }
             //            //mainForm.csvRecord(mode, setPort.ToString(), setFreq, (tmpPower - double.Parse(setAtt)).ToString(), null, null, null, null, TP.ToString());
@@ -360,7 +351,7 @@ namespace _5GAutoTool
         private void writeCSVThroughputValue(string mode, int port, string wsFreq, string wsPower, string throughput, out double TP)
         {
             tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
+            double.TryParse(tmpArr[(currPort.StreamIndex - 1) % tmpArr.Length], out TP);
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, TP.ToString() };
             if (TP < 95)
@@ -397,7 +388,7 @@ namespace _5GAutoTool
 
                     if (startL1)
                     {
-                        mainForm.LogText("Setting Measurement Environment...");
+                        Log("Setting Measurement Environment...");
                         //waiting for 25s to restart L1TestMac again
                         countdownTimerInSecond(20, $"Waiting for preseting {tm}");
                         while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
@@ -408,7 +399,7 @@ namespace _5GAutoTool
                             }
                             System.Threading.Thread.Sleep(1);
                         }
-                        mainForm.LogText("Start Measurement!");
+                        Log("Start Measurement!");
                         isStart = true;
                     }
                     else
@@ -430,7 +421,7 @@ namespace _5GAutoTool
 
                     if (startL1)
                     {
-                        mainForm.LogText("Setting Measurement Environment...");
+                        Log("Setting Measurement Environment...");
                         //waiting for 25s to restart L1TestMac again
                         countdownTimerInSecond(20, $"Waiting for preseting {tm}");
                         while (!bbu.VALIDATEFILEOUT_RXSENS_V3())
@@ -441,7 +432,7 @@ namespace _5GAutoTool
                             }
                             System.Threading.Thread.Sleep(1);
                         }
-                        mainForm.LogText("Start Measurement!");
+                        Log("Start Measurement!");
                         isStart = true;
                     }
                     else
@@ -459,10 +450,10 @@ namespace _5GAutoTool
             double tmpTP = -1;
             tmpArr = tp.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             //28.3.2024 - sua lai code xu ly neu tra ve chuoi null
-            if (tmpArr!=null && tmpArr.Length > 0)
+            if (tmpArr != null && tmpArr.Length > 0)
             {
                 //Redhat - get throughput
-                double.TryParse(tmpArr[(currPort.StreamIndex -1)%tmpArr.Length], out tmpTP);
+                double.TryParse(tmpArr[(currPort.StreamIndex - 1) % tmpArr.Length], out tmpTP);
             }
             return tmpTP;
         }
@@ -473,7 +464,6 @@ namespace _5GAutoTool
             while (DateTime.Now <= delay)
             {
                 remainingTime = delay - DateTime.Now;
-                Console.Write($"\r{message} in {remainingTime.ToString("ss")}s...");
                 System.Threading.Thread.Sleep(10);
             }
         }

@@ -427,7 +427,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                mainForm.LogText($"CMW100 not supported", LogLevel.WARN);
+                Log($"CMW100 not supported", LogLevel.WARN);
             }
             else if (instrumentVSG == "SMW200A")
             {
@@ -456,7 +456,7 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "CMW100")
             {
-                mainForm.LogText($"CMW100 not supported", LogLevel.WARN);
+                Log($"CMW100 not supported", LogLevel.WARN);
             }
         }
         // Load test vector In-channel selectivity
@@ -1058,15 +1058,15 @@ public class VSG:IInstrument
         //TODO: MINHNT59 - Format Log & error message
         private void Log(string message)
         {
-            mainForm.LogText(message);
+            Log(message);
         }
         private void LogDashedLine(string message = "")
         {
-            mainForm.LogTextDashedLine(message);
+            LogDashedLine(message);
         }
         private void Error(Exception ex, string message = "")
         {
-            mainForm.LogText($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
+            Log($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public async Task<bool> IsConnectedAsync()

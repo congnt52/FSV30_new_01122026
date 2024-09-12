@@ -44,17 +44,17 @@ namespace _5GAutoTool
                 statusConnection = xeonD.IsConnected;
                 if (statusConnection == true)
                 {
-                    mainForm.LogText("XEON D: Connected: " + IP, LogLevel.SUCCESS);
+                    Log("XEON D: Connected: " + IP, LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: XEON connection fail", LogLevel.ERROR);
+                    Log("ERROR: XEON connection fail", LogLevel.ERROR);
                 }
 
             }
             catch
             {
-                mainForm.LogText("ERROR: XEON Dconnection fail", LogLevel.ERROR);
+                Log("ERROR: XEON Dconnection fail", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -64,7 +64,7 @@ namespace _5GAutoTool
                 if (xeonD.IsConnected)
                 {
                     xeonD.Disconnect();
-                    mainForm.LogText("XEON D Disconnected", LogLevel.WARN);
+                    Log("XEON D Disconnected", LogLevel.WARN);
                 }
             }
             catch
@@ -85,7 +85,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM11");
+                    Log("XEON D: Running NR-TM11");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -95,7 +95,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM12");
+                    Log("XEON D: Running NR-TM12");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -105,7 +105,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM20");
+                    Log("XEON D: Running NR-TM20");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -115,7 +115,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM20a");
+                    Log("XEON D: Running NR-TM20a");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -125,7 +125,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM31a");
+                    Log("XEON D: Running NR-TM31a");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -135,7 +135,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM31");
+                    Log("XEON D: Running NR-TM31");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -145,7 +145,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM32");
+                    Log("XEON D: Running NR-TM32");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -155,7 +155,7 @@ namespace _5GAutoTool
                 if (!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running NR-TM33");
+                    Log("XEON D: Running NR-TM33");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
@@ -165,13 +165,13 @@ namespace _5GAutoTool
                 if(!backgroundWorker_NRTM.IsBusy)
                 {
                     backgroundWorker_NRTM.RunWorkerAsync();
-                    mainForm.LogText("XEON D: Running TAE data");
+                    Log("XEON D: Running TAE data");
                     System.Threading.Thread.Sleep(20000);
                 }
             }
             else
             {
-                mainForm.LogText("ERROR: Generate NRTM: FAIL", LogLevel.ERROR);
+                Log("ERROR: Generate NRTM: FAIL", LogLevel.ERROR);
             }
         }
         public void GenerateTAEdata(object sender, DoWorkEventArgs e)
@@ -181,14 +181,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G;" +
                 " ./run_o_du_4t4r_TAE.sh");
-                mainForm.LogText("XEON D: Run TAE data");
+                Log("XEON D: Run TAE data");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run TAE data", LogLevel.ERROR);
+                Log("ERROR: can not run TAE data", LogLevel.ERROR);
             }
         }
         public void GenerateNRTM11(object sender, DoWorkEventArgs e)
@@ -198,14 +198,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G;" +
                 "./run_o_du_4t4r_TM1.1.sh");
-                mainForm.LogText("XEON D: Run NR-TM11");
+                Log("XEON D: Run NR-TM11");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM11", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM11", LogLevel.ERROR);
             }
         }
 
@@ -216,7 +216,7 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM1.2.sh");
-                mainForm.LogText("XEON D: Run NR-TM12");
+                Log("XEON D: Run NR-TM12");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 string data = GenNRTM.Result;
@@ -224,7 +224,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM12", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM12", LogLevel.ERROR);
             }
         }
         public void GenerateNRTM20(object sender, DoWorkEventArgs e)
@@ -234,14 +234,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM2.0.sh");
-                mainForm.LogText("XEON D: Run NR-TM20");
+                Log("XEON D: Run NR-TM20");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM20", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM20", LogLevel.ERROR);
             }
         }
 
@@ -252,14 +252,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM2.0a.sh");
-                mainForm.LogText("XEON D: Run NR-TM20a");
+                Log("XEON D: Run NR-TM20a");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM20a", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM20a", LogLevel.ERROR);
             }
         }
 
@@ -270,14 +270,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM3.1.sh");
-                mainForm.LogText("XEON D: Run NR-TM31");
+                Log("XEON D: Run NR-TM31");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM31", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM31", LogLevel.ERROR);
             }
         }
 
@@ -288,14 +288,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM3.1a.sh");
-                mainForm.LogText("XEON D: Run NR-TM31a");
+                Log("XEON D: Run NR-TM31a");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM31a", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM31a", LogLevel.ERROR);
             }
         }
 
@@ -306,14 +306,14 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM3.2.sh");
-                mainForm.LogText("XEON D: Run NR-TM32");
+                Log("XEON D: Run NR-TM32");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
                 if (backgroundWorker_NRTM.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM32", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM32", LogLevel.ERROR);
             }
         }
 
@@ -325,13 +325,13 @@ namespace _5GAutoTool
                 string sGeneratNRTestModel = string.Format
                 ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
                 "./run_o_du_4t4r_TM3.3.sh");
-                mainForm.LogText("XEON D: Run NR-TM33");
+                Log("XEON D: Run NR-TM33");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: can not run NR-TM33", LogLevel.ERROR);
+                Log("ERROR: can not run NR-TM33", LogLevel.ERROR);
             }
         }
 
@@ -344,12 +344,12 @@ namespace _5GAutoTool
                     backgroundWorker_NRTM.CancelAsync();
                     var checkNRTMCmd = xeonD.CreateCommand("kill -9 $(pidof sample-app)");
                     checkNRTMCmd.Execute();
-                    mainForm.LogText("Xeon D : kill -9 `pgrep pcie`");
+                    Log("Xeon D : kill -9 `pgrep pcie`");
                 }
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: XEON kill pcie fail", LogLevel.ERROR);
+                Log("ERROR: XEON kill pcie fail", LogLevel.ERROR);
             }
         }
         #endregion
@@ -397,7 +397,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    mainForm.LogText("Mode Error", LogLevel.ERROR);
+                    Log("Mode Error", LogLevel.ERROR);
                 }
 
             }
@@ -422,7 +422,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh" + "\n" + ex.Message, LogLevel.ERROR);
+                Log("ERROR: can not run L1.sh" + "\n" + ex.Message, LogLevel.ERROR);
             }
         }
         public void L1sh_Port2(object sender, DoWorkEventArgs e)
@@ -441,7 +441,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
+                Log("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
         public void L1sh_Port3(object sender, DoWorkEventArgs e)
@@ -460,7 +460,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
+                Log("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
         public void L1sh_Port4(object sender, DoWorkEventArgs e)
@@ -479,7 +479,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: can not run L1.sh", LogLevel.ERROR);
+                Log("ERROR: can not run L1.sh", LogLevel.ERROR);
             }
         }
 
@@ -495,18 +495,18 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 if (backgroundWorker_RX.CancellationPending) return;
-                mainForm.LogText("Xeon D: Run L2.sh");
+                Log("Xeon D: Run L2.sh");
                 TransferCardCmd.Execute();
                 Thread.Sleep(20000);
                 ThroughputValue = TransferCardCmd.Result;
                 Console.WriteLine(ThroughputValue);
                 int start = ThroughputValue.IndexOf("TP = ");
                 through_put_value = ThroughputValue.Substring(start + 5, 4);
-                mainForm.LogText("TP: " + through_put_value);
+                Log("TP: " + through_put_value);
             }
             catch(Exception ex)
             {
-                mainForm.LogText("ERROR: Xeon D: Can not find throughput: " + ex.Message, LogLevel.ERROR);
+                Log("ERROR: Xeon D: Can not find throughput: " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -525,7 +525,7 @@ namespace _5GAutoTool
                     checkNRTMCmd.Execute();
                     checkNRTMCmd = xeonD.CreateCommand("pkill -9 nr_du_l1");
                     checkNRTMCmd.Execute();
-                    mainForm.LogText("Xeon D: pkill testmac, l1");
+                    Log("Xeon D: pkill testmac, l1");
                 }
                 else
                 {
@@ -536,13 +536,13 @@ namespace _5GAutoTool
                     checkNRTMCmd.Execute();
                     checkNRTMCmd = xeonD.CreateCommand("pkill -9 nr_du_l1");
                     checkNRTMCmd.Execute();
-                    mainForm.LogText("Xeon D: pkill testmac, l1");
+                    Log("Xeon D: pkill testmac, l1");
                 }
 
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: XEON pkill fail", LogLevel.ERROR);
+                Log("ERROR: XEON pkill fail", LogLevel.ERROR);
             }
         }
 
@@ -556,12 +556,12 @@ namespace _5GAutoTool
                 ("tf_fpgatool 0x41034 0x" + port);
                 var SwitchPortCmd = xeonD.CreateCommand(Command);
                 SwitchPortCmd.Execute();
-                mainForm.LogText("Xeon D: tf_fpgatool 0x41034 0x" + port);
+                Log("Xeon D: tf_fpgatool 0x41034 0x" + port);
 
             }
             catch
             {
-                mainForm.LogText("ERROR: Xeon D switch port fail", LogLevel.ERROR);
+                Log("ERROR: Xeon D switch port fail", LogLevel.ERROR);
             }
         }
 
@@ -575,14 +575,14 @@ namespace _5GAutoTool
                 var TransferCardCmd = xeonD.CreateCommand(Command);
                 TransferCardCmd.Execute();
                 string data = TransferCardCmd.Result;
-                mainForm.LogText("Xeon D: Run L1Tae");
+                Log("Xeon D: Run L1Tae");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 if (backgroundWorker_RX.CancellationPending) return;
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: Xeon D config L1.sh Tae fail", LogLevel.ERROR);
+                Log("ERROR: Xeon D config L1.sh Tae fail", LogLevel.ERROR);
             }
         }
         public void L2Tae()
@@ -595,13 +595,13 @@ namespace _5GAutoTool
                 var TransferCardCmd = xeonD.CreateCommand(Command);
                 TransferCardCmd.Execute();
                 string data = TransferCardCmd.Result;
-                mainForm.LogText("Run L2Tae");
+                Log("Run L2Tae");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
             }
             catch (Exception)
             {
-                mainForm.LogText("ERROR: Xeon D Config L2.sh Tae fail", LogLevel.ERROR);
+                Log("ERROR: Xeon D Config L2.sh Tae fail", LogLevel.ERROR);
             }
         }
 
@@ -618,7 +618,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                mainForm.LogText("BBU and RRU are out of sync", LogLevel.WARN);
+                Log("BBU and RRU are out of sync", LogLevel.WARN);
             }
         }
         public void cmd(string cmd)
@@ -641,7 +641,7 @@ namespace _5GAutoTool
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(5);
             try
             {
-                mainForm.LogText("Xeon D: Run L2.sh");
+                Log("Xeon D: Run L2.sh");
                 Thread.Sleep(20000);
                 TransferCardCmd.Execute();
                 ThroughputValue = TransferCardCmd.Result;
@@ -649,7 +649,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText( e.Message, LogLevel.ERROR);
+                Log( e.Message, LogLevel.ERROR);
             }
         }
     }

@@ -1,10 +1,7 @@
 ﻿using _5GAutoTool.Measurements;
-using Microsoft.Office.Interop.Word;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
 using System.Windows.Forms;
 using Excel = Microsoft.Office.Interop.Excel;
 using Timer = System.Threading.Timer;
@@ -53,40 +50,40 @@ namespace _5GAutoTool
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
         /// </summary>   
         public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
-        {           
+        {
             TP = -1;
             string throughput = "ERROR";
             string isPower = "";
             //ServerRedhat - finding PortMapping and switch group port
             currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
-            bbu.SwitchGroup(currPort.XRanIndex.ToString());            
+            bbu.SwitchGroup(currPort.XRanIndex.ToString());
             //for debugging
-            Console.WriteLine($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
+            Log($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
 
             //double _setAtt = double.Parse(setAtt);
-            double _wsPower = double.Parse(wsPowerStr); 
+            double _wsPower = double.Parse(wsPowerStr);
             double _isPower = double.Parse(isPowerStr);
             double _wsATT = vsg1.Attenuators[setPort - 1];
-            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
+            Log($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
             string wsPower = (_wsPower + _wsATT).ToString("N3"); //công suất tai cong output cua VSG1 WS
 
             if (mode != "OOB2" && mode != "OOB1" && mode != "INB2")
             {
                 double _isATT = vsg2.Attenuators[setPort - 1];
-                mainForm.LogText($"{vsg2.Alias}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
+                Log($"{vsg2.Alias}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
                 isPower = (_isPower + _isATT).ToString("N3"); //công suất tai cong output cua VSG2 IS - 3 numerics
             }
-            else 
+            else
             {
                 isPower = isPowerStr;
             }
-            
+
             //doc gia tri suy hao cua VSGs
             //vsg1.ReadATTfromCSVdir();
             //vsg2.ReadAttennuatorVSGfromCSV();
 
-            
-            
+
+
             L1TestMacV2Start = false;
             L1TestMacV3Start = false;
 
@@ -142,13 +139,13 @@ namespace _5GAutoTool
                         inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
                         break;
                     case "NBB":
-                        if(vsg2.Model!="SMW200A")
+                        if (vsg2.Model != "SMW200A")
                         {
                             vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
                         }
                         else
                         {
-                            if(double.Parse(wsFreq) < double.Parse(isFreq)) //Nhieu ben phai
+                            if (double.Parse(wsFreq) < double.Parse(isFreq)) //Nhieu ben phai
                             {
                                 vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset);
                             }
@@ -169,7 +166,7 @@ namespace _5GAutoTool
                     case "OOB2":
                         //25.3.2024 - viet lai bai do oob                        
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
-                        if (vsg1.Model=="SMW200A")
+                        if (vsg1.Model == "SMW200A")
                         {
                             vsg1.OffSignal(2); //off nguon 2
                         }
@@ -186,19 +183,19 @@ namespace _5GAutoTool
                             {
                                 oobExRange.Add(new string[] { item[1].ToString(), item[2].ToString() });
                             }
-                        }                     
+                        }
                         // add Operating band with delta_fOOB to exception range
-                        oobExRange.Add(new string[] { (_isFreqLimitLeft/1e6).ToString(), (_isFreqLimitRight/1e6).ToString() });
+                        oobExRange.Add(new string[] { (_isFreqLimitLeft / 1e6).ToString(), (_isFreqLimitRight / 1e6).ToString() });
                         //for debugging
-                        mainForm.LogText("[Out-of-band Measurement] Reading Excluding Range:");
+                        Log("[Out-of-band Measurement] Reading Excluding Range:");
                         foreach (var range in oobExRange)
                         {
-                            mainForm.LogText($"[ {range[0]} MHz, {range[1]} MHz]");
+                            Log($"[ {range[0]} MHz, {range[1]} MHz]");
                         }
                         //============
                         oobMeasurementInSequence(bbu, vsg2, mode, setPort, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobMeasRange, oobExRange, out TP);
                         break;
-                    
+
                     case "OOB1": //oob co-location
                         //neu su dung smw200a la nguon phat ws => tat bo nguon nhieu o port 2
                         if (vsg1.Model == "SMW200A")
@@ -206,9 +203,9 @@ namespace _5GAutoTool
                             vsg1.OffSignal(2);
                         }
                         getISCoLocationRangeFromExcel();
-                        oobMeasurementInSequence(bbu,vsg2,mode, portIndex, step,800,wsFreq,wsPowerStr,WsRBOffset,isFreq,isPowerStr,IsRBOffset, oobCoISsweepRanges, null,out TP);
+                        oobMeasurementInSequence(bbu, vsg2, mode, portIndex, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobCoISsweepRanges, null, out TP);
                         break;
-                    
+
                     // Add cases for other modes
 
                     default:
@@ -219,7 +216,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                mainForm.LogText("ERROR: Can not find throughput! " + ex.Message, LogLevel.ERROR);
+                Log("Cannot find throughput! " + ex.Message, LogLevel.ERROR);
                 //stop cacs testmac
                 if (L1TestMacV2Start) bbu.STOP_L1TESTMAC();
                 if (L1TestMacV3Start) bbu.STOP_L1TESTMAC_V3();
@@ -228,7 +225,7 @@ namespace _5GAutoTool
 
         }
         //bai do inband theo phuong an chay TM lien tuc - 01.03.2024
-        private void inbMeasurementInSequence(BBU bbu,VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq,string isPower, string IsRBOffset, string isLowerFreqFrom, string isLowerFreqTo, string isUpperFreqFrom, string isUpperFreqTo, out double TP)
+        private void inbMeasurementInSequence(BBU bbu, VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq, string isPower, string IsRBOffset, string isLowerFreqFrom, string isLowerFreqTo, string isUpperFreqFrom, string isUpperFreqTo, out double TP)
         {
             TP = -1;
             double minTP = -1; //out of range 0-100            
@@ -241,11 +238,11 @@ namespace _5GAutoTool
 
             double freqIS = 0;
             //read att of IS:
-            double sFreqChange= isFreqFromL;
+            double sFreqChange = isFreqFromL;
             string path = $@"{mainForm.isCSVFilePathRX}/ISRX{setPort}.csv";
             double isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
-            mainForm.LogText($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
-            mainForm.LogText($"{vsg2.Alias}: CSV Path:{vsg2.AttenuatorCSVpath}");
+            Log($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
+            Log($"{vsg2.Alias}: CSV Path:{vsg2.AttenuatorCSVpath}");
             //setup IS 
             //vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
             //vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
@@ -254,7 +251,7 @@ namespace _5GAutoTool
             if (runningMode)
             {
                 //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
-                L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);  
+                L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
@@ -266,11 +263,9 @@ namespace _5GAutoTool
                 //start RxSen_V2 fail => Dung do
                 if (L1TestMacV3Start)
                 {
-                    mainForm.LogText("Setting Measurement Environment...");
+                    Log("Setting Measurement Environment...");
                     //waiting for 25s to restart L1TestMac again
                     countdownTimerInSecond(25, "Waiting for preseting Testmac");
-                    //Check if throughut Fileout is existing
-                    Console.WriteLine("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
                     while (!bbu.VALIDATEFILEOUT_RXSENS_V3())  //sua thanh V3 sau khi update OAM
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending)
@@ -281,11 +276,11 @@ namespace _5GAutoTool
                         }
                         System.Threading.Thread.Sleep(1);
                     }
-                    Console.WriteLine("Synchronized Time Period completed: " + DateTime.Now.ToString()); //for debugging                        
-                    mainForm.LogText("Start Measurement!");
+                    Log("Synchronized Time Period completed: " + DateTime.Now.ToString()); //for debugging                        
+                    Log("Start Measurement!");
 
                     //start loop                
-                    mainForm.LogTextDashedLine();
+                    DashedLineLog();
                     //======== Setup Cycle ======
                     //int stepTime = 10000; // 10s
                     System.Threading.Thread.Sleep(10);
@@ -298,10 +293,10 @@ namespace _5GAutoTool
                     {
                         if (flagStep)
                         {
-                            if(!firstStep)
+                            if (!firstStep)
                             {
                                 //08.01.2024 - chuyen thong bao len dau vong lap
-                                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of IS to: {sFreqChange / 1e6} MHz");
+                                Log($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of IS to: {sFreqChange / 1e6} MHz");
                                 //tao chu ky 10s
 
                                 //delay = DateTime.Now.AddSeconds(0.05); // 08.01.2024 - test voi chu ky 100ms ???can trong vong lap nay khong???
@@ -331,8 +326,8 @@ namespace _5GAutoTool
                                             minTP = TP;
                                             freqIS = sFreqChange;
                                         }
-                                        mainForm.LogText($"Min throughput = {minTP}% @ NR Interfering Freq. = {freqIS / 1e6} MHz");
-                                        mainForm.LogText("------------------------------------------------------------");
+                                        Log($"Min throughput = {minTP}% @ NR Interfering Freq. = {freqIS / 1e6} MHz");
+                                        DashedLineLog("-------");
                                         //09.01.2024 - plot chart
                                         mainForm.PopulateMeasurementChart($"Inband-Blocking: Port {setPort}", (sFreqChange / 1e6).ToString(), TP.ToString(), "95", "100");
                                         //==================
@@ -349,7 +344,7 @@ namespace _5GAutoTool
                                             break;
                                         }
                                         isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
-                                        mainForm.LogText($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
+                                        Log($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
                                         //Phat nhieu                             
                                         isFreq = sFreqChange.ToString();
                                         //vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
@@ -371,11 +366,11 @@ namespace _5GAutoTool
                                     else   // truong hop khong doc duoc ve mang throughput do loi mat OAM sau khi da test lai 3 lan
                                     {
                                         errCount += 1;
-                                        Console.WriteLine($"\rWaiting for synchronization.....{errCount}");
+                                        //Console.WriteLine($"\rWaiting for synchronization.....{errCount}");
                                         if (errCount >= 1000)  //28.3.2024 - Sau 1000 vong lap, neu van loi thi bao loi
                                         {
                                             isOAMsyncFail = true;
-                                            mainForm.LogText("Server is not responding, measurement stop!");
+                                            Log("Server is not responding, measurement stop!");
                                             errCount = 0;
                                             break;
                                         }
@@ -384,7 +379,7 @@ namespace _5GAutoTool
                                 }
                                 else
                                 {
-                                    Console.WriteLine($"TP = {tempTP}% => Test lai lan {testCount}");
+                                    Log($"TP = {tempTP}% => Retest: {testCount}");
                                     testCount += 1;
                                 }
                             }
@@ -400,23 +395,23 @@ namespace _5GAutoTool
                             break;
                         }
                     }
-                    
+
                     //Ket thuc chay vong lap
                     timerSequence.Dispose();  //Stop timer
                     bbu.STOP_L1TESTMAC_V3();
                     L1TestMacV3Start = false;
                     vsg2.OnOffSignal(0);
                     //gan gia tri throughput nho nhat de in ra ngoai ListView
-                    mainForm.LogTextDashedLine();
-                    mainForm.LogText("Measurement finished!");
+                    DashedLineLog("---");
+                    Log("Measurement finished!");
                     TP = minTP;
-                    if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.ERROR);
-                    else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
-                    mainForm.LogText("========================================");
+                    if (TP < 95) Log("LOG: Throughput < 95% => FAILED!", LogLevel.ERROR);
+                    else Log("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
+                    Log("========================================");
 
                     if (isOAMsyncFail)
                     {
-                        MessageBox.Show("OAM is not responding, measurement stop!","Notification",MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                        MessageBox.Show("OAM is not responding, measurement stop!", "Notification", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     }
                 }
 
@@ -424,7 +419,7 @@ namespace _5GAutoTool
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     L1TestMacV3Start = false;
-                    mainForm.LogText("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
+                    Log("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
                 }
             }
         }
@@ -433,27 +428,27 @@ namespace _5GAutoTool
             TP = -1;
             vsg2.TypeOfSignal = "CW";
             double minTP = -1; //out of range 0-100
-            double sFreqChange=0; 
+            double sFreqChange = 0;
             double freqIS = 0;
             int testCount = 0;
             int errCount = 0; // 28.3.2024 - counting loop mất đồng bộ
-            string throughput="ERROR";
+            string throughput = "ERROR";
             // Get the sweep range
             List<string[]> sweepRange = GetSweepRangeWithID(measRanges, exceptRanges);
             //printing sweepRange
-            mainForm.LogText($"Sweeping Frequency Range [{sweepRange.Count}]:");
+            Log($"Sweeping Frequency Range [{sweepRange.Count}]:");
             foreach (var item in sweepRange)
             {
-                mainForm.LogText($"[{item[0]}, {item[1]}, {item[2]}]");
+                Log($"[{item[0]}, {item[1]}, {item[2]}]");
             }
             //Load Ucorr SGS100A
             string ucorrPath = @"/var/user/RxBlocking";
-            vsg2.LoadUserCorrDataSGS100A(ucorrPath);            
+            vsg2.LoadUserCorrDataSGS100A(ucorrPath);
             //initial CW signal
-            if(sweepRange==null || sweepRange.Count == 0)
+            if (sweepRange == null || sweepRange.Count == 0)
             {
-                mainForm.LogText($"No frequency value sweep, Measurement finish!");
-            }    
+                Log($"No frequency value sweep, Measurement finish!");
+            }
             else
             {
                 sFreqChange = double.Parse(sweepRange[0][1]) * 1e6; //in Hz
@@ -466,7 +461,7 @@ namespace _5GAutoTool
                     //bbu.STR_RXSENS_V2();
                     L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
                     //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
-                    if(!L1TestMacV2Start)
+                    if (!L1TestMacV2Start)
                     {
                         bbu.STOP_L1TESTMAC();
                         //waiting for 30s to restart L1TestMac again
@@ -479,7 +474,7 @@ namespace _5GAutoTool
                         //DateTime delay;
                         //TimeSpan remainingTime;
                         //delay = DateTime.Now.AddSeconds(25); //waiting 25s
-                        mainForm.LogText("Setting Measurement Environment...");
+                        Log("Setting Measurement Environment...");
                         //while (DateTime.Now <= delay)
                         //{
                         //    remainingTime = delay - DateTime.Now;
@@ -490,7 +485,7 @@ namespace _5GAutoTool
                         countdownTimerInSecond(30, "Waiting for preseting Testmac");
 
                         //Check if throughut Fileout is existing
-                        Console.WriteLine("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
+                        Log("Start Synchronizating Time period with Testmac: " + DateTime.Now.ToString()); //for debugging
                         while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
                         {
                             if (mainForm.measurementBackgroundWorker.CancellationPending)
@@ -500,10 +495,10 @@ namespace _5GAutoTool
                             }
                             System.Threading.Thread.Sleep(10);
                         }
-                        mainForm.LogText("Synchronized Time Period is ready. Start Measurement!");
+                        Log("Synchronized Time Period is ready. Start Measurement!");
 
                         //start loop                
-                        mainForm.LogText("------------------------------------------------------------");
+                        Log("------------------------------------------------------------");
                         //======== Setup Cycle ======
                         int stepTime = timeSequence; // (in ms) - 21.2.2024
                         bool firstStep = true; //28.3.2024 - check if first step
@@ -529,47 +524,47 @@ namespace _5GAutoTool
                             {
                                 if (flagStep)
                                 {
-                                    if(!firstStep) //28.3.2024 - bo first step
-                                    {                                        
+                                    if (!firstStep) //28.3.2024 - bo first step
+                                    {
                                         //check background worker Cancelled
                                         if (mainForm.measurementBackgroundWorker.CancellationPending)
                                         {
                                             TP = (minTP <= 100 && minTP >= 0) ? minTP : -1; //minTP out of range 100 ==> TP=0;
                                             break;
                                         }
-                                        mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1e6} MHz");
+                                        Log($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of CW signal to: {sFreqChange / 1e6} MHz");
                                         //Đọc throughput về
                                         bbu.RXSENS_V2(out throughput);
                                         System.Threading.Thread.Sleep(1);
-                                        double tempTP = GetthroughputFromString(throughput, setPort);                                        
+                                        double tempTP = GetthroughputFromString(throughput, setPort);
                                         if ((tempTP >= 95 && tempTP <= 100) || testCount == 3)
                                         {
                                             //28.3.2024 - Truong hop van doc dc ve mang throughput
                                             //5.4.2024 - tạm thời tách TH throughput = 0 coi như là lỗi mất đồng bộ
                                             if (tempTP > 0)
                                             {
-                                                string subName = (range[0] == null || range[0] == "")?  "" : ("_" + range[0]);
+                                                string subName = (range[0] == null || range[0] == "") ? "" : ("_" + range[0]);
                                                 writeCSVThroughputValue($"{mode}_P{setPort}{subName}", setPort, wsFreq, wsPower, WsRBOffset, isFreqSweep, isPower, IsRBOffset, throughput, out TP);
                                                 //luu lại giá trị TP nhỏ nhất
-                                                if (minTP >= TP || minTP==-1)
+                                                if (minTP >= TP || minTP == -1)
                                                 {
                                                     minTP = TP;
                                                     freqIS = sFreqChange;
                                                 }
-                                                mainForm.LogText($"[OVERALL] Min throughput = {minTP}% @ CW Freq. = {freqIS / 1e6} MHz");
-                                                mainForm.LogTextDashedLine("-----------------------------------");
+                                                Log($"[OVERALL] Min throughput = {minTP}% @ CW Freq. = {freqIS / 1e6} MHz");
+                                                DashedLineLog("----");
                                                 mainForm.PopulateMeasurementChart($"Out-of-band Blocking: Port {setPort}", (sFreqChange / 1e6).ToString(), TP.ToString(), "95", "100");
                                                 //Change CW frequency for next step                            
                                                 sFreqChange += step;
                                                 //Kiem tra lai gia tri tan so va Phat nhieu
-                                                if(sFreqChange <= sweepTo)
+                                                if (sFreqChange <= sweepTo)
                                                 {
                                                     isFreqSweep = sFreqChange.ToString();
                                                     vsg2.SetCWWaveform(isPower, isFreqSweep);
                                                 }
                                                 else if (listIndex < sweepRange.Count())//neu gia tri Freq la cuoi cung cua range => Set sang range tiep theo
                                                 {
-                                                    sFreqChange = double.Parse(sweepRange[listIndex][1])*1e6; //nhay toi gia tri tiep theo
+                                                    sFreqChange = double.Parse(sweepRange[listIndex][1]) * 1e6; //nhay toi gia tri tiep theo
                                                     isFreqSweep = sFreqChange.ToString();
                                                     vsg2.SetCWWaveform(isPower, isFreqSweep);
                                                 }
@@ -581,11 +576,11 @@ namespace _5GAutoTool
                                             else   // truong hop khong doc duoc ve mang throughput do loi mat OAM sau khi da test lai 3 lan
                                             {
                                                 errCount += 1;
-                                                Console.WriteLine($"\rWaiting for synchronization.....{errCount}");
+                                                //Console.WriteLine($"\rWaiting for synchronization.....{errCount}");
                                                 if (errCount >= 1000)  //28.3.2024 - Sau 1000 vong lap, neu van loi thi bao loi
                                                 {
                                                     isOAMsyncFail = true;
-                                                    mainForm.LogText("Server is not responding, measurement stop!");
+                                                    Log("Server is not responding, measurement stop!");
                                                     errCount = 0;
                                                     break;
                                                 }
@@ -593,9 +588,9 @@ namespace _5GAutoTool
                                         }
                                         else
                                         {
-                                            Console.WriteLine($"TP = {tempTP}% => Test lai lan {testCount}");
+                                            Log($"TP = {tempTP}% => Retest: {testCount}");
                                             testCount += 1;
-                                        }                                        
+                                        }
                                     }
                                     else
                                     {
@@ -603,7 +598,7 @@ namespace _5GAutoTool
                                     }
                                     //xoa flag
                                     flagStep = false;
-                                }                                
+                                }
                             }
                             if (isOAMsyncFail)  //28.3.2024 - Sau 100 vong lap, neu van loi thi bao loi va thoat bai do
                             {
@@ -616,12 +611,12 @@ namespace _5GAutoTool
                         L1TestMacV2Start = false;
                         vsg2.OnOffSignal(0);
                         //gan gia tri throughput nho nhat de in ra ngoai ListView
-                        mainForm.LogTextDashedLine();
-                        mainForm.LogText("Measurement finished!");
+                        DashedLineLog("---");
+                        Log("Measurement finished!");
                         TP = minTP;
-                        if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!", LogLevel.FAILED);
-                        else mainForm.LogText("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
-                        mainForm.LogTextDashedLine();
+                        if (TP < 95) Log("LOG: Throughput < 95% => FAILED!", LogLevel.FAILED);
+                        else Log("LOG: Throughput > 95% => PASSED!", LogLevel.SUCCESS);
+                        DashedLineLog("---");
                         //28.3.2024
                         if (isOAMsyncFail)
                         {
@@ -632,10 +627,10 @@ namespace _5GAutoTool
                     {
                         bbu.STOP_L1TESTMAC();
                         L1TestMacV2Start = false;
-                        mainForm.LogText("Start RXSENS_V2 Fail! Wait for a while before next measurement!");
+                        Log("Start RXSENS_V2 Fail! Wait for a while before next measurement!");
                     }
                 }
-            }            
+            }
         }
 
         //26.2.2024 - Viet lại hàm
@@ -646,35 +641,35 @@ namespace _5GAutoTool
             ////========== 16.2.2024 - sua lai doan code ======
             //index = (port - 1) % tmpArr.Length;
             //double.TryParse(tmpArr[index], out TP);
-            TP = GetthroughputFromString(throughput,port);
+            TP = GetthroughputFromString(throughput, port);
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, wsRBOffset, isFreq, isPower, isRBOffset, TP.ToString() };
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
+                Log($"Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
+                Log($"Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV
             mainForm.ULCsvRecord(mode, csvHeader, data);
-            //mainForm.LogText("-----------------------------------------------------------");
+            //Log("-----------------------------------------------------------");
         }
         private double GetthroughputFromString(string tp, int port)
         {
             double tmpTP = -1;
             tmpArr = tp.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             //28.3.2024 - sua lai code xu ly neu tra ve chuoi null
-            if(tmpArr!=null && tmpArr.Length > 0)
+            if (tmpArr != null && tmpArr.Length > 0)
             {
                 //int index = (port - 1) % tmpArr.Length;
                 //double.TryParse(tmpArr[index], out tmpTP);
                 //Redhat - get throughput
-                double.TryParse(tmpArr[(currPort.StreamIndex -1)%tmpArr.Length], out tmpTP);
-            }            
+                double.TryParse(tmpArr[(currPort.StreamIndex - 1) % tmpArr.Length], out tmpTP);
+            }
             return tmpTP;
         }
         private void getISCoLocationRangeFromExcel()
@@ -683,7 +678,7 @@ namespace _5GAutoTool
             oobCoISsweepRanges.Clear();
 
             string filename = mainForm.directionPathTemplate + "OQC_UL_SETUP_3GPP.xlsx";
-            Console.WriteLine($"Read IS Co-location bands information from path:{filename}");
+            Log($"Read IS Co-location bands information from path:{filename}");
             Excel.Application xlApp = new Excel.Application();
             Excel.Workbook xlWorkbook = xlApp.Workbooks.Open(filename);
             Excel._Worksheet xlWorksheet = xlWorkbook.Sheets[2]; //out-of-band: NR co-location bands are defined in sheet2
@@ -691,18 +686,18 @@ namespace _5GAutoTool
             int rowCount = xlRange.Rows.Count;
             int colCount = xlRange.Columns.Count;
             for (int i = 2; i <= rowCount; i++)
-            {                
+            {
                 if (xlRange.Cells[i, 1].Value != null)
                 {
-                    //mainForm.LogText($"[from Excel]{xlRange.Cells[i, 1].Value}: From {xlRange.Cells[i, 2].Value} MHz to {xlRange.Cells[i, 3].Value} MHz");
+                    //Log($"[from Excel]{xlRange.Cells[i, 1].Value}: From {xlRange.Cells[i, 2].Value} MHz to {xlRange.Cells[i, 3].Value} MHz");
                     oobCoISsweepRanges.Add(new string[] { xlRange.Cells[i, 1].Value.ToString(), xlRange.Cells[i, 2].Value.ToString(), xlRange.Cells[i, 3].Value.ToString() });
                 }
             }
             //for debugging
-            mainForm.LogText("[Out-of-band Measurement] NR bands Co-location:");
+            Log("[Out-of-band Measurement] NR bands Co-location:");
             foreach (var range in oobCoISsweepRanges)
             {
-                mainForm.LogText($"{range[0]}: From {range[1]} MHz To {range[2]} MHz");
+                Log($"{range[0]}: From {range[1]} MHz To {range[2]} MHz");
             }
         }
 
@@ -713,16 +708,16 @@ namespace _5GAutoTool
             exceptRange = exceptRange.OrderBy(r => r[0]).ToList();
 
             //ranges after sorting
-            Console.WriteLine("Meas Range after sorting:");
+            Log("Meas Range after sorting:");
             foreach (var range in measRange)
             {
-                Console.WriteLine($"[{range[1]}, {range[2]}]");
+                Log($"[{range[1]}, {range[2]}]");
             }
             // Print the Except range
-            Console.WriteLine("Except Range after sorting:");
+            Log("Except Range after sorting:");
             foreach (var range in exceptRange)
             {
-                Console.WriteLine($"[{range[0]}, {range[1]}]");
+                Log($"[{range[0]}, {range[1]}]");
             }
 
             List<double[]> sweepRange = new List<double[]>();
@@ -755,7 +750,7 @@ namespace _5GAutoTool
                     //if eRange is overlap of all mRange
                     if (sweepRange == null || sweepRange.Count == 0)
                     {
-                        Console.WriteLine("excepRange overlapped measRange");
+                        Log("excepRange overlapped measRange");
                         resetLoop = true;
                         break;
                     }
@@ -770,10 +765,10 @@ namespace _5GAutoTool
             }
 
             //debugging - print sweepRange
-            mainForm.LogText("Sweep Range:");
+            Log("Sweep Range:");
             foreach (var range in sweepRange)
             {
-                mainForm.LogText($"{range[0]}: From {range[1]} MHz To {range[2]} MHz");
+                Log($"{range[0]}: From {range[1]} MHz To {range[2]} MHz");
             }
 
             return sweepRange;
@@ -855,7 +850,7 @@ namespace _5GAutoTool
         {
             flagStep = true;
         }
-    
+
         private void countdownTimerInSecond(int iSec, string message)
         {
             TimeSpan remainingTime;
@@ -863,8 +858,8 @@ namespace _5GAutoTool
             while (DateTime.Now <= delay)
             {
                 remainingTime = delay - DateTime.Now;
-                Console.Write($"\r{message} in {remainingTime.ToString("ss")}s...");                         
-                System.Threading.Thread.Sleep(10); 
+                Console.Write($"\r{message} in {remainingTime.ToString("ss")}s...");
+                System.Threading.Thread.Sleep(10);
             }
         }
     }

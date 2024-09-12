@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace _5GAutoTool
+﻿namespace _5GAutoTool
 {
     class _5GACLR
     {
@@ -43,36 +37,23 @@ namespace _5GAutoTool
             try
             {
                 System.Threading.Thread.Sleep(1000);
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                
+                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+
                 if (sameMode != Mode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
-
-                }
-                else
-                {
-
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
                     bbu.Generate_NRTM(NRTM);
                     sameMode = Mode;
                 }
+
                 vsa.SetParameter(setFreq, setAtt);
                 vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
                 vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
             }
             catch
             {
-                Console.WriteLine("ACLR Measurement: FAIL");
+                Log("ACLR Measurement: FAIL!", LogLevel.ERROR);
             }
         }
     }

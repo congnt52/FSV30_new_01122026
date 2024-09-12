@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
@@ -41,41 +37,24 @@ namespace _5GAutoTool
             Mode = "ONOFFPower_100MHz_3D";
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
-                    System.Threading.Thread.Sleep(5000);
-                    //bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.AdjustTiming();
-                    System.Threading.Thread.Sleep(5000);
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
-                    System.Threading.Thread.Sleep(5000);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.AdjustTiming();
-                    System.Threading.Thread.Sleep(5000);
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
                     sameMode = Mode;
                 }
+
+                vsa.SetParameter(setFreq, setAtt);
+                System.Threading.Thread.Sleep(3000);
+                vsa.AdjustTiming();
+                System.Threading.Thread.Sleep(5000);
+                vsa.SingleSweepOnOff(0);
+                vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
+
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("ON/OFF Power Measurement: FAIL");
+                Log("ON/OFF Power Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }

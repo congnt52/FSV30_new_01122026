@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
@@ -39,37 +35,24 @@ namespace _5GAutoTool
             Mode = "OBW_" + setBW + "MHz_TDD";
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    vsa.AutoScale();
-                    System.Threading.Thread.Sleep(5000);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.OBWMeasurement(port, out obwMeas);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1000);
                     vsa.LoadMeasurementSetup(Mode, setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.OBWMeasurement(port, out obwMeas);
                     sameMode = Mode;
                 }
+
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                System.Threading.Thread.Sleep(5000); //on dinh may do
+                vsa.SingleSweepOnOff(0);
+                vsa.OBWMeasurement(port, out obwMeas);
+
             }
-            catch
+            catch (Exception ex)
             {
                 obwMeas = "ERROR";
-                Console.WriteLine("OBW Measurement: FAIL");
+                Log("OBW Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }

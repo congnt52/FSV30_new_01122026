@@ -106,7 +106,7 @@ namespace _5GAutoTool
             //}
             //else
             //{
-            //    mainForm.LogText("Gain Value has been out of limitation!");
+            //    Log("Gain Value has been out of limitation!");
             //}
 
 

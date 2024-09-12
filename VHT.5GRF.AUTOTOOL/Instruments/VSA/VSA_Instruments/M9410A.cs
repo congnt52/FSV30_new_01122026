@@ -1,11 +1,4 @@
-﻿using Keysight.KtM941x;
-using Microsoft.Office.Interop.Excel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 
 namespace _5GAutoTool
 {
@@ -49,12 +42,12 @@ namespace _5GAutoTool
                 //Need to use "TCPIP0::localhost::hislip{0}::INSTR" address. This is a Hislip address, not the chassis address.
                 //Address related explanation please refer to M941x's programmer's guide.
                 AgVisa32.viOpenDefaultRM(out rm);
-                Console.WriteLine(rm);
+                Log(rm.ToString());
                 AgVisa32.viOpen(rm, "TCPIP0::localhost::hislip" + int.Parse(hislipaddr) + "::INSTR", 0, 0, out xApp);
                 AgVisa32.viPrintf(xApp, ":SYST:ERR:VERB ON;\n");
                 AgVisa32.viPrintf(xApp, Cmd + "\n");
                 AgVisa32.viRead(xApp, out queryResult, 1024);
-                Console.WriteLine(queryResult);
+                Log(queryResult);
                 string[] str = new string[3];
                 str = queryResult.Split(',');
                 Manufacturer = str[0];
@@ -63,7 +56,7 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Log("[N9410A] Connection: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -148,7 +141,7 @@ namespace _5GAutoTool
         {
             AgVisa32.viPrintf(xApp, ":POW:RANG:OPT IMM \n");  //[:SENSe]:POWer[:RF]:RANGe:OPTimize IMMediate
             System.Threading.Thread.Sleep(10000);
-            Log("M9410A Scaled");            
+            Log("M9410A Scaled");
         }
         public void LoadACLRSetup(string BW, string TDDFDD)
         {
@@ -515,9 +508,9 @@ namespace _5GAutoTool
                 }
 
             }
-            catch (Exception e )
+            catch (Exception e)
             {
-                Log("M9410A reading SEM : FAIL "+ "\n" + e );
+                Log("M9410A reading SEM : FAIL " + "\n" + e);
             }
         }
 
@@ -713,7 +706,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 AgVisa32.viPrintf(xApp, ":OUTP " + ON_OFF + "\n");
-                Log("M9410A set RFONOff: OK"+ ON_OFF);
+                Log("M9410A set RFONOff: OK" + ON_OFF);
             }
             catch (Exception e)
             {

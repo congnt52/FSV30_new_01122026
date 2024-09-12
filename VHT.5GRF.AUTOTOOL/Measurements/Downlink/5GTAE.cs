@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace _5GAutoTool
 {
@@ -39,35 +35,21 @@ namespace _5GAutoTool
             Mode = "TAE_7D1S2U_100MHz";
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.TAEMeasurement(setFreq, out tae);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup("TAE_7D1S2U_100MHz", setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, setAtt);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.TAEMeasurement(setFreq, out tae);
                     sameMode = Mode;
                 }
+
+                vsa.SetParameter(setFreq, setAtt);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.TAEMeasurement(setFreq, out tae);
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("TAE Measurement: FAIL");
+                Log("TAE Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -78,35 +60,22 @@ namespace _5GAutoTool
             Mode = "new_Time Aligment Error";
             try
             {
-                if (Mode == sameMode)
+                if (Mode != sameMode)
                 {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(3000);
-                    vsa.SetParameter(setFreq, att);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    System.Threading.Thread.Sleep(1);
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
                     bbu.Generate_NRTM(NRTM);
-                    vsa.SetParameter(setFreq, att);
-                    vsa.AutoScale();
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
                     sameMode = Mode;
                 }
+
+                vsa.SetParameter(setFreq, att);
+                vsa.AutoScale();
+                vsa.SingleSweepOnOff(0);
+                vsa.NewTAEMeasurement(Mode, NRTM, port, ref taeref, ref tae);
+
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("TAE Measurement: FAIL");
+                Log("TAE Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }

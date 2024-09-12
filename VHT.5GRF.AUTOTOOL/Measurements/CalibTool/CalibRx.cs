@@ -99,11 +99,11 @@ namespace _5GAutoTool
                             System.Threading.Thread.Sleep(2000);
                             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                             bbu.SampleRXCalib((i + 1), out rxPowerMean);
-                            mainForm.LogText("RSSI : Port" + (i + 1) + ": " + rxPowerMean + "dbfs");
+                            Log("RSSI : Port" + (i + 1) + ": " + rxPowerMean + "dbfs");
                             RXpower[i] = rxPowerMean;
                         }
                         rxDeviation = Math.Round(Math.Abs(RXpower.Max() - RXpower.Min()), 2);
-                        mainForm.LogText("Do lech RX Power: " + RXpower.Max() + " - " + RXpower.Min() + " = " + rxDeviation + "dB");
+                        Log("Do lech RX Power: " + RXpower.Max() + " - " + RXpower.Min() + " = " + rxDeviation + "dB");
                         flag = false;
                         flagrx = true;
                     }

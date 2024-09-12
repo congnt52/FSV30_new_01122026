@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
 
 namespace _5GAutoTool
 {
@@ -36,7 +34,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step ,string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
 
         {
             TP = 0;
@@ -55,9 +53,9 @@ namespace _5GAutoTool
             double _isATT = vsg2.Attenuators[setPort - 1];
             double _cwATT = vsg3.Attenuators[setPort - 1];
 
-            mainForm.LogText($"{vsg1.Name}: Expected Power Level={_wsPower} dBm\tATT Level={_wsATT} dB");
-            mainForm.LogText($"{vsg2.Name}: Expected Power Level={_isPower} dBm\tATT Level={_isATT} dB");
-            mainForm.LogText($"{vsg3.Name}: Expected Power Level={_cwPower} dBm\tATT Level={_cwATT} dB");
+            Log($"{vsg1.Name}: Expected Power Level={_wsPower} dBm\tATT Level={_wsATT} dB");
+            Log($"{vsg2.Name}: Expected Power Level={_isPower} dBm\tATT Level={_isATT} dB");
+            Log($"{vsg3.Name}: Expected Power Level={_cwPower} dBm\tATT Level={_cwATT} dB");
 
             string wsPower = (_wsPower + _wsATT).ToString(); //công suất tai cong output cua VSG1 WS
             string isPower = (_isPower + _isATT).ToString(); //công suất tai cong output cua VSG2 IS
@@ -87,7 +85,7 @@ namespace _5GAutoTool
                 else if (mode == "NBIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
                     vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset);
-                }                
+                }
                 vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
@@ -115,15 +113,15 @@ namespace _5GAutoTool
                 ////}
                 //string tmp1 = (double.Parse(wsPower) - double.Parse(setAtt)).ToString();
                 //string tmp2 = (double.Parse(isPower) - double.Parse(setAtt)).ToString();
-                //mainForm.LogText("LOG: Thoughtput = " + TP + "%" + " WS Power =" + tmp1 + " IS Power =" + tmp2);
-                //if (TP < 95) mainForm.LogText("LOG: Throughput < 95% => FAILED!");
-                //else mainForm.LogText("LOG: Throughput > 95% => PASSED!");
-                //mainForm.LogText("========================================");
+                //Log("LOG: Thoughtput = " + TP + "%" + " WS Power =" + tmp1 + " IS Power =" + tmp2);
+                //if (TP < 95) Log("LOG: Throughput < 95% => FAILED!");
+                //else Log("LOG: Throughput > 95% => PASSED!");
+                //Log("========================================");
                 //mainForm.csvRecord(mode, setPort.ToString(), wsFreq, tmp1, isFreq, tmp2, cwFreq, tmp2, TP.ToString());
             }
-            catch
+            catch (Exception ex)
             {
-                mainForm.LogText("ERROR: Can not find throughput", LogLevel.ERROR);
+                Log("Cannot find throughput! " + ex.Message, LogLevel.ERROR);
             }
         }
 
@@ -136,18 +134,18 @@ namespace _5GAutoTool
             //double.TryParse(tmpArr[index], out TP);
 
             //Redhat - get throughput
-            double.TryParse(tmpArr[(currPort.StreamIndex-1)% tmpArr.Length], out TP);
+            double.TryParse(tmpArr[(currPort.StreamIndex - 1) % tmpArr.Length], out TP);
 
             //Data collection
             List<string> data = new List<string> { DateTime.Now.ToString("ddMMyyyy"), DateTime.Now.ToString("HH:mm:ss"), mainForm.RruType, mode, port.ToString(), wsFreq, wsPower, wsRBOffset, isFreq, isPower, isRBOffset, TP.ToString() };
 
             if (TP < 95)
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
+                Log($"Throughput = {TP}% < 95% => FAILED!", LogLevel.FAILED);
             }
             else
             {
-                mainForm.LogText($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
+                Log($"Throughput = {TP}% > 95% => PASSED!", LogLevel.SUCCESS);
             }
 
             //Write to CSV

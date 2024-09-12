@@ -49,11 +49,11 @@ namespace _5GAutoTool
                 Serial = tmp[2].ToString();
                 if (tmp[1].ToString() == "SGS100A")
                 {
-                    mainForm.LogText("SGS100A: Connected IP: " + IP, LogLevel.SUCCESS);
+                    Log("SGS100A: Connected IP: " + IP, LogLevel.SUCCESS);
                 }
                 else
                 {
-                    mainForm.LogText("ERROR: SGS100A Connection fail", LogLevel.ERROR);
+                    Log("ERROR: SGS100A Connection fail", LogLevel.ERROR);
                 }
                 Thread.Sleep(500);
                 sgs100a.WriteString("*RST;", true);
@@ -61,7 +61,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR:<SGS100A> Connection Request error! " + e.Message, LogLevel.ERROR);
+                Log("ERROR:<SGS100A> Connection Request error! " + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -94,7 +94,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                mainForm.LogText("ERROR:<SGS100A> Cannot send command to device! " + e.Message, LogLevel.ERROR);
+                Log("ERROR:<SGS100A> Cannot send command to device! " + e.Message, LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -110,12 +110,12 @@ namespace _5GAutoTool
 
                     if (response == 1)
                     {
-                        mainForm.LogText($"SGS100A: Source frequency= {tmp / 1e6} MHz");
+                        Log($"SGS100A: Source frequency= {tmp / 1e6} MHz");
                         currFreq = tmp;
                     }
                     else
                     {
-                        mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
+                        Log($"SGS100A: isBusy!", LogLevel.WARN);
                     }
                 }
                 
@@ -138,12 +138,12 @@ namespace _5GAutoTool
 
                     if (response == 1)
                     {
-                        mainForm.LogText($"SGS100A: Source power level = {setPower} dBm");
+                        Log($"SGS100A: Source power level = {setPower} dBm");
                         currPowerLevel = tmp;
                     }
                     else
                     {
-                        mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
+                        Log($"SGS100A: isBusy!", LogLevel.WARN);
                     }
                 }                    
             }
@@ -161,11 +161,11 @@ namespace _5GAutoTool
                 double response = sgs100a.ReadNumber();
                 if (response == 1)
                 {
-                    mainForm.LogText($"SGS100A: RF State = {ON_OFF}");
+                    Log($"SGS100A: RF State = {ON_OFF}");
                 }
                 else
                 {
-                    mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
+                    Log($"SGS100A: isBusy!", LogLevel.WARN);
                 }
 
             }
@@ -179,18 +179,18 @@ namespace _5GAutoTool
             try                
             {                
                 sgs100a.WriteString($":SOUR:CORR:CSET '{corrPath}'", true);
-                mainForm.LogText($"SGS100A: Load User Correction Data from Path: {corrPath}");
+                Log($"SGS100A: Load User Correction Data from Path: {corrPath}");
                 //Activates user correction
                 sgs100a.WriteString($":SOUR:CORR:STAT ON; *OPC?", true);
 
                 double response = sgs100a.ReadNumber();
                 if (response == 1)
                 {
-                    mainForm.LogText($"SGS100A: UCOR State is: ON ");
+                    Log($"SGS100A: UCOR State is: ON ");
                 }
                 else
                 {
-                    mainForm.LogText($"SGS100A: isBusy!", LogLevel.WARN);
+                    Log($"SGS100A: isBusy!", LogLevel.WARN);
                 }
             }
             catch (Exception e)

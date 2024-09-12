@@ -3,20 +3,72 @@
   "WorkspaceRootPath": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\uplink\\onevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\onevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\uplink\\twovsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\twovsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsg\\vsg_instruments\\m9140a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsg\\vsg_instruments\\m9140a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\bbu\\bbu_version\\oam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\bbu\\bbu_version\\oam.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\bbu\\bbu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\bbu\\bbu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\downlink\\5gtae.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5gtae.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\uplink\\threevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\uplink\\threevsg.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\rfswitch\\rfswitch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\rfswitch\\rfswitch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\downlink\\5gspur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5gspur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\downlink\\5goutputpower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5goutputpower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\measurements\\downlink\\5gimdaclr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\downlink\\5gimdaclr.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\n9020b.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m9410a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m9410a.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m941x.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\vsa\\vsa_instruments\\m941x.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-redhat\\pluto\\vht.5grf.autotool\\instruments\\rru\\rru.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\instruments\\rru\\rru.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +78,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
@@ -35,53 +87,221 @@
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "N9020B.cs",
-              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020B.cs",
-              "ViewState": "AQIAAAkAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Title": "Form5GAT.cs [Design]",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-11T13:13:39.604Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "N9020A.cs",
-              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
-              "ViewState": "AQIAAN4AAAAAAAAAAAAAAOQAAAANAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-11T13:13:10.571Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-12T08:25:16.734Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "M941x.cs",
-              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
-              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M941x.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Title": "twoVSG.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\twoVSG.cs",
+              "ViewState": "AQIAAN8CAAAAAAAAAAAAAPMCAAAJAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-11T13:13:06.027Z",
+              "WhenOpened": "2024-09-12T07:59:10.992Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BBU.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:49:55.62Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Form5GAT.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "ViewState": "AQIAACICAAAAAAAAAAAawEwCAAAIAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T03:25:12.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OAM.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\BBU\\BBU_Version\\OAM.cs",
+              "ViewState": "AQIAAIcBAAAAAAAAAAAvwMcBAAAZAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:50:02.743Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "RFSwitch.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\RFSwitch\\RFSwitch.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\RFSwitch\\RFSwitch.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\RFSwitch\\RFSwitch.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\RFSwitch\\RFSwitch.cs",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAAABgAAAAhAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:47:32.868Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "threeVSG.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\threeVSG.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAADQAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:43:50.551Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "oneVSG.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Uplink\\oneVSG.cs",
+              "ViewState": "AQIAAGoAAAAAAAAAAAAYwHcAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:29:15.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "5GSpur.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GSpur.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GSpur.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GSpur.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GSpur.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAFEAAAAJAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:20:20.229Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "5GTAE.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GTAE.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GTAE.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GTAE.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GTAE.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAbAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:20:19.323Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "5GOutputPower.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GOutputPower.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GOutputPower.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GOutputPower.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GOutputPower.cs",
+              "ViewState": "AQIAABQAAAAAAAAAAAAowC4AAAAoAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T06:43:37.088Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "5GIMDACLR.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GIMDACLR.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GIMDACLR.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GIMDACLR.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Downlink\\5GIMDACLR.cs",
+              "ViewState": "AQIAABoAAAAAAAAAAAAwwDMAAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T06:17:55.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "N9020A.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\N9020A.cs",
+              "ViewState": "AQIAAL8AAAAAAAAAAAAEwN8AAAAyAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T04:38:44.064Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "VSA.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA.cs",
+              "ViewState": "AQIAAKwAAAAAAAAAAAAEwMAAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T04:28:10.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "M9140a.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\M9140a.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\M9140a.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\M9140a.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSG\\VSG_Instruments\\M9140a.cs",
+              "ViewState": "AQIAAPUBAAAAAAAAAAAcwAMCAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T07:53:04.495Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "M9410A.cs",
               "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
               "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\VSA\\VSA_Instruments\\M9410A.cs",
-              "ViewState": "AQIAAGMAAAAAAAAAAAAmwIQAAAAmAAAA",
+              "ViewState": "AQIAABIAAAAAAAAAAAAvwC8AAAArAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-11T12:20:32.227Z",
+              "WhenOpened": "2024-09-12T03:51:30.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RRU.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-Redhat\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAuAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-12T03:27:17.567Z",
               "EditorCaption": ""
             }
           ]

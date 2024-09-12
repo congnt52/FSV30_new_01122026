@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
 
 namespace _5GAutoTool
@@ -40,44 +37,26 @@ namespace _5GAutoTool
             Mode = "TSE_" + setBW + "MHz_TDD";
             try
             {
-                if (double.Parse(offSet) > 0)
+                double offsetVal = double.Parse(offSet) * 1e6;
+                double factor = (offsetVal > 0) ? 1 : -1;
+                vsgFreq = Convert.ToString((double.Parse(setFreq)) + factor * ((double.Parse(setBW)) / 2) * 1e6 + offsetVal);
+
+                if (Mode != sameMode)
                 {
-                    vsgFreq = Convert.ToString((double.Parse(setFreq)) + (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
-                }
-                else
-                {
-                    vsgFreq = Convert.ToString((double.Parse(setFreq)) - (double.Parse(setBW)) * 500000 + (double.Parse(offSet)) * 1000000);
-                }
-                if (Mode == sameMode)
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    Thread.Sleep(1);
-                    Console.WriteLine("Offset: " + offSet);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
-                    Thread.Sleep(3000);
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDTSEMeasurement(port, setFreq, setAtt, out imdTSE);
-                }
-                else
-                {
-                    if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                    Thread.Sleep(1);
-                    Console.WriteLine("Offset: " + offSet);
-                    vsg1.SetTXIMDWaveform(isPower, vsgFreq);
                     bbu.Generate_NRTM(NRTM);
                     vsa.LoadIMDSetup(offSet, "TSE", setFreq);
-                    Thread.Sleep(3000);
-                    //===19.2.2024 change VSA to single mode ===
-                    vsa.SingleSweepOnOff(0);
-                    //++++++++++++++++++++++++++++++++++++++++++
-                    vsa.IMDTSEMeasurement(port, setFreq, setAtt, out imdTSE);
+                    sameMode = Mode;
                 }
+
+                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                Thread.Sleep(3000);
+                vsa.SingleSweepOnOff(0);
+                vsa.IMDTSEMeasurement(port, setFreq, setAtt, out imdTSE);
+
             }
-            catch
+            catch (Exception ex)
             {
-                Console.WriteLine("IMD Spurious Emission measurement: FAIL");
+                Log("IMD/TSE Measurement: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
     }
