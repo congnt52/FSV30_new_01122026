@@ -296,7 +296,7 @@ namespace _5GAutoTool
                             if (!firstStep)
                             {
                                 //08.01.2024 - chuyen thong bao len dau vong lap
-                                Log($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] LOG: Set frequency of IS to: {sFreqChange / 1e6} MHz");
+                                Log($"Set frequency of IS to: {sFreqChange / 1e6} MHz");
                                 //tao chu ky 10s
 
                                 //delay = DateTime.Now.AddSeconds(0.05); // 08.01.2024 - test voi chu ky 100ms ???can trong vong lap nay khong???

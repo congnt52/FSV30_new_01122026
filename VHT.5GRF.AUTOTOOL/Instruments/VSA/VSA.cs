@@ -97,7 +97,7 @@ namespace _5GAutoTool
                     m9410a.Connect(IP, Cmd, out Manufacturer, out Model, out Serial);
                     break;
                 default:
-                    Console.WriteLine("Kiem tra ma loai may VSA");
+                    Log("Kiem tra ma loai may VSA", LogLevel.WARN);
                     break;
             }
             Name = instrumentVSA + $"[S/N:{Serial}]";
@@ -173,7 +173,7 @@ namespace _5GAutoTool
                     System.Threading.Thread.Sleep(2000);
                     break;
                 default:
-                    Console.WriteLine("VSA Set Frequency: FAIL");
+                    Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
                     break;
             }
         }
@@ -207,6 +207,46 @@ namespace _5GAutoTool
         /*.............................................Load Setup tham số các bai do...............................................*/
         public void LoadMeasurementSetup(string selectmeasurement, string Freq)
         {
+            //string select = selectmeasurement.ToUpper();
+            //switch(instrumentVSA)
+            //{
+            //    case "FSV3030":
+            //        switch(select)
+            //        {
+            //            case "ACLR_100MHZ_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            case "ACLR_100MHz_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            case "ACLR_100MHz_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            case "ACLR_100MHz_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            case "ACLR_100MHz_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            case "ACLR_100MHz_TDD":
+            //                fsv3030.LoadACLRSetup("100", "TDD");
+            //                break;
+            //            default: //other case => load NRTM as select
+            //                fsv3030.LoadNRTMSetup(selectmeasurement);
+            //                break;
+            //        }
+            //        break;
+            //    case "FSW26":
+            //        break;
+            //    case "N9020A":
+            //        break;
+            //    case "N9020B":
+            //        break;
+            //    case "M9410A":
+            //        break;
+            //    default:
+            //        break;
+            //}
             if (instrumentVSA == "FSV3030")
             {
                 if (selectmeasurement == "NRTM_33")
@@ -237,7 +277,7 @@ namespace _5GAutoTool
                 {
                     fsv3030.LoadNRTMSetup("NRTM_11");
                 }
-                else if (selectmeasurement == "ACLR_100MHz_TDD")
+                else if (selectmeasurement == "ACLR_100Mhz_TDD")
                 {
                     fsv3030.LoadACLRSetup("100", "TDD");
                 }
@@ -348,7 +388,7 @@ namespace _5GAutoTool
                     //n9020a.LoadTXPower();
                     n9020a.LoadNRTMSetup("NRTM_11");
                 }
-                else if (selectmeasurement == "ACLR_100MHz_TDD")
+                else if (selectmeasurement == "ACLR_100Mhz_TDD")
                 {
                     n9020a.LoadACLRSetup("100", "TDD");
                 }
@@ -397,7 +437,7 @@ namespace _5GAutoTool
                     //n9020a.LoadTXPower();
                     n9020b.LoadNRTMSetup("NRTM_11");
                 }
-                else if (selectmeasurement == "ACLR_100MHz_TDD")
+                else if (selectmeasurement == "ACLR_100Mhz_TDD")
                 {
                     n9020b.LoadACLRSetup("100", "TDD");
                 }
@@ -513,7 +553,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement: FAIL");
+                Log("VSA select measurement: FAIL", LogLevel.ERROR);
             }
         }
         public void LoadMeasurementSetup(string selectmeasurement, string Freq, string mode, string RBW)
@@ -777,7 +817,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement: FAIL");
+                Log("VSA select measurement: FAIL! ", LogLevel.ERROR);
             }
         }
         public void LoadIMDSetup(string offSet, string Mode, string freq)
@@ -916,7 +956,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement EVM/FrequencyErr/power: FAIL");
+                Log("VSA select measurement EVM/FrequencyErr/power: FAIL! ", LogLevel.ERROR);
             }
         }
         public void OutputPowerMeasurement(int port, BBU bbu, out string power)
@@ -944,7 +984,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA OutputPowerMeasurement: FAIL");
+                Log("VSA OutputPowerMeasurement: FAIL", LogLevel.ERROR);
             }
         }
         public void TotalPowerDR(string setAtt, string setFreq, out string power)
@@ -968,7 +1008,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement Total Power Dynamic Range: FAIL");
+                Log("VSA select measurement Total Power Dynamic Range: FAIL! ", LogLevel.ERROR);
             }
         }
         public void ACLRPowerMeasurement(int port, string TM, out string powerMeas, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
@@ -1002,7 +1042,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+                Log("VSA select measurement for ACRL: FAIL!", LogLevel.ERROR);
             }
         }
         public void OBWMeasurement(int port, out string obwMeas)
@@ -1033,7 +1073,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for OBW: FAIL");
+                Log("VSA select measurement for OBW: FAIL! ", LogLevel.ERROR);
             }
         }
         public void SEMMeasurement(int port, string TM, out double absP1, out double absP2, out double absP3, out double semLimit)
@@ -1066,12 +1106,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Console.WriteLine("VSA select measurement for SEM: FAIL");
+                    Log("VSA select measurement for SEM: FAIL! ", LogLevel.ERROR);
                 }
             }
             catch
             {
-                Console.WriteLine("VSA select measurement for SEM: FAIL");
+                Log("VSA select measurement for SEM: FAIL!", LogLevel.ERROR);
             }
         }
         double?[] tmp = new double?[20];
@@ -1131,7 +1171,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                Console.WriteLine("VSA select measurement for SEM: FAIL");
+                Log("VSA select measurement for SEM: FAIL! ", LogLevel.ERROR);
             }
         }
         string[] tae = new string[8];
@@ -1151,7 +1191,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
+                Log("VSA select measurement Time Alignment Error: FAIL! ", LogLevel.ERROR);
             }
         }
         public void NewTAEMeasurement(string mode, string TM, int port, ref string taeref, ref string[] tae)
@@ -1171,7 +1211,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement Time Alignment Error: FAIL");
+                Log("VSA select measurement Time Alignment Error: FAIL! ", LogLevel.ERROR);
             }
         }
         public void OnOffMeasurement(string mode, string TM, out string OffPower, out string TransPeriod, int port)
@@ -1220,7 +1260,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+                Log("VSA select measurement for ACRL: FAIL! ", LogLevel.ERROR);
             }
         }
         public void IMDSEMMeasurement(string setAtt, string setFreq, string offSet, out string semLimit, string TM, int port)
@@ -1246,7 +1286,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for SEM: FAIL");
+                Log("VSA select measurement for SEM: FAIL! ", LogLevel.ERROR);
             }
         }
         public void IMDTSEMeasurement(int port, string setFreq, string setAtt, out double?[] imdTSE)
@@ -1286,7 +1326,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                Console.WriteLine("VSA select measurement for SEM: FAIL");
+                Log("VSA select measurement for SEM: FAIL! ", LogLevel.ERROR);
             }
         }
 
@@ -1372,7 +1412,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+                Log("VSA select measurement for ACRL: FAIL! ", LogLevel.ERROR);
             }
         }
 
@@ -1421,7 +1461,7 @@ namespace _5GAutoTool
             }
             else
             {
-                Console.WriteLine("VSA select measurement for ACRL: FAIL");
+                Log("VSA select measurement for ACRL: FAIL! ", LogLevel.ERROR);
             }
         }
     }

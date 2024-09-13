@@ -13,7 +13,7 @@ namespace _5GAutoTool
 
         public byte[] Send(string command, bool showCmd = true)
         {
-            if(showCmd) Console.WriteLine(command);
+            if(showCmd) Log(command);
             var oamHeader = new OamHeader { MessageLength = (ushort)command.Length }; 
             var data = oamHeader.GetHeader();
             Encoding.UTF8.GetBytes(command).CopyTo(data, 16); // convert command to byte and coppy to data
@@ -36,6 +36,20 @@ namespace _5GAutoTool
         {
             return new OamCommunicator(host, port);
         }
+
+        /// <summary>
+        /// Log Adapter
+        /// </summary>
+        LogAdapter log = LogAdapter.Instance;
+        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        {
+            log.Log(text, logLevel);
+        }
+        public void DashedLineLog(string title = "")
+        {
+            log.Log(title, LogLevel.DASH);
+        }
+        //==============
     }
     #endregion
 }

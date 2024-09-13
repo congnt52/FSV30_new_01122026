@@ -32,7 +32,7 @@ namespace _5GAutoTool
         {
             InitializeComponent();
             //create log first
-            log = new LogAdapter(lvwLog);
+            log = new LogAdapter(lvwLog, this);
             log.setInstance(log);
 
             BBU = new BBU(this);
@@ -109,7 +109,7 @@ namespace _5GAutoTool
         //CONFIGURATION
         string setFrequency, setPower, setBandwidth;
         string instrBBU, ipBBU, userBBU, passBBU;
-        string rruSerial = ""; // thông tin RRU
+        public string RruSerial = ""; // thông tin RRU
         bool[] setPort = new bool[32];   //kiểm tra lại khai báo mảng này
         List<int> portList = new List<int>();
         string fileReport = "";
@@ -209,7 +209,7 @@ namespace _5GAutoTool
         bool ruConflag = false;
         private void btnStart_Click(object sender, EventArgs e)
         {
-            rruSerial = txtRRUSerial.Text;
+            RruSerial = txtRRUSerial.Text;
             frmBBU.infor(out instrBBU, out ipBBU, out port, out userBBU, out passBBU);
 
             //Step 1 Login BBU
@@ -218,7 +218,7 @@ namespace _5GAutoTool
             {
                 LogText($@"Socket connected to {ipBBU}", LogLevel.SUCCESS);
             }
-            if (rruSerial.Contains("RU") || rruSerial.Contains("AIO")) //&& rruSerial.Length == 10
+            if (RruSerial.Contains("RU") || RruSerial.Contains("AIO")) //&& rruSerial.Length == 10
             {
                 //Measurement.Reset(); //da co trong Config()
                 Config();
@@ -233,7 +233,7 @@ namespace _5GAutoTool
                         }
                         clearFlag = false;
                     }
-                    rruSerial = txtRRUSerial.Text;
+                    RruSerial = txtRRUSerial.Text;
                     if (measurementBackgroundWorker.IsBusy)
                     {
                         measurementBackgroundWorker.CancelAsync();
@@ -377,7 +377,7 @@ namespace _5GAutoTool
             numberPortChecked = 0;
             prgLoad_ValueChange(1000, 0);
             count = 0;
-            VSA.RRUinfo(rruSerial);
+            VSA.RRUinfo(RruSerial);
 
             //...............................info RRU
 
@@ -407,7 +407,7 @@ namespace _5GAutoTool
 
             channelBWLower = RRU.ChannelBWBottom;
             channelBWUpper = RRU.ChannelBWTop;
-            RRU.Serial = rruSerial;
+            RRU.Serial = RruSerial;
 
             //Readhat - Mapping port:Read matrix
             portMappingFromExcel(portMappingFile);
@@ -440,7 +440,7 @@ namespace _5GAutoTool
                             if (childnode.Checked)
                             {
 
-                                Console.WriteLine(childnode.Text);
+                                LogText(childnode.Text);
                                 for (int i = 0; i < loadExcelClause.GetLength(0); i++)
                                 {
                                     if (loadExcelClause[i, 0] != null)
@@ -499,7 +499,6 @@ namespace _5GAutoTool
             }
             catch
             {
-                Console.WriteLine("Load Clause : Fail");
                 LogText("Load Clause : Fail", LogLevel.ERROR);
             }
             //=========================
@@ -901,7 +900,7 @@ namespace _5GAutoTool
             int timeout = 0;
 
             // Set frequency for RRU
-            LogText($"LOG: Set frequency to RRU: {setFrequency} MHz");
+            LogText($"Set frequency to RRU: {double.Parse(setFrequency)/1e6} MHz");
             //set tan so cho thiet bi
             BBU.CHG_Freq(setFrequency);
             OOBexcludeColocationRange = chckExcludeCoLoRange.Checked; //27.3.2024 - OOB option - include/exclude Co-location Bands
@@ -1916,7 +1915,7 @@ namespace _5GAutoTool
                                     }
                                     dataTXSUPR[j, 0] = PassFail;  // Result
                                     dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-                                    Console.WriteLine("Ket qua cuoi cung  " + result);
+                                    LogText("Ket qua cuoi cung  " + result);
                                 }
                                 #endregion SPUR
                                 #region ON/OFF Power
@@ -3343,15 +3342,15 @@ namespace _5GAutoTool
         {
             if (e.Cancelled)
             {
-                Console.WriteLine("Measurement Canceled!");
+                LogText("Measurement Canceled!", LogLevel.WARN);
             }
             else if (e.Error != null)
             {
-                Console.WriteLine($"An Error occured: {e.Error.Message}");
+                LogText($"An Error occured: {e.Error.Message}", LogLevel.ERROR);
             }
             else
             {
-                Console.WriteLine("Measurement Completed!");
+                LogText("Measurement Completed!", LogLevel.SUCCESS);
             }
 
             //dung phat 
@@ -3378,7 +3377,7 @@ namespace _5GAutoTool
                 {
                     directoryPath = directionPathResults + "Uplink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
                 }
-                string filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
+                string filename = RruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
                 DirectoryInfo directory = new DirectoryInfo(directoryPath);
                 directory.Create();
                 string resultFile = System.IO.Path.Combine(directoryPath, filename);
@@ -3419,7 +3418,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                LogText("Export to HTML: FAIL! " + e.Message, LogLevel.ERROR );
 
             }
         }
@@ -3454,14 +3453,14 @@ namespace _5GAutoTool
                     if (dataRXIMD[0, i, 0, 0] == fail) { flagPassFail = fail; };
                     if (dataRXIMD[1, i, 0, 0] == fail) { flagPassFail = fail; };
                 }
-                rruSerial = txtRRUSerial.Text;
+                RruSerial = txtRRUSerial.Text;
                 string resultFile = "";
                 string filename = "";
                 string time = DateTime.Now.ToString("ddMMyyyy");
                 string directoryPath = @"C:\test3gpp\OQC\32T32R10W\Report";
                 DirectoryInfo directory = new DirectoryInfo(directoryPath);
                 directory.Create();
-                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
+                filename = RruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + time + "_" + flagPassFail;
                 resultFile = System.IO.Path.Combine(directoryPath, filename);
                 resultFile = resultFile + ".xlsx";
                 if (!File.Exists(resultFile))
@@ -3616,7 +3615,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                LogText("Export report: FAIL! " + e.Message, LogLevel.ERROR);
                 lblStatusProgress_TextChanged("Save Results: FAIL");
             }
         }
@@ -3643,7 +3642,7 @@ namespace _5GAutoTool
                 {
                     directoryPath = directionPathResults + "Uplink" + "\\" + DateTime.Now.ToString("ddMMyyyy");
                 }
-                filename = rruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
+                filename = RruSerial.Trim() + "_PERFORMANCE-TEST_" + DateTime.Now.ToString("HHmm") + "_" + DateTime.Now.ToString("ddMMyyyy");
                 DirectoryInfo directory;
                 directory = new DirectoryInfo(directoryPath);
                 directory.Create();
@@ -3746,7 +3745,7 @@ namespace _5GAutoTool
             string directoryPath = directionPathTemplate + "logs" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
-            string filepath = directoryPath + "\\" + rruSerial.Trim() + "_" + time + ".txt";
+            string filepath = directoryPath + "\\" + RruSerial.Trim() + "_" + time + ".txt";
             FileStream fs = new FileStream(filepath, FileMode.Append);
             StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
             sWriter.WriteLine(message);
@@ -3765,7 +3764,7 @@ namespace _5GAutoTool
             string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\csv\" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
-            string filepath = directoryPath + "\\" + rruSerial + "_" + mode + ".csv";
+            string filepath = directoryPath + "\\" + RruSerial + "_" + mode + ".csv";
             bool fileExists = File.Exists(filepath);
             using (StreamWriter sw = new StreamWriter(filepath, true))
             {
@@ -3807,7 +3806,7 @@ namespace _5GAutoTool
                 }
                 catch (Exception e)
                 {
-                    Console.WriteLine(e.Message);
+                    LogText("Save Log to CSV file: FAIL! " + e.Message, LogLevel.ERROR);
                 }
             }
         }
@@ -3823,7 +3822,7 @@ namespace _5GAutoTool
             string directoryPath = $@"{directionPathLogs}\csv\{time}";
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
-            string filepath = $@"{directoryPath}\{rruSerial.Trim()}_{specName}.csv";
+            string filepath = $@"{directoryPath}\{RruSerial.Trim()}_{specName}.csv";
             //Console.WriteLine(File.Exists(filepath).ToString());
             //Console.WriteLine(string.Join(",", header));
 
@@ -4602,7 +4601,7 @@ namespace _5GAutoTool
         //19.2.2024 - VSA Screen Shot
         private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq)
         {
-            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{rruSerial}\\{testCase}\\{specName}\\{freq}\\{port}_{DateTime.Now.ToString("HHmmss")}.png";
+            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{freq}\\{port}_{DateTime.Now.ToString("HHmmss")}.png";
             vsa.TakeScreenshot(screenShotFilePath);
             System.Threading.Thread.Sleep(3000);
             vsa.SingleSweepOnOff(1); //change to Continous Sweep
@@ -4860,7 +4859,7 @@ namespace _5GAutoTool
                 ULCsvRecord("Transmitter Spurious Emission - General", csvHeader, csvData);
             }
             //test doc ket qua - sau thay bang ham luu csv file
-            Console.WriteLine("Ket qua do bai do Spurious:");
+            LogText("Spurious Measurement Results:");
             string line = string.Format("|{0,-10}|{1,-10}|{2,-10}|{3,-10}|{4,-10}|{5,-10}|{6,-15}|{7,-10}|{8,-10}|", "RangeID", "RangeName", "StartFreq", "StopFreq", "LimStart", "LimStop", "ResultFreq", "ResultLevel", "Pass/Fail");
             //Console.WriteLine($"RangeID\tRangeName\tStartFreq\tStopFreq\tLimStart\tLimStop\tResultFreq\tResultLevel\tPass/Fail");
             //Console.WriteLine("{0,10}|{1,10}|{2,10}|{3,10}|{4,10}|{5,10}|{6,15}|{7,10}|{8,10}", "RangeID", "RangeName", "StartFreq", "StopFreq", "LimStart", "LimStop", "ResultFreq", "ResultLevel", "Pass/Fail");

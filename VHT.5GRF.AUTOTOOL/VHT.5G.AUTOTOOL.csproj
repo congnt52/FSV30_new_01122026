@@ -99,11 +99,11 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
       <HintPath>C:\Program Files (x86)\IVI Foundation\VISA\VisaCom\Primary Interop Assemblies\Ivi.Visa.Interop.dll</HintPath>
     </Reference>
-    <Reference Include="Keysight.KtM941x.Fx45">
-      <HintPath>..\..\..\..\..\setup he do\IVI\IVI\Microsoft.NET\Framework64\v4.5.50709\Keysight.KtM941x.Fx45.dll</HintPath>
-    </Reference>
-    <Reference Include="Keysight.SignalStudio.N7631, Version=6.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Keysight.KtM941x.Fx45, Version=1.0.4939.1, Culture=neutral, PublicKeyToken=ced78d295d1e0f2b, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
+      <HintPath>document\Keysight.KtM941x.Fx45.dll</HintPath>
+    </Reference>
+    <Reference Include="Keysight.SignalStudio.N7631">
       <HintPath>C:\Program Files\Keysight\Signal Studio Pro\5G NR 2021.0201\Keysight.SignalStudio.N7631.dll</HintPath>
     </Reference>
     <Reference Include="mcl_pm64">

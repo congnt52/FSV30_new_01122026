@@ -32,7 +32,6 @@ namespace _5GAutoTool
         public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string TXPower)
         {
             TXPower = "ERROR";
-            DashedLineLog("-- Executing Output Power Measurement --");  //for debuging
             try
             {
                 if (NRTM != oldNRTM)

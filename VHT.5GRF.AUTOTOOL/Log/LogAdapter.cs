@@ -27,6 +27,10 @@ namespace _5GAutoTool
         private List<int> _searchResults;
         private int _currentResultIndex;
 
+        public Form5GAT mainForm;
+
+
+
         private Color searchColorResult = Color.Purple;
         private Color selectResultColor = Color.Blue;
 
@@ -43,9 +47,10 @@ namespace _5GAutoTool
             nextButton.Click += btnNext_Click;
         }
 
-        public LogAdapter(ListView listView)
+        public LogAdapter(ListView listView, Form5GAT mainForm)
         {
             _listView = listView;
+            this.mainForm = mainForm;
         }
 
 
@@ -300,6 +305,22 @@ namespace _5GAutoTool
                 _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
                 // Scroll to the last item
                 _listView.EnsureVisible(_listView.Items.Count - 1);
+
+                //save to log file
+                string serial = mainForm.RruSerial.Trim()?? "";
+                string time = DateTime.Now.ToString("ddMMyyyy");
+                string directoryPath = mainForm.directionPathTemplate + "logs" + "\\" + time;
+                DirectoryInfo directory = new DirectoryInfo(directoryPath);
+                directory.Create();
+                string filepath = directoryPath + "\\" + serial + "_" + time + ".txt";
+                FileStream fs = new FileStream(filepath, FileMode.Append);
+                StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+                string text = $"{timestamp}:\t{logLvl}\t{logMessage}";
+                sWriter.WriteLine(text);
+                sWriter.Flush();
+                fs.Close();
+
+
             });
         }
         private Color GetLogLevelColor(LogLevel logLevel)

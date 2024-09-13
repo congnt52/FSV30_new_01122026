@@ -34,7 +34,7 @@ namespace _5GAutoTool
         {
             OffPower = "ERROR";
             TransPeriod = "ERROR";
-            Mode = "ONOFFPower_100MHz_3D";
+            Mode = "ONOFFPower_100Mhz_3D";
             try
             {
                 if (Mode != sameMode)

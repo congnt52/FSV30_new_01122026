@@ -104,26 +104,34 @@ namespace _5GAutoTool
         {
             try
             {
+                cmd = cmd.Trim();
                 n9020a.WriteString("*CLS", true);
                 Log($"[N9020A]: [ClearErrors] SEND: *CLS");
 
-                if(!cmd.Contains("*OPC?"))
+                if(!cmd.Contains("*OPC?") && !cmd.Contains("?"))
                 {
-                    cmd = cmd.Trim() +  ";*OPC?";
+                    cmd += ";*OPC?";
+                    n9020a.WriteString(cmd, true);
+                    Log($"[N9020A]: [Querry] SEND: {cmd}");
                 }
-                n9020a.WriteString(cmd, true);
-                Log($"[N9020A]: [Querry] SEND: {cmd}");
-                int response = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                else
+                {
+                    n9020a.WriteString("*OPC?", true);
+                }
+                
+                //int response = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                string response = n9020a.ReadString();
                 Log($"[N9020A]: [Querry] RECV: {response}");
 
                 n9020a.WriteString("*ESR?", true);
-                Log($"[N9020A]: [CheckErrors] SEND: *CLS");
-                int error = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                Log($"[N9020A]: [CheckErrors] SEND: *ESR?");
+                //int error = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
+                string error = n9020a.ReadString();
                 Log($"[N9020A]: [CheckErrors] RECV: {error}");
-                if(error != 0)
-                {
-                    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
-                }
+                //if(error != "0")
+                //{
+                //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
+                //}
             }
             catch(Exception ex)
             {
@@ -287,7 +295,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(3000);
-                n9020a.WriteString($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'", true);
+                SendCommand($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'");
                 Log("N9020A  load OBW measurement: OBW_" + BW + "Mhz");
             }
             catch
@@ -323,7 +331,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
                 Log("N9020A load NRTM measurement: " + NRTMxx);
             }
             catch
@@ -342,7 +350,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                n9020a.WriteString("READ:EVM?", true);
+                n9020a.WriteString("READ:EVM?", true);                
                 System.Threading.Thread.Sleep(4000);
                 object[] n9020A_EVM;
                 n9020A_EVM = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
@@ -416,7 +424,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OSTP_POWER.state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OSTP_POWER.state" + "\"");
                 Log("N9020A Chanel Power measurement: ");
             }
             catch
@@ -431,7 +439,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"");
                 Log("N9020A ONOFF Power measurement: ");
             }
             catch
@@ -520,7 +528,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "\"");
                 Log("N9020A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
             }
             catch
@@ -660,7 +668,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\"");
                 Log("D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
             }
             catch
@@ -703,7 +711,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\"");
                 Log("Load File: " + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
             }
             catch
@@ -775,7 +783,7 @@ namespace _5GAutoTool
                         filename = "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_TSE/IMD_TSE_AC_COUPLE_n78_DL_1H";
                     }
                 }
-                n9020a.WriteString(":MMEM:LOAD:STAT " + "\"" + filename + "\"", true);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + filename + "\"");
                 Log("N9020A load: " + filename);
             }
             catch
@@ -790,43 +798,43 @@ namespace _5GAutoTool
             try
             {
                 //mode preset
-                n9020a.WriteString(":SYST:PRES", true);
+                SendCommand(":SYST:PRES");
                 //Set Spectrum Swept SA 
-                n9020a.WriteString(":INST:CONF:SA:SAN", true);
+                SendCommand(":INST:CONF:SA:SAN");
                 //set parameters                
-                n9020a.WriteString($":SENS:BAND {rng.ResBW}", true);           //set ResBW            
-                n9020a.WriteString($":SENS:BAND:VID {rng.VidBW}", true);     //set VidBW            
-                n9020a.WriteString($"FREQ:STOP {rng.StopFreq}", true);          //set stop freq                
-                n9020a.WriteString($":FREQ:STAR {rng.StartFreq}", true);    //set start freq
+                SendCommand($":SENS:BAND {rng.ResBW}");           //set ResBW            
+                SendCommand($":SENS:BAND:VID {rng.VidBW}");     //set VidBW            
+                SendCommand($"FREQ:STOP {rng.StopFreq}");          //set stop freq                
+                SendCommand($":FREQ:STAR {rng.StartFreq}");    //set start freq
                 // set RF Coupling
-                n9020a.WriteString($":INP:COUP {rng.RFCoupling}", true);
+                SendCommand($":INP:COUP {rng.RFCoupling}");
                 // set trace1 type as average 
-                n9020a.WriteString($":TRAC1:TYPE {rng.TraceType}", true);
+                SendCommand($":TRAC1:TYPE {rng.TraceType}");
                 // set detector as RMS
-                n9020a.WriteString($":DET:TRAC1 {rng.Detector}", true);
+                SendCommand($":DET:TRAC1 {rng.Detector}");
                 //set limit value
-                n9020a.WriteString(":CALC:LLIN1:DISP ON", true); //display limit line 1
-                n9020a.WriteString(":CALC:LLIN:ALL:DEL", true); //delete all previous limit first
-                n9020a.WriteString($":CALC:LLIN1:DATA {rng.StartFreq}, {rng.ABSStartLim}, 0, {rng.StopFreq}, {rng.ABSStopLim}, 1", true);
+                SendCommand(":CALC:LLIN1:DISP ON"); //display limit line 1
+                SendCommand(":CALC:LLIN:ALL:DEL"); //delete all previous limit first
+                SendCommand($":CALC:LLIN1:DATA {rng.StartFreq}, {rng.ABSStartLim}, 0, {rng.StopFreq}, {rng.ABSStopLim}, 1");
 
                 //load complex correction
-                n9020a.WriteString($":MMEM:LOAD:CCOR 1, {rng.CorrectionFile}", true);
-                n9020a.WriteString(":CCOR:CSET:SEL 1", true);
-                n9020a.WriteString(":CCOR:CSET ON", true); //turn on correction
-                n9020a.WriteString("SENS:CORR:CSET:ALL ON", true); //apply correction
+                SendCommand($":MMEM:LOAD:CCOR 1, {rng.CorrectionFile}");
+                SendCommand(":CCOR:CSET:SEL 1");
+                SendCommand(":CCOR:CSET ON"); //turn on correction
+                SendCommand("SENS:CORR:CSET:ALL ON"); //apply correction
                 //turn on marker table 
                 System.Threading.Thread.Sleep(1000); //can thiet
-                n9020a.WriteString("CALC:MARK:TABL ON", true);
-                n9020a.WriteString(":CALC:MARK1:MODE POS", true);
+                SendCommand("CALC:MARK:TABL ON");
+                SendCommand(":CALC:MARK1:MODE POS");
 
                 //set Average/hold number
                 System.Threading.Thread.Sleep(1000); //can thiet
-                n9020a.WriteString($":SENS:AVER:COUN {rng.AveNum}", true);
-                n9020a.WriteString(":SENS:AVER:CLE", true); //start new counting
+                SendCommand($":SENS:AVER:COUN {rng.AveNum}");
+                SendCommand(":SENS:AVER:CLE"); //start new counting
 
                 //waiting for measurement stable
                 System.Threading.Thread.Sleep(5000); //waiting for counting up to AverNum
-                n9020a.WriteString("CALC:MARK1:MAX", true); //set marker 1 peak search
+                SendCommand("CALC:MARK1:MAX"); //set marker 1 peak search
                 System.Threading.Thread.Sleep(1000);
                 //change to single sweep
                 SingleSweepOnOff(0);
@@ -943,31 +951,31 @@ namespace _5GAutoTool
             {
                 if (onOff == 0)
                 {
-                    n9020a.WriteString("INIT:CONT OFF");
+                    SendCommand("INIT:CONT OFF");
                     System.Threading.Thread.Sleep(5000); //time for VSA change to Ready
                     Log("N9020A: Changed to Single Sweep");
                 }
                 else if (onOff == 1)
                 {
-                    n9020a.WriteString($"INIT:CONT ON");
+                    SendCommand($"INIT:CONT ON");
                     //System.Threading.Thread.Sleep(2000); //time for VSA change to Ready
                     Log("N9020A: Changed to Continous Sweep");
                 }
                 else
                 {
-                    Log("[Error]N9020A: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
+                    Log("N9020A: Init SingleSweep/ContinousSweep parameter invalid", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                Log("[Error]N9020A: Change Single Sweep mode got an error! " + ex.Message, LogLevel.ERROR);
+                Log("N9020A: Change Single Sweep mode got an error! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void TakeScreenshot(string filePathVSA)
         {
             try
             {
-                n9020a.WriteString($":MMEM:STOR:SCR \"{filePathVSA}\"");
+                SendCommand($":MMEM:STOR:SCR \"{filePathVSA}\"");
 
                 Log($"N9020A Screenshot saved to: {filePathVSA}");
                 //save to remote PC
@@ -975,21 +983,21 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                Log("[Error]N9020A:Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
+                Log("N9020A:Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void SaveCSVFile(string filePathVSA)
         {
             try
             {
-                n9020a.WriteString($":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\""); //save the marker table
+                SendCommand($":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\""); //save the marker table
                 Log($"N9020A saved measurement data to: {filePathVSA}");
                 //save to remote PC
                 TransferFileToPC(filePathVSA);
             }
             catch (Exception ex)
             {
-                Log("[Error]N9020A Save data fail! " + ex.Message, LogLevel.ERROR);
+                Log("N9020A Save data fail! " + ex.Message, LogLevel.ERROR);
             }
         }
 

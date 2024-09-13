@@ -33,7 +33,7 @@
             aclrAlt1Lower = "ERROR";
             aclrAlt1Upper = "ERROR";
             outpMeas = "ERROR";
-            Mode = "ACLR_" + NRTM + "_" + setBW + "MHz_TDD";
+            Mode = "ACLR_" + NRTM + "_" + setBW + "Mhz_TDD";
             try
             {
                 System.Threading.Thread.Sleep(1000);

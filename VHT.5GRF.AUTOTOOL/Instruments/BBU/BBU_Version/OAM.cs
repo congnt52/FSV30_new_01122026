@@ -498,13 +498,13 @@ namespace _5GAutoTool
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send("TST NRTM: DUId=1, TM=" + TM + ";");
+                    string cmd = $"TST NRTM: DUId=1, TM={TM};";
+                    oam.Send(cmd);
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
                     if (json.status == 0)
                     {
-                        Log("Run :" + NRTM);
                         foreach (Root item in json.data)
                         {
                             Log(item.Sample0 + "\n" + item.Sample1 + "\n" + item.Sample2);
