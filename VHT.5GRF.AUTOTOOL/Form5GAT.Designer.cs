@@ -30,13 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title4 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -144,10 +140,15 @@
             this.clTctTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lvwLog = new System.Windows.Forms.ListView();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.splitContainer2 = new System.Windows.Forms.SplitContainer();
+            this.splitContainer3 = new System.Windows.Forms.SplitContainer();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.grdParams = new System.Windows.Forms.DataGridView();
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -160,9 +161,23 @@
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
-            this.tableLayoutPanel1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
+            this.splitContainer1.Panel1.SuspendLayout();
+            this.splitContainer1.Panel2.SuspendLayout();
+            this.splitContainer1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).BeginInit();
+            this.splitContainer2.Panel1.SuspendLayout();
+            this.splitContainer2.Panel2.SuspendLayout();
+            this.splitContainer2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).BeginInit();
+            this.splitContainer3.Panel1.SuspendLayout();
+            this.splitContainer3.Panel2.SuspendLayout();
+            this.splitContainer3.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
+            this.tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grdParams)).BeginInit();
             this.SuspendLayout();
             // 
             // menuStripControl
@@ -177,7 +192,7 @@
             this.menuStripControl.Location = new System.Drawing.Point(0, 0);
             this.menuStripControl.Name = "menuStripControl";
             this.menuStripControl.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
-            this.menuStripControl.Size = new System.Drawing.Size(1539, 24);
+            this.menuStripControl.Size = new System.Drawing.Size(1437, 24);
             this.menuStripControl.TabIndex = 0;
             this.menuStripControl.Text = "menuStrip1";
             // 
@@ -324,9 +339,10 @@
             this.trvTestCases.Location = new System.Drawing.Point(6, 34);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(341, 386);
+            this.trvTestCases.Size = new System.Drawing.Size(340, 365);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
+            this.trvTestCases.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterSelect);
             this.trvTestCases.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.trvTestCases_NodeMouseClick);
             // 
             // txtRRUSerial
@@ -380,14 +396,16 @@
             // 
             // grpControl
             // 
+            this.grpControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpControl.Controls.Add(this.picLogoVHT);
             this.grpControl.Controls.Add(this.groupBox1);
             this.grpControl.Controls.Add(this.label26);
             this.grpControl.Controls.Add(this.txtRRUSerial);
             this.grpControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpControl.Location = new System.Drawing.Point(3, 3);
+            this.grpControl.Location = new System.Drawing.Point(6, 3);
             this.grpControl.Name = "grpControl";
-            this.grpControl.Size = new System.Drawing.Size(353, 190);
+            this.grpControl.Size = new System.Drawing.Size(352, 178);
             this.grpControl.TabIndex = 11;
             this.grpControl.TabStop = false;
             this.grpControl.Text = "OQC STATION";
@@ -449,36 +467,39 @@
             // 
             // proLoad
             // 
-            this.proLoad.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.proLoad.Location = new System.Drawing.Point(362, 638);
+            this.proLoad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.proLoad.Location = new System.Drawing.Point(427, 8);
             this.proLoad.Name = "proLoad";
-            this.proLoad.Size = new System.Drawing.Size(569, 20);
+            this.proLoad.Size = new System.Drawing.Size(560, 15);
             this.proLoad.TabIndex = 12;
             // 
             // lblStatusProgress
             // 
-            this.lblStatusProgress.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblStatusProgress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.lblStatusProgress.AutoSize = true;
             this.lblStatusProgress.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusProgress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.lblStatusProgress.Location = new System.Drawing.Point(3, 645);
+            this.lblStatusProgress.Location = new System.Drawing.Point(3, 0);
             this.lblStatusProgress.Name = "lblStatusProgress";
-            this.lblStatusProgress.Size = new System.Drawing.Size(33, 16);
+            this.lblStatusProgress.Size = new System.Drawing.Size(33, 31);
             this.lblStatusProgress.TabIndex = 14;
             this.lblStatusProgress.Text = "N/A";
+            this.lblStatusProgress.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblRuntime
             // 
-            this.lblRuntime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblRuntime.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblRuntime.AutoSize = true;
             this.lblRuntime.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRuntime.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblRuntime.Location = new System.Drawing.Point(1408, 641);
+            this.lblRuntime.Location = new System.Drawing.Point(1314, 0);
             this.lblRuntime.Name = "lblRuntime";
-            this.lblRuntime.Size = new System.Drawing.Size(99, 20);
+            this.lblRuntime.Size = new System.Drawing.Size(99, 31);
             this.lblRuntime.TabIndex = 14;
             this.lblRuntime.Text = "00 : 00 : 00";
+            this.lblRuntime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // timerProcess
             // 
@@ -499,14 +520,13 @@
             // 
             this.grpConfig.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel1.SetColumnSpan(this.grpConfig, 2);
             this.grpConfig.Controls.Add(this.groupBox6);
             this.grpConfig.Controls.Add(this.groupBox3);
             this.grpConfig.Controls.Add(this.groupBox5);
             this.grpConfig.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpConfig.Location = new System.Drawing.Point(362, 3);
+            this.grpConfig.Location = new System.Drawing.Point(3, 3);
             this.grpConfig.Name = "grpConfig";
-            this.grpConfig.Size = new System.Drawing.Size(1145, 190);
+            this.grpConfig.Size = new System.Drawing.Size(1037, 196);
             this.grpConfig.TabIndex = 7;
             this.grpConfig.TabStop = false;
             this.grpConfig.Text = "CONFIGURATION";
@@ -526,9 +546,9 @@
             this.groupBox6.Controls.Add(this.label6);
             this.groupBox6.Controls.Add(this.label9);
             this.groupBox6.Controls.Add(this.label8);
-            this.groupBox6.Location = new System.Drawing.Point(437, 26);
+            this.groupBox6.Location = new System.Drawing.Point(437, 23);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(340, 162);
+            this.groupBox6.Size = new System.Drawing.Size(326, 165);
             this.groupBox6.TabIndex = 30;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "RRU Config";
@@ -646,9 +666,9 @@
             this.groupBox3.Controls.Add(this.label13);
             this.groupBox3.Controls.Add(this.txtOOB1);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox3.Location = new System.Drawing.Point(783, 26);
+            this.groupBox3.Location = new System.Drawing.Point(769, 23);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(355, 162);
+            this.groupBox3.Size = new System.Drawing.Size(294, 165);
             this.groupBox3.TabIndex = 29;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Out of band Blocking";
@@ -1168,11 +1188,12 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.Location = new System.Drawing.Point(362, 199);
+            this.tabControl1.Location = new System.Drawing.Point(9, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(569, 429);
+            this.tabControl1.Size = new System.Drawing.Size(484, 383);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
@@ -1181,7 +1202,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 27);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(561, 398);
+            this.tabPage1.Size = new System.Drawing.Size(476, 352);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1209,7 +1230,7 @@
             this.lvwResult.Location = new System.Drawing.Point(7, 7);
             this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(548, 386);
+            this.lvwResult.Size = new System.Drawing.Size(463, 340);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -1269,7 +1290,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 27);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(561, 398);
+            this.tabPage2.Size = new System.Drawing.Size(476, 352);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1279,43 +1300,17 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea4.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea4);
-            legend4.Name = "Legend1";
-            this.chart1.Legends.Add(legend4);
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
             this.chart1.Location = new System.Drawing.Point(10, 6);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(1137, 292);
+            this.chart1.Size = new System.Drawing.Size(1167, 294);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title4.Name = "Power";
-            this.chart1.Titles.Add(title4);
-            // 
-            // tableLayoutPanel1
-            // 
-            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel1.ColumnCount = 3;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Controls.Add(this.proLoad, 1, 2);
-            this.tableLayoutPanel1.Controls.Add(this.grpControl, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.tabControl1, 1, 1);
-            this.tableLayoutPanel1.Controls.Add(this.lblRuntime, 2, 2);
-            this.tableLayoutPanel1.Controls.Add(this.lblStatusProgress, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.groupBox2, 2, 1);
-            this.tableLayoutPanel1.Controls.Add(this.grpConfig, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.groupBox4, 0, 1);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 27);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1510, 661);
-            this.tableLayoutPanel1.TabIndex = 31;
+            title1.Name = "Power";
+            this.chart1.Titles.Add(title1);
             // 
             // groupBox2
             // 
@@ -1324,9 +1319,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox2.Controls.Add(this.lvwLog);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(937, 199);
+            this.groupBox2.Location = new System.Drawing.Point(3, 12);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(570, 429);
+            this.groupBox2.Size = new System.Drawing.Size(541, 379);
             this.groupBox2.TabIndex = 31;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "LOG";
@@ -1336,14 +1331,16 @@
             this.lvwLog.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.lvwLog.BackColor = System.Drawing.SystemColors.MenuText;
+            this.lvwLog.BackColor = System.Drawing.SystemColors.WindowText;
+            this.lvwLog.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lvwLog.FullRowSelect = true;
             this.lvwLog.HideSelection = false;
             this.lvwLog.Location = new System.Drawing.Point(15, 34);
             this.lvwLog.Name = "lvwLog";
-            this.lvwLog.Size = new System.Drawing.Size(549, 389);
+            this.lvwLog.Size = new System.Drawing.Size(536, 339);
             this.lvwLog.TabIndex = 0;
             this.lvwLog.UseCompatibleStateImageBehavior = false;
+            this.lvwLog.View = System.Windows.Forms.View.Details;
             // 
             // groupBox4
             // 
@@ -1352,12 +1349,117 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox4.Controls.Add(this.trvTestCases);
             this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox4.Location = new System.Drawing.Point(3, 199);
+            this.groupBox4.Location = new System.Drawing.Point(6, 190);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(353, 429);
+            this.groupBox4.Size = new System.Drawing.Size(352, 408);
             this.groupBox4.TabIndex = 16;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "TREE VIEW";
+            // 
+            // splitContainer1
+            // 
+            this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.splitContainer1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.splitContainer1.Location = new System.Drawing.Point(12, 27);
+            this.splitContainer1.Name = "splitContainer1";
+            // 
+            // splitContainer1.Panel1
+            // 
+            this.splitContainer1.Panel1.Controls.Add(this.grpControl);
+            this.splitContainer1.Panel1.Controls.Add(this.groupBox4);
+            this.splitContainer1.Panel1MinSize = 200;
+            // 
+            // splitContainer1.Panel2
+            // 
+            this.splitContainer1.Panel2.Controls.Add(this.splitContainer2);
+            this.splitContainer1.Panel2MinSize = 300;
+            this.splitContainer1.Size = new System.Drawing.Size(1416, 603);
+            this.splitContainer1.SplitterDistance = 363;
+            this.splitContainer1.SplitterWidth = 2;
+            this.splitContainer1.TabIndex = 32;
+            // 
+            // splitContainer2
+            // 
+            this.splitContainer2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.splitContainer2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer2.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer2.Name = "splitContainer2";
+            this.splitContainer2.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            // 
+            // splitContainer2.Panel1
+            // 
+            this.splitContainer2.Panel1.Controls.Add(this.grpConfig);
+            this.splitContainer2.Panel1MinSize = 150;
+            // 
+            // splitContainer2.Panel2
+            // 
+            this.splitContainer2.Panel2.Controls.Add(this.splitContainer3);
+            this.splitContainer2.Panel2MinSize = 400;
+            this.splitContainer2.Size = new System.Drawing.Size(1051, 603);
+            this.splitContainer2.SplitterDistance = 201;
+            this.splitContainer2.SplitterWidth = 2;
+            this.splitContainer2.TabIndex = 0;
+            // 
+            // splitContainer3
+            // 
+            this.splitContainer3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.splitContainer3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer3.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer3.Name = "splitContainer3";
+            // 
+            // splitContainer3.Panel1
+            // 
+            this.splitContainer3.Panel1.Controls.Add(this.tabControl1);
+            this.splitContainer3.Panel1MinSize = 150;
+            // 
+            // splitContainer3.Panel2
+            // 
+            this.splitContainer3.Panel2.Controls.Add(this.groupBox2);
+            this.splitContainer3.Panel2MinSize = 150;
+            this.splitContainer3.Size = new System.Drawing.Size(1051, 400);
+            this.splitContainer3.SplitterDistance = 498;
+            this.splitContainer3.SplitterWidth = 2;
+            this.splitContainer3.TabIndex = 0;
+            // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel1.ColumnCount = 3;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.tableLayoutPanel1.Controls.Add(this.lblRuntime, 2, 0);
+            this.tableLayoutPanel1.Controls.Add(this.proLoad, 1, 0);
+            this.tableLayoutPanel1.Controls.Add(this.lblStatusProgress, 0, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 643);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 1;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1416, 31);
+            this.tableLayoutPanel1.TabIndex = 31;
+            // 
+            // tabPage3
+            // 
+            this.tabPage3.Controls.Add(this.grdParams);
+            this.tabPage3.Location = new System.Drawing.Point(4, 27);
+            this.tabPage3.Name = "tabPage3";
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(476, 352);
+            this.tabPage3.TabIndex = 2;
+            this.tabPage3.Text = "PARAMS";
+            this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // grdParams
+            // 
+            this.grdParams.BackgroundColor = System.Drawing.SystemColors.Window;
+            this.grdParams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.grdParams.Location = new System.Drawing.Point(10, 7);
+            this.grdParams.Name = "grdParams";
+            this.grdParams.Size = new System.Drawing.Size(455, 339);
+            this.grdParams.TabIndex = 0;
             // 
             // Form5GAT
             // 
@@ -1367,8 +1469,8 @@
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.SystemColors.Control;
-
-            this.ClientSize = new System.Drawing.Size(1539, 700);
+            this.ClientSize = new System.Drawing.Size(1437, 678);
+            this.Controls.Add(this.splitContainer1);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.menuStripControl);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1397,10 +1499,24 @@
             this.tabPage1.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox4.ResumeLayout(false);
+            this.splitContainer1.Panel1.ResumeLayout(false);
+            this.splitContainer1.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
+            this.splitContainer1.ResumeLayout(false);
+            this.splitContainer2.Panel1.ResumeLayout(false);
+            this.splitContainer2.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).EndInit();
+            this.splitContainer2.ResumeLayout(false);
+            this.splitContainer3.Panel1.ResumeLayout(false);
+            this.splitContainer3.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).EndInit();
+            this.splitContainer3.ResumeLayout(false);
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
+            this.tabPage3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.grdParams)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1514,11 +1630,16 @@
         private System.Windows.Forms.ToolStripMenuItem duplicateFromFileToolStripMenuItem;
         private System.Windows.Forms.CheckBox chckExcludeCoLoRange;
         private System.Windows.Forms.ToolStripMenuItem createATTFilesToolStripMenuItem;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.ListView lvwLog;
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.GroupBox groupBox6;
+        private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.SplitContainer splitContainer2;
+        private System.Windows.Forms.SplitContainer splitContainer3;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.TabPage tabPage3;
+        private System.Windows.Forms.DataGridView grdParams;
     }
 }
 

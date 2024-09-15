@@ -12,6 +12,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml.Linq;
+//using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
 //using Microsoft.Office.Interop.Excel;
 using Application = System.Windows.Forms.Application;
 using Excel = Microsoft.Office.Interop.Excel;
@@ -502,8 +504,7 @@ namespace _5GAutoTool
                 LogText("Load Clause : Fail", LogLevel.ERROR);
             }
             //=========================
-        }
-
+        }        
         // VALUE CHANGED EVENT ======================================
 
         // Loading Progress Bar
@@ -586,50 +587,78 @@ namespace _5GAutoTool
 
         public void OpenFileData(string filename)
         {
-            // Create Excel application instance
-            Excel.Application xlApp = new Excel.Application();
-            Excel.Workbook xlWorkbook = null;
-            string content = "";
-            // Check if file exists
-            if (!File.Exists(filename))
-            {
-                LogText("File does not exist.", LogLevel.ERROR);
-                return;
-            }
+            //=====tam thoi comment lai======
+            //// Create Excel application instance
+            //Excel.Application xlApp = new Excel.Application();
+            //Excel.Workbook xlWorkbook = null;
+            //string content = "";
+            //// Check if file exists
+            //if (!File.Exists(filename))
+            //{
+            //    LogText("File does not exist.", LogLevel.ERROR);
+            //    return;
+            //}
+            //try
+            //{
+            //    // Open the Excel file
+            //    xlWorkbook = xlApp.Workbooks.Open(filename);
+            //    Excel.Worksheet xlWorksheet = xlWorkbook.Sheets[1]; // Assuming data is on the first sheet
+            //    Excel.Range xlRange = xlWorksheet.UsedRange;
+            //    int rowCount = xlRange.Rows.Count;
+            //    int colCount = xlRange.Columns.Count;
+            //    //Load noi dung bai do tu file excel vao mang loadExcel
+            //    Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
+            //    for (int i = 2; i <= rowCount; i++)
+            //    {
+            //        //string tmp = xlRange.Cells[i, 1].Value.ToString(); && xlRange.Cells[i, 1].Value.StartsWith("+ ")
+            //        if (xlRange.Cells[i, 1].Value != null)
+            //        {
+            //            string tmp = xlRange.Cells[i, 1].Value.ToString();
+            //            if (tmp.StartsWith("+ "))
+            //            {
+            //                // Console.WriteLine($"tmp{i}= {tmp}");
+            //            }
+
+            //            content += xlRange.Cells[i, 1].Value.ToString() + '\n';
+            //        }
+            //        for (int j = 1; j <= colCount; j++)
+            //        {
+            //            if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
+            //            {
+            //                string str = xlRange.Cells[i, j].Value.ToString();
+            //                loadExcelClause[i - 1, j - 1] = str;
+            //            }
+            //        }
+            //    }
+            //    // Populate tree view
+            //    PopulateTreeViewTest(content);
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show("Error: " + ex.Message);
+            //}
+            //finally
+            //{
+            //    // Close Excel workbook and quit Excel application
+            //    xlWorkbook?.Close(false);
+            //    xlApp?.Quit();
+
+            //    // Release COM objects
+            //    System.Runtime.InteropServices.Marshal.ReleaseComObject(xlWorkbook);
+            //    System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
+
+            //    // Force garbage collection to release memory
+            //    GC.Collect();
+            //    GC.WaitForPendingFinalizers();
+            //}
+            TestcaseNode testcaseNode = new TestcaseNode("test");
+            testcaseNode.PopulateTreeViewFromExcel(filename, trvTestCases);
+        }
+        private void PopulateTreeViewTest(string content)
+        {        
             try
-            {
-                // Open the Excel file
-                xlWorkbook = xlApp.Workbooks.Open(filename);
-                Excel.Worksheet xlWorksheet = xlWorkbook.Sheets[1]; // Assuming data is on the first sheet
-                Excel.Range xlRange = xlWorksheet.UsedRange;
-                int rowCount = xlRange.Rows.Count;
-                int colCount = xlRange.Columns.Count;
-                //Load noi dung bai do tu file excel vao mang loadExcel
-                Array.Clear(loadExcelClause, 0, loadExcelClause.Length);
-                for (int i = 2; i <= rowCount; i++)
-                {
-                    //string tmp = xlRange.Cells[i, 1].Value.ToString(); && xlRange.Cells[i, 1].Value.StartsWith("+ ")
-                    if (xlRange.Cells[i, 1].Value != null)
-                    {
-                        string tmp = xlRange.Cells[i, 1].Value.ToString();
-                        if (tmp.StartsWith("+ "))
-                        {
-                            // Console.WriteLine($"tmp{i}= {tmp}");
-                        }
-
-                        content += xlRange.Cells[i, 1].Value.ToString() + '\n';
-                    }
-                    for (int j = 1; j <= colCount; j++)
-                    {
-                        if (xlRange.Cells[i, 1].Value != null && xlRange.Cells[i, j].Value != null)
-                        {
-                            string str = xlRange.Cells[i, j].Value.ToString();
-                            loadExcelClause[i - 1, j - 1] = str;
-                        }
-                    }
-                }
-
-                // Clear existing nodes
+            {               
+                //populate treeview from data 
                 trvTestCases.Nodes.Clear();
                 string file_contents = content;
                 //Console.WriteLine(content);
@@ -659,25 +688,57 @@ namespace _5GAutoTool
 
                 // Expand all nodes
                 trvTestCases.ExpandAll();
+
+                ////add icon
+                //trvTestCases.ImageList = new ImageList();
+
+                //trvTestCases.ImageList.Images.Add("pending", Image.FromFile(Path.Combine(Application.StartupPath, "Images", "Pending.png")));
+                //trvTestCases.ImageList.Images.Add("passed", Image.FromFile(Path.Combine(Application.StartupPath, "Images", "Passed.png")));
+                //trvTestCases.ImageList.Images.Add("failed", Image.FromFile(Path.Combine(Application.StartupPath, "Images", "Failed.png")));
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message);
+                LogText("Cannot populate treeview! "+ ex.Message, LogLevel.ERROR);
             }
-            finally
+        }
+
+        //private void SetTreeViewStatus(TreeView trv, bool isDefault = false)
+        //{
+        //    //set all 
+        //    foreach (TreeNode node in trv.Nodes)
+        //    {
+        //        if (node.Checked)
+        //        {
+        //            checkedNodes.Add(node);
+        //        }
+
+        //        // Recursive call for child nodes
+        //        if (node.Nodes.Count > 0)
+        //        {
+        //            checkedNodes.AddRange(GetCheckedNodes(node.Nodes));
+        //        }
+        //    }
+        //}
+
+
+        private List<TreeNode> GetCheckedNodes(TreeNodeCollection nodes)
+        {
+            List<TreeNode> checkedNodes = new List<TreeNode>();
+
+            foreach (TreeNode node in nodes)
             {
-                // Close Excel workbook and quit Excel application
-                xlWorkbook?.Close(false);
-                xlApp?.Quit();
+                if (node.Checked)
+                {
+                    checkedNodes.Add(node);
+                }
 
-                // Release COM objects
-                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlWorkbook);
-                System.Runtime.InteropServices.Marshal.ReleaseComObject(xlApp);
-
-                // Force garbage collection to release memory
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
+                // Recursive call for child nodes
+                if (node.Nodes.Count > 0)
+                {
+                    checkedNodes.AddRange(GetCheckedNodes(node.Nodes));
+                }
             }
+            return checkedNodes;
         }
 
         private void ExitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -919,13 +980,7 @@ namespace _5GAutoTool
             //10.1.2024 - clear Chart
             //chart1.Series.Clear();
 
-
-
-            //start time 
-            //LogText("-----------------------------------------------------------");
-            //LogText("MEASUREMENT START: " + DateTime.Now.ToString("f"));
-            //LogText("-----------------------------------------------------------");
-            LogTextDashedLine($"MEASUREMENT START: {DateTime.Now.ToString("f")}");
+            LogTextDashedLine($"======= MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
 
             for (int i = 0; i < numberMeasClause; i++) //    measClause.GetLength(0)    
             {
@@ -3360,6 +3415,7 @@ namespace _5GAutoTool
             BBU.StopProcess();
 
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
+            clearFlag = true;
         }
 
         #region Testing log
@@ -4136,12 +4192,12 @@ namespace _5GAutoTool
             //log view
             lvwLog.Clear();
             lvwLog.View = System.Windows.Forms.View.Details;
-            lvwLog.HeaderStyle = ColumnHeaderStyle.None;
+            lvwLog.HeaderStyle = ColumnHeaderStyle.None;            
             lvwLog.Columns.Add("Timestamp");
             lvwLog.Columns.Add("Level");
             lvwLog.Columns.Add("Message");
+            lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             log.setInstance(log);
-            LogText("Start measurement", LogLevel.WARN);
 
             string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
             string textFile = directionPathTemplate + "config.txt";
@@ -4212,6 +4268,23 @@ namespace _5GAutoTool
             VSG2.Disconnect();
             VSG3.Disconnect();
         }
+
+        private void trvTestCases_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            if (e.Node.Tag is TestcaseNode testcaseNode)
+            {
+                ShowParameters(grdParams, testcaseNode);
+            }
+        }
+        public static void ShowParameters(DataGridView dtGridView, TestcaseNode testcaseNode)
+        {
+            //DataTable transposedTable = TransposeTable(testcaseNode.Parameters);
+            //dtGridView.DataSource = transposedTable;
+            dtGridView.DataSource = testcaseNode.Parameters;
+            // Display the DataTable in the DataGridView                
+            dtGridView.AutoResizeColumns((DataGridViewAutoSizeColumnsMode)ColumnHeaderAutoResizeStyle.ColumnContent);
+        }
+
         //VSAConnection
         //
         public void VSAConnection(string IP, string Cmd, string instrument, out string manufacturer, out string model, out string serial)
@@ -4884,8 +4957,12 @@ namespace _5GAutoTool
 
         }
 
-        private void PrintTable(List<string> headers, List<string[]> data)
+        private void PrintTable(List<string> headers, List<string[]> data, bool isBorderOutside = true)
         {
+            if(isBorderOutside)
+            {
+
+            }
             log.PrintTable(headers, data);
         }
         ////print table to consle - da chay, tam thoi comment lai

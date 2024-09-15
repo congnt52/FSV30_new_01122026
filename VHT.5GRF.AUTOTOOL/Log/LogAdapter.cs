@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Agilent.SA.Vsa;
+using Renci.SshNet.Messages;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -48,9 +50,17 @@ namespace _5GAutoTool
         }
 
         public LogAdapter(ListView listView, Form5GAT mainForm)
-        {
-            _listView = listView;
+        {            
             this.mainForm = mainForm;
+            _listView = listView;
+            _listView.Columns.Clear();
+            //setup list view
+            //_listView.View = System.Windows.Forms.View.Details;
+            //_listView.Columns[0].Width = 100;
+            //_listView.Columns[1].Width = 50;
+            //_listView.Columns[2].Width = 400;
+            //_listView.AllowColumnReorder = true;
+
         }
 
 
@@ -177,6 +187,8 @@ namespace _5GAutoTool
             {
                 PrintRow(row, columnWidths);
             }
+            // Print separator
+            PrintSeparator(columnWidths);
         }
 
         private int[] GetColumnWidths(List<string> headers, List<string[]> data)
@@ -208,7 +220,7 @@ namespace _5GAutoTool
             {
                 //Console.Write(row[i].PadRight(columnWidths[i] + 2));
                 string tmpData = row[i]??"";
-                rowData += tmpData.PadRight(columnWidths[i] + 1);
+                rowData += tmpData.PadRight(columnWidths[i]);
             }
             Log(rowData, LogLevel.DASH);
         }
@@ -218,10 +230,8 @@ namespace _5GAutoTool
             string separator = "";
             foreach (var width in columnWidths)
             {
-                Console.Write(new string('-', width + 3));
-                separator += new string('-', width + 3);
+                separator += new string('-', width);
             }
-            Console.WriteLine();
             Log(separator, LogLevel.DASH);
         }
 
@@ -294,34 +304,104 @@ namespace _5GAutoTool
         }
         private void Append(string timestamp, LogLevel logLevel, string logMessage)
         {
-            _listView.Invoke((MethodInvoker)delegate
+            //Task.Run(() =>
+            //{
+            //    if (_listview.invokerequired)
+            //    {
+            //        _listview.invoke(new action(() =>
+            //        {
+            //            addlogtolistview(timestamp, loglevel, logmessage);
+            //        }));
+            //    }
+            //    else
+            //    {
+            //        addlogtolistview(timestamp, loglevel, logmessage);
+            //    }
+            //});
+            if (_listView.InvokeRequired)
             {
-                ListViewItem newItem = new ListViewItem(timestamp);
-                string logLvl = (logLevel != LogLevel.DASH)? $"[{logLevel}]" : "";
-                newItem.SubItems.Add(logLvl);
-                newItem.SubItems.Add(logMessage);
-                newItem.ForeColor = GetLogLevelColor(logLevel);
-                _listView.Items.Add(newItem);
-                _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
-                // Scroll to the last item
-                _listView.EnsureVisible(_listView.Items.Count - 1);
+                _listView.Invoke(new Action(() =>
+                {
+                    AddLogToListView(timestamp, logLevel, logMessage);
+                }));
+            }
+            else
+            {
+                AddLogToListView(timestamp, logLevel, logMessage);
+            }
 
-                //save to log file
-                string serial = mainForm.RruSerial.Trim()?? "";
-                string time = DateTime.Now.ToString("ddMMyyyy");
-                string directoryPath = mainForm.directionPathTemplate + "logs" + "\\" + time;
-                DirectoryInfo directory = new DirectoryInfo(directoryPath);
-                directory.Create();
-                string filepath = directoryPath + "\\" + serial + "_" + time + ".txt";
-                FileStream fs = new FileStream(filepath, FileMode.Append);
-                StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8);
+            //_listView.Invoke((MethodInvoker)delegate
+            //{
+            //    _listView.BeginUpdate();
+
+            //    ListViewItem newItem = new ListViewItem(timestamp);
+            //    string logLvl = (logLevel != LogLevel.DASH)? $"[{logLevel}]" : "";
+            //    newItem.SubItems.Add(logLvl);
+            //    newItem.SubItems.Add(logMessage);
+            //    newItem.ForeColor = GetLogLevelColor(logLevel);
+            //    _listView.Items.Add(newItem);
+            //    _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            //    // Scroll to the last item
+            //    _listView.EnsureVisible(_listView.Items.Count - 1);
+
+            //    _listView.EndUpdate();
+
+            //    //save to log file
+            //    try
+            //    {
+            //        SaveLogToFile(timestamp, logLvl, logMessage);
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        Log("Error saving log to file: " + ex.Message,  LogLevel.ERROR);
+            //    }
+            //});
+        }
+        private void AddLogToListView(string timestamp, LogLevel logLevel, string logMessage)
+        {
+            _listView.BeginUpdate();
+
+            ListViewItem newItem = new ListViewItem(timestamp);
+            string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "";
+            newItem.SubItems.Add(logLvl);
+            newItem.SubItems.Add(logMessage);
+            newItem.ForeColor = GetLogLevelColor(logLevel);
+            _listView.Items.Add(newItem);
+            _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            // Scroll to the last item
+            _listView.EnsureVisible(_listView.Items.Count - 1);
+
+            _listView.EndUpdate();
+
+            //save to log file
+            try
+            {
+                SaveLogToFile(timestamp, logLvl, logMessage);
+            }
+            catch (Exception ex)
+            {
+                Log("Error saving log to file: " + ex.Message, LogLevel.ERROR);
+            }
+        }
+        private void SaveLogToFile(string timestamp, string logLvl, string logMessage)
+        {
+            string serial = mainForm.RruSerial?.Trim() ?? "";
+            string time = DateTime.Now.ToString("ddMMyyyy");
+            string directoryPath = Path.Combine(mainForm.directionPathTemplate, "logs", time);
+
+            // Ensure the directory exists
+            Directory.CreateDirectory(directoryPath);
+
+            // Build the log file path
+            string filepath = Path.Combine(directoryPath, $"{serial}_{time}.txt");
+
+            // Use StreamWriter with 'using' to ensure proper disposal
+            using (FileStream fs = new FileStream(filepath, FileMode.Append, FileAccess.Write, FileShare.Read))
+            using (StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8))
+            {
                 string text = $"{timestamp}:\t{logLvl}\t{logMessage}";
                 sWriter.WriteLine(text);
-                sWriter.Flush();
-                fs.Close();
-
-
-            });
+            }
         }
         private Color GetLogLevelColor(LogLevel logLevel)
         {
