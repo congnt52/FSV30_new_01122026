@@ -17,4 +17,15 @@ namespace _5GAutoTool
             this.UpdateStyles();
         }
     }
+
+    public class DoubleBufferedTreeView : TreeView
+    {
+        public DoubleBufferedTreeView()
+        {
+            this.SetStyle(ControlStyles.OptimizedDoubleBuffer |
+                           ControlStyles.ResizeRedraw |
+                           ControlStyles.AllPaintingInWmPaint, true);
+            this.UpdateStyles();
+        }
+    }
 }

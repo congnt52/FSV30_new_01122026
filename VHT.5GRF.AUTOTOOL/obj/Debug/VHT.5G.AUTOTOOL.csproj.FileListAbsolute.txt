@@ -132,3 +132,359 @@ E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAu
 E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.A.3A7EA54D.Up2Date
 E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
 E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form1.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Failed.png
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Passed.png
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Pending.png
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsole.Tables.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Colors.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Core.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Extensions.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Ivi.Driver.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.KtM941x.Fx45.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.ComponentModel.Annotations.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Ivi.Driver.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+E:\Minhnt59\Pluto_redhat_test\Pluto_160924\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Failed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Passed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\images\Pending.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsole.Tables.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Colors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.KtM941x.Fx45.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.ComponentModel.Annotations.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Ivi.Driver.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.A.3A7EA54D.Up2Date
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Na.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_new\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Running.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Failed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Passed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Pending.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Na.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Running.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsole.Tables.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Colors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.KtM941x.Fx45.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.ComponentModel.Annotations.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.A.3A7EA54D.Up2Date
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\TestPlan.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Failed.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Passed.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Pending.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Na.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Running.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\TestPlan.png
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsole.Tables.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Colors.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Core.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Extensions.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Ivi.Driver.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.KtM941x.Fx45.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.ComponentModel.Annotations.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Ivi.Driver.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form1.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CopyComplete
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\Minhnt59\Pluto_18.09.24_test\Pluto_16.09.24_test\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Failed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Passed.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Pending.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Na.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\Running.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Images\TestPlan.png
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.config
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\5GAutoTool.pdb
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Agilent.SA.Vsa.Interfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsole.Tables.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Colors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\BetterConsoles.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.KtM941x.Fx45.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Keysight.SignalStudio.N7631.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\mcl_pm64.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.ComponentModel.Annotations.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.dll
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Clawfoot.Core.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\CsvHelper.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Microsoft.Bcl.HashCode.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Newtonsoft.Json.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\Renci.SshNet.Async.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Buffers.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Collections.Immutable.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Memory.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Numerics.Vectors.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\bin\Debug\System.Threading.Tasks.Extensions.xml
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.AssemblyReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.ResolveComReference.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_3.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_4.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Chapter6_5.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.CreateATTFiles.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.DuplicateFile.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form1.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Form5GAT.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.ISFreqRange.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupAttenuator.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupBBU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRFSwitch.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupRRU.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSA.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.Properties.Resources.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\_5GAutoTool.SetupVSG.resources
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.GenerateResource.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.AUTOTOOL.csproj.CoreCompileInputs.cache
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe.manifest
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.application
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\VHT.5G.A.3A7EA54D.Up2Date
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.exe
+E:\MinhNT59-Viettel\Git repo\Pluto-Redhat\Pluto_18.9.2024_debug\Pluto\VHT.5GRF.AUTOTOOL\obj\Debug\5GAutoTool.pdb

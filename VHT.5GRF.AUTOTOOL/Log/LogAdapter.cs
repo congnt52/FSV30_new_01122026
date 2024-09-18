@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-//using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace _5GAutoTool
 {
@@ -54,13 +53,6 @@ namespace _5GAutoTool
             this.mainForm = mainForm;
             _listView = listView;
             _listView.Columns.Clear();
-            //setup list view
-            //_listView.View = System.Windows.Forms.View.Details;
-            //_listView.Columns[0].Width = 100;
-            //_listView.Columns[1].Width = 50;
-            //_listView.Columns[2].Width = 400;
-            //_listView.AllowColumnReorder = true;
-
         }
 
 

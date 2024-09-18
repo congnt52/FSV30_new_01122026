@@ -1353,6 +1353,10 @@ namespace _5GAutoTool
             {
                 n9020b.TakeScreenshot(filePathVSA);
             }
+            else if (instrumentVSA == "M9410A")
+            {
+                m9410a.TakeScreenshot(filePathVSA);
+            }
         }
         public void SingleSweepOnOff(int onOff)
         {
@@ -1379,10 +1383,6 @@ namespace _5GAutoTool
         private void LogDashedLine(string message = "")
         {
             LogDashedLine(message);
-        }
-        private void Error(Exception ex, string message = "")
-        {
-            Log($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
         }
 
         public void ACLRPowerMeasurement(int port, string TM, ref double intraACLR, string mode)
@@ -1424,7 +1424,15 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-
+                n9020a.SaveCSVFile(filePath);
+            }
+            else if (instrumentVSA == "N9020B")
+            {
+                n9020b.SaveCSVFile(filePath);
+            }
+            else if (instrumentVSA == "M9410A")
+            {
+                m9410a.SaveCSVFile(filePath);
             }
         }
         public void MakeDir(string dir)

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 
 namespace _5GAutoTool
 {
@@ -727,6 +728,53 @@ namespace _5GAutoTool
             {
                 Log("M9410A load " + filename + " : FAIL" + e);
             }
+        }
+
+        public void TakeScreenshot(string filePathVSA)
+        {
+            try
+            {
+                AgVisa32.viPrintf(xApp, $":MMEM:STOR:SCR \"{filePathVSA}\"\n");
+
+
+                Log($"[M9410A] Screenshot saved to: {filePathVSA}");
+                //save to remote PC
+                TransferFileToPC(filePathVSA);
+            }
+            catch (Exception ex)
+            {
+                Log("[M9410A] Save Screenshot got an error! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+        public void SaveCSVFile(string filePathVSA)
+        {
+            try
+            {
+                AgVisa32.viPrintf(xApp, $":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\"\n");
+                Log($"[M9410A] saved measurement data to: {filePathVSA}");
+                //save to remote PC
+                TransferFileToPC(filePathVSA);
+            }
+            catch (Exception ex)
+            {
+                Log("[M9410A] Save data fail! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+
+        public void TransferFileToPC(string filename)
+        {
+            string dir = Path.GetDirectoryName(filename);
+            if (!Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            AgVisa32.viPrintf(xApp, $":MMEM:DATA? \"{filename}\"\n");
+            byte[] queryResult = new byte[1024]; // Buffer for reading data
+            int bytesRead = 0;
+            int status = AgVisa32.viRead(xApp, queryResult, queryResult.Length, out bytesRead);
+            File.WriteAllBytes(filename, queryResult);
+
         }
     }
 }
