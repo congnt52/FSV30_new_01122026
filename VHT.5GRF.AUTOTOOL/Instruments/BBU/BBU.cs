@@ -101,7 +101,7 @@
             oam.cliCommand(cmd);
         }
         public void loginOAM(string IP, int port, out bool flagConnected)
-        {
+        {            
             oam.connection(IP, port, out flagConnected);
         }
         public void CHG_Freq(string freq)

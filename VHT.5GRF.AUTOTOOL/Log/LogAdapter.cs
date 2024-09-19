@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace _5GAutoTool
 {
@@ -238,123 +239,137 @@ namespace _5GAutoTool
                 }
             }
         }
-        public void Log(string text, LogLevel logLevel = LogLevel.INFO)
+        public async void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
             switch (logLevel)
             {
                 case LogLevel.ERROR:
-                    Error(text);
+                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.ERROR, text);
                     break;
                 case LogLevel.WARN:
-                    Warn(text);
+                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.WARN, text);
                     break;
                 case LogLevel.SUCCESS:
-                    Success(text);
+                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.SUCCESS, text);
                     break;
                 case LogLevel.FAILED:
-                    Failed(text);
-                    break;
-                case LogLevel.DASH:
-                    Dash(text);
+                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.FAILED, text);
                     break;
                 case LogLevel.INFO:
-                    Info(text);
+                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.INFO, text);
                     break;
-                default:
-                    Info(text);
+                case LogLevel.DASH:
+                    await Append("-----", LogLevel.DASH, text);
                     break;
             }
 
         }
 
-        private void Info(string logMessage)
-        {
-            Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.INFO, logMessage);
-        }
+        //private void Info(string logMessage)
+        //{
+        //    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.INFO, logMessage);
+        //}
 
-        private void Error(string logMessage)
-        {
-            Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.ERROR, logMessage);
-        }
+        //private void Error(string logMessage)
+        //{
+        //    Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.ERROR, logMessage);
+        //}
 
-        private void Warn(string logMessage)
-        {
-            Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.WARN, logMessage);
-        }
+        //private void Warn(string logMessage)
+        //{
+        //    Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.WARN, logMessage);
+        //}
 
-        private void Success(string logMessage)
+        //private void Success(string logMessage)
+        //{
+        //    Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.SUCCESS, logMessage);
+        //}
+        //private void Failed(string logMessage)
+        //{
+        //    Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.FAILED, logMessage);
+        //}
+        //private void Dash(string title = "")
+        //{
+        //    Append("-----", LogLevel.DASH, title);
+        //}
+        private async Task Append(string timestamp, LogLevel logLevel, string logMessage)
         {
-            Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.SUCCESS, logMessage);
-        }
-        private void Failed(string logMessage)
-        {
-            Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.FAILED, logMessage);
-        }
-        private void Dash(string title = "")
-        {
-            Append("", LogLevel.DASH, title);
-        }
-        private void Append(string timestamp, LogLevel logLevel, string logMessage)
-        {
-            //Task.Run(() =>
-            //{
-            //    if (_listview.invokerequired)
-            //    {
-            //        _listview.invoke(new action(() =>
-            //        {
-            //            addlogtolistview(timestamp, loglevel, logmessage);
-            //        }));
-            //    }
-            //    else
-            //    {
-            //        addlogtolistview(timestamp, loglevel, logmessage);
-            //    }
-            //});
-            if (_listView.InvokeRequired)
+            await Task.Run(() =>
             {
-                _listView.Invoke(new Action(() =>
+                if (_listView.InvokeRequired)
+                {
+                    _listView.Invoke(new Action(() => AddLogToListView(timestamp, logLevel, logMessage)));
+                }
+                else
                 {
                     AddLogToListView(timestamp, logLevel, logMessage);
-                }));
-            }
-            else
-            {
-                AddLogToListView(timestamp, logLevel, logMessage);
-            }
+                }
+            });
 
-            //_listView.Invoke((MethodInvoker)delegate
-            //{
-            //    _listView.BeginUpdate();
-
-            //    ListViewItem newItem = new ListViewItem(timestamp);
-            //    string logLvl = (logLevel != LogLevel.DASH)? $"[{logLevel}]" : "";
-            //    newItem.SubItems.Add(logLvl);
-            //    newItem.SubItems.Add(logMessage);
-            //    newItem.ForeColor = GetLogLevelColor(logLevel);
-            //    _listView.Items.Add(newItem);
-            //    _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
-            //    // Scroll to the last item
-            //    _listView.EnsureVisible(_listView.Items.Count - 1);
-
-            //    _listView.EndUpdate();
-
-            //    //save to log file
-            //    try
-            //    {
-            //        SaveLogToFile(timestamp, logLvl, logMessage);
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        Log("Error saving log to file: " + ex.Message,  LogLevel.ERROR);
-            //    }
-            //});
+            // Save to log file
+            await SaveLogToFile(timestamp, logLevel, logMessage); ;
         }
+        //private void Append(string timestamp, LogLevel logLevel, string logMessage)
+        //{
+        //    //Task.Run(() =>
+        //    //{
+        //    //    if (_listview.invokerequired)
+        //    //    {
+        //    //        _listview.invoke(new action(() =>
+        //    //        {
+        //    //            addlogtolistview(timestamp, loglevel, logmessage);
+        //    //        }));
+        //    //    }
+        //    //    else
+        //    //    {
+        //    //        addlogtolistview(timestamp, loglevel, logmessage);
+        //    //    }
+        //    //});
+        //    if (_listView.InvokeRequired)
+        //    {
+        //        _listView.Invoke(new Action(() =>
+        //        {
+        //            AddLogToListView(timestamp, logLevel, logMessage);
+        //        }));
+        //    }
+        //    else
+        //    {
+        //        AddLogToListView(timestamp, logLevel, logMessage);
+        //    }
+
+        //    //_listView.Invoke((MethodInvoker)delegate
+        //    //{
+        //    //    _listView.BeginUpdate();
+
+        //    //    ListViewItem newItem = new ListViewItem(timestamp);
+        //    //    string logLvl = (logLevel != LogLevel.DASH)? $"[{logLevel}]" : "";
+        //    //    newItem.SubItems.Add(logLvl);
+        //    //    newItem.SubItems.Add(logMessage);
+        //    //    newItem.ForeColor = GetLogLevelColor(logLevel);
+        //    //    _listView.Items.Add(newItem);
+        //    //    _listView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+        //    //    // Scroll to the last item
+        //    //    _listView.EnsureVisible(_listView.Items.Count - 1);
+
+        //    //    _listView.EndUpdate();
+
+        //    //    //save to log file
+        //    //    try
+        //    //    {
+        //    //        SaveLogToFile(timestamp, logLvl, logMessage);
+        //    //    }
+        //    //    catch (Exception ex)
+        //    //    {
+        //    //        Log("Error saving log to file: " + ex.Message,  LogLevel.ERROR);
+        //    //    }
+        //    //});
+        //}
         private void AddLogToListView(string timestamp, LogLevel logLevel, string logMessage)
         {
             _listView.BeginUpdate();
 
             ListViewItem newItem = new ListViewItem(timestamp);
-            string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "";
+            string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "------";
             newItem.SubItems.Add(logLvl);
             newItem.SubItems.Add(logMessage);
             newItem.ForeColor = GetLogLevelColor(logLevel);
@@ -365,17 +380,17 @@ namespace _5GAutoTool
 
             _listView.EndUpdate();
 
-            //save to log file
-            try
-            {
-                SaveLogToFile(timestamp, logLvl, logMessage);
-            }
-            catch (Exception ex)
-            {
-                Log("Error saving log to file: " + ex.Message, LogLevel.ERROR);
-            }
+            ////save to log file
+            //try
+            //{
+            //    SaveLogToFile(timestamp, logLvl, logMessage);
+            //}
+            //catch (Exception ex)
+            //{
+            //    Log("Error saving log to file: " + ex.Message, LogLevel.ERROR);
+            //}
         }
-        private void SaveLogToFile(string timestamp, string logLvl, string logMessage)
+        public async Task SaveLogToFile(string timestamp, LogLevel logLvl, string logMessage)
         {
             string serial = mainForm.RruSerial?.Trim() ?? "";
             string time = DateTime.Now.ToString("ddMMyyyy");
@@ -392,7 +407,7 @@ namespace _5GAutoTool
             using (StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8))
             {
                 string text = $"{timestamp}:\t{logLvl}\t{logMessage}";
-                sWriter.WriteLine(text);
+                await sWriter.WriteLineAsync(text);
             }
         }
         private Color GetLogLevelColor(LogLevel logLevel)

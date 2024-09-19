@@ -240,9 +240,24 @@
     </Compile>
     <Compile Include="Log\LogAdapter.cs" />
     <Compile Include="Measurements\CalibTool\CalibRx.cs" />
+    <Compile Include="Measurements\CalibTool\CalibTXPower.cs" />
+    <Compile Include="Measurements\Downlink\5GACLR.cs" />
+    <Compile Include="Measurements\Downlink\5GEVMFreqErr.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDACLR.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDSEM.cs" />
+    <Compile Include="Measurements\Downlink\5GIMDTSE.cs" />
+    <Compile Include="Measurements\Downlink\5GOBW.cs" />
     <Compile Include="Measurements\Downlink\5GOnOffPower.cs" />
+    <Compile Include="Measurements\Downlink\5GOutputPower.cs" />
+    <Compile Include="Measurements\Downlink\5GSEM.cs" />
+    <Compile Include="Measurements\Downlink\5GSpur.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />
+    <Compile Include="Measurements\Measurements.cs" />
+    <Compile Include="Measurements\Parameters.cs" />
     <Compile Include="Measurements\PortMapping.cs" />
+    <Compile Include="Measurements\Uplink\oneVSG.cs" />
+    <Compile Include="Measurements\Uplink\threeVSG.cs" />
+    <Compile Include="Measurements\Uplink\twoVSG.cs" />
     <Compile Include="Models\Parameter.cs" />
     <Compile Include="Models\TestcaseNode.cs" />
     <Compile Include="Models\TestCaseTreeView.cs">
@@ -268,22 +283,8 @@
     <Compile Include="Instruments\VSA\VSA_Instruments\FSW26.cs" />
     <Compile Include="Instruments\VSA\VSA_Instruments\N9020A.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\CMW100.cs" />
-    <Compile Include="Measurements\CalibTool\CalibTXPower.cs" />
-    <Compile Include="Measurements\Downlink\5GIMDACLR.cs" />
-    <Compile Include="Measurements\Downlink\5GIMDSEM.cs" />
-    <Compile Include="Measurements\Downlink\5GIMDTSE.cs" />
-    <Compile Include="Measurements\Downlink\5GSEM.cs" />
-    <Compile Include="Measurements\Downlink\5GOutputPower.cs" />
-    <Compile Include="Measurements\Downlink\5GSpur.cs" />
-    <Compile Include="Measurements\Uplink\twoVSG.cs" />
-    <Compile Include="Measurements\Uplink\threeVSG.cs" />
-    <Compile Include="Measurements\Uplink\oneVSG.cs" />
     <Compile Include="Instruments\VSG\VSG.cs" />
     <Compile Include="Instruments\VSG\VSG_Instruments\N5182B.cs" />
-    <Compile Include="Measurements\Downlink\5GEVMFreqErr.cs" />
-    <Compile Include="Measurements\Downlink\5GACLR.cs" />
-    <Compile Include="Measurements\Downlink\5GOBW.cs" />
-    <Compile Include="Measurements\Measurements.cs" />
     <Compile Include="SetupBBU.cs">
       <SubType>Form</SubType>
     </Compile>
