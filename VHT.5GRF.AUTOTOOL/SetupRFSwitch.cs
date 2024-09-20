@@ -21,6 +21,7 @@ namespace _5GAutoTool
             cboIP1.Text = "10.0.0.25";
             cboIP2.Text = "10.0.0.24";
             cboIP3.Text = "10.0.0.22";
+            //rfSwitch = new RFSwitch();
 
         }
         RFSwitch rfSwitch;
@@ -33,7 +34,7 @@ namespace _5GAutoTool
         public SetupRFSwitch(Form callingForm)
         {
             mainForm = callingForm as Form5GAT;
-            InitializeComponent();           
+            InitializeComponent();
         }
         public void updateIP(string ipRFS1, string ipRFS2, string ipRFS3)
         {
@@ -87,9 +88,9 @@ namespace _5GAutoTool
         string N1, N2, N3, N4, N5, N6, N7, N8, N9, N10, N11, N12, N13, N14, N15, N16;
         string[] N = new string[16];
 
-        string[] arrN = new string[16]; 
-        string[] arrA = new string[2]; 
-        string[] arrSwitchA =  new string[2];
+        string[] arrN = new string[16];
+        string[] arrA = new string[2];
+        string[] arrSwitchA = new string[2];
 
         //+++++++++++++++++++ EVENT HANDLER +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -99,7 +100,7 @@ namespace _5GAutoTool
         /// </summary>
         private void button1_Click(object sender, EventArgs e)
         {
-            if(cboIP1.Text != "" && cboIP2.Text != "" && cboIP3.Text != "")
+            if (cboIP1.Text != "" && cboIP2.Text != "" && cboIP3.Text != "")
             {
                 if (flagCon1 && flagCon2 && flagCon3)
                 {
@@ -115,6 +116,7 @@ namespace _5GAutoTool
                         flagCon1 = true;
                         lbStatus1.Text = "Connected";
                         lbStatus1.ForeColor = System.Drawing.Color.Green;
+                        //rfSwitch = mainForm.rfSwitch1;
                     }
                     else
                     {
@@ -187,13 +189,13 @@ namespace _5GAutoTool
         {
             // đọc giá trị setting vào mảng
             //CopyNodetoPortArray(portArr);
-           // LoadPorttoNodeArray(arrN, "cboPortN");
+            // LoadPorttoNodeArray(arrN, "cboPortN");
 
             //disable all comboboxes to lock Settings
             foreach (Control itemControl in this.Controls)
             {
-                ComboBox cboSelect = itemControl as ComboBox; 
-                if (cboSelect != null) 
+                ComboBox cboSelect = itemControl as ComboBox;
+                if (cboSelect != null)
                 {
                     cboSelect.Enabled = false;
                 }
@@ -266,10 +268,10 @@ namespace _5GAutoTool
                     lblSTT.ForeColor = System.Drawing.Color.Red;
                 }
 
-            }    
+            }
             else if (cboSwitch.Text == "SWITCH2")
             {
-                this.mainForm.SetSwitchRFS2(Aport, Nport, out Respon);           
+                this.mainForm.SetSwitchRFS2(Aport, Nport, out Respon);
                 if (Respon == "1 - Success")
                 {
                     lblSTT.Text = "Connected";
@@ -336,6 +338,61 @@ namespace _5GAutoTool
             {
                 cbxRF1A2.Checked = false;
             }
+        }
+
+        private void cboSwitch_SelectedValueChanged(object sender, EventArgs e)
+        {
+            switch (cboSwitch.SelectedItem?.ToString())
+            {
+                case "SWITCH1":
+                    rfSwitch = mainForm.rfSwitch1;
+                    break;
+                case "SWITCH2":
+                    rfSwitch = mainForm.rfSwitch2;
+                    break;
+                case "SWITCH3":
+                    rfSwitch = mainForm.rfSwitch3;
+                    break;
+                default:
+                    break;
+            }
+            if (rfSwitch.Model.Contains("MN=RC-2SPDT-A18"))
+            {
+                cboA.Items.Clear();
+                cboA.Items.Add("A");
+                cboA.Items.Add("B");
+
+                cboN.Items.Clear();
+                cboN.Items.Add("0");
+                cboN.Items.Add("1");
+
+            }
+            else if (rfSwitch.Model.Contains("MN=ZTVX-16"))
+            {
+                cboA.Items.Clear();
+                cboA.Items.Add("A1");
+                cboA.Items.Add("A2");
+
+                cboN.Items.Clear();
+                for (int i = 1; i <= 16; i++)
+                {
+                    cboN.Items.Add($"N{i}");
+                }
+            }
+            else if (rfSwitch.Model.Contains("MN=ZTVX-8"))
+            {
+                cboA.Items.Clear();
+                cboA.Items.Add("A1");
+                cboA.Items.Add("A2");
+
+                cboN.Items.Clear();
+                for (int i = 1; i <= 8; i++)
+                {
+                    cboN.Items.Add($"N{i}");
+                }                
+            }
+            cboA.SelectedIndex = 0;
+            cboN.SelectedIndex = 0;
         }
 
         private void cbxRF1A2_CheckedChanged(object sender, EventArgs e)

@@ -50,6 +50,16 @@ namespace _5GAutoTool
             SetNodeProperties();
         }
 
+        public void Reset()
+        {
+            this.Parameters = null;
+            this.Status = TestcaseStatus.Pending;
+        }
+        public void ResetStatus()
+        {
+            this.Status = TestcaseStatus.Pending;
+        }
+
         public event PropertyChangedEventHandler PropertyChanged;
 
         public void SetNodeProperties()

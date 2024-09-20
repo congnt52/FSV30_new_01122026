@@ -252,6 +252,9 @@
     <Compile Include="Measurements\Downlink\5GSEM.cs" />
     <Compile Include="Measurements\Downlink\5GSpur.cs" />
     <Compile Include="Measurements\Downlink\5GTAE.cs" />
+    <Compile Include="Measurements\Form5GAT.MeasurementBackgroundWorker.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Measurements\Measurements.cs" />
     <Compile Include="Measurements\Parameters.cs" />
     <Compile Include="Measurements\PortMapping.cs" />
