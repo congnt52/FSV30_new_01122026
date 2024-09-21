@@ -81,7 +81,7 @@ namespace _5GAutoTool
             deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
 
             // Set frequency for RRU
-            LogText($"Set frequency to RRU: {freqMHz} MHz");
+            Log($"Set frequency to RRU: {freqMHz} MHz");
             //set tan so cho thiet bi
             BBU.CHG_Freq(setFrequency);
 
@@ -99,7 +99,7 @@ namespace _5GAutoTool
             //10.1.2024 - clear Chart
             //chart1.Series.Clear(); //tam thoi comment lai
             ProgressLabel($"Measurement Start!");
-            LogTextDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
+            LogDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
             //TODO: ========= 18.9.2024 - Background worker define new loop ===========
             TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
             while (TestcasePending.Count > 0)
@@ -107,12 +107,12 @@ namespace _5GAutoTool
                 if (measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 //test: Pending List to Log
-                LogText("Remaining Testcases in Testing:");
+                Log("Remaining Testcases in Testing:");
                 foreach (TestcaseNode node in TestcasePending)
                 {
-                    LogText($"+ {node.Text}");
+                    Log($"+ {node.Text}");
                 }
-                LogTextDashedLine();
+                LogDashedLine();
 
                 testcaseInTesting = TestcasePending[0];
                 if (testcaseInTesting != null)
@@ -138,9 +138,10 @@ namespace _5GAutoTool
                     {
                         if (measurementBackgroundWorker.CancellationPending) return;
                         System.Threading.Thread.Sleep(1);
-
+                        
                         while (timeout < loopTime)
                         {
+                            ProgressLabel($"Measuring Port:{testingPort}");
                             reTest = false;
                             #region TXcalib
                             //if (testcaseInTesting.Text.Contains("TX Calibration"))
@@ -179,7 +180,7 @@ namespace _5GAutoTool
                             //        BBU.PREPARE_CALIB_RRU((j + 1).ToString(), gainDefault);
                             //    }
                             //    BBU.CHG_RRU_POWER(1000);
-                            //    LogText("TRX" + (j + 1) + " Power : vsa reading " + RS + "dBm"); //+ " rru reading " + antPower + "dBm"
+                            //    Log("TRX" + (j + 1) + " Power : vsa reading " + RS + "dBm"); //+ " rru reading " + antPower + "dBm"
                             //    dataCalibTx[j, 0] = measClause[i, 2]; // 0 Min limit, 1 Reading Value, 2 Max limit, 3 Testing Time, 4 Result. 
                             //    dataCalibTx[j, 1] = result;     // 1 Reading Value
                             //    dataCalibTx[j, 2] = measClause[i, 3]; // 2 Max limit
@@ -1245,7 +1246,7 @@ namespace _5GAutoTool
                                 //}
                                 //dataTXSUPR[j, 0] = PassFail;  // Result
                                 //dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-                                //LogText("Ket qua cuoi cung  " + result);
+                                //Log("Ket qua cuoi cung  " + result);
 
                             }
                             #endregion
@@ -1273,13 +1274,13 @@ namespace _5GAutoTool
                                 System.Threading.Thread.Sleep(1);
                                 BBU.CHG_RRU_POWER(int.Parse(setPower));
                                 lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);
-                                LogText(testcaseInTesting.Text + " :Port " + testingPort);
-                                LogText("Test time: " + (timeout + 1));
+                                Log(testcaseInTesting.Text + " :Port " + testingPort);
+                                Log("Test time: " + (timeout + 1));
                                 Measurement.OnOffPower5G(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, out Result[0], out Result[1]);
                                 TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-                                LogText("On/Off Power port " + testingPort + ":" + Result[0] + " dBm/MHz");
-                                LogText("On/Off Transient port " + testingPort + ":" + Result[1] + " us");
+                                Log("On/Off Power port " + testingPort + ":" + Result[0] + " dBm/MHz");
+                                Log("On/Off Transient port " + testingPort + ":" + Result[1] + " us");
                                 Transient[testingPort - 1, 1] = Result[1];
                                 bool isSuccess = double.TryParse(Result[0], out RS);
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -1367,7 +1368,7 @@ namespace _5GAutoTool
                                 //                        GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
                                 //                        System.Threading.Thread.Sleep(1);
-                                //                        LogText("Test time: " + (timeout + 1));
+                                //                        Log("Test time: " + (timeout + 1));
                                 //                        limitMin = double.Parse(measClause[i, 2]);
                                 //                        limitMax = double.Parse(measClause[i, 3]);
 
@@ -2165,7 +2166,7 @@ namespace _5GAutoTool
                             }
                         }
                         //TODO: After a port measurement finish.
-                        UpdateProgressBar(completedTask);
+                        UpdateProgressBar(completedTask);                        
                         //add to Result listview
                         string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                         string strMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2180,15 +2181,17 @@ namespace _5GAutoTool
                         ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Failed);
                     }
                     //refreshing TestcasePending List for 
-                    TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
-                    testcaseInTesting = TestcasePending[0];
+                    TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);                    
+                    testcaseInTesting = TestcasePending.Count > 0? TestcasePending[0]: null;   
                 }               
             }
             //TODO: After all testcases measurement fisnish, print table fail port lists
-            LogText("Failed Measurement List:");
-            List<string> headers = new List<string> { "Specification Name", "Failed Port List" };
-            log.PrintDictionary(headers, failedTestList);
-
+            if(failedTestList.Count > 0)
+            {
+                Log("Failed Measurement List:");
+                List<string> headers = new List<string> { "Specification Name", "Failed Port List" };
+                log.PrintDictionary(headers, failedTestList);
+            }           
 
             clearFlag = true;
             //dung phat 
@@ -2208,6 +2211,7 @@ namespace _5GAutoTool
         }
         #endregion
 
+        #region  Code cu
         //++++++++++++++++++++++++++++++++++++++++++++++++
 
         //                    #region TDR
@@ -2351,8 +2355,8 @@ namespace _5GAutoTool
         //                            VSG2.SetFrequencyValue = double.Parse(setFrequency);
         //                            isFreq = VSG2.SetFrequencyValue.ToString(); //23.2.2024
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
-        //                            LogText($"{VSG2.Alias}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
-        //                            LogText($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Alias}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+        //                            Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                        }
 
         //                        //IS at upper edge
@@ -2362,7 +2366,7 @@ namespace _5GAutoTool
         //                        double tmpTP = tp;
 
         //                        //IS at lower edge
-        //                        LogTextDashedLine();
+        //                        LogDashedLine();
         //                        if (measurementBackgroundWorker.CancellationPending) return;
         //                        System.Threading.Thread.Sleep(1);
         //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
@@ -2404,8 +2408,8 @@ namespace _5GAutoTool
         //                        {
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue / 1000000}MHz");
-        //                            LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue / 1000000}MHz");
+        //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                            VSG2.AssignAlias("Interfering Signal");
         //                        }
 
@@ -2423,8 +2427,8 @@ namespace _5GAutoTool
         //                        {
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                            LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                            VSG2.AssignAlias("Interfering Signal");
         //                        }
 
@@ -2469,7 +2473,7 @@ namespace _5GAutoTool
         //                        double.TryParse(measClause[i, 2], out limitMin);
         //                        double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
         //                        delta_Foob *= 1e6; //MHz to Hz
-        //                        LogText($"Delta FOOB: {delta_Foob / 1e6} MHz");
+        //                        Log($"Delta FOOB: {delta_Foob / 1e6} MHz");
         //                        double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
         //                        //define temp variables to store the worst case
         //                        double isFrequencyMinL = 0;
@@ -2500,8 +2504,8 @@ namespace _5GAutoTool
         //                            VSG2.AssignAlias("Interfering Signal");
         //                            VSG2.SetFrequencyValue = isFreqLowerFrom;
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreqLowerFrom);
-        //                            LogText($"{VSG2.Alias}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue} Hz");
-        //                            LogText($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Alias}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue} Hz");
+        //                            Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                        }
         //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), out tp);
@@ -2552,8 +2556,8 @@ namespace _5GAutoTool
 
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-        //                            LogText($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                            LogText($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                            Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                            VSG2.AssignAlias("Interfering Signal");
         //                        }
         //                        if (arrRBoffsetR.Length > 0)
@@ -2561,9 +2565,9 @@ namespace _5GAutoTool
         //                            for (int step1NBB = 0; step1NBB < arrRBoffsetR.Length; step1NBB++)
         //                            {
         //                                if (measurementBackgroundWorker.CancellationPending) return;
-        //                                LogTextDashedLine();
+        //                                LogDashedLine();
         //                                System.Threading.Thread.Sleep(1);
-        //                                LogText($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
+        //                                Log($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
         //                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetR[step1NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
         //                                minTP = Math.Min(minTP, tp);
         //                            }
@@ -2595,8 +2599,8 @@ namespace _5GAutoTool
         //                        {
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                            LogText($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                            LogText($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                            Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                            VSG2.AssignAlias("Interfering Signal");
         //                        }
         //                        if (arrRBoffsetL.Length > 0)
@@ -2604,9 +2608,9 @@ namespace _5GAutoTool
         //                            for (int step2NBB = 0; step2NBB < arrRBoffsetL.Length; step2NBB++)
         //                            {
         //                                if (measurementBackgroundWorker.CancellationPending) return;
-        //                                LogTextDashedLine();
+        //                                LogDashedLine();
         //                                System.Threading.Thread.Sleep(1);
-        //                                LogText($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
+        //                                Log($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
         //                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetL[step2NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
         //                                minTP = Math.Min(minTP, tp);
         //                            }
@@ -2668,7 +2672,7 @@ namespace _5GAutoTool
         //                        if (chkOOB3.Checked)
         //                        {
         //                            deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
-        //                            LogText($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
+        //                            Log($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
 
         //                            double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
         //                            double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
@@ -2677,7 +2681,7 @@ namespace _5GAutoTool
         //                            //27.3.2024 - sua code
         //                            string isFreqLowerSpec = Convert.ToString(tmpLowerFreq); // MHz
         //                            string isFreqUpperSpec = Convert.ToString(tmpUpperFreq); // MHz
-        //                            LogText($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
+        //                            Log($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
 
         //                            if (measurementBackgroundWorker.CancellationPending) return;
         //                            System.Threading.Thread.Sleep(1);
@@ -2685,7 +2689,7 @@ namespace _5GAutoTool
         //                        }
         //                        else
         //                        {
-        //                            LogText("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
+        //                            Log("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
         //                        }
 
         //                        if (tp >= 95)
@@ -2776,14 +2780,14 @@ namespace _5GAutoTool
         //                            // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                            // Get att value for VSG3 or Cw signal at Upper edge
         //                            VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
         //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-        //                            LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                        }
 
         //                        double.TryParse(measClause[i, 3], out limitMax);
@@ -2801,14 +2805,14 @@ namespace _5GAutoTool
         //                            // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
 
         //                            // Get att value for VSG3 or Cw signal at Lower edge
         //                            VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
         //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-        //                            LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                        }
 
         //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -2872,14 +2876,14 @@ namespace _5GAutoTool
         //                            // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                            // Get att value for VSG3 or Cw signal at Upper edge
         //                            VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
         //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-        //                            LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                        }
 
         //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -2895,14 +2899,14 @@ namespace _5GAutoTool
         //                            // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
         //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                            LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+        //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
 
         //                            // Get att value for VSG3 or Cw signal at Lower edge
         //                            VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
         //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-        //                            LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                            LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                        }
 
         //                        double.TryParse(measClause[i, 3], out limitMax);
@@ -3152,7 +3156,7 @@ namespace _5GAutoTool
         //                    BBU.PREPARE_CALIB_RRU((j + 1).ToString(), gainDefault);
         //                }
         //                BBU.CHG_RRU_POWER(1000);
-        //                LogText("TRX" + (j + 1) + " Power : vsa reading " + RS + "dBm"); //+ " rru reading " + antPower + "dBm"
+        //                Log("TRX" + (j + 1) + " Power : vsa reading " + RS + "dBm"); //+ " rru reading " + antPower + "dBm"
         //                dataCalibTx[j, 0] = measClause[i, 2]; // 0 Min limit, 1 Reading Value, 2 Max limit, 3 Testing Time, 4 Result. 
         //                dataCalibTx[j, 1] = result;     // 1 Reading Value
         //                dataCalibTx[j, 2] = measClause[i, 3]; // 2 Max limit
@@ -4026,7 +4030,7 @@ namespace _5GAutoTool
         //                }
         //                dataTXSUPR[j, 0] = PassFail;  // Result
         //                dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-        //                LogText("Ket qua cuoi cung  " + result);
+        //                Log("Ket qua cuoi cung  " + result);
         //            }
         //            #endregion SPUR
         //            #region ON/OFF Power
@@ -4046,16 +4050,16 @@ namespace _5GAutoTool
         //                System.Threading.Thread.Sleep(1);
         //                BBU.CHG_RRU_POWER(int.Parse(setPower));
         //                lblStatusProgress_TextChanged(measClause[i, 0] + " :Port " + (j + 1));
-        //                LogText(measClause[i, 0] + " :Port " + (j + 1));
-        //                LogText("Test time: " + (timeout + 1));
+        //                Log(measClause[i, 0] + " :Port " + (j + 1));
+        //                Log("Test time: " + (timeout + 1));
         //                limitMax = double.Parse(measClause[i, 3]);
         //                Measurement.OnOffPower5G(VSA, BBU, mode, j + 1, arrAttDL[j], setFrequency, out Result[0], out Result[1]);
         //                //==============19.2.2024 save screen shot =====================
         //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
 
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-        //                LogText("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
-        //                LogText("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
+        //                Log("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
+        //                Log("On/Off Transient port " + (j + 1) + ":" + Result[1] + " us");
         //                Transient[j, 1] = Result[1];
         //                bool isSuccess = double.TryParse(Result[0], out RS);
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4115,7 +4119,7 @@ namespace _5GAutoTool
         //                GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
         //                if (measurementBackgroundWorker.CancellationPending) return;
         //                System.Threading.Thread.Sleep(1);
-        //                LogText("Test time: " + (timeout + 1));
+        //                Log("Test time: " + (timeout + 1));
         //                limitMin = double.Parse(measClause[i, 2]);
         //                limitMax = double.Parse(measClause[i, 3]);
 
@@ -4743,8 +4747,8 @@ namespace _5GAutoTool
         //                    VSG2.SetFrequencyValue = double.Parse(setFrequency);
         //                    isFreq = VSG2.SetFrequencyValue.ToString(); //23.2.2024
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
-        //                    LogText($"{VSG2.Alias}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
-        //                    LogText($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Alias}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+        //                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                }
 
         //                //IS at upper edge
@@ -4754,7 +4758,7 @@ namespace _5GAutoTool
         //                double tmpTP = tp;
 
         //                //IS at lower edge
-        //                LogTextDashedLine();
+        //                LogDashedLine();
         //                if (measurementBackgroundWorker.CancellationPending) return;
         //                System.Threading.Thread.Sleep(1);
         //                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
@@ -4796,8 +4800,8 @@ namespace _5GAutoTool
         //                {
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue / 1000000}MHz");
-        //                    LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue / 1000000}MHz");
+        //                    Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                    VSG2.AssignAlias("Interfering Signal");
         //                }
 
@@ -4815,8 +4819,8 @@ namespace _5GAutoTool
         //                {
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                    LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                    Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                    VSG2.AssignAlias("Interfering Signal");
         //                }
 
@@ -4861,7 +4865,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 2], out limitMin);
         //                double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
         //                delta_Foob *= 1e6; //MHz to Hz
-        //                LogText($"Delta FOOB: {delta_Foob / 1e6} MHz");
+        //                Log($"Delta FOOB: {delta_Foob / 1e6} MHz");
         //                double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
         //                //define temp variables to store the worst case
         //                double isFrequencyMinL = 0;
@@ -4892,8 +4896,8 @@ namespace _5GAutoTool
         //                    VSG2.AssignAlias("Interfering Signal");
         //                    VSG2.SetFrequencyValue = isFreqLowerFrom;
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreqLowerFrom);
-        //                    LogText($"{VSG2.Alias}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue} Hz");
-        //                    LogText($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Alias}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue} Hz");
+        //                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                }
         //                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), out tp);
@@ -4944,8 +4948,8 @@ namespace _5GAutoTool
 
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-        //                    LogText($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                    LogText($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                    Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                    VSG2.AssignAlias("Interfering Signal");
         //                }
         //                if (arrRBoffsetR.Length > 0)
@@ -4953,9 +4957,9 @@ namespace _5GAutoTool
         //                    for (int step1NBB = 0; step1NBB < arrRBoffsetR.Length; step1NBB++)
         //                    {
         //                        if (measurementBackgroundWorker.CancellationPending) return;
-        //                        LogTextDashedLine();
+        //                        LogDashedLine();
         //                        System.Threading.Thread.Sleep(1);
-        //                        LogText($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
+        //                        Log($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
         //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetR[step1NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
         //                        minTP = Math.Min(minTP, tp);
         //                    }
@@ -4987,8 +4991,8 @@ namespace _5GAutoTool
         //                {
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                    LogText($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-        //                    LogText($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
+        //                    Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
         //                    VSG2.AssignAlias("Interfering Signal");
         //                }
         //                if (arrRBoffsetL.Length > 0)
@@ -4996,9 +5000,9 @@ namespace _5GAutoTool
         //                    for (int step2NBB = 0; step2NBB < arrRBoffsetL.Length; step2NBB++)
         //                    {
         //                        if (measurementBackgroundWorker.CancellationPending) return;
-        //                        LogTextDashedLine();
+        //                        LogDashedLine();
         //                        System.Threading.Thread.Sleep(1);
-        //                        LogText($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
+        //                        Log($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
         //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetL[step2NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
         //                        minTP = Math.Min(minTP, tp);
         //                    }
@@ -5060,7 +5064,7 @@ namespace _5GAutoTool
         //                if (chkOOB3.Checked)
         //                {
         //                    deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
-        //                    LogText($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
+        //                    Log($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
 
         //                    double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
         //                    double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
@@ -5069,7 +5073,7 @@ namespace _5GAutoTool
         //                    //27.3.2024 - sua code
         //                    string isFreqLowerSpec = Convert.ToString(tmpLowerFreq); // MHz
         //                    string isFreqUpperSpec = Convert.ToString(tmpUpperFreq); // MHz
-        //                    LogText($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
+        //                    Log($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
 
         //                    if (measurementBackgroundWorker.CancellationPending) return;
         //                    System.Threading.Thread.Sleep(1);
@@ -5077,7 +5081,7 @@ namespace _5GAutoTool
         //                }
         //                else
         //                {
-        //                    LogText("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
+        //                    Log("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
         //                }
 
         //                if (tp >= 95)
@@ -5168,14 +5172,14 @@ namespace _5GAutoTool
         //                    // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                    // Get att value for VSG3 or Cw signal at Upper edge
         //                    VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
         //                    VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-        //                    LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                    Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                }
 
         //                double.TryParse(measClause[i, 3], out limitMax);
@@ -5193,14 +5197,14 @@ namespace _5GAutoTool
         //                    // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
 
         //                    // Get att value for VSG3 or Cw signal at Lower edge
         //                    VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
         //                    VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-        //                    LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                    Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                }
 
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -5264,14 +5268,14 @@ namespace _5GAutoTool
         //                    // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
         //                    // Get att value for VSG3 or Cw signal at Upper edge
         //                    VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
         //                    VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-        //                    LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                    Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                }
 
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -5287,14 +5291,14 @@ namespace _5GAutoTool
         //                    // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
         //                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
         //                    VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-        //                    LogText($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+        //                    Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
 
         //                    // Get att value for VSG3 or Cw signal at Lower edge
         //                    VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
         //                    VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-        //                    LogText($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-        //                    LogText($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
+        //                    Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
+        //                    Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
         //                }
 
         //                double.TryParse(measClause[i, 3], out limitMax);
@@ -5449,6 +5453,7 @@ namespace _5GAutoTool
         //txtSerial_TextChanged("");
         //btnConnect_Enable();
         //}
+        #endregion
 
         #region measurementBackgroundWorker_Completed
         //TODO: Measurement BackgroundWorker_Completed
@@ -5456,15 +5461,15 @@ namespace _5GAutoTool
         {
             if (e.Cancelled)
             {
-                LogText("Measurement Canceled!", LogLevel.WARN);
+                Log("Measurement Canceled!", LogLevel.WARN);
             }
             else if (e.Error != null)
             {
-                LogText($"An Error occured: {e.Error.Message}", LogLevel.ERROR);
+                Log($"An Error occured: {e.Error.Message}", LogLevel.ERROR);
             }
             else
             {
-                LogText("Measurement Completed!", LogLevel.SUCCESS);
+                Log("Measurement Completed!", LogLevel.SUCCESS);
             }
 
             //dung phat 
@@ -5476,6 +5481,85 @@ namespace _5GAutoTool
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             runningTask.Text = "";
             clearFlag = true;
+        }
+        #endregion
+        #region measurementBackgroundWorker_ProgressChanged
+        //TODO: Measurement BackgroundWorker_ProgressChanged
+        public void measurementBackgroundWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            // Check if UserState is an integer (max value)
+            if (e.UserState is int max)
+            {
+                // Ensure max is greater than zero to avoid division by zero
+                if (max > 0)
+                {
+                    lblProgressVal.Text = $"{(e.ProgressPercentage * 100 / max)}%"; // Format to 2 decimal places
+                }
+            }
+            // Check if UserState is a string (status message)
+            else if (e.UserState is string state)
+            {
+                runningTask.Text = state; // Update running task label with status message
+            }
+            else
+            {
+                runningTask.Text = "Unknown state"; // Fallback for unexpected types
+            }
+        }
+        #endregion
+
+        #region Process Functions
+        public void ProgressLabel(string text)
+        {
+            if (measurementBackgroundWorker.IsBusy)
+            {
+                measurementBackgroundWorker.ReportProgress(0, text);
+            }
+            else
+            {
+                runningTask.Text = text;
+            }
+
+        }
+
+        // Loading Progress Bar
+        public void prgLoad_ValueChange(int max, int value)
+        {
+            ProgressBar status = proLoad;
+            status.Invoke(new MethodInvoker(delegate ()
+            {
+                if (value <= max)
+                {
+                    proLoad.Maximum = max;
+                    proLoad.Minimum = 0;
+                    proLoad.Value = value;
+                }
+                else
+                {
+                    value = 0;
+                };
+                lblProgressVal.Text = (max > 0) ? $"{value/max}%" : "0%";
+
+            }));
+
+        }
+        private void lblStatusProgress_TextChanged(string text)
+        {
+            Label status = lblStatusProgress;
+            status.Invoke(new MethodInvoker(delegate ()
+            {
+                lblStatusProgress.Text = text;
+            }));
+        }
+
+        private void UpdateProgressBar(int value)
+        {
+            //calculate Progressbar
+            List<TestcaseNode> TestcaseNa = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Na);
+            int progressBarMax = testingPortList.Count*(TestcaseNodes.Count - TestcaseNa.Count);
+            prgLoad_ValueChange(progressBarMax, value);
+            measurementBackgroundWorker.ReportProgress(value, progressBarMax);
+
         }
         #endregion
     }

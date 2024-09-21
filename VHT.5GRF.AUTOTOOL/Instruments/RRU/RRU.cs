@@ -61,6 +61,7 @@ namespace _5GAutoTool
         public string User = "root";
         public string Password = "root";
         public string Version = "";
+        public string Name = "RRU";
 
         public double SetPowerLevel;
         public double SetBandWidth;
@@ -91,7 +92,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel,Name,"RRU");
         }
         public void DashedLineLog(string title = "")
         {
@@ -119,26 +120,26 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    Log("RRU 32T32R: Connected: " + IpAddress, LogLevel.SUCCESS);
-                    var Cmd = evt1.CreateCommand(path + "&&" + " echo $PATH");
+                    Log($"{IpAddress} connection: SUCCESS", LogLevel.SUCCESS);
+                    var Cmd = evt1.CreateCommand(path + "&&" + " echo $PATH");                    
                     Cmd.Execute();
                     string data = Cmd.Result;
-                    Console.WriteLine(data);
+                    Log($"Data: {data}");
 
                     Cmd = evt1.CreateCommand(path + "&&" + "rftool freq");
                     Cmd.Execute();
                     data = Cmd.Result;
-                    Console.WriteLine(data);
+                    Log($"Data: {data}");
                     Status = "Connected";
                 }
                 else
                 {
-                    Log("ERROR: RRU 32T32R connection fail", LogLevel.ERROR);
+                    Log($"{IpAddress} connection: FAIL", LogLevel.ERROR);
                 }
             }
             catch
             {
-                Log("RRU connection fail", LogLevel.ERROR);
+                Log($"{IpAddress} connection: FAIL", LogLevel.ERROR);
             }
         }
         //==========================================
@@ -154,26 +155,26 @@ namespace _5GAutoTool
                 flag = evt1.IsConnected;
                 if (flag)
                 {
-                    Log($"RRU {Type} S/N:{Serial}, IP:{IpAddress} is connected successfully", LogLevel.SUCCESS);
+                    Log($"{IpAddress} connection: SUCCESS", LogLevel.SUCCESS);
                     var Cmd = evt1.CreateCommand(path + "&&" + " echo $PATH");
                     Cmd.Execute();
                     string data = Cmd.Result;
-                    Console.WriteLine(data);
+                    Log($"Data: {data}");
 
                     Cmd = evt1.CreateCommand(path + "&&" + "rftool freq");
                     Cmd.Execute();
                     data = Cmd.Result;
-                    Console.WriteLine(data);
+                    Log($"Data: {data}");
                     Status = "Connected";
                 }
                 else
                 {
-                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IpAddress} connection fail");
+                    Log($"{IpAddress} connection: FAIL", LogLevel.ERROR);
                 }
             }
             catch (Exception ex)
             {
-                Error(ex, "[RRU.Connection] RRU connection error!");
+                Log($"{IpAddress} connection: FAIL " +ex.Message, LogLevel.ERROR);
             }
         }
         //=====================================================================
@@ -202,18 +203,17 @@ namespace _5GAutoTool
                     Log("rftool freq " + freq);
                     Cmd.Execute();
                     string data = Cmd.Result;
-                    Log(data);
-
+                    Log($"Data: {data}");
                     SetFrequencyValue = double.Parse(freq);
                 }
                 else
                 {
-                    Console.WriteLine("Khong co ket noi");
+                    Log("No connection", LogLevel.WARN);
                 }
             }
-            catch
+            catch (Exception e)
             {
-                Log("ERROR: RRU set frequency fail", LogLevel.ERROR);
+                Log("Set frequency: FAIL " + e.Message, LogLevel.ERROR);
             }
         }
         //===================================
@@ -233,12 +233,12 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"[ERROR] RRU {Type} S/N:{Serial}, IP:{IpAddress} {Status}");
+                    Log("No connection", LogLevel.WARN);
                 }
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
-                Error(ex, "[RRU.Setfreq] RRU Set frequency error!");
+                Log("Set frequency: FAIL " + e.Message, LogLevel.ERROR);
             }
         }
 
@@ -312,10 +312,10 @@ namespace _5GAutoTool
                 }
                 catch (Exception ex)
                 {
-                    Error(ex, $"[RRU ReadATTfromCSVFile] Read ATT from CSVFile:{path} got error!");
+                    Log($"Read data file:{path} => ERROR " + ex.Message, LogLevel.ERROR);
                 }
             }
-            else Log($"[RRU ReadATTfromCSVFile] CSVFile:{path} not exist!");
+            else Log($"[RRU ReadATTfromCSVFile] CSVFile:{path} not exist!", LogLevel.WARN);
 
             return tempVal;
         }
@@ -456,20 +456,5 @@ namespace _5GAutoTool
             Log($"RF Loss CSV File path:{AttenuatorCSVpath}");
 
         }
-
-        //TODO: MINHNT59 - Format Log & error message
-        private void Log(string message)
-        {
-            Log(message);
-        }
-        private void LogDashedLine(string message = "")
-        {
-            LogDashedLine(message);
-        }
-        private void Error(Exception ex, string message = "")
-        {
-            Log($"[ERROR]: {message} " + ex.ToString(), LogLevel.ERROR);
-        }
-
     }
 }

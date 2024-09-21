@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title3 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -58,7 +58,9 @@
             this.label3 = new System.Windows.Forms.Label();
             this.grpControl = new System.Windows.Forms.GroupBox();
             this.lblStatusProgress = new System.Windows.Forms.Label();
+            this.cbbRruType = new System.Windows.Forms.ComboBox();
             this.picLogoVHT = new System.Windows.Forms.PictureBox();
+            this.label16 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btnStop = new System.Windows.Forms.Button();
             this.btnConnect = new System.Windows.Forms.Button();
@@ -69,8 +71,6 @@
             this.grpConfig = new System.Windows.Forms.GroupBox();
             this.groupBox6 = new System.Windows.Forms.GroupBox();
             this.label11 = new System.Windows.Forms.Label();
-            this.cbbRruType = new System.Windows.Forms.ComboBox();
-            this.label16 = new System.Windows.Forms.Label();
             this.textBandwidth = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.txtPWR = new System.Windows.Forms.TextBox();
@@ -142,14 +142,16 @@
             this.grdParams = new System.Windows.Forms.DataGridView();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.lvwLog = new _5GAutoTool.DoubleBufferedListView();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.trvTestCases = new _5GAutoTool.DoubleBufferedTreeView();
-            this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.splitContainer2 = new System.Windows.Forms.SplitContainer();
-            this.splitContainer3 = new System.Windows.Forms.SplitContainer();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.runningTask = new System.Windows.Forms.Label();
             this.proLoad = new System.Windows.Forms.ProgressBar();
+            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.trvTestCases = new _5GAutoTool.DoubleBufferedTreeView();
+            this.splitContainer4 = new System.Windows.Forms.SplitContainer();
+            this.splitContainer5 = new System.Windows.Forms.SplitContainer();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.lblProgressVal = new System.Windows.Forms.Label();
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -165,20 +167,18 @@
             this.tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdParams)).BeginInit();
             this.groupBox2.SuspendLayout();
+            this.tableLayoutPanel2.SuspendLayout();
             this.groupBox4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
-            this.splitContainer1.Panel1.SuspendLayout();
-            this.splitContainer1.Panel2.SuspendLayout();
-            this.splitContainer1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).BeginInit();
-            this.splitContainer2.Panel1.SuspendLayout();
-            this.splitContainer2.Panel2.SuspendLayout();
-            this.splitContainer2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).BeginInit();
-            this.splitContainer3.Panel1.SuspendLayout();
-            this.splitContainer3.Panel2.SuspendLayout();
-            this.splitContainer3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer4)).BeginInit();
+            this.splitContainer4.Panel1.SuspendLayout();
+            this.splitContainer4.Panel2.SuspendLayout();
+            this.splitContainer4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer5)).BeginInit();
+            this.splitContainer5.Panel1.SuspendLayout();
+            this.splitContainer5.Panel2.SuspendLayout();
+            this.splitContainer5.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStripControl
@@ -192,7 +192,8 @@
             this.tOOLSToolStripMenuItem});
             this.menuStripControl.Location = new System.Drawing.Point(0, 0);
             this.menuStripControl.Name = "menuStripControl";
-            this.menuStripControl.Size = new System.Drawing.Size(1796, 28);
+            this.menuStripControl.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
+            this.menuStripControl.Size = new System.Drawing.Size(1511, 24);
             this.menuStripControl.TabIndex = 0;
             this.menuStripControl.Text = "menuStrip1";
             // 
@@ -204,34 +205,34 @@
             this.tsmExport,
             this.exportToolStripMenuItem});
             this.FileToolStripMenuItem.Name = "FileToolStripMenuItem";
-            this.FileToolStripMenuItem.Size = new System.Drawing.Size(49, 24);
+            this.FileToolStripMenuItem.Size = new System.Drawing.Size(40, 20);
             this.FileToolStripMenuItem.Text = "FILE";
             // 
             // tmsDL
             // 
             this.tmsDL.Name = "tmsDL";
-            this.tmsDL.Size = new System.Drawing.Size(233, 26);
+            this.tmsDL.Size = new System.Drawing.Size(186, 22);
             this.tmsDL.Text = "Load Setup Downlink";
             this.tmsDL.Click += new System.EventHandler(this.LoadToolStripMenuItem_Click);
             // 
             // tsmUL
             // 
             this.tsmUL.Name = "tsmUL";
-            this.tsmUL.Size = new System.Drawing.Size(233, 26);
+            this.tsmUL.Size = new System.Drawing.Size(186, 22);
             this.tsmUL.Text = "Load Setup Uplink";
             this.tsmUL.Click += new System.EventHandler(this.tsmUL_Click);
             // 
             // tsmExport
             // 
             this.tsmExport.Name = "tsmExport";
-            this.tsmExport.Size = new System.Drawing.Size(233, 26);
+            this.tsmExport.Size = new System.Drawing.Size(186, 22);
             this.tsmExport.Text = "Export Report";
             this.tsmExport.Click += new System.EventHandler(this.tsmiExport_Click);
             // 
             // exportToolStripMenuItem
             // 
             this.exportToolStripMenuItem.Name = "exportToolStripMenuItem";
-            this.exportToolStripMenuItem.Size = new System.Drawing.Size(233, 26);
+            this.exportToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.exportToolStripMenuItem.Text = "Export listview";
             this.exportToolStripMenuItem.Click += new System.EventHandler(this.exportToolStripMenuItem_Click);
             // 
@@ -245,62 +246,62 @@
             this.AttenuatorToolStripMenuItem,
             this.toolStripMenuItem1});
             this.InstrumentToolStripMenuItem.Name = "InstrumentToolStripMenuItem";
-            this.InstrumentToolStripMenuItem.Size = new System.Drawing.Size(113, 24);
+            this.InstrumentToolStripMenuItem.Size = new System.Drawing.Size(90, 20);
             this.InstrumentToolStripMenuItem.Text = "INSTRUMENT";
             // 
             // VSAToolStripMenuItem
             // 
             this.VSAToolStripMenuItem.Name = "VSAToolStripMenuItem";
-            this.VSAToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.VSAToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.VSAToolStripMenuItem.Text = "VSA";
             this.VSAToolStripMenuItem.Click += new System.EventHandler(this.VSAToolStripMenuItem_Click);
             // 
             // VSGToolStripMenuItem
             // 
             this.VSGToolStripMenuItem.Name = "VSGToolStripMenuItem";
-            this.VSGToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.VSGToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.VSGToolStripMenuItem.Text = "VSG";
             this.VSGToolStripMenuItem.Click += new System.EventHandler(this.VSGToolStripMenuItem_Click);
             // 
             // DUToolStripMenuItem
             // 
             this.DUToolStripMenuItem.Name = "DUToolStripMenuItem";
-            this.DUToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.DUToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.DUToolStripMenuItem.Text = "DU";
             this.DUToolStripMenuItem.Click += new System.EventHandler(this.DUToolStripMenuItem_Click);
             // 
             // RFSwitchToolStripMenuItem
             // 
             this.RFSwitchToolStripMenuItem.Name = "RFSwitchToolStripMenuItem";
-            this.RFSwitchToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.RFSwitchToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.RFSwitchToolStripMenuItem.Text = "RF SWITCH";
             this.RFSwitchToolStripMenuItem.Click += new System.EventHandler(this.RFSwitchToolStripMenuItem_Click);
             // 
             // AttenuatorToolStripMenuItem
             // 
             this.AttenuatorToolStripMenuItem.Name = "AttenuatorToolStripMenuItem";
-            this.AttenuatorToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
+            this.AttenuatorToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
             this.AttenuatorToolStripMenuItem.Text = "ATTENUATOR";
             this.AttenuatorToolStripMenuItem.Click += new System.EventHandler(this.AttenuatorToolStripMenuItem_Click);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(182, 26);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(144, 22);
             this.toolStripMenuItem1.Text = "RRU";
             this.toolStripMenuItem1.Click += new System.EventHandler(this.ToolStripMenuItem1_Click);
             // 
             // HelpToolStripMenuItem
             // 
             this.HelpToolStripMenuItem.Name = "HelpToolStripMenuItem";
-            this.HelpToolStripMenuItem.Size = new System.Drawing.Size(57, 24);
+            this.HelpToolStripMenuItem.Size = new System.Drawing.Size(47, 20);
             this.HelpToolStripMenuItem.Text = "HELP";
             this.HelpToolStripMenuItem.Click += new System.EventHandler(this.HelpToolStripMenuItem_Click);
             // 
             // diagramsToolStripMenuItem
             // 
             this.diagramsToolStripMenuItem.Name = "diagramsToolStripMenuItem";
-            this.diagramsToolStripMenuItem.Size = new System.Drawing.Size(98, 24);
+            this.diagramsToolStripMenuItem.Size = new System.Drawing.Size(78, 20);
             this.diagramsToolStripMenuItem.Text = "DIAGRAMS";
             this.diagramsToolStripMenuItem.Click += new System.EventHandler(this.diagramsToolStripMenuItem_Click);
             // 
@@ -310,30 +311,29 @@
             this.duplicateFromFileToolStripMenuItem,
             this.createATTFilesToolStripMenuItem});
             this.tOOLSToolStripMenuItem.Name = "tOOLSToolStripMenuItem";
-            this.tOOLSToolStripMenuItem.Size = new System.Drawing.Size(67, 24);
+            this.tOOLSToolStripMenuItem.Size = new System.Drawing.Size(54, 20);
             this.tOOLSToolStripMenuItem.Text = "TOOLS";
             // 
             // duplicateFromFileToolStripMenuItem
             // 
             this.duplicateFromFileToolStripMenuItem.Name = "duplicateFromFileToolStripMenuItem";
-            this.duplicateFromFileToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
+            this.duplicateFromFileToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
             this.duplicateFromFileToolStripMenuItem.Text = "Duplicate From File";
             this.duplicateFromFileToolStripMenuItem.Click += new System.EventHandler(this.duplicateFromFileToolStripMenuItem_Click);
             // 
             // createATTFilesToolStripMenuItem
             // 
             this.createATTFilesToolStripMenuItem.Name = "createATTFilesToolStripMenuItem";
-            this.createATTFilesToolStripMenuItem.Size = new System.Drawing.Size(221, 26);
+            this.createATTFilesToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
             this.createATTFilesToolStripMenuItem.Text = "Create ATT Files";
             this.createATTFilesToolStripMenuItem.Click += new System.EventHandler(this.createATTFilesToolStripMenuItem_Click);
             // 
             // txtRRUSerial
             // 
             this.txtRRUSerial.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRRUSerial.Location = new System.Drawing.Point(149, 148);
-            this.txtRRUSerial.Margin = new System.Windows.Forms.Padding(4);
+            this.txtRRUSerial.Location = new System.Drawing.Point(98, 117);
             this.txtRRUSerial.Name = "txtRRUSerial";
-            this.txtRRUSerial.Size = new System.Drawing.Size(284, 46);
+            this.txtRRUSerial.Size = new System.Drawing.Size(207, 38);
             this.txtRRUSerial.TabIndex = 10;
             this.txtRRUSerial.Text = "MRU2146";
             // 
@@ -341,31 +341,29 @@
             // 
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label26.Location = new System.Drawing.Point(19, 160);
-            this.label26.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label26.Location = new System.Drawing.Point(15, 127);
             this.label26.Name = "label26";
-            this.label26.Size = new System.Drawing.Size(91, 25);
+            this.label26.Size = new System.Drawing.Size(75, 20);
             this.label26.TabIndex = 1;
             this.label26.Text = "RRU S/N";
+            this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(210, 74);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Location = new System.Drawing.Point(168, 59);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(53, 25);
+            this.label6.Size = new System.Drawing.Size(42, 20);
             this.label6.TabIndex = 19;
             this.label6.Text = "MHz";
             // 
             // txtFrequency
             // 
             this.txtFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFrequency.Location = new System.Drawing.Point(118, 71);
-            this.txtFrequency.Margin = new System.Windows.Forms.Padding(4);
+            this.txtFrequency.Location = new System.Drawing.Point(94, 57);
             this.txtFrequency.Name = "txtFrequency";
-            this.txtFrequency.Size = new System.Drawing.Size(83, 30);
+            this.txtFrequency.Size = new System.Drawing.Size(67, 26);
             this.txtFrequency.TabIndex = 16;
             this.txtFrequency.Text = "2600";
             // 
@@ -373,10 +371,9 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(6, 74);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Location = new System.Drawing.Point(5, 59);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(110, 25);
+            this.label3.Size = new System.Drawing.Size(88, 20);
             this.label3.TabIndex = 12;
             this.label3.Text = "Frequency ";
             // 
@@ -385,16 +382,16 @@
             this.grpControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpControl.Controls.Add(this.lblStatusProgress);
+            this.grpControl.Controls.Add(this.cbbRruType);
             this.grpControl.Controls.Add(this.picLogoVHT);
+            this.grpControl.Controls.Add(this.label16);
             this.grpControl.Controls.Add(this.groupBox1);
             this.grpControl.Controls.Add(this.label26);
             this.grpControl.Controls.Add(this.txtRRUSerial);
             this.grpControl.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpControl.Location = new System.Drawing.Point(8, 4);
-            this.grpControl.Margin = new System.Windows.Forms.Padding(4);
+            this.grpControl.Location = new System.Drawing.Point(3, 3);
             this.grpControl.Name = "grpControl";
-            this.grpControl.Padding = new System.Windows.Forms.Padding(4);
-            this.grpControl.Size = new System.Drawing.Size(451, 255);
+            this.grpControl.Size = new System.Drawing.Size(314, 222);
             this.grpControl.TabIndex = 11;
             this.grpControl.TabStop = false;
             this.grpControl.Text = "OQC STATION";
@@ -406,35 +403,54 @@
             this.lblStatusProgress.AutoSize = true;
             this.lblStatusProgress.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusProgress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.lblStatusProgress.Location = new System.Drawing.Point(20, 225);
-            this.lblStatusProgress.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblStatusProgress.Location = new System.Drawing.Point(6, 203);
             this.lblStatusProgress.Name = "lblStatusProgress";
-            this.lblStatusProgress.Size = new System.Drawing.Size(40, 20);
+            this.lblStatusProgress.Size = new System.Drawing.Size(33, 16);
             this.lblStatusProgress.TabIndex = 14;
             this.lblStatusProgress.Text = "N/A";
             this.lblStatusProgress.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // cbbRruType
+            // 
+            this.cbbRruType.FormattingEnabled = true;
+            this.cbbRruType.Items.AddRange(new object[] {
+            "32T32R",
+            "8T8R"});
+            this.cbbRruType.Location = new System.Drawing.Point(99, 171);
+            this.cbbRruType.Name = "cbbRruType";
+            this.cbbRruType.Size = new System.Drawing.Size(88, 26);
+            this.cbbRruType.TabIndex = 28;
+            this.cbbRruType.SelectedIndexChanged += new System.EventHandler(this.cbbRruType_SelectedIndexChanged);
+            // 
             // picLogoVHT
             // 
             this.picLogoVHT.Image = ((System.Drawing.Image)(resources.GetObject("picLogoVHT.Image")));
-            this.picLogoVHT.Location = new System.Drawing.Point(8, 32);
-            this.picLogoVHT.Margin = new System.Windows.Forms.Padding(4);
+            this.picLogoVHT.Location = new System.Drawing.Point(6, 26);
             this.picLogoVHT.Name = "picLogoVHT";
-            this.picLogoVHT.Size = new System.Drawing.Size(105, 110);
+            this.picLogoVHT.Size = new System.Drawing.Size(84, 88);
             this.picLogoVHT.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picLogoVHT.TabIndex = 15;
             this.picLogoVHT.TabStop = false;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.Location = new System.Drawing.Point(47, 174);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(43, 20);
+            this.label16.TabIndex = 27;
+            this.label16.Text = "Type";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.btnStop);
             this.groupBox1.Controls.Add(this.btnConnect);
             this.groupBox1.Controls.Add(this.btnStart);
-            this.groupBox1.Location = new System.Drawing.Point(149, 32);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox1.Location = new System.Drawing.Point(119, 26);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox1.Size = new System.Drawing.Size(285, 80);
+            this.groupBox1.Size = new System.Drawing.Size(186, 64);
             this.groupBox1.TabIndex = 11;
             this.groupBox1.TabStop = false;
             // 
@@ -442,10 +458,9 @@
             // 
             this.btnStop.Enabled = false;
             this.btnStop.Image = ((System.Drawing.Image)(resources.GetObject("btnStop.Image")));
-            this.btnStop.Location = new System.Drawing.Point(208, 20);
-            this.btnStop.Margin = new System.Windows.Forms.Padding(4);
+            this.btnStop.Location = new System.Drawing.Point(139, 16);
             this.btnStop.Name = "btnStop";
-            this.btnStop.Size = new System.Drawing.Size(51, 48);
+            this.btnStop.Size = new System.Drawing.Size(41, 38);
             this.btnStop.TabIndex = 5;
             this.btnStop.UseVisualStyleBackColor = true;
             this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
@@ -453,10 +468,9 @@
             // btnConnect
             // 
             this.btnConnect.Image = ((System.Drawing.Image)(resources.GetObject("btnConnect.Image")));
-            this.btnConnect.Location = new System.Drawing.Point(22, 20);
-            this.btnConnect.Margin = new System.Windows.Forms.Padding(4);
+            this.btnConnect.Location = new System.Drawing.Point(6, 16);
             this.btnConnect.Name = "btnConnect";
-            this.btnConnect.Size = new System.Drawing.Size(51, 48);
+            this.btnConnect.Size = new System.Drawing.Size(41, 38);
             this.btnConnect.TabIndex = 8;
             this.btnConnect.UseVisualStyleBackColor = true;
             this.btnConnect.Click += new System.EventHandler(this.btnConnect_Click);
@@ -467,8 +481,7 @@
             this.btnStart.AutoSize = true;
             this.btnStart.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.btnStart.Image = ((System.Drawing.Image)(resources.GetObject("btnStart.Image")));
-            this.btnStart.Location = new System.Drawing.Point(116, 20);
-            this.btnStart.Margin = new System.Windows.Forms.Padding(4);
+            this.btnStart.Location = new System.Drawing.Point(74, 16);
             this.btnStart.Name = "btnStart";
             this.btnStart.Size = new System.Drawing.Size(38, 38);
             this.btnStart.TabIndex = 7;
@@ -482,10 +495,9 @@
             this.lblRuntime.AutoSize = true;
             this.lblRuntime.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRuntime.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblRuntime.Location = new System.Drawing.Point(1644, 0);
-            this.lblRuntime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblRuntime.Location = new System.Drawing.Point(1382, 0);
             this.lblRuntime.Name = "lblRuntime";
-            this.lblRuntime.Size = new System.Drawing.Size(122, 34);
+            this.lblRuntime.Size = new System.Drawing.Size(99, 32);
             this.lblRuntime.TabIndex = 14;
             this.lblRuntime.Text = "00 : 00 : 00";
             this.lblRuntime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -513,11 +525,9 @@
             this.grpConfig.Controls.Add(this.groupBox3);
             this.grpConfig.Controls.Add(this.groupBox5);
             this.grpConfig.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpConfig.Location = new System.Drawing.Point(4, 4);
-            this.grpConfig.Margin = new System.Windows.Forms.Padding(4);
+            this.grpConfig.Location = new System.Drawing.Point(12, 8);
             this.grpConfig.Name = "grpConfig";
-            this.grpConfig.Padding = new System.Windows.Forms.Padding(4);
-            this.grpConfig.Size = new System.Drawing.Size(1279, 245);
+            this.grpConfig.Size = new System.Drawing.Size(1070, 196);
             this.grpConfig.TabIndex = 7;
             this.grpConfig.TabStop = false;
             this.grpConfig.Text = "CONFIGURATION";
@@ -525,8 +535,6 @@
             // groupBox6
             // 
             this.groupBox6.Controls.Add(this.label11);
-            this.groupBox6.Controls.Add(this.cbbRruType);
-            this.groupBox6.Controls.Add(this.label16);
             this.groupBox6.Controls.Add(this.textBandwidth);
             this.groupBox6.Controls.Add(this.label7);
             this.groupBox6.Controls.Add(this.txtPWR);
@@ -537,11 +545,9 @@
             this.groupBox6.Controls.Add(this.label6);
             this.groupBox6.Controls.Add(this.label9);
             this.groupBox6.Controls.Add(this.label8);
-            this.groupBox6.Location = new System.Drawing.Point(546, 29);
-            this.groupBox6.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox6.Location = new System.Drawing.Point(437, 23);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox6.Size = new System.Drawing.Size(408, 206);
+            this.groupBox6.Size = new System.Drawing.Size(326, 165);
             this.groupBox6.TabIndex = 30;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "RRU Config";
@@ -550,44 +556,18 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(355, 121);
-            this.label11.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label11.Location = new System.Drawing.Point(284, 97);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(48, 25);
+            this.label11.Size = new System.Drawing.Size(37, 20);
             this.label11.TabIndex = 26;
             this.label11.Text = "mW";
-            // 
-            // cbbRruType
-            // 
-            this.cbbRruType.FormattingEnabled = true;
-            this.cbbRruType.Items.AddRange(new object[] {
-            "32T32R",
-            "8T8R"});
-            this.cbbRruType.Location = new System.Drawing.Point(118, 28);
-            this.cbbRruType.Margin = new System.Windows.Forms.Padding(4);
-            this.cbbRruType.Name = "cbbRruType";
-            this.cbbRruType.Size = new System.Drawing.Size(83, 32);
-            this.cbbRruType.TabIndex = 28;
-            this.cbbRruType.SelectedIndexChanged += new System.EventHandler(this.cbbRruType_SelectedIndexChanged);
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(8, 30);
-            this.label16.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(57, 25);
-            this.label16.TabIndex = 27;
-            this.label16.Text = "Type";
             // 
             // textBandwidth
             // 
             this.textBandwidth.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBandwidth.Location = new System.Drawing.Point(118, 161);
-            this.textBandwidth.Margin = new System.Windows.Forms.Padding(4);
+            this.textBandwidth.Location = new System.Drawing.Point(94, 129);
             this.textBandwidth.Name = "textBandwidth";
-            this.textBandwidth.Size = new System.Drawing.Size(83, 30);
+            this.textBandwidth.Size = new System.Drawing.Size(67, 26);
             this.textBandwidth.TabIndex = 21;
             this.textBandwidth.Text = "100";
             // 
@@ -595,20 +575,18 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(8, 165);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label7.Location = new System.Drawing.Point(6, 132);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(107, 25);
+            this.label7.Size = new System.Drawing.Size(87, 20);
             this.label7.TabIndex = 20;
             this.label7.Text = "Bandwildth";
             // 
             // txtPWR
             // 
             this.txtPWR.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPWR.Location = new System.Drawing.Point(266, 119);
-            this.txtPWR.Margin = new System.Windows.Forms.Padding(4);
+            this.txtPWR.Location = new System.Drawing.Point(213, 95);
             this.txtPWR.Name = "txtPWR";
-            this.txtPWR.Size = new System.Drawing.Size(80, 30);
+            this.txtPWR.Size = new System.Drawing.Size(65, 26);
             this.txtPWR.TabIndex = 25;
             this.txtPWR.Text = "10000";
             this.txtPWR.TextChanged += new System.EventHandler(this.txtPWR_TextChanged);
@@ -617,20 +595,18 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(209, 121);
-            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label10.Location = new System.Drawing.Point(167, 97);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(52, 25);
+            this.label10.Size = new System.Drawing.Size(42, 20);
             this.label10.TabIndex = 25;
             this.label10.Text = "dBm";
             // 
             // txtPower
             // 
             this.txtPower.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPower.Location = new System.Drawing.Point(118, 116);
-            this.txtPower.Margin = new System.Windows.Forms.Padding(4);
+            this.txtPower.Location = new System.Drawing.Point(94, 93);
             this.txtPower.Name = "txtPower";
-            this.txtPower.Size = new System.Drawing.Size(83, 30);
+            this.txtPower.Size = new System.Drawing.Size(67, 26);
             this.txtPower.TabIndex = 24;
             this.txtPower.Text = "40";
             // 
@@ -638,10 +614,9 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(6, 121);
-            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label9.Location = new System.Drawing.Point(5, 97);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(67, 25);
+            this.label9.Size = new System.Drawing.Size(53, 20);
             this.label9.TabIndex = 23;
             this.label9.Text = "Power";
             // 
@@ -649,10 +624,9 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(209, 169);
-            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label8.Location = new System.Drawing.Point(167, 135);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(53, 25);
+            this.label8.Size = new System.Drawing.Size(42, 20);
             this.label8.TabIndex = 22;
             this.label8.Text = "MHz";
             // 
@@ -669,11 +643,9 @@
             this.groupBox3.Controls.Add(this.label13);
             this.groupBox3.Controls.Add(this.txtOOB1);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox3.Location = new System.Drawing.Point(961, 29);
-            this.groupBox3.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox3.Location = new System.Drawing.Point(769, 23);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox3.Size = new System.Drawing.Size(368, 206);
+            this.groupBox3.Size = new System.Drawing.Size(294, 165);
             this.groupBox3.TabIndex = 29;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Out of band Blocking";
@@ -684,10 +656,9 @@
             this.chckExcludeCoLoRange.Checked = true;
             this.chckExcludeCoLoRange.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chckExcludeCoLoRange.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(8, 146);
-            this.chckExcludeCoLoRange.Margin = new System.Windows.Forms.Padding(4);
+            this.chckExcludeCoLoRange.Location = new System.Drawing.Point(6, 117);
             this.chckExcludeCoLoRange.Name = "chckExcludeCoLoRange";
-            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(270, 29);
+            this.chckExcludeCoLoRange.Size = new System.Drawing.Size(218, 24);
             this.chckExcludeCoLoRange.TabIndex = 35;
             this.chckExcludeCoLoRange.Text = "Exclude Co-location Bands";
             this.chckExcludeCoLoRange.UseVisualStyleBackColor = true;
@@ -696,10 +667,9 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(229, 64);
-            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label14.Location = new System.Drawing.Point(183, 51);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(53, 25);
+            this.label14.Size = new System.Drawing.Size(42, 20);
             this.label14.TabIndex = 34;
             this.label14.Text = "MHz";
             // 
@@ -707,20 +677,18 @@
             // 
             this.label15.AutoSize = true;
             this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.Location = new System.Drawing.Point(2, 62);
-            this.label15.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label15.Location = new System.Drawing.Point(2, 50);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(119, 25);
+            this.label15.Size = new System.Drawing.Size(97, 20);
             this.label15.TabIndex = 33;
             this.label15.Text = "Delta_Foob:";
             // 
             // deltaFoob
             // 
             this.deltaFoob.Enabled = false;
-            this.deltaFoob.Location = new System.Drawing.Point(142, 60);
-            this.deltaFoob.Margin = new System.Windows.Forms.Padding(4);
+            this.deltaFoob.Location = new System.Drawing.Point(114, 48);
             this.deltaFoob.Name = "deltaFoob";
-            this.deltaFoob.Size = new System.Drawing.Size(62, 29);
+            this.deltaFoob.Size = new System.Drawing.Size(50, 24);
             this.deltaFoob.TabIndex = 32;
             this.deltaFoob.Text = "60";
             // 
@@ -730,10 +698,9 @@
             this.chkOOB3.Checked = true;
             this.chkOOB3.CheckState = System.Windows.Forms.CheckState.Checked;
             this.chkOOB3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkOOB3.Location = new System.Drawing.Point(8, 29);
-            this.chkOOB3.Margin = new System.Windows.Forms.Padding(4);
+            this.chkOOB3.Location = new System.Drawing.Point(6, 23);
             this.chkOOB3.Name = "chkOOB3";
-            this.chkOOB3.Size = new System.Drawing.Size(181, 29);
+            this.chkOOB3.Size = new System.Drawing.Size(147, 24);
             this.chkOOB3.TabIndex = 31;
             this.chkOOB3.Text = "CW Freq. Range";
             this.chkOOB3.UseVisualStyleBackColor = true;
@@ -743,10 +710,9 @@
             // 
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(308, 100);
-            this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label18.Location = new System.Drawing.Point(246, 80);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(53, 25);
+            this.label18.Size = new System.Drawing.Size(42, 20);
             this.label18.TabIndex = 28;
             this.label18.Text = "MHz";
             // 
@@ -754,20 +720,18 @@
             // 
             this.label17.AutoSize = true;
             this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(212, 100);
-            this.label17.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label17.Location = new System.Drawing.Point(170, 80);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(19, 25);
+            this.label17.Size = new System.Drawing.Size(14, 20);
             this.label17.TabIndex = 27;
             this.label17.Text = "-";
             // 
             // txtOOB2
             // 
             this.txtOOB2.Enabled = false;
-            this.txtOOB2.Location = new System.Drawing.Point(238, 99);
-            this.txtOOB2.Margin = new System.Windows.Forms.Padding(4);
+            this.txtOOB2.Location = new System.Drawing.Point(190, 79);
             this.txtOOB2.Name = "txtOOB2";
-            this.txtOOB2.Size = new System.Drawing.Size(62, 29);
+            this.txtOOB2.Size = new System.Drawing.Size(50, 24);
             this.txtOOB2.TabIndex = 25;
             this.txtOOB2.Text = "12750";
             // 
@@ -775,20 +739,18 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(2, 100);
-            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label13.Location = new System.Drawing.Point(2, 80);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(134, 25);
+            this.label13.Size = new System.Drawing.Size(108, 20);
             this.label13.TabIndex = 23;
             this.label13.Text = "Meas. Range:";
             // 
             // txtOOB1
             // 
             this.txtOOB1.Enabled = false;
-            this.txtOOB1.Location = new System.Drawing.Point(142, 99);
-            this.txtOOB1.Margin = new System.Windows.Forms.Padding(4);
+            this.txtOOB1.Location = new System.Drawing.Point(114, 79);
             this.txtOOB1.Name = "txtOOB1";
-            this.txtOOB1.Size = new System.Drawing.Size(62, 29);
+            this.txtOOB1.Size = new System.Drawing.Size(50, 24);
             this.txtOOB1.TabIndex = 20;
             this.txtOOB1.Text = "1";
             // 
@@ -827,11 +789,9 @@
             this.groupBox5.Controls.Add(this.chkPort5);
             this.groupBox5.Controls.Add(this.chkPort2);
             this.groupBox5.Controls.Add(this.chkPort1);
-            this.groupBox5.Location = new System.Drawing.Point(8, 29);
-            this.groupBox5.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox5.Location = new System.Drawing.Point(6, 23);
             this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox5.Size = new System.Drawing.Size(531, 206);
+            this.groupBox5.Size = new System.Drawing.Size(425, 165);
             this.groupBox5.TabIndex = 10;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Measuring Port";
@@ -839,10 +799,9 @@
             // chkPort32
             // 
             this.chkPort32.AutoSize = true;
-            this.chkPort32.Location = new System.Drawing.Point(461, 135);
-            this.chkPort32.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort32.Location = new System.Drawing.Point(369, 108);
             this.chkPort32.Name = "chkPort32";
-            this.chkPort32.Size = new System.Drawing.Size(64, 28);
+            this.chkPort32.Size = new System.Drawing.Size(53, 22);
             this.chkPort32.TabIndex = 32;
             this.chkPort32.Text = "P32";
             this.chkPort32.UseVisualStyleBackColor = true;
@@ -850,10 +809,9 @@
             // chkPort31
             // 
             this.chkPort31.AutoSize = true;
-            this.chkPort31.Location = new System.Drawing.Point(461, 101);
-            this.chkPort31.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort31.Location = new System.Drawing.Point(369, 81);
             this.chkPort31.Name = "chkPort31";
-            this.chkPort31.Size = new System.Drawing.Size(64, 28);
+            this.chkPort31.Size = new System.Drawing.Size(53, 22);
             this.chkPort31.TabIndex = 33;
             this.chkPort31.Text = "P31";
             this.chkPort31.UseVisualStyleBackColor = true;
@@ -861,10 +819,9 @@
             // chkPort30
             // 
             this.chkPort30.AutoSize = true;
-            this.chkPort30.Location = new System.Drawing.Point(461, 66);
-            this.chkPort30.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort30.Location = new System.Drawing.Point(369, 53);
             this.chkPort30.Name = "chkPort30";
-            this.chkPort30.Size = new System.Drawing.Size(64, 28);
+            this.chkPort30.Size = new System.Drawing.Size(53, 22);
             this.chkPort30.TabIndex = 34;
             this.chkPort30.Text = "P30";
             this.chkPort30.UseVisualStyleBackColor = true;
@@ -872,10 +829,9 @@
             // chkPort29
             // 
             this.chkPort29.AutoSize = true;
-            this.chkPort29.Location = new System.Drawing.Point(461, 32);
-            this.chkPort29.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort29.Location = new System.Drawing.Point(369, 26);
             this.chkPort29.Name = "chkPort29";
-            this.chkPort29.Size = new System.Drawing.Size(64, 28);
+            this.chkPort29.Size = new System.Drawing.Size(53, 22);
             this.chkPort29.TabIndex = 35;
             this.chkPort29.Text = "P29";
             this.chkPort29.UseVisualStyleBackColor = true;
@@ -883,10 +839,9 @@
             // chkPort28
             // 
             this.chkPort28.AutoSize = true;
-            this.chkPort28.Location = new System.Drawing.Point(398, 135);
-            this.chkPort28.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort28.Location = new System.Drawing.Point(318, 108);
             this.chkPort28.Name = "chkPort28";
-            this.chkPort28.Size = new System.Drawing.Size(64, 28);
+            this.chkPort28.Size = new System.Drawing.Size(53, 22);
             this.chkPort28.TabIndex = 28;
             this.chkPort28.Text = "P28";
             this.chkPort28.UseVisualStyleBackColor = true;
@@ -894,10 +849,9 @@
             // chkPort27
             // 
             this.chkPort27.AutoSize = true;
-            this.chkPort27.Location = new System.Drawing.Point(398, 101);
-            this.chkPort27.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort27.Location = new System.Drawing.Point(318, 81);
             this.chkPort27.Name = "chkPort27";
-            this.chkPort27.Size = new System.Drawing.Size(64, 28);
+            this.chkPort27.Size = new System.Drawing.Size(53, 22);
             this.chkPort27.TabIndex = 29;
             this.chkPort27.Text = "P27";
             this.chkPort27.UseVisualStyleBackColor = true;
@@ -905,10 +859,9 @@
             // chkPort26
             // 
             this.chkPort26.AutoSize = true;
-            this.chkPort26.Location = new System.Drawing.Point(398, 66);
-            this.chkPort26.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort26.Location = new System.Drawing.Point(318, 53);
             this.chkPort26.Name = "chkPort26";
-            this.chkPort26.Size = new System.Drawing.Size(64, 28);
+            this.chkPort26.Size = new System.Drawing.Size(53, 22);
             this.chkPort26.TabIndex = 30;
             this.chkPort26.Text = "P26";
             this.chkPort26.UseVisualStyleBackColor = true;
@@ -916,10 +869,9 @@
             // chkPort25
             // 
             this.chkPort25.AutoSize = true;
-            this.chkPort25.Location = new System.Drawing.Point(398, 32);
-            this.chkPort25.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort25.Location = new System.Drawing.Point(318, 26);
             this.chkPort25.Name = "chkPort25";
-            this.chkPort25.Size = new System.Drawing.Size(64, 28);
+            this.chkPort25.Size = new System.Drawing.Size(53, 22);
             this.chkPort25.TabIndex = 31;
             this.chkPort25.Text = "P25";
             this.chkPort25.UseVisualStyleBackColor = true;
@@ -927,10 +879,9 @@
             // chkPort24
             // 
             this.chkPort24.AutoSize = true;
-            this.chkPort24.Location = new System.Drawing.Point(334, 135);
-            this.chkPort24.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort24.Location = new System.Drawing.Point(267, 108);
             this.chkPort24.Name = "chkPort24";
-            this.chkPort24.Size = new System.Drawing.Size(64, 28);
+            this.chkPort24.Size = new System.Drawing.Size(53, 22);
             this.chkPort24.TabIndex = 24;
             this.chkPort24.Text = "P24";
             this.chkPort24.UseVisualStyleBackColor = true;
@@ -938,10 +889,9 @@
             // chkPort23
             // 
             this.chkPort23.AutoSize = true;
-            this.chkPort23.Location = new System.Drawing.Point(334, 101);
-            this.chkPort23.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort23.Location = new System.Drawing.Point(267, 81);
             this.chkPort23.Name = "chkPort23";
-            this.chkPort23.Size = new System.Drawing.Size(64, 28);
+            this.chkPort23.Size = new System.Drawing.Size(53, 22);
             this.chkPort23.TabIndex = 25;
             this.chkPort23.Text = "P23";
             this.chkPort23.UseVisualStyleBackColor = true;
@@ -949,10 +899,9 @@
             // chkPort22
             // 
             this.chkPort22.AutoSize = true;
-            this.chkPort22.Location = new System.Drawing.Point(334, 66);
-            this.chkPort22.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort22.Location = new System.Drawing.Point(267, 53);
             this.chkPort22.Name = "chkPort22";
-            this.chkPort22.Size = new System.Drawing.Size(64, 28);
+            this.chkPort22.Size = new System.Drawing.Size(53, 22);
             this.chkPort22.TabIndex = 26;
             this.chkPort22.Text = "P22";
             this.chkPort22.UseVisualStyleBackColor = true;
@@ -960,10 +909,9 @@
             // chkPort21
             // 
             this.chkPort21.AutoSize = true;
-            this.chkPort21.Location = new System.Drawing.Point(334, 32);
-            this.chkPort21.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort21.Location = new System.Drawing.Point(267, 26);
             this.chkPort21.Name = "chkPort21";
-            this.chkPort21.Size = new System.Drawing.Size(64, 28);
+            this.chkPort21.Size = new System.Drawing.Size(53, 22);
             this.chkPort21.TabIndex = 27;
             this.chkPort21.Text = "P21";
             this.chkPort21.UseVisualStyleBackColor = true;
@@ -971,10 +919,9 @@
             // chkPort20
             // 
             this.chkPort20.AutoSize = true;
-            this.chkPort20.Location = new System.Drawing.Point(270, 134);
-            this.chkPort20.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort20.Location = new System.Drawing.Point(216, 107);
             this.chkPort20.Name = "chkPort20";
-            this.chkPort20.Size = new System.Drawing.Size(64, 28);
+            this.chkPort20.Size = new System.Drawing.Size(53, 22);
             this.chkPort20.TabIndex = 20;
             this.chkPort20.Text = "P20";
             this.chkPort20.UseVisualStyleBackColor = true;
@@ -982,10 +929,9 @@
             // chkPort19
             // 
             this.chkPort19.AutoSize = true;
-            this.chkPort19.Location = new System.Drawing.Point(270, 100);
-            this.chkPort19.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort19.Location = new System.Drawing.Point(216, 80);
             this.chkPort19.Name = "chkPort19";
-            this.chkPort19.Size = new System.Drawing.Size(64, 28);
+            this.chkPort19.Size = new System.Drawing.Size(53, 22);
             this.chkPort19.TabIndex = 21;
             this.chkPort19.Text = "P19";
             this.chkPort19.UseVisualStyleBackColor = true;
@@ -993,10 +939,9 @@
             // chkPort18
             // 
             this.chkPort18.AutoSize = true;
-            this.chkPort18.Location = new System.Drawing.Point(270, 65);
-            this.chkPort18.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort18.Location = new System.Drawing.Point(216, 52);
             this.chkPort18.Name = "chkPort18";
-            this.chkPort18.Size = new System.Drawing.Size(64, 28);
+            this.chkPort18.Size = new System.Drawing.Size(53, 22);
             this.chkPort18.TabIndex = 22;
             this.chkPort18.Text = "P18";
             this.chkPort18.UseVisualStyleBackColor = true;
@@ -1004,10 +949,9 @@
             // chkPort17
             // 
             this.chkPort17.AutoSize = true;
-            this.chkPort17.Location = new System.Drawing.Point(270, 31);
-            this.chkPort17.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort17.Location = new System.Drawing.Point(216, 25);
             this.chkPort17.Name = "chkPort17";
-            this.chkPort17.Size = new System.Drawing.Size(64, 28);
+            this.chkPort17.Size = new System.Drawing.Size(53, 22);
             this.chkPort17.TabIndex = 23;
             this.chkPort17.Text = "P17";
             this.chkPort17.UseVisualStyleBackColor = true;
@@ -1015,10 +959,9 @@
             // chkPort16
             // 
             this.chkPort16.AutoSize = true;
-            this.chkPort16.Location = new System.Drawing.Point(202, 135);
-            this.chkPort16.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort16.Location = new System.Drawing.Point(162, 108);
             this.chkPort16.Name = "chkPort16";
-            this.chkPort16.Size = new System.Drawing.Size(64, 28);
+            this.chkPort16.Size = new System.Drawing.Size(53, 22);
             this.chkPort16.TabIndex = 16;
             this.chkPort16.Text = "P16";
             this.chkPort16.UseVisualStyleBackColor = true;
@@ -1026,10 +969,9 @@
             // chkPort15
             // 
             this.chkPort15.AutoSize = true;
-            this.chkPort15.Location = new System.Drawing.Point(202, 101);
-            this.chkPort15.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort15.Location = new System.Drawing.Point(162, 81);
             this.chkPort15.Name = "chkPort15";
-            this.chkPort15.Size = new System.Drawing.Size(64, 28);
+            this.chkPort15.Size = new System.Drawing.Size(53, 22);
             this.chkPort15.TabIndex = 17;
             this.chkPort15.Text = "P15";
             this.chkPort15.UseVisualStyleBackColor = true;
@@ -1037,10 +979,9 @@
             // chkPort14
             // 
             this.chkPort14.AutoSize = true;
-            this.chkPort14.Location = new System.Drawing.Point(202, 66);
-            this.chkPort14.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort14.Location = new System.Drawing.Point(162, 53);
             this.chkPort14.Name = "chkPort14";
-            this.chkPort14.Size = new System.Drawing.Size(64, 28);
+            this.chkPort14.Size = new System.Drawing.Size(53, 22);
             this.chkPort14.TabIndex = 18;
             this.chkPort14.Text = "P14";
             this.chkPort14.UseVisualStyleBackColor = true;
@@ -1048,10 +989,9 @@
             // chkPort13
             // 
             this.chkPort13.AutoSize = true;
-            this.chkPort13.Location = new System.Drawing.Point(202, 32);
-            this.chkPort13.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort13.Location = new System.Drawing.Point(162, 26);
             this.chkPort13.Name = "chkPort13";
-            this.chkPort13.Size = new System.Drawing.Size(64, 28);
+            this.chkPort13.Size = new System.Drawing.Size(53, 22);
             this.chkPort13.TabIndex = 19;
             this.chkPort13.Text = "P13";
             this.chkPort13.UseVisualStyleBackColor = true;
@@ -1059,10 +999,9 @@
             // chkPort12
             // 
             this.chkPort12.AutoSize = true;
-            this.chkPort12.Location = new System.Drawing.Point(138, 134);
-            this.chkPort12.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort12.Location = new System.Drawing.Point(110, 107);
             this.chkPort12.Name = "chkPort12";
-            this.chkPort12.Size = new System.Drawing.Size(64, 28);
+            this.chkPort12.Size = new System.Drawing.Size(53, 22);
             this.chkPort12.TabIndex = 12;
             this.chkPort12.Text = "P12";
             this.chkPort12.UseVisualStyleBackColor = true;
@@ -1070,10 +1009,9 @@
             // chkPort11
             // 
             this.chkPort11.AutoSize = true;
-            this.chkPort11.Location = new System.Drawing.Point(138, 101);
-            this.chkPort11.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort11.Location = new System.Drawing.Point(110, 81);
             this.chkPort11.Name = "chkPort11";
-            this.chkPort11.Size = new System.Drawing.Size(64, 28);
+            this.chkPort11.Size = new System.Drawing.Size(53, 22);
             this.chkPort11.TabIndex = 13;
             this.chkPort11.Text = "P11";
             this.chkPort11.UseVisualStyleBackColor = true;
@@ -1081,10 +1019,9 @@
             // chkPort10
             // 
             this.chkPort10.AutoSize = true;
-            this.chkPort10.Location = new System.Drawing.Point(138, 65);
-            this.chkPort10.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort10.Location = new System.Drawing.Point(110, 52);
             this.chkPort10.Name = "chkPort10";
-            this.chkPort10.Size = new System.Drawing.Size(64, 28);
+            this.chkPort10.Size = new System.Drawing.Size(53, 22);
             this.chkPort10.TabIndex = 14;
             this.chkPort10.Text = "P10";
             this.chkPort10.UseVisualStyleBackColor = true;
@@ -1092,10 +1029,9 @@
             // chkPort9
             // 
             this.chkPort9.AutoSize = true;
-            this.chkPort9.Location = new System.Drawing.Point(138, 31);
-            this.chkPort9.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort9.Location = new System.Drawing.Point(110, 25);
             this.chkPort9.Name = "chkPort9";
-            this.chkPort9.Size = new System.Drawing.Size(54, 28);
+            this.chkPort9.Size = new System.Drawing.Size(45, 22);
             this.chkPort9.TabIndex = 15;
             this.chkPort9.Text = "P9";
             this.chkPort9.UseVisualStyleBackColor = true;
@@ -1105,10 +1041,9 @@
             this.chkALL.AutoSize = true;
             this.chkALL.Checked = true;
             this.chkALL.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkALL.Location = new System.Drawing.Point(18, 168);
-            this.chkALL.Margin = new System.Windows.Forms.Padding(4);
+            this.chkALL.Location = new System.Drawing.Point(14, 134);
             this.chkALL.Name = "chkALL";
-            this.chkALL.Size = new System.Drawing.Size(65, 28);
+            this.chkALL.Size = new System.Drawing.Size(52, 22);
             this.chkALL.TabIndex = 1;
             this.chkALL.Text = "ALL";
             this.chkALL.UseVisualStyleBackColor = true;
@@ -1119,10 +1054,9 @@
             this.chkPort8.AutoSize = true;
             this.chkPort8.Checked = true;
             this.chkPort8.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort8.Location = new System.Drawing.Point(76, 135);
-            this.chkPort8.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort8.Location = new System.Drawing.Point(61, 108);
             this.chkPort8.Name = "chkPort8";
-            this.chkPort8.Size = new System.Drawing.Size(54, 28);
+            this.chkPort8.Size = new System.Drawing.Size(45, 22);
             this.chkPort8.TabIndex = 2;
             this.chkPort8.Text = "P8";
             this.chkPort8.UseVisualStyleBackColor = true;
@@ -1132,10 +1066,9 @@
             this.chkPort4.AutoSize = true;
             this.chkPort4.Checked = true;
             this.chkPort4.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort4.Location = new System.Drawing.Point(18, 134);
-            this.chkPort4.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort4.Location = new System.Drawing.Point(14, 107);
             this.chkPort4.Name = "chkPort4";
-            this.chkPort4.Size = new System.Drawing.Size(54, 28);
+            this.chkPort4.Size = new System.Drawing.Size(45, 22);
             this.chkPort4.TabIndex = 3;
             this.chkPort4.Text = "P4";
             this.chkPort4.UseVisualStyleBackColor = true;
@@ -1145,10 +1078,9 @@
             this.chkPort7.AutoSize = true;
             this.chkPort7.Checked = true;
             this.chkPort7.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort7.Location = new System.Drawing.Point(76, 101);
-            this.chkPort7.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort7.Location = new System.Drawing.Point(61, 81);
             this.chkPort7.Name = "chkPort7";
-            this.chkPort7.Size = new System.Drawing.Size(54, 28);
+            this.chkPort7.Size = new System.Drawing.Size(45, 22);
             this.chkPort7.TabIndex = 4;
             this.chkPort7.Text = "P7";
             this.chkPort7.UseVisualStyleBackColor = true;
@@ -1158,10 +1090,9 @@
             this.chkPort6.AutoSize = true;
             this.chkPort6.Checked = true;
             this.chkPort6.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort6.Location = new System.Drawing.Point(76, 66);
-            this.chkPort6.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort6.Location = new System.Drawing.Point(61, 53);
             this.chkPort6.Name = "chkPort6";
-            this.chkPort6.Size = new System.Drawing.Size(54, 28);
+            this.chkPort6.Size = new System.Drawing.Size(45, 22);
             this.chkPort6.TabIndex = 5;
             this.chkPort6.Text = "P6";
             this.chkPort6.UseVisualStyleBackColor = true;
@@ -1171,10 +1102,9 @@
             this.chkPort3.AutoSize = true;
             this.chkPort3.Checked = true;
             this.chkPort3.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort3.Location = new System.Drawing.Point(18, 100);
-            this.chkPort3.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort3.Location = new System.Drawing.Point(14, 80);
             this.chkPort3.Name = "chkPort3";
-            this.chkPort3.Size = new System.Drawing.Size(54, 28);
+            this.chkPort3.Size = new System.Drawing.Size(45, 22);
             this.chkPort3.TabIndex = 6;
             this.chkPort3.Text = "P3";
             this.chkPort3.UseVisualStyleBackColor = true;
@@ -1184,10 +1114,9 @@
             this.chkPort5.AutoSize = true;
             this.chkPort5.Checked = true;
             this.chkPort5.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort5.Location = new System.Drawing.Point(76, 32);
-            this.chkPort5.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort5.Location = new System.Drawing.Point(61, 26);
             this.chkPort5.Name = "chkPort5";
-            this.chkPort5.Size = new System.Drawing.Size(54, 28);
+            this.chkPort5.Size = new System.Drawing.Size(45, 22);
             this.chkPort5.TabIndex = 7;
             this.chkPort5.Text = "P5";
             this.chkPort5.UseVisualStyleBackColor = true;
@@ -1197,10 +1126,9 @@
             this.chkPort2.AutoSize = true;
             this.chkPort2.Checked = true;
             this.chkPort2.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort2.Location = new System.Drawing.Point(18, 65);
-            this.chkPort2.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort2.Location = new System.Drawing.Point(14, 52);
             this.chkPort2.Name = "chkPort2";
-            this.chkPort2.Size = new System.Drawing.Size(54, 28);
+            this.chkPort2.Size = new System.Drawing.Size(45, 22);
             this.chkPort2.TabIndex = 8;
             this.chkPort2.Text = "P2";
             this.chkPort2.UseVisualStyleBackColor = true;
@@ -1210,10 +1138,9 @@
             this.chkPort1.AutoSize = true;
             this.chkPort1.Checked = true;
             this.chkPort1.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPort1.Location = new System.Drawing.Point(18, 32);
-            this.chkPort1.Margin = new System.Windows.Forms.Padding(4);
+            this.chkPort1.Location = new System.Drawing.Point(14, 26);
             this.chkPort1.Name = "chkPort1";
-            this.chkPort1.Size = new System.Drawing.Size(54, 28);
+            this.chkPort1.Size = new System.Drawing.Size(45, 22);
             this.chkPort1.TabIndex = 9;
             this.chkPort1.Text = "P1";
             this.chkPort1.UseVisualStyleBackColor = true;
@@ -1227,21 +1154,19 @@
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.Location = new System.Drawing.Point(12, 15);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(4);
+            this.tabControl1.Location = new System.Drawing.Point(12, 9);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(594, 468);
+            this.tabControl1.Size = new System.Drawing.Size(492, 390);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
             // 
             this.tabPage1.Controls.Add(this.lvwResult);
-            this.tabPage1.Location = new System.Drawing.Point(4, 33);
-            this.tabPage1.Margin = new System.Windows.Forms.Padding(4);
+            this.tabPage1.Location = new System.Drawing.Point(4, 27);
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage1.Size = new System.Drawing.Size(586, 431);
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(484, 359);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -1265,10 +1190,10 @@
             this.lvwResult.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lvwResult.GridLines = true;
             this.lvwResult.HideSelection = false;
-            this.lvwResult.Location = new System.Drawing.Point(9, 9);
-            this.lvwResult.Margin = new System.Windows.Forms.Padding(5);
+            this.lvwResult.Location = new System.Drawing.Point(7, 7);
+            this.lvwResult.Margin = new System.Windows.Forms.Padding(4);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(568, 403);
+            this.lvwResult.Size = new System.Drawing.Size(472, 343);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -1325,11 +1250,10 @@
             // tabPage2
             // 
             this.tabPage2.Controls.Add(this.chart1);
-            this.tabPage2.Location = new System.Drawing.Point(4, 33);
-            this.tabPage2.Margin = new System.Windows.Forms.Padding(4);
+            this.tabPage2.Location = new System.Drawing.Point(4, 27);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage2.Size = new System.Drawing.Size(589, 443);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(483, 357);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "CHART";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -1339,27 +1263,25 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea3.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea3);
-            legend3.Name = "Legend1";
-            this.chart1.Legends.Add(legend3);
-            this.chart1.Location = new System.Drawing.Point(12, 8);
-            this.chart1.Margin = new System.Windows.Forms.Padding(4);
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
+            this.chart1.Location = new System.Drawing.Point(10, 6);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(1458, 365);
+            this.chart1.Size = new System.Drawing.Size(1016, 241);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title3.Name = "Power";
-            this.chart1.Titles.Add(title3);
+            title1.Name = "Power";
+            this.chart1.Titles.Add(title1);
             // 
             // tabPage3
             // 
             this.tabPage3.Controls.Add(this.grdParams);
-            this.tabPage3.Location = new System.Drawing.Point(4, 33);
-            this.tabPage3.Margin = new System.Windows.Forms.Padding(4);
+            this.tabPage3.Location = new System.Drawing.Point(4, 27);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Padding = new System.Windows.Forms.Padding(4);
-            this.tabPage3.Size = new System.Drawing.Size(589, 443);
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(483, 357);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "PARAMS";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -1371,11 +1293,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grdParams.BackgroundColor = System.Drawing.SystemColors.Window;
             this.grdParams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdParams.Location = new System.Drawing.Point(15, 9);
-            this.grdParams.Margin = new System.Windows.Forms.Padding(4);
+            this.grdParams.Location = new System.Drawing.Point(12, 7);
             this.grdParams.Name = "grdParams";
             this.grdParams.RowHeadersWidth = 51;
-            this.grdParams.Size = new System.Drawing.Size(561, 417);
+            this.grdParams.Size = new System.Drawing.Size(298, 283);
             this.grdParams.TabIndex = 0;
             // 
             // groupBox2
@@ -1385,11 +1306,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox2.Controls.Add(this.lvwLog);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(4, 15);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox2.Location = new System.Drawing.Point(3, 9);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox2.Size = new System.Drawing.Size(665, 468);
+            this.groupBox2.Size = new System.Drawing.Size(640, 384);
             this.groupBox2.TabIndex = 31;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "LOG";
@@ -1403,12 +1322,55 @@
             this.lvwLog.ForeColor = System.Drawing.SystemColors.Highlight;
             this.lvwLog.FullRowSelect = true;
             this.lvwLog.HideSelection = false;
-            this.lvwLog.Location = new System.Drawing.Point(8, 34);
-            this.lvwLog.Margin = new System.Windows.Forms.Padding(4);
+            this.lvwLog.Location = new System.Drawing.Point(6, 27);
             this.lvwLog.Name = "lvwLog";
-            this.lvwLog.Size = new System.Drawing.Size(649, 426);
+            this.lvwLog.Size = new System.Drawing.Size(628, 351);
             this.lvwLog.TabIndex = 0;
             this.lvwLog.UseCompatibleStateImageBehavior = false;
+            // 
+            // runningTask
+            // 
+            this.runningTask.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.runningTask.AutoSize = true;
+            this.runningTask.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.runningTask.ForeColor = System.Drawing.Color.Black;
+            this.runningTask.Location = new System.Drawing.Point(3, 0);
+            this.runningTask.Name = "runningTask";
+            this.runningTask.Size = new System.Drawing.Size(31, 32);
+            this.runningTask.TabIndex = 15;
+            this.runningTask.Text = "N/A";
+            this.runningTask.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // proLoad
+            // 
+            this.proLoad.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.proLoad.Location = new System.Drawing.Point(3, 5);
+            this.proLoad.Name = "proLoad";
+            this.proLoad.Size = new System.Drawing.Size(612, 18);
+            this.proLoad.TabIndex = 12;
+            // 
+            // tableLayoutPanel2
+            // 
+            this.tableLayoutPanel2.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel2.ColumnCount = 3;
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.Controls.Add(this.groupBox4, 0, 1);
+            this.tableLayoutPanel2.Controls.Add(this.grpControl, 0, 0);
+            this.tableLayoutPanel2.Controls.Add(this.splitContainer4, 1, 0);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(12, 29);
+            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
+            this.tableLayoutPanel2.RowCount = 2;
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(1487, 627);
+            this.tableLayoutPanel2.TabIndex = 33;
             // 
             // groupBox4
             // 
@@ -1417,11 +1379,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox4.Controls.Add(this.trvTestCases);
             this.groupBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox4.Location = new System.Drawing.Point(8, 267);
-            this.groupBox4.Margin = new System.Windows.Forms.Padding(4);
+            this.groupBox4.Location = new System.Drawing.Point(3, 231);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox4.Size = new System.Drawing.Size(451, 476);
+            this.groupBox4.Size = new System.Drawing.Size(314, 393);
             this.groupBox4.TabIndex = 16;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "TREE VIEW";
@@ -1434,146 +1394,117 @@
             this.trvTestCases.BackColor = System.Drawing.SystemColors.Window;
             this.trvTestCases.CheckBoxes = true;
             this.trvTestCases.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.trvTestCases.Location = new System.Drawing.Point(8, 42);
-            this.trvTestCases.Margin = new System.Windows.Forms.Padding(4);
+            this.trvTestCases.Location = new System.Drawing.Point(6, 34);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(431, 426);
+            this.trvTestCases.Size = new System.Drawing.Size(299, 351);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterSelect);
             // 
-            // splitContainer1
+            // splitContainer4
             // 
-            this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.splitContainer1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.splitContainer1.Location = new System.Drawing.Point(15, 34);
-            this.splitContainer1.Margin = new System.Windows.Forms.Padding(4);
-            this.splitContainer1.Name = "splitContainer1";
+            this.splitContainer4.BackColor = System.Drawing.SystemColors.Control;
+            this.splitContainer4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.tableLayoutPanel2.SetColumnSpan(this.splitContainer4, 2);
+            this.splitContainer4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer4.Location = new System.Drawing.Point(323, 3);
+            this.splitContainer4.Name = "splitContainer4";
+            this.splitContainer4.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
-            // splitContainer1.Panel1
+            // splitContainer4.Panel1
             // 
-            this.splitContainer1.Panel1.Controls.Add(this.grpControl);
-            this.splitContainer1.Panel1.Controls.Add(this.groupBox4);
-            this.splitContainer1.Panel1MinSize = 200;
+            this.splitContainer4.Panel1.Controls.Add(this.grpConfig);
             // 
-            // splitContainer1.Panel2
+            // splitContainer4.Panel2
             // 
-            this.splitContainer1.Panel2.Controls.Add(this.splitContainer2);
-            this.splitContainer1.Panel2MinSize = 300;
-            this.splitContainer1.Size = new System.Drawing.Size(1770, 754);
-            this.splitContainer1.SplitterDistance = 472;
-            this.splitContainer1.SplitterWidth = 2;
-            this.splitContainer1.TabIndex = 32;
+            this.splitContainer4.Panel2.Controls.Add(this.splitContainer5);
+            this.tableLayoutPanel2.SetRowSpan(this.splitContainer4, 2);
+            this.splitContainer4.Size = new System.Drawing.Size(1161, 621);
+            this.splitContainer4.SplitterDistance = 212;
+            this.splitContainer4.SplitterWidth = 5;
+            this.splitContainer4.TabIndex = 16;
             // 
-            // splitContainer2
+            // splitContainer5
             // 
-            this.splitContainer2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.splitContainer2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainer2.Location = new System.Drawing.Point(0, 0);
-            this.splitContainer2.Margin = new System.Windows.Forms.Padding(4);
-            this.splitContainer2.Name = "splitContainer2";
-            this.splitContainer2.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.splitContainer5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.splitContainer5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer5.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer5.Name = "splitContainer5";
             // 
-            // splitContainer2.Panel1
+            // splitContainer5.Panel1
             // 
-            this.splitContainer2.Panel1.Controls.Add(this.grpConfig);
-            this.splitContainer2.Panel1MinSize = 150;
+            this.splitContainer5.Panel1.Controls.Add(this.tabControl1);
             // 
-            // splitContainer2.Panel2
+            // splitContainer5.Panel2
             // 
-            this.splitContainer2.Panel2.Controls.Add(this.splitContainer3);
-            this.splitContainer2.Panel2MinSize = 400;
-            this.splitContainer2.Size = new System.Drawing.Size(1296, 754);
-            this.splitContainer2.SplitterDistance = 250;
-            this.splitContainer2.SplitterWidth = 2;
-            this.splitContainer2.TabIndex = 0;
-            // 
-            // splitContainer3
-            // 
-            this.splitContainer3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.splitContainer3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainer3.Location = new System.Drawing.Point(0, 0);
-            this.splitContainer3.Margin = new System.Windows.Forms.Padding(4);
-            this.splitContainer3.Name = "splitContainer3";
-            // 
-            // splitContainer3.Panel1
-            // 
-            this.splitContainer3.Panel1.Controls.Add(this.tabControl1);
-            this.splitContainer3.Panel1MinSize = 150;
-            // 
-            // splitContainer3.Panel2
-            // 
-            this.splitContainer3.Panel2.Controls.Add(this.groupBox2);
-            this.splitContainer3.Panel2MinSize = 150;
-            this.splitContainer3.Size = new System.Drawing.Size(1296, 502);
-            this.splitContainer3.SplitterDistance = 612;
-            this.splitContainer3.SplitterWidth = 2;
-            this.splitContainer3.TabIndex = 0;
+            this.splitContainer5.Panel2.Controls.Add(this.groupBox2);
+            this.splitContainer5.Size = new System.Drawing.Size(1161, 404);
+            this.splitContainer5.SplitterDistance = 509;
+            this.splitContainer5.TabIndex = 0;
             // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutPanel1.ColumnCount = 3;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
-            this.tableLayoutPanel1.Controls.Add(this.runningTask, 0, 0);
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel1.Controls.Add(this.panel1, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.lblRuntime, 2, 0);
-            this.tableLayoutPanel1.Controls.Add(this.proLoad, 1, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(15, 809);
-            this.tableLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
+            this.tableLayoutPanel1.Controls.Add(this.runningTask, 0, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 653);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(1770, 34);
-            this.tableLayoutPanel1.TabIndex = 31;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1484, 32);
+            this.tableLayoutPanel1.TabIndex = 34;
             // 
-            // runningTask
+            // panel1
             // 
-            this.runningTask.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.runningTask.AutoSize = true;
-            this.runningTask.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.runningTask.ForeColor = System.Drawing.Color.Black;
-            this.runningTask.Location = new System.Drawing.Point(4, 0);
-            this.runningTask.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.runningTask.Name = "runningTask";
-            this.runningTask.Size = new System.Drawing.Size(37, 34);
-            this.runningTask.TabIndex = 15;
-            this.runningTask.Text = "N/A";
-            this.runningTask.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel1.BackColor = System.Drawing.Color.Transparent;
+            this.panel1.Controls.Add(this.lblProgressVal);
+            this.panel1.Controls.Add(this.proLoad);
+            this.panel1.Location = new System.Drawing.Point(692, 3);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(683, 26);
+            this.panel1.TabIndex = 16;
             // 
-            // proLoad
+            // lblProgressVal
             // 
-            this.proLoad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.proLoad.Location = new System.Drawing.Point(535, 7);
-            this.proLoad.Margin = new System.Windows.Forms.Padding(4);
-            this.proLoad.Name = "proLoad";
-            this.proLoad.Size = new System.Drawing.Size(700, 19);
-            this.proLoad.TabIndex = 12;
+            this.lblProgressVal.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblProgressVal.AutoSize = true;
+            this.lblProgressVal.BackColor = System.Drawing.Color.Transparent;
+            this.lblProgressVal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblProgressVal.ForeColor = System.Drawing.Color.Black;
+            this.lblProgressVal.Location = new System.Drawing.Point(625, 6);
+            this.lblProgressVal.Name = "lblProgressVal";
+            this.lblProgressVal.Size = new System.Drawing.Size(28, 17);
+            this.lblProgressVal.TabIndex = 16;
+            this.lblProgressVal.Text = "0%";
+            this.lblProgressVal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // Form5GAT
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.AutoSize = true;
-            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(1796, 848);
-            this.Controls.Add(this.splitContainer1);
+            this.ClientSize = new System.Drawing.Size(1511, 685);
             this.Controls.Add(this.tableLayoutPanel1);
+            this.Controls.Add(this.tableLayoutPanel2);
             this.Controls.Add(this.menuStripControl);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStripControl;
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form5GAT";
+            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "VHT-TOOL ĐO KIỂM RRU 5G";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form5GAT_FormClosing);
@@ -1599,21 +1530,20 @@
             this.tabPage3.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grdParams)).EndInit();
             this.groupBox2.ResumeLayout(false);
+            this.tableLayoutPanel2.ResumeLayout(false);
             this.groupBox4.ResumeLayout(false);
-            this.splitContainer1.Panel1.ResumeLayout(false);
-            this.splitContainer1.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
-            this.splitContainer1.ResumeLayout(false);
-            this.splitContainer2.Panel1.ResumeLayout(false);
-            this.splitContainer2.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer2)).EndInit();
-            this.splitContainer2.ResumeLayout(false);
-            this.splitContainer3.Panel1.ResumeLayout(false);
-            this.splitContainer3.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.splitContainer3)).EndInit();
-            this.splitContainer3.ResumeLayout(false);
+            this.splitContainer4.Panel1.ResumeLayout(false);
+            this.splitContainer4.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer4)).EndInit();
+            this.splitContainer4.ResumeLayout(false);
+            this.splitContainer5.Panel1.ResumeLayout(false);
+            this.splitContainer5.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.splitContainer5)).EndInit();
+            this.splitContainer5.ResumeLayout(false);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1726,18 +1656,20 @@
         private System.Windows.Forms.CheckBox chckExcludeCoLoRange;
         private System.Windows.Forms.ToolStripMenuItem createATTFilesToolStripMenuItem;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.GroupBox groupBox6;
-        private System.Windows.Forms.SplitContainer splitContainer1;
-        private System.Windows.Forms.SplitContainer splitContainer2;
-        private System.Windows.Forms.SplitContainer splitContainer3;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.DataGridView grdParams;
         private DoubleBufferedListView lvwLog;
-        private DoubleBufferedTreeView trvTestCases;
         private System.Windows.Forms.ProgressBar proLoad;
         private System.Windows.Forms.Label runningTask;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
+        private System.Windows.Forms.SplitContainer splitContainer4;
+        private System.Windows.Forms.SplitContainer splitContainer5;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label lblProgressVal;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private DoubleBufferedTreeView trvTestCases;
     }
 }
 
