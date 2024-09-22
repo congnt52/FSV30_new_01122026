@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -1263,17 +1263,17 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(10, 6);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(1016, 241);
+            this.chart1.Size = new System.Drawing.Size(1018, 245);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title1.Name = "Power";
-            this.chart1.Titles.Add(title1);
+            title2.Name = "Power";
+            this.chart1.Titles.Add(title2);
             // 
             // tabPage3
             // 
@@ -1281,7 +1281,7 @@
             this.tabPage3.Location = new System.Drawing.Point(4, 27);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage3.Size = new System.Drawing.Size(483, 357);
+            this.tabPage3.Size = new System.Drawing.Size(484, 359);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "PARAMS";
             this.tabPage3.UseVisualStyleBackColor = true;
@@ -1296,7 +1296,7 @@
             this.grdParams.Location = new System.Drawing.Point(12, 7);
             this.grdParams.Name = "grdParams";
             this.grdParams.RowHeadersWidth = 51;
-            this.grdParams.Size = new System.Drawing.Size(298, 283);
+            this.grdParams.Size = new System.Drawing.Size(467, 346);
             this.grdParams.TabIndex = 0;
             // 
             // groupBox2
@@ -1322,9 +1322,9 @@
             this.lvwLog.ForeColor = System.Drawing.SystemColors.Highlight;
             this.lvwLog.FullRowSelect = true;
             this.lvwLog.HideSelection = false;
-            this.lvwLog.Location = new System.Drawing.Point(6, 27);
+            this.lvwLog.Location = new System.Drawing.Point(6, 34);
             this.lvwLog.Name = "lvwLog";
-            this.lvwLog.Size = new System.Drawing.Size(628, 351);
+            this.lvwLog.Size = new System.Drawing.Size(628, 344);
             this.lvwLog.TabIndex = 0;
             this.lvwLog.UseCompatibleStateImageBehavior = false;
             // 
@@ -1397,7 +1397,7 @@
             this.trvTestCases.Location = new System.Drawing.Point(6, 34);
             this.trvTestCases.Name = "trvTestCases";
             this.trvTestCases.ShowNodeToolTips = true;
-            this.trvTestCases.Size = new System.Drawing.Size(299, 351);
+            this.trvTestCases.Size = new System.Drawing.Size(299, 345);
             this.trvTestCases.TabIndex = 5;
             this.trvTestCases.AfterCheck += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterCheck);
             this.trvTestCases.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.trvTestCases_AfterSelect);

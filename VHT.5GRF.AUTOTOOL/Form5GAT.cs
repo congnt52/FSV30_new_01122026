@@ -712,6 +712,15 @@ namespace _5GAutoTool
             }
         }
 
+        private void lblStatusProgress_TextChanged(string text)
+        {
+            Label status = lblStatusProgress;
+            status.Invoke(new MethodInvoker(delegate ()
+            {
+                lblStatusProgress.Text = text;
+            }));
+        }
+
         private void cbbRruType_SelectedIndexChanged(object sender, EventArgs e)
         {
             ComboBox cmbType = (ComboBox)sender;

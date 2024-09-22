@@ -295,7 +295,7 @@ namespace _5GAutoTool
             _listView.BeginUpdate();
 
             ListViewItem newItem = new ListViewItem(timestamp);
-            string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "------";
+            string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "";
             newItem.SubItems.Add(logLvl);            
             newItem.SubItems.Add(logMessage);
             newItem.SubItems.Add(device);

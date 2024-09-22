@@ -3,19 +3,23 @@
   "WorkspaceRootPath": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-evt3\\pluto\\vht.5grf.autotool\\log\\logadapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\log\\logadapter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-evt3\\pluto\\vht.5grf.autotool\\measurements\\form5gat.measurementbackgroundworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\form5gat.measurementbackgroundworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-evt3\\pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-evt3\\pluto\\vht.5grf.autotool\\measurements\\form5gat.datafunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|e:\\minhnt59-viettel\\git repo\\pluto-evt3\\pluto\\vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\form5gat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\vht.5grf.autotool\\measurements\\form5gat.measurementbackgroundworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\form5gat.measurementbackgroundworker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\vht.5grf.autotool\\measurements\\form5gat.datafunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{99E501B4-B4A0-4E04-96E3-A47CDE8D4CD1}|VHT.5GRF.AUTOTOOL\\VHT.5G.AUTOTOOL.csproj|solutionrelative:vht.5grf.autotool\\measurements\\form5gat.datafunctions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -30,24 +34,49 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LogAdapter.cs",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Log\\LogAdapter.cs",
+              "ViewState": "AQIAAA0BAAAAAAAAAAAowCQBAACEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-22T23:06:46.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Form5GAT.cs [Design]",
+              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
+              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
+              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-22T23:00:20.515Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Form5GAT.MeasurementBackgroundWorker.cs",
               "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.MeasurementBackgroundWorker.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.MeasurementBackgroundWorker.cs",
               "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.MeasurementBackgroundWorker.cs",
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.MeasurementBackgroundWorker.cs",
-              "ViewState": "AQIAAHUVAAAAAAAAAAAuwIgVAAAIAAAA",
+              "ViewState": "AQIAAOIHAAAAAAAAAAAcwAQIAABRAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-09-21T02:35:36.105Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Form5GAT.DataFunctions.cs",
               "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.DataFunctions.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.DataFunctions.cs",
@@ -55,12 +84,11 @@
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Measurements\\Form5GAT.DataFunctions.cs",
               "ViewState": "AQIAAIwBAAAAAAAAAAAswJ8BAAAIAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-21T01:16:13.647Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-21T01:16:13.647Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "RRU.cs",
               "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
@@ -68,33 +96,20 @@
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Instruments\\RRU\\RRU.cs",
               "ViewState": "AQIAAO8AAAAAAAAAAAAEwDgBAAAkAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-20T23:23:16.044Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-20T23:23:16.044Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Form5GAT.cs",
               "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
               "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
               "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
               "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "ViewState": "AQIAAOgAAAAAAAAAAAAswP4AAAAQAAAA",
+              "ViewState": "AQIAANoAAAAAAAAAAAAkwOsAAAAIAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-09-20T16:02:23.888Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Form5GAT.cs [Design]",
-              "DocumentMoniker": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "RelativeDocumentMoniker": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs",
-              "ToolTip": "E:\\MinhNT59-Viettel\\Git repo\\Pluto-EVT3\\Pluto\\VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
-              "RelativeToolTip": "VHT.5GRF.AUTOTOOL\\Form5GAT.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-09-20T15:33:32.6Z",
-              "EditorCaption": " [Design]"
             }
           ]
         }
