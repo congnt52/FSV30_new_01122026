@@ -13,6 +13,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 smw = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
         public string Alias;
+        public string Name = "SMW200A";
         private bool rfON, iqON;
 
         public SMW200A(Form5GAT mMainForm)
@@ -27,7 +28,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "SMW200A");
         }
         public void DashedLineLog(string title = "")
         {
@@ -54,6 +55,7 @@ namespace _5GAutoTool
                     smw.WriteString("*RST", true);
                     smw.WriteString("*CLS", true); // *CLS; *OPC?
                     Log($"{Model}: Connected IP: {IP}", LogLevel.SUCCESS);
+                    Name += $"-IP:{IP}";
                 }
                 else if (Model!="ERROR")
                 {

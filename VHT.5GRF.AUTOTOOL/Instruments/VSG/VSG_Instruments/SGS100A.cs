@@ -17,6 +17,7 @@ namespace _5GAutoTool
 
         public Form5GAT mainForm;
         public string Alias;
+        public string Name = "SGS100A";
         private double currFreq = 0;
         private double currPowerLevel = 0;
         public SGS100A(Form5GAT mMainForm)
@@ -27,7 +28,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "SGS100A");
         }
         public void DashedLineLog(string title = "")
         {
@@ -58,6 +59,7 @@ namespace _5GAutoTool
                 Thread.Sleep(500);
                 sgs100a.WriteString("*RST;", true);
                 sgs100a.WriteString("*CLS;", true); // *CLS; *OPC?
+                Name += $"-IP:{IP}";
             }
             catch (Exception e)
             {

@@ -64,7 +64,7 @@ public class VSG:IInstrument
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "VSG");
         }
         public void DashedLineLog(string title = "")
         {
@@ -122,6 +122,7 @@ public class VSG:IInstrument
             Serial = serial;
             Status = "Connected";
             IsConnected = true;
+            Name += $"-IP:{IpAddress}";
 
         }
         public string GetIDNumber()

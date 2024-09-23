@@ -7,6 +7,7 @@
         Server sever;
         string bbuVersion = "0";
         public Form5GAT mainForm;
+        public string Name="BBU";
         public BBU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -21,7 +22,7 @@
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "BBU");
         }
         public void DashedLineLog(string title = "")
         {
@@ -40,6 +41,7 @@
             if (bbuVersion == "XEON D")
             {
                 xeonD.Connection(IP, Username, Password, out statusConnection);
+                Name = bbuVersion;
             }
             else
             {

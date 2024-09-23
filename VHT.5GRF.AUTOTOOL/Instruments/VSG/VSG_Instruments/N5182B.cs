@@ -11,6 +11,7 @@ namespace _5GAutoTool
     {
         public Form5GAT mainForm;
         public string Alias;
+        public string Name = "N5182B";
         //public Keysight.SignalStudio.N7631.Api api;
         string currLoadPath = "";
         string currFreq = "";
@@ -24,7 +25,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "N5182B");
         }
         public void DashedLineLog(string title = "")
         {
@@ -55,6 +56,7 @@ namespace _5GAutoTool
                     Manufacturer = "Keysight";
                     //Serial = api.SignalGenerator;
                     Log("LOG: N5182B using N7631C API Connected!", LogLevel.SUCCESS);
+                    Name += $"-IP:{IP}";
                 }
                 else
                 {

@@ -429,9 +429,13 @@ namespace _5GAutoTool
             ProgressLabel($"Reseting Testcases Status...");
             foreach (TestcaseNode node in TestcaseNodes)
             {
-                if (node.Status != TestcaseStatus.Na)
+                if(node.Checked)
                 {
-                    node.ResetStatus();
+                    node.Status = TestcaseStatus.Pending;
+                }
+                else
+                {
+                    node.Status = TestcaseStatus.Na;
                 }
             }
         }

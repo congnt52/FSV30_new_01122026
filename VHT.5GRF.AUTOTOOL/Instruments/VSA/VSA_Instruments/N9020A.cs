@@ -12,6 +12,7 @@ namespace _5GAutoTool
     public class N9020A
     {
         public Form5GAT mainForm;
+        public string Name = "N9020A";
         public N9020A(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -33,7 +34,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "N9020A");
         }
         public void DashedLineLog(string title = "")
         {
@@ -110,24 +111,19 @@ namespace _5GAutoTool
 
                 if(!cmd.Contains("*OPC?") && !cmd.Contains("?"))
                 {
-                    cmd += ";*OPC?";
-                    n9020a.WriteString(cmd, true);
-                    Log($"[N9020A]: [Querry] SEND: {cmd}");
+                    cmd += ";*OPC?";                    
                 }
-                else
-                {
-                    n9020a.WriteString("*OPC?", true);
-                }
-                
-                //int response = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
-                string response = n9020a.ReadString();
-                Log($"[N9020A]: [Querry] RECV: {response}");
+                n9020a.WriteString(cmd, true);
+                Log($"[N9020A]: [Querry] SEND: {cmd}");
+
+                object[] tmp;
+                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[N9020A]: [Querry] RECV: {string.Join(",",tmp)}");
 
                 n9020a.WriteString("*ESR?", true);
                 Log($"[N9020A]: [CheckErrors] SEND: *ESR?");
-                //int error = (int)n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_UI1);
-                string error = n9020a.ReadString();
-                Log($"[N9020A]: [CheckErrors] RECV: {error}");
+                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[N9020A]: [CheckErrors] RECV: {string.Join(",", tmp)}");
                 //if(error != "0")
                 //{
                 //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);

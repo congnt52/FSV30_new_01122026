@@ -64,6 +64,7 @@ namespace _5GAutoTool
                     Port = port;
                     Model = s.IndexOf("MN=ZTVX-16-18-S") > 0 ? "ZTVX-16-18-S" : Model;
                     Model = s.IndexOf("MN=ZTVX-8-18-S") > 0 ? "ZTVX-8-18-S" : Model;
+                    Name = $"ZTVX-IP:{IpAddress}";
                 }
                 else if (s.Contains("MN=RC")) //MOdel RC
                 {
@@ -75,7 +76,7 @@ namespace _5GAutoTool
                     IpAddress = ip;
                     Port = port;
                     Model = s.IndexOf("MN=RC-2SPDT-A18") > 0 ? "MN=RC-2SPDT-A18" : Model;
-
+                    Name = $"RC-IP:{IpAddress}";
                 }
                 else
                 {

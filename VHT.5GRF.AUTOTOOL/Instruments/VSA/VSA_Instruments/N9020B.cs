@@ -10,6 +10,7 @@ namespace _5GAutoTool
     public class N9020B
     {
         public Form5GAT mainForm;
+        public string Name = "N9020B";
         public N9020B(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -31,7 +32,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "N9020B");
         }
         public void DashedLineLog(string title = "")
         {
@@ -96,6 +97,40 @@ namespace _5GAutoTool
             catch (Exception)
             {
                 Log("N9020B connect: fail", LogLevel.ERROR);
+            }
+        }
+
+        public void SendCommand(string cmd)
+        {
+            try
+            {
+                cmd = cmd.Trim();
+                n9020b.WriteString("*CLS", true);
+                Log($"[N9020A]: [ClearErrors] SEND: *CLS");
+
+                if (!cmd.Contains("*OPC?") && !cmd.Contains("?"))
+                {
+                    cmd += ";*OPC?";
+                }
+                n9020b.WriteString(cmd, true);
+                Log($"[N9020A]: [Querry] SEND: {cmd}");
+
+                object[] tmp;
+                tmp = (object[])n9020b.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[N9020A]: [Querry] RECV: {string.Join(",", tmp)}");
+
+                n9020b.WriteString("*ESR?", true);
+                Log($"[N9020A]: [CheckErrors] SEND: *ESR?");
+                tmp = (object[])n9020b.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[N9020A]: [CheckErrors] RECV: {string.Join(",", tmp)}");
+                //if(error != "0")
+                //{
+                //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
+                //}
+            }
+            catch (Exception ex)
+            {
+                Log($"[N9020A] Send command:{cmd} FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
 

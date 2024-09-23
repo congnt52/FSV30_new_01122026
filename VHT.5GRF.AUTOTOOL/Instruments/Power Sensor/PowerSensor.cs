@@ -11,6 +11,7 @@ namespace _5GAutoTool
     {
         mcl_pm64.usb_pm pm1;
         private Form5GAT mainForm;
+        public string Name = "PS";
         public PowerSensor(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -23,7 +24,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "PowerSensor");
         }
         public void DashedLineLog(string title = "")
         {

@@ -46,7 +46,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel,"", "oneVSG");
         }
         public void DashedLineLog(string title = "")
         {

@@ -57,6 +57,7 @@
             this.lblVSGName2 = new System.Windows.Forms.Label();
             this.lblVSGName1 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.lblModel = new System.Windows.Forms.Label();
             this.grpRFSwitch.SuspendLayout();
             this.groupBox7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -66,7 +67,7 @@
             // 
             this.btnSwitchSetup.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSwitchSetup.Location = new System.Drawing.Point(1649, 28);
-            this.btnSwitchSetup.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSwitchSetup.Margin = new System.Windows.Forms.Padding(4);
             this.btnSwitchSetup.Name = "btnSwitchSetup";
             this.btnSwitchSetup.Size = new System.Drawing.Size(139, 71);
             this.btnSwitchSetup.TabIndex = 4;
@@ -99,9 +100,9 @@
             this.grpRFSwitch.Controls.Add(this.pictureBox1);
             this.grpRFSwitch.Controls.Add(this.btnSwitchSetup);
             this.grpRFSwitch.Location = new System.Drawing.Point(13, 6);
-            this.grpRFSwitch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpRFSwitch.Margin = new System.Windows.Forms.Padding(4);
             this.grpRFSwitch.Name = "grpRFSwitch";
-            this.grpRFSwitch.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grpRFSwitch.Padding = new System.Windows.Forms.Padding(4);
             this.grpRFSwitch.Size = new System.Drawing.Size(1808, 700);
             this.grpRFSwitch.TabIndex = 16;
             this.grpRFSwitch.TabStop = false;
@@ -110,7 +111,7 @@
             // 
             this.cbxRF1A2.AutoSize = true;
             this.cbxRF1A2.Location = new System.Drawing.Point(953, 310);
-            this.cbxRF1A2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF1A2.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF1A2.Name = "cbxRF1A2";
             this.cbxRF1A2.Size = new System.Drawing.Size(18, 17);
             this.cbxRF1A2.TabIndex = 85;
@@ -124,7 +125,7 @@
             this.cbxRF1A1.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxRF1A1.ForeColor = System.Drawing.Color.Red;
             this.cbxRF1A1.Location = new System.Drawing.Point(829, 310);
-            this.cbxRF1A1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF1A1.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF1A1.Name = "cbxRF1A1";
             this.cbxRF1A1.Size = new System.Drawing.Size(18, 17);
             this.cbxRF1A1.TabIndex = 84;
@@ -135,7 +136,7 @@
             // 
             this.cbxRF3A2.AutoSize = true;
             this.cbxRF3A2.Location = new System.Drawing.Point(1397, 582);
-            this.cbxRF3A2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF3A2.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF3A2.Name = "cbxRF3A2";
             this.cbxRF3A2.Size = new System.Drawing.Size(18, 17);
             this.cbxRF3A2.TabIndex = 83;
@@ -149,7 +150,7 @@
             this.cbxRF3A1.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxRF3A1.ForeColor = System.Drawing.Color.Red;
             this.cbxRF3A1.Location = new System.Drawing.Point(1273, 582);
-            this.cbxRF3A1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF3A1.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF3A1.Name = "cbxRF3A1";
             this.cbxRF3A1.Size = new System.Drawing.Size(18, 17);
             this.cbxRF3A1.TabIndex = 82;
@@ -160,7 +161,7 @@
             // 
             this.cbxRF2A2.AutoSize = true;
             this.cbxRF2A2.Location = new System.Drawing.Point(504, 582);
-            this.cbxRF2A2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF2A2.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF2A2.Name = "cbxRF2A2";
             this.cbxRF2A2.Size = new System.Drawing.Size(18, 17);
             this.cbxRF2A2.TabIndex = 81;
@@ -174,7 +175,7 @@
             this.cbxRF2A1.CheckState = System.Windows.Forms.CheckState.Checked;
             this.cbxRF2A1.ForeColor = System.Drawing.Color.Red;
             this.cbxRF2A1.Location = new System.Drawing.Point(380, 582);
-            this.cbxRF2A1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxRF2A1.Margin = new System.Windows.Forms.Padding(4);
             this.cbxRF2A1.Name = "cbxRF2A1";
             this.cbxRF2A1.Size = new System.Drawing.Size(18, 17);
             this.cbxRF2A1.TabIndex = 80;
@@ -185,7 +186,7 @@
             // 
             this.btnConnect.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnConnect.Location = new System.Drawing.Point(609, 50);
-            this.btnConnect.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnConnect.Margin = new System.Windows.Forms.Padding(4);
             this.btnConnect.Name = "btnConnect";
             this.btnConnect.Size = new System.Drawing.Size(155, 87);
             this.btnConnect.TabIndex = 79;
@@ -264,6 +265,7 @@
             // 
             // groupBox7
             // 
+            this.groupBox7.Controls.Add(this.lblModel);
             this.groupBox7.Controls.Add(this.lblSTT);
             this.groupBox7.Controls.Add(this.cboSwitch);
             this.groupBox7.Controls.Add(this.btnSwitch);
@@ -271,9 +273,9 @@
             this.groupBox7.Controls.Add(this.cboA);
             this.groupBox7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox7.Location = new System.Drawing.Point(1009, 28);
-            this.groupBox7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox7.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox7.Name = "groupBox7";
-            this.groupBox7.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox7.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox7.Size = new System.Drawing.Size(416, 167);
             this.groupBox7.TabIndex = 72;
             this.groupBox7.TabStop = false;
@@ -282,7 +284,7 @@
             // lblSTT
             // 
             this.lblSTT.AutoSize = true;
-            this.lblSTT.Location = new System.Drawing.Point(249, 133);
+            this.lblSTT.Location = new System.Drawing.Point(217, 136);
             this.lblSTT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSTT.Name = "lblSTT";
             this.lblSTT.Size = new System.Drawing.Size(95, 20);
@@ -297,19 +299,20 @@
             "SWITCH2",
             "SWITCH3"});
             this.cboSwitch.Location = new System.Drawing.Point(49, 26);
-            this.cboSwitch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboSwitch.Margin = new System.Windows.Forms.Padding(4);
             this.cboSwitch.Name = "cboSwitch";
             this.cboSwitch.Size = new System.Drawing.Size(127, 28);
             this.cboSwitch.TabIndex = 13;
             this.cboSwitch.Text = "SWITCH1";
+            this.cboSwitch.SelectedValueChanged += new System.EventHandler(this.cboSwitch_SelectedValueChanged);
             // 
             // btnSwitch
             // 
             this.btnSwitch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSwitch.Location = new System.Drawing.Point(240, 26);
-            this.btnSwitch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSwitch.Location = new System.Drawing.Point(200, 68);
+            this.btnSwitch.Margin = new System.Windows.Forms.Padding(4);
             this.btnSwitch.Name = "btnSwitch";
-            this.btnSwitch.Size = new System.Drawing.Size(131, 78);
+            this.btnSwitch.Size = new System.Drawing.Size(131, 64);
             this.btnSwitch.TabIndex = 12;
             this.btnSwitch.Text = "Switch";
             this.btnSwitch.UseVisualStyleBackColor = true;
@@ -336,7 +339,7 @@
             "N15",
             "N16"});
             this.cboN.Location = new System.Drawing.Point(49, 123);
-            this.cboN.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboN.Margin = new System.Windows.Forms.Padding(4);
             this.cboN.Name = "cboN";
             this.cboN.Size = new System.Drawing.Size(127, 28);
             this.cboN.TabIndex = 11;
@@ -349,7 +352,7 @@
             "A1",
             "A2"});
             this.cboA.Location = new System.Drawing.Point(49, 76);
-            this.cboA.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboA.Margin = new System.Windows.Forms.Padding(4);
             this.cboA.Name = "cboA";
             this.cboA.Size = new System.Drawing.Size(127, 28);
             this.cboA.TabIndex = 10;
@@ -364,7 +367,7 @@
             "10.61.61.108",
             "10.61.61.109"});
             this.cboIP3.Location = new System.Drawing.Point(229, 135);
-            this.cboIP3.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP3.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP3.Name = "cboIP3";
             this.cboIP3.Size = new System.Drawing.Size(160, 28);
             this.cboIP3.TabIndex = 71;
@@ -379,7 +382,7 @@
             "10.61.61.108",
             "10.61.61.109"});
             this.cboIP2.Location = new System.Drawing.Point(229, 81);
-            this.cboIP2.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP2.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP2.Name = "cboIP2";
             this.cboIP2.Size = new System.Drawing.Size(160, 28);
             this.cboIP2.TabIndex = 70;
@@ -392,7 +395,7 @@
             this.cboIP1.Items.AddRange(new object[] {
             "10.0.0.101"});
             this.cboIP1.Location = new System.Drawing.Point(229, 28);
-            this.cboIP1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboIP1.Margin = new System.Windows.Forms.Padding(5);
             this.cboIP1.Name = "cboIP1";
             this.cboIP1.Size = new System.Drawing.Size(160, 28);
             this.cboIP1.TabIndex = 69;
@@ -440,11 +443,21 @@
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.InitialImage = ((System.Drawing.Image)(resources.GetObject("pictureBox1.InitialImage")));
             this.pictureBox1.Location = new System.Drawing.Point(8, 206);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(1793, 484);
             this.pictureBox1.TabIndex = 16;
             this.pictureBox1.TabStop = false;
+            // 
+            // lblModel
+            // 
+            this.lblModel.AutoSize = true;
+            this.lblModel.Location = new System.Drawing.Point(217, 29);
+            this.lblModel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblModel.Name = "lblModel";
+            this.lblModel.Size = new System.Drawing.Size(19, 20);
+            this.lblModel.TabIndex = 15;
+            this.lblModel.Text = "0";
             // 
             // SetupRFSwitch
             // 
@@ -452,7 +465,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1837, 713);
             this.Controls.Add(this.grpRFSwitch);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SetupRFSwitch";
             this.Text = "RF SWITCH CONFIGURATION";
             this.grpRFSwitch.ResumeLayout(false);
@@ -493,5 +506,6 @@
         private System.Windows.Forms.CheckBox cbxRF1A1;
         private System.Windows.Forms.CheckBox cbxRF3A2;
         private System.Windows.Forms.CheckBox cbxRF3A1;
+        private System.Windows.Forms.Label lblModel;
     }
 }

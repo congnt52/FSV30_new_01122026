@@ -9,6 +9,7 @@ namespace _5GAutoTool
         Ivi.Visa.Interop.FormattedIO488 cmw100 = new Ivi.Visa.Interop.FormattedIO488();
         public Form5GAT mainForm;
         public string Alias;
+        public string Name="CMW100A";
         string currWaveform = "";
         public CMW100(Form5GAT mMainForm)
         {
@@ -22,7 +23,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "CMW100");
         }
         public void DashedLineLog(string title = "")
         {

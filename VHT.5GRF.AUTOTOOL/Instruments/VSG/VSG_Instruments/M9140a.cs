@@ -7,6 +7,7 @@ namespace _5GAutoTool
     {
         public Form5GAT mainForm;
         public string Alias;
+        public string Name = "M9410A";
 
         public M9410a(Form5GAT mMainForm)
         {
@@ -22,7 +23,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "M9410a");
         }
         public void DashedLineLog(string title = "")
         {

@@ -8,6 +8,7 @@ namespace _5GAutoTool
     class OAM
     {
         public Form5GAT mainForm;
+        public string Name="OAM";
         public OAM(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -165,7 +166,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "OAM");
         }
         public void DashedLineLog(string title = "")
         {

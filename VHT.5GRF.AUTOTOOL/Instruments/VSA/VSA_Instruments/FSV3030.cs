@@ -9,6 +9,7 @@ namespace _5GAutoTool
     public class FSV3030
     {
         public Form5GAT mainForm;
+        public string Name= "FSV3030";
         public FSV3030(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -23,7 +24,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "FSV3030");
         }
         public void DashedLineLog(string title = "")
         {

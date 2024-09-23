@@ -11,6 +11,7 @@ namespace _5GAutoTool
     class XeonD
     {
         public Form5GAT mainForm;
+        public string Name = "XeonD";
         public XeonD(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -26,7 +27,7 @@ namespace _5GAutoTool
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
-            log.Log(text, logLevel);
+            log.Log(text, logLevel, Name, "XeonD");
         }
         public void DashedLineLog(string title = "")
         {

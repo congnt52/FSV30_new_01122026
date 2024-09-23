@@ -202,10 +202,9 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv
-                                                                                                                                                              //==============19.2.2024 save screen shot =====================
+                                Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        //==============19.2.2024 save screen shot =====================
                                 TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 
                                 if (double.TryParse(Result[0], out RS))
                                 {
@@ -247,9 +246,8 @@ namespace _5GAutoTool
                                 limitMin = 0;
 
                                 Measurement.OBW5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out Result[0]);
-                                //==============19.2.2024 save screen shot =====================
                                 TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
 
                                 double tmp;
                                 bool isSuccess = double.TryParse(Result[0], out tmp);
@@ -1062,15 +1060,15 @@ namespace _5GAutoTool
                             //TODO: TX - Transmitter spurious emissions
                             if (testcaseInTesting.Text.Contains("Transmitter spurious emissions"))
                             {
-                                //mode = "NRTM_11";
-                                ////GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                mode = "NRTM_11";
+                                //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
-                                //string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                                //string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
-                                //double.TryParse(strLimMax, out limitMax);
-                                //double.TryParse(strLimMin, out limitMin);
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
 
 
                                 //lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);
@@ -1891,70 +1889,65 @@ namespace _5GAutoTool
                             #region Intra-ACLR                          
                             else if (testcaseInTesting.Text.Contains("Intra-system ACLR"))
                             {
-                                mode = "NRTM_11";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                //mode = "NRTM_11";
+                                //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
-                                if (measurementBackgroundWorker.CancellationPending) return;
-                                System.Threading.Thread.Sleep(1);
-                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
-                                double.TryParse(strLimMax, out limitMax);
-                                double.TryParse(strLimMin, out limitMin);
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
 
-                                //                    #region Intra ACLR
-                                //                    else if (measClause[i, 0] == "+ Intra-system ACLR")
-                                //                    {
-                                //                        double limitInterfer, limitInterferSetup;
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        BBU.TDDMODE("TX_ONLY");
-                                //                        MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-                                //                        double.TryParse(measClause[i, 6], out limitInterfer);
-                                //                        double.TryParse(measClause[i, 13], out limitInterferSetup);
-                                //                        if (limitInterfer < limitInterferSetup)
-                                //                        {
-                                //                            MessageBox.Show($"Công suất {measClause[i, 12]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                //                            BBU.StopProcess();
-                                //                            clearFlag = true;
-                                //                            if (measurementBackgroundWorker.IsBusy == true)
-                                //                            {
-                                //                                measurementBackgroundWorker.CancelAsync();
-                                //                            }
-                                //                            timerProcess.Stop();
-                                //                            btnConnect_Enable();
-                                //                            lblStatusProgress_TextChanged("Đã dừng");
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                            Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], ref RS);
-                                //                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                            if (measurementBackgroundWorker.CancellationPending) return;
-                                //                            System.Threading.Thread.Sleep(1);
-                                //                            BBU.CHG_RRU_POWER(1000);
-                                //                            RS = Math.Abs(RS);
-                                //                            if (RS < limitMin)
-                                //                            {
-                                //                                BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                                PassFail = fail;
-                                //                                reTest = true;
-                                //                            }
-                                //                            else
-                                //                            {
-                                //                                PassFail = pass;
-                                //                            }
-                                //                            result = Math.Round(RS, 1).ToString();
-                                //                        }
+                                //BBU.TDDMODE("TX_ONLY");
+                                //MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
 
-                                //                    }
-                                //                    #endregion
+                                ////Read data
+                                //string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                //string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                //string strLimitInterfer = ReadValueByHeader(testcaseInTesting.Parameters, "Limit");
+                                //string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                //string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                //string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                //double.TryParse(strLimMax, out limitMax);
+                                //double.TryParse(strLimMin, out limitMin);
+                                //double.TryParse(strLimitInterfer, out double limitInterfer);
 
+                                //double limitInterfer, limitInterferSetup;
 
-
-
+                                
+                                
+                                //double.TryParse(measClause[i, 13], out limitInterferSetup);
+                                //if (limitInterfer < limitInterferSetup)
+                                //{
+                                //    MessageBox.Show($"Công suất {measClause[i, 12]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                //    BBU.StopProcess();
+                                //    clearFlag = true;
+                                //    if (measurementBackgroundWorker.IsBusy == true)
+                                //    {
+                                //        measurementBackgroundWorker.CancelAsync();
+                                //    }
+                                //    timerProcess.Stop();
+                                //    btnConnect_Enable();
+                                //    lblStatusProgress_TextChanged("Đã dừng");
+                                //}
+                                //else
+                                //{
+                                //    BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                //    Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], ref RS);
+                                //    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //    if (measurementBackgroundWorker.CancellationPending) return;
+                                //    System.Threading.Thread.Sleep(1);
+                                //    BBU.CHG_RRU_POWER(1000);
+                                //    RS = Math.Abs(RS);
+                                //    if (RS < limitMin)
+                                //    {
+                                //        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                //        PassFail = fail;
+                                //        reTest = true;
+                                //    }
+                                //    else
+                                //    {
+                                //        PassFail = pass;
+                                //    }
+                                //    result = Math.Round(RS, 1).ToString();
+                                //}
 
                             }
                             #endregion
@@ -2013,49 +2006,51 @@ namespace _5GAutoTool
                             #endregion
                             #region Psens
                             else if (testcaseInTesting.Text.Contains("Reference Sensitivity Level"))
-                            {                                                        
-                                //VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //GeneralDataSetupRX(measClause[i, 0], testingPort);
-                                //double.TryParse(measClause[i, 3], out limitMax);
-                                //double.TryParse(measClause[i, 2], out limitMin);
-                                //string Power = measClause[i, 8]; //gia tri cong suat theo 3gpp
+                            {
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                ////kiem tra neu dang khai bao vsg2 va vsg3 thi tat RF out
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
 
-                                //if (VSG2 != null)
-                                //{
-                                //    VSG2.OnOffSignal(0);
-                                //}
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //if (VSG3 != null)
-                                //{
-                                //    VSG3.OnOffSignal(0);
-                                //}
+                                //kiem tra neu dang khai bao vsg2 va vsg3 thi tat RF out
 
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
-                                ////BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-                                //double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", int.Parse(measClause[i, 6]), measClause[i, 3], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), Power, setFrequency, out tp);
-                                //if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(Power)))
-                                //{
-                                //    PassFail = pass;
-                                //}
-                                //else
-                                //{
-                                //    PassFail = fail;
-                                //    reTest = true;
-                                //}
-                                //result = ReferenceSensitivityThreshold.ToString();
-                                //mode = tp.ToString();
-                                //dataPsen[j, 0] = PassFail;  // 0 Result
-                                //dataPsen[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //dataPsen[j, 2] = tp.ToString();     // 3 Reading Value
-                                //dataPsen[j, 3] = result;     // 4 Reading Value
+                                if (VSG2 != null)
+                                {
+                                    VSG2.OnOffSignal(0);
+                                }
 
+                                if (VSG3 != null)
+                                {
+                                    VSG3.OnOffSignal(0);
+                                }
 
-
-
-
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, out tp);
+                                if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(strWSPwr)))
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = ReferenceSensitivityThreshold.ToString();
+                                mode = tp.ToString();
+                                dataPsen[testingPort - 1, 0] = PassFail;  // 0 Result
+                                dataPsen[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataPsen[testingPort - 1, 2] = tp.ToString();     // 3 Reading Value
+                                dataPsen[testingPort - 1, 3] = result;     // 4 Reading Value
 
                             }
                             #endregion                            
@@ -2063,34 +2058,40 @@ namespace _5GAutoTool
                             #region DYN
                             else if (testcaseInTesting.Text.Contains("Dynamic Range"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Dynamic Range")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-                                //                        string wsPower = measClause[i, 8];
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-                                //                        Measurement.oneVSGMode(VSG1, BBU, "DR", int.Parse(measClause[i, 6]), measClause[i, 2], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, out tp);
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        mode = tp.ToString();
-                                //                        result = measClause[i, 9];
-                                //                        dataDR[j, 0] = PassFail;  // 0 Result
-                                //                        dataDR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataDR[j, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataDR[j, 3] = result;     // 4 Reading Value
-                                //                    }
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                Measurement.oneVSGMode(VSG1, BBU, "DR", repeat, strLimMin, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, out tp);
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                mode = tp.ToString();
+                                result = strISPwr;
+                                dataDR[testingPort - 1, 0] = PassFail;  // 0 Result
+                                dataDR[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataDR[testingPort - 1, 2] = tp.ToString();     // 3 Reading Value
+                                dataDR[testingPort - 1, 3] = result;     // 4 Reading Value
 
                             }
                             #endregion
@@ -2098,72 +2099,73 @@ namespace _5GAutoTool
                             #region ICS
                             else if (testcaseInTesting.Text.Contains("In-Channel Selectivity (ICS)"))
                             {
-                                //                    else if (measClause[i, 0] == "+ In-Channel Selectivity (ICS)")
-                                //                    {
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-
-
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-
-                                //                        string wsOffsetL = measClause[i, 14];
-                                //                        string isOffsetH = measClause[i, 11];
-
-                                //                        string wsOffsetH = measClause[i, 15];
-                                //                        string isOffsetL = measClause[i, 10];
-
-                                //                        string isFreq = "";
-
-                                //                        if (VSG2 != null)
-                                //                        {
-                                //                            //VSG2.SetFrequencyValue = double.Parse(setFrequency) + double.Parse(offset)*1000000;
-                                //                            //isFreq = VSG2.SetFrequencyValue.ToString();
-                                //                            VSG2.SetFrequencyValue = double.Parse(setFrequency);
-                                //                            isFreq = VSG2.SetFrequencyValue.ToString(); //23.2.2024
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", VSG2.SetFrequencyValue);
-                                //                            Log($"{VSG2.Alias}: Set ATT_Port{j + 1}={VSG2.Attenuators[j]} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
-                                //                            Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                //                        }
-
-                                //                        //IS at upper edge
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetL, isOffsetH, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
-                                //                        double tmpTP = tp;
-
-                                //                        //IS at lower edge
-                                //                        LogDashedLine();
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL, double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq, null, null, out tp);
-                                //                        tp = Math.Min(tmpTP, tp);
-                                //                        if (tp >= 95 & tp <= 100)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataICS[j, 0] = PassFail;  // 0 Result
-                                //                        dataICS[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataICS[j, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataICS[j, 3] = result;     // 4 Reading Value
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
 
 
-                                //                    }
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
+
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                string isFreq = "";
+
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(setFrequency);
+                                    isFreq = VSG2.SetFrequencyValue.ToString(); //23.2.2024
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                    
+                                }
+
+                                //IS at upper edge
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetL, isOffsetH, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, strISPwr, isFreq, null, null, out tp);
+                                double tmpTP = tp;
+
+                                //IS at lower edge
+                                LogDashedLine();
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL,  stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, strISPwr, isFreq, null, null, out tp);
+                                tp = Math.Min(tmpTP, tp);
+                                if (tp >= 95 & tp <= 100)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataICS[testingPort - 1, 0] = PassFail;  // 0 Result
+                                dataICS[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataICS[testingPort - 1, 2] = tp.ToString();     // 3 Reading Value
+                                dataICS[testingPort - 1, 3] = result;     // 4 Reading Value
 
 
                             }
@@ -2172,78 +2174,107 @@ namespace _5GAutoTool
                             #region ACS
                             else if (testcaseInTesting.Text.Contains("Adjacent Channel Selectivity (ACS)"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Adjacent Channel Selectivity (ACS)")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        string offset = measClause[i, 11];  // xem lại giá trị này
-                                //                        string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(offset) * 1000000));
-                                //                        string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(offset) * 1000000));
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        //upper
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        if (VSG2 != null)
-                                //                        {
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue / 1000000}MHz");
-                                //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                //                            VSG2.AssignAlias("Interfering Signal");
-                                //                        }
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                //                        dataACS[j, 0, 2] = tp.ToString();
 
-                                //                        //lower
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        if (VSG2 != null)
-                                //                        {
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                //                            VSG2.AssignAlias("Interfering Signal");
-                                //                        }
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                //                        dataACS[j, 1, 2] = tp.ToString();
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        if (double.Parse(dataACS[j, 0, 2]) > double.Parse(dataACS[j, 1, 2]))
-                                //                        {
-                                //                            tp = double.Parse(dataACS[j, 1, 2]);
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            tp = double.Parse(dataACS[j, 0, 2]);
-                                //                        }
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataACS[j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataACS[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataACS[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataACS[j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                string offset = isOffsetR;  // xem lại giá trị này
+                                string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1e6) / 2 + (double.Parse(offset) * 1e6));
+                                string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1e6) / 2 - (double.Parse(offset) * 1e6));
+
+
+                                
+                                
+                                
+                                
+                                //upper
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}"); 
+
+                                }
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                dataACS[testingPort - 1, 0, 2] = tp.ToString();
+
+                                //lower
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+                                }
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ACS", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
+                                dataACS[testingPort - 1, 1, 2] = tp.ToString();
+
+                                if (double.Parse(dataACS[testingPort - 1, 0, 2]) > double.Parse(dataACS[testingPort - 1, 1, 2]))
+                                {
+                                    tp = double.Parse(dataACS[testingPort - 1, 1, 2]);
+                                }
+                                else
+                                {
+                                    tp = double.Parse(dataACS[testingPort - 1, 0, 2]);
+                                }
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataACS[testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataACS[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataACS[testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataACS[testingPort - 1, 0, 3] = result;     // 4 Reading Value
 
 
                             }
@@ -2251,70 +2282,88 @@ namespace _5GAutoTool
                             #region INB
                             else if (testcaseInTesting.Text.Contains("Inband Blocking"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Inband Blocking")
-                                //                    {
-                                //                        //code chay voi time sequence 10s
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-                                //                        double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
-                                //                        delta_Foob *= 1e6; //MHz to Hz
-                                //                        Log($"Delta FOOB: {delta_Foob / 1e6} MHz");
-                                //                        double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
-                                //                        //define temp variables to store the worst case
-                                //                        double isFrequencyMinL = 0;
-                                //                        double isFrequencyMinR = 0;
-                                //                        double isThroughputMinL = 110;
-                                //                        double isThroughputMinR = 110;
-                                //                        double isFreqSweep = 1e6; //sweep 1MHz
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        //Left side
-                                //                        //WS set RbOffset = 223 => TBD
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-
-                                //                        double isLowerOffset = double.Parse(measClause[i, 10]) * 1e6; //=30MHz = 30*1e6 Hz
-                                //                        double isUpperOffset = double.Parse(measClause[i, 11]) * 1e6;
-                                //                        double isFreqLowerTo = double.Parse(setFrequency) - double.Parse(setBandwidth) * 1e6 / 2 - isLowerOffset;
-                                //                        double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;
-                                //                        double isFreqUpperFrom = double.Parse(setFrequency) + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
-                                //                        //double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
-
-                                //                        double isFreq = isFreqLowerFrom;
-                                //                        string wsRbOffset = measClause[i, 14];
-                                //                        string isRbOffset = measClause[i, 16];
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
 
-                                //                        if (VSG2 != null)
-                                //                        {
-                                //                            VSG2.AssignAlias("Interfering Signal");
-                                //                            VSG2.SetFrequencyValue = isFreqLowerFrom;
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", isFreqLowerFrom);
-                                //                            Log($"{VSG2.Alias}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue} Hz");
-                                //                            Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        }
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), out tp);
-                                //                        if (tp >= 95 && tp <= 100)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            //reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataINB[j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataINB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataINB[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataINB[j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                //double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
+                                //delta_Foob *= 1e6; //MHz to Hz
+                                double.TryParse(deltaFoobMHz, out double delta_Foob); //in MHz
+                                delta_Foob *= 1e6; //MHz to Hz
+                                Log($"Delta FOOB: {deltaFoobMHz} MHz");
+                                double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
+                                                                                  //define temp variables to store the worst case
+                                double isFrequencyMinL = 0;
+                                double isFrequencyMinR = 0;
+                                double isThroughputMinL = 110;
+                                double isThroughputMinR = 110;
+                                double isFreqSweep = 1e6; //sweep 1MHz
+
+                                //Left side
+                                //WS set RbOffset = 223 => TBD
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                double isLowerOffset = double.Parse(isOffsetL) * 1e6; //=30MHz = 30*1e6 Hz
+                                double isUpperOffset = double.Parse(isOffsetR) * 1e6;
+                                double isFreqLowerTo = double.Parse(setFrequency) - double.Parse(setBandwidth) * 1e6 / 2 - isLowerOffset;
+                                double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;
+                                double isFreqUpperFrom = double.Parse(setFrequency) + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
+                                //double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
+
+                                double isFreq = isFreqLowerFrom;
+                                string wsRbOffset = wsOffsetL;
+                                string isRbOffset = IS1RBOffsetL;
+
+
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = isFreqLowerFrom;
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                }
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), out tp);
+                                if (tp >= 95 && tp <= 100)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    //reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataINB[testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataINB[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataINB[testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataINB[testingPort - 1, 0, 3] = result;     // 4 Reading Value
 
 
                             }
@@ -2322,126 +2371,146 @@ namespace _5GAutoTool
                             #region NBB
                             else if (testcaseInTesting.Text.Contains("Narrow band blocking"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Narrow band blocking")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        string isLowerOffset = measClause[i, 10];
-                                //                        string isUpperOffset = measClause[i, 11];
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1e6) / 2 + (double.Parse(isUpperOffset) * 1e6));
-                                //                        string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1e6) / 2 - (double.Parse(isLowerOffset) * 1e6));
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
+
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
 
-                                //                        //19.2.2024 ====== sua lai bai NBB
-                                //                        //IS on right side
-                                //                        string wsRbOffset = measClause[i, 15];
-                                //                        string[] arrRBoffsetR = measClause[i, 17].Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                                //                        double minTP = 101;
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                string isLowerOffset = isOffsetL;
+                                string isUpperOffset = isOffsetR;
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1e6) / 2 + (double.Parse(isUpperOffset) * 1e6));
+                                string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1e6) / 2 - (double.Parse(isLowerOffset) * 1e6));
 
-                                //                        if (VSG2 != null)
-                                //                        {
 
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-                                //                            Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                //                            Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                //                            VSG2.AssignAlias("Interfering Signal");
-                                //                        }
-                                //                        if (arrRBoffsetR.Length > 0)
-                                //                        {
-                                //                            for (int step1NBB = 0; step1NBB < arrRBoffsetR.Length; step1NBB++)
-                                //                            {
-                                //                                if (measurementBackgroundWorker.CancellationPending) return;
-                                //                                LogDashedLine();
-                                //                                System.Threading.Thread.Sleep(1);
-                                //                                Log($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
-                                //                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetR[step1NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                //                                minTP = Math.Min(minTP, tp);
-                                //                            }
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            if (measurementBackgroundWorker.CancellationPending) return;
-                                //                            System.Threading.Thread.Sleep(1);
-                                //                            Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                //                            minTP = Math.Min(minTP, tp);
-                                //                        }
 
-                                //                        //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
-                                //                        //dataNBB[j, 0, 2] = tp.ToString();
-                                //                        dataNBB[j, 0, 2] = minTP.ToString();
+                                //19.2.2024 ====== sua lai bai NBB
+                                //IS on right side
+                                string wsRbOffset = wsOffsetR;
+                                string[] arrRBoffsetR = IS1RBOffsetR.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                double minTP = 101;
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        //19.2.2024 ====== sua lai bai NBB
-                                //                        //IS on left side
-                                //                        wsRbOffset = measClause[i, 14];
-                                //                        string[] arrRBoffsetL = measClause[i, 16].Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                                //                        minTP = 101;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+                                }
+                                if (arrRBoffsetR.Length > 0)
+                                {
+                                    for (int step1NBB = 0; step1NBB < arrRBoffsetR.Length; step1NBB++)
+                                    {
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        LogDashedLine();
+                                        System.Threading.Thread.Sleep(1);
+                                        Log($"Set IS RBOffset at position:{arrRBoffsetR[step1NBB]}");
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetR[step1NBB], stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                        minTP = Math.Min(minTP, tp);
+                                    }
+                                }
+                                else
+                                {
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, "0", stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                    minTP = Math.Min(minTP, tp);
+                                }
 
-                                //                        if (VSG2 != null)
-                                //                        {
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                //                            Log($"Interfering Signal: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dBm at f={VSG2.SetFrequencyValue}");
-                                //                            Log($"Interfering Signal: CSV Path:{VSG2.AttenuatorCSVpath}");
-                                //                            VSG2.AssignAlias("Interfering Signal");
-                                //                        }
-                                //                        if (arrRBoffsetL.Length > 0)
-                                //                        {
-                                //                            for (int step2NBB = 0; step2NBB < arrRBoffsetL.Length; step2NBB++)
-                                //                            {
-                                //                                if (measurementBackgroundWorker.CancellationPending) return;
-                                //                                LogDashedLine();
-                                //                                System.Threading.Thread.Sleep(1);
-                                //                                Log($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
-                                //                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetL[step2NBB], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                //                                minTP = Math.Min(minTP, tp);
-                                //                            }
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            if (measurementBackgroundWorker.CancellationPending) return;
-                                //                            System.Threading.Thread.Sleep(1);
-                                //                            Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                //                            minTP = Math.Min(minTP, tp);
-                                //                        }
+                                //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "0", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, null, null, out tp);
+                                //dataNBB[j, 0, 2] = tp.ToString();
+                                dataNBB[testingPort - 1, 0, 2] = minTP.ToString();
 
-                                //                        //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
-                                //                        //dataNBB[j, 1, 2] = tp.ToString();
-                                //                        dataNBB[j, 1, 2] = minTP.ToString();
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        //lay gia tri xau nhat
-                                //                        tp = Math.Min(double.Parse(dataNBB[j, 0, 2]), double.Parse(dataNBB[j, 1, 2]));
+                                //19.2.2024 ====== sua lai bai NBB
+                                //IS on left side
+                                wsRbOffset = wsOffsetL;
+                                string[] arrRBoffsetL = IS1RBOffsetL.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                                minTP = 101;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataNBB[j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataNBB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataNBB[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataNBB[j, 0, 3] = result;     // 4 Reading Value
+                                if (VSG2 != null)
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+                                }
+                                if (arrRBoffsetL.Length > 0)
+                                {
+                                    for (int step2NBB = 0; step2NBB < arrRBoffsetL.Length; step2NBB++)
+                                    {
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        LogDashedLine();
+                                        System.Threading.Thread.Sleep(1);
+                                        Log($"Set IS RBOffset at position:{arrRBoffsetL[step2NBB]}");
+                                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, arrRBoffsetL[step2NBB], stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
+                                        minTP = Math.Min(minTP, tp);
+                                    }
+                                }
+                                else
+                                {
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", wsRbOffset, "0", stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
+                                    minTP = Math.Min(minTP, tp);
+                                }
+
+                                //Measurement.twoVSGMode(VSG1, VSG2, BBU, "NBB", measClause[i, 6], "99", double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, null, null, out tp);
+                                //dataNBB[j, 1, 2] = tp.ToString();
+                                dataNBB[testingPort - 1, 1, 2] = minTP.ToString();
+
+                                //lay gia tri xau nhat
+                                tp = Math.Min(double.Parse(dataNBB[testingPort - 1, 0, 2]), double.Parse(dataNBB[testingPort - 1, 1, 2]));
+
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataNBB[testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataNBB[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataNBB[testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataNBB[testingPort - 1, 0, 3] = result;     // 4 Reading Value
                                 //                    }
 
 
@@ -2451,68 +2520,82 @@ namespace _5GAutoTool
                             #region OOB
                             else if (testcaseInTesting.Text.Contains("Out-of-band Blocking"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Out-of-band Blocking")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        testCase = "Uplink";
-                                //                        specName = "OBB";
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        //code cu
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        string offset = measClause[i, 11];
-                                //                        string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
-                                //                        string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
 
-                                //                        double isFreq = 1e6; //OOBB - CW start at 1MHz
-                                //                        double stepOOBB = 1e6; //step sweep CW signal _1MHz 
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        if (chkOOB3.Checked)
-                                //                        {
-                                //                            deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
-                                //                            Log($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
+                                testCase = "Uplink";
+                                specName = "OBB";
 
-                                //                            double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
-                                //                            double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
-                                //                            //string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
-                                //                            //string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
-                                //                            //27.3.2024 - sua code
-                                //                            string isFreqLowerSpec = Convert.ToString(tmpLowerFreq); // MHz
-                                //                            string isFreqUpperSpec = Convert.ToString(tmpUpperFreq); // MHz
-                                //                            Log($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
+                                //code cu
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                string offset = isOffsetR;
+                                string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
+                                string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
 
-                                //                            if (measurementBackgroundWorker.CancellationPending) return;
-                                //                            System.Threading.Thread.Sleep(1);
-                                //                            Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB2", measClause[i, 15], measClause[i, 17], stepOOBB, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            Log("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
-                                //                        }
 
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            //reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataOBB[j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataOBB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataOBB[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataOBB[j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                double isFreq = 1e6; //OOBB - CW start at 1MHz
+                                double stepOOBB = 1e6; //step sweep CW signal _1MHz 
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                if (chkOOB3.Checked)
+                                {
+                                    deltaFoobValue = double.Parse(deltaFoob.Text) * 1e6; //in Hz
+                                    Log($"Set CW Signal delta_Foob = {deltaFoobValue / 1e6} MHz");
+
+                                    double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
+                                    double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
+
+                                    string isFreqLowerSpec = Convert.ToString(tmpLowerFreq); // MHz
+                                    string isFreqUpperSpec = Convert.ToString(tmpUpperFreq); // MHz
+                                    Log($"Set CW Signal frequency range from {tmpLowerFreq} MHz to {tmpUpperFreq} MHz");
+
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB2", wsOffsetR, IS1RBOffsetR, stepOOBB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
+                                }
+                                else
+                                {
+                                    Log("ERROR: You don't config these parameters for Out-of-band", LogLevel.WARN);
+                                }
+
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    //reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataOBB[testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataOBB[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataOBB[testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataOBB[testingPort - 1, 0, 3] = result;     // 4 Reading Value
+
 
 
                             }
@@ -2521,51 +2604,65 @@ namespace _5GAutoTool
                             #region OOB-CoL
                             else if (testcaseInTesting.Text.Contains("Out-of-band Blocking Co-location"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Out-of-band Blocking Co-location")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        testCase = "Uplink";
-                                //                        specName = "OOB1";
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        //code cu
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        string offset = measClause[i, 11];
-                                //                        string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
-                                //                        string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
 
-                                //                        double isFreq = 1e6; //OOBB - CW start at 1MHz
-                                //                        double stepOOBB = 1e6; //step sweep CW signal _1MHz 
-                                //                        double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
-                                //                        double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
-                                //                        string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
-                                //                        string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB1", measClause[i, 15], measClause[i, 17], stepOOBB, arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
+                                testCase = "Uplink";
+                                specName = "OOB1";
 
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            //reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataOBB[j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataOBB[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataOBB[j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataOBB[j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                //code cu
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                string offset = wsOffsetR;
+                                string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
+                                string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
+
+                                double isFreq = 1e6; //OOBB - CW start at 1MHz
+                                double stepOOBB = 1e6; //step sweep CW signal _1MHz 
+                                double.TryParse(txtOOB1.Text, out double tmpLowerFreq);
+                                double.TryParse(txtOOB2.Text, out double tmpUpperFreq);
+                                string isFreqLowerSpec = Convert.ToString(tmpLowerFreq * 1e6);
+                                string isFreqUpperSpec = Convert.ToString(tmpUpperFreq * 1e6);
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "OOB1", wsOffsetL, IS1RBOffsetR, stepOOBB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerSpec, isFreqUpperSpec, out tp);
+
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    //reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataOBB[testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataOBB[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataOBB[testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataOBB[testingPort - 1, 0, 3] = result;     // 4 Reading Value
 
 
                             }
@@ -2573,137 +2670,182 @@ namespace _5GAutoTool
                             #region RSE
                             else if (testcaseInTesting.Text.Contains("Receiver spurious emission"))
                             {
-                                //                    else if (measClause[i, 0] == "+ Receiver spurious emission")
-                                //                    {
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        NRTM = "NRTM_11";
-                                //                        lblStatusProgress_TextChanged($"{measClause[i, 0]} Port {j + 1}");
-                                //                        //GeneralDataSetupTX(RXspurFilePath, measClause[i, 0], j, mode);
-                                //                        limitMax = double.Parse(measClause[i, 3]);
-                                //                        MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                //                        BBU.TDDMODE("RX_ONLY");
-                                //                        Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, arrAttDL[j], j + 1, setFrequency, setBandwidth, out tseRS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{j + 1}", setFrequency);
-                                //                        nRS = -100;
-                                //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
-                                //                        {
-                                //                            if (nRS < tseRS[i1])
-                                //                            {
-                                //                                nRS = tseRS[i1];
-                                //                            }
-                                //                        }
-                                //                        if (nRS > limitMax)
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = pass;
-                                //                            result = Math.Round((double)nRS, 1).ToString();
-                                //                            Console.WriteLine("Ket qua cuoi cung  " + result);
-                                //                        }
-                                //                    }
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
 
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
+
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+
+                                NRTM = "NRTM_11";
+                                lblStatusProgress_TextChanged($"{testcaseInTesting.Text} Port {testingPort}");
+                                MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
+                                BBU.TDDMODE("RX_ONLY");
+                                Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out tseRS);
+                                //==============19.2.2024 save screen shot =====================
+                                TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{testingPort}", setFrequency);
+                                nRS = -100;
+                                for (int i1 = 0; i1 < tseRS.Length; i1++)
+                                {
+                                    if (nRS < tseRS[i1])
+                                    {
+                                        nRS = tseRS[i1];
+                                    }
+                                }
+                                if (nRS > limitMax)
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                else
+                                {
+                                    PassFail = pass;
+                                    result = Math.Round((double)nRS, 1).ToString();
+                                    Console.WriteLine("Ket qua cuoi cung  " + result);
+                                }
 
                             }
                             #endregion
                             #region RX-IMD-G
                             else if (testcaseInTesting.Text.Contains("General intermodulation"))
                             {
-                                //                    else if (measClause[i, 0] == "+ General intermodulation")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
+                                string isCWOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetL");
+                                string isCWOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetR");
 
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        string isLowerOffset = measClause[i, 10];
-                                //                        string isUpperOffset = measClause[i, 11];
 
-                                //                        string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
-                                //                        string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
-                                //                        string cwLowerOffset = measClause[i, 12];
-                                //                        string cwUpperOffset = measClause[i, 13];
-                                //                        string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
-                                //                        string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
 
-                                //                        if ((VSG2 != null) && (VSG3 != null))
-                                //                        {
-                                //                            // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                            // Get att value for VSG3 or Cw signal at Upper edge
-                                //                            VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
-                                //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-                                //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
-                                //                        }
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                string isLowerOffset = isOffsetL;
+                                string isUpperOffset = isOffsetR;
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
+                                string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+                                string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                string cwLowerOffset = isCWOffsetL;
+                                string cwUpperOffset = isCWOffsetR;
+                                string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
+                                string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
-                                //                        dataRXIMD[0, j, 0, 2] = tp.ToString();
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        if ((VSG2 != null) && (VSG3 != null))
-                                //                        {
-                                //                            // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+                                if ((VSG2 != null) && (VSG3 != null))
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
-                                //                            // Get att value for VSG3 or Cw signal at Lower edge
-                                //                            VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
-                                //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-                                //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
-                                //                        }
+                                    VSG3.Alias = "CW";
+                                    VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
+                                    string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double cwfreq);
+                                    double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
-                                //                        dataRXIMD[0, j, 1, 2] = tp.ToString();
+                                }
 
-                                //                        if (double.Parse(dataRXIMD[0, j, 0, 2]) > double.Parse(dataRXIMD[0, j, 1, 2]))
-                                //                        {
-                                //                            tp = double.Parse(dataRXIMD[0, j, 1, 2]);
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            tp = double.Parse(dataRXIMD[0, j, 0, 2]);
-                                //                        }
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataRXIMD[0, j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataRXIMD[0, j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataRXIMD[0, j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataRXIMD[0, j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                dataRXIMD[0, testingPort - 1, 0, 2] = tp.ToString();
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                if ((VSG2 != null) && (VSG3 != null))
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                    VSG3.Alias = "CW";
+                                    VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
+                                    string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double cwfreq);
+                                    double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
+
+                                }
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetL,IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort , wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                dataRXIMD[0, testingPort - 1, 1, 2] = tp.ToString();
+
+                                if (double.Parse(dataRXIMD[0, testingPort - 1, 0, 2]) > double.Parse(dataRXIMD[0, testingPort - 1, 1, 2]))
+                                {
+                                    tp = double.Parse(dataRXIMD[0, testingPort - 1, 1, 2]);
+                                }
+                                else
+                                {
+                                    tp = double.Parse(dataRXIMD[0, testingPort - 1, 0, 2]);
+                                }
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataRXIMD[0, testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataRXIMD[0, testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataRXIMD[0, testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataRXIMD[0, testingPort - 1, 0, 3] = result;     // 4 Reading Value
 
 
                             }
@@ -2711,125 +2853,132 @@ namespace _5GAutoTool
                             #region RX-IMD-NBB
                             else if (testcaseInTesting.Text.Contains("Narrow-band intermodulation"))
                             {
-                                //                    // TODO: Narrow-band intermodulation
-                                //                    else if (measClause[i, 0] == "+ Narrow-band intermodulation")
-                                //                    {
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
-                                //                        //BBU.Switch(j); Redhat- tam thoi khong su dung switch chip
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
+                                string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
+                                string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetL");
+                                string IS1RBOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetL");
+                                string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
+                                string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
+                                string isCWOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetL");
+                                string isCWOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetR");
 
-                                //                        //string wsPower = (double.Parse(measClause[i, 8]) + double.Parse(arrAttUL[j])).ToString();
-                                //                        //string isPowerLower = (double.Parse(measClause[i, 9]) + double.Parse(arrAttUL[j])).ToString();
-                                //                        //string isPowerUpper = (double.Parse(measClause[i, 10]) + double.Parse(arrAttUL[j])).ToString();
 
-                                //                        string wsPower = measClause[i, 8];
-                                //                        string isPower = measClause[i, 9];
-                                //                        //string isPowerUpper = measClause[i, 10];
-                                //                        string isLowerOffset = measClause[i, 10];
-                                //                        string isUpperOffset = measClause[i, 11];
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                int.TryParse(strRepeat, out int repeat);
+                                double.TryParse(strStep, out double stepdB);
 
-                                //                        string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
-                                //                        string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
-                                //                        string cwLowerOffset = measClause[i, 12];
-                                //                        string cwUpperOffset = measClause[i, 13];
-                                //                        string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
-                                //                        string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        if ((VSG2 != null) && (VSG3 != null))
-                                //                        {
-                                //                            // Get att value for VSG2 or 5G NR Interfering singal at Upper edge
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqUpper));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level={VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG2.Name}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
-                                //                            // Get att value for VSG3 or Cw signal at Upper edge
-                                //                            VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
-                                //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqUpper));
-                                //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
-                                //                        }
+                                string wsPower = strWSPwr;
+                                string isPower = strISPwr;
+                                //string isPowerUpper = measClause[i, 10];
+                                string isLowerOffset = isOffsetL;
+                                string isUpperOffset = isOffsetR;
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", measClause[i, 15], measClause[i, 17], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
-                                //                        dataRXIMD[1, j, 0, 2] = tp.ToString();
+                                string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(isLowerOffset) * 1000000));
+                                string isFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(isUpperOffset) * 1000000));
+                                string cwLowerOffset = isCWOffsetL;
+                                string cwUpperOffset = isCWOffsetR;
+                                string cwFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1000000) / 2 - (double.Parse(cwLowerOffset) * 1000000));
+                                string cwFreqUpper = Convert.ToString(double.Parse(setFrequency) + (double.Parse(setBandwidth) * 1000000) / 2 + (double.Parse(cwUpperOffset) * 1000000));
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //                        if ((VSG2 != null) && (VSG3 != null))
-                                //                        {
-                                //                            // Get att value for VSG2 or 5G NR Interfering singal at Lower edge
-                                //                            VSG2.SetFrequencyValue = double.Parse(isFreqLower);
-                                //                            VSG2.ReadATTfromCSVdir(isCSVFilePathRX, "ISRX", double.Parse(isFreqLower));
-                                //                            Log($"{VSG2.Name}: Set ATT_Port{j + 1} Level= {VSG2.Attenuators[j]} dB at {VSG2.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG2.Name}: CSV Path: {VSG2.AttenuatorCSVpath}");
+                                if ((VSG2 != null) && (VSG3 != null))
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
-                                //                            // Get att value for VSG3 or Cw signal at Lower edge
-                                //                            VSG3.SetFrequencyValue = double.Parse(cwFreqLower);
-                                //                            VSG3.ReadATTfromCSVdir(cwCSVFilePathRX, "CWRX", double.Parse(cwFreqLower));
-                                //                            Log($"{VSG3.Name}: Set ATT_Port {j + 1} Level = {VSG3.Attenuators[j]} dB at {VSG3.SetFrequencyValue / 1000000} MHz");
-                                //                            Log($"{VSG3.Name}: CSV Path: {VSG3.AttenuatorCSVpath}");
-                                //                        }
+                                    VSG3.Alias = "CW";
+                                    VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
+                                    string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double cwfreq);
+                                    double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
+                                }
 
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", measClause[i, 14], measClause[i, 16], double.Parse(measClause[i, 7]), arrAttUL[j], (j + 1), wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
-                                //                        dataRXIMD[1, j, 1, 2] = tp.ToString();
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                dataRXIMD[1, testingPort - 1, 0, 2] = tp.ToString();
 
-                                //                        if (double.Parse(dataRXIMD[1, j, 0, 2]) > double.Parse(dataRXIMD[1, j, 1, 2]))
-                                //                        {
-                                //                            tp = double.Parse(dataRXIMD[1, j, 1, 2]);
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            tp = double.Parse(dataRXIMD[1, j, 0, 2]);
-                                //                        }
-                                //                        if (tp >= 95)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = measClause[i, 9];
-                                //                        mode = tp.ToString();
-                                //                        dataRXIMD[1, j, 0, 0] = PassFail;  // 0 Result
-                                //                        dataRXIMD[1, j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
-                                //                        dataRXIMD[1, j, 0, 2] = tp.ToString();     // 3 Reading Value
-                                //                        dataRXIMD[1, j, 0, 3] = result;     // 4 Reading Value
-                                //                    }
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
+                                if ((VSG2 != null) && (VSG3 != null))
+                                {
+                                    VSG2.Alias = "IS";
+                                    VSG2.SetFrequencyValue = double.Parse(isFreqLower);
+                                    string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double freq);
+                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
+
+                                    VSG3.Alias = "CW";
+                                    VSG3.SetFrequencyValue = double.Parse(cwFreqUpper);
+                                    string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
+                                    double.TryParse(setFrequency, out double cwfreq);
+                                    double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
+                                    Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
+
+                                }
+
+
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                dataRXIMD[1, testingPort - 1, 1, 2] = tp.ToString();
+
+                                if (double.Parse(dataRXIMD[1, testingPort - 1, 0, 2]) > double.Parse(dataRXIMD[1, testingPort - 1, 1, 2]))
+                                {
+                                    tp = double.Parse(dataRXIMD[1, testingPort - 1, 1, 2]);
+                                }
+                                else
+                                {
+                                    tp = double.Parse(dataRXIMD[1, testingPort - 1, 0, 2]);
+                                }
+                                if (tp >= 95)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = strISPwr;
+                                mode = tp.ToString();
+                                dataRXIMD[1, testingPort - 1, 0, 0] = PassFail;  // 0 Result
+                                dataRXIMD[1, testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 2 Testing Time
+                                dataRXIMD[1, testingPort - 1, 0, 2] = tp.ToString();     // 3 Reading Value
+                                dataRXIMD[1, testingPort - 1, 0, 3] = result;     // 4 Reading Value
 
                             }
                             #endregion
-                            #region uplink
-                            else if (testcaseInTesting.Text.Contains(""))
-                            {
-
-
-
-                            }
                             #endregion
-                            #endregion
-
-
-
-
-
-
-
-
-
 
                             //TODO: when fail =================
                             if (reTest)

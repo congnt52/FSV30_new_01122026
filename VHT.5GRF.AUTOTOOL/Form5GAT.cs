@@ -968,8 +968,7 @@ namespace _5GAutoTool
         }
         private void GeneralDataSetupTX(string losspath, string clause, int testingPort, string mode, out double attSetVal)
         {
-            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }
-            
+            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }            
             System.Threading.Thread.Sleep(1);
 
             //tactTime
@@ -1004,41 +1003,44 @@ namespace _5GAutoTool
             RFSwitchRRUPort("TX", testingPort - 1);
 
         }
-        private void GeneralDataSetupRX(string clause, int portIndex)
+        private void GeneralDataSetupRX(string clause, int testingPort, out double attSetVal)
         {
+            attSetVal = 0;
             //tactTime
             timeStep = DateTime.Now;
             //update data RRU
             RRU.Testcase = TestCase.RX;
             testCase = "Uplink";
-            RRU.CurrentTestingPort = portIndex + 1;
+            RRU.CurrentTestingPort = testingPort;
             RRU.CurrentTestingSpec = clause;
-            LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {portIndex + 1} ++++++++");
-            //Log(RRU.CurrentTestingSpec + " :Port " + (portIndex+1));
-            lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (portIndex + 1));
+            LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {testingPort} ++++++++");
+            lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (testingPort));
             //doc csv
             if (VSG1 != null)
             {
-                VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", VSG1.SetFrequencyValue);
                 VSG1.AssignAlias("Wanted Signal");
+
+                //VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", VSG1.SetFrequencyValue);                
+                string path = $@"{wsCSVFilePathRX}\RX{testingPort}.csv";
+                double.TryParse(setFrequency, out double freq);
+                attSetVal = RRU.ReadATTfromCSVFile(path, freq);
             }
-            Log($"{VSG1.Name}: Set ATT_Port{portIndex + 1}={VSG1.Attenuators[portIndex]} dB at f={VSG1.SetFrequencyValue / 1e6} MHz");
-            Log($"{VSG1.Name}: Path = {VSG1.AttenuatorCSVpath}");
+            //Log($"{VSG1.Name}: Set ATT_Port{testingPort}={VSG1.Attenuators[testingPort]} dB at f={VSG1.SetFrequencyValue / 1e6} MHz");
+            //Log($"{VSG1.Name}: Path = {VSG1.AttenuatorCSVpath}");
             //if (VSG2!=null) VSG2.ReadATTfromCSVdir(wsCSVFilePathRX, "ISRX", double.Parse(setFrequency));
             //if (VSG3!=null) VSG3.ReadATTfromCSVdir(wsCSVFilePathRX, "CWRX", double.Parse(setFrequency));
+            //Update vao AttUL[] - tam thoi, sau se bo
+            //for (int i = 0; i < VSG1.Attenuators.Count; i++)
+            //{
+            //    arrAttUL[i] = VSG1.Attenuators[i].ToString();
+            //}
+            ////update vao frame ATT
+            //frmAttenuator.UpdateAttUL(arrAttUL);
 
             if (measurementBackgroundWorker.CancellationPending) return;
             System.Threading.Thread.Sleep(1);
 
-            RFSwitchRRUPort("RX", portIndex);
-            //BBU.Switch(portIndex);
-            //Update vao AttUL[] - tam thoi, sau se bo
-            for (int i = 0; i < VSG1.Attenuators.Count; i++)
-            {
-                arrAttUL[i] = VSG1.Attenuators[i].ToString();
-            }
-            //update vao frame ATT
-            frmAttenuator.UpdateAttUL(arrAttUL);
+            RFSwitchRRUPort("RX", testingPort+1);           
 
         }
 
