@@ -57,7 +57,8 @@ namespace _5GAutoTool
                 object[] tmp;
                 tmp = (object[])fsw.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 manufacturer = tmp[0].ToString();
-                model = tmp[1].ToString();
+                //model = tmp[1].ToString();  //tam thoi ngat bo
+                model = "FSW"; //tam thoi su dung
                 serial = tmp[2].ToString();
                 if (tmp[1].ToString() == Instrument)
                 {

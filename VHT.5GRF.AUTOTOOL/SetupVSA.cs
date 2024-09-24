@@ -71,7 +71,7 @@ namespace _5GAutoTool
                 string IP = cboIP.Text;
                 string instrument = cboVSAList.Text;
                 this.mainForm.VSAConnection(IP, Cmd, instrument, out manufacturer, out model, out serial);
-                if (instrument == model)
+                if (instrument == model || instrument.Contains(model))
                 {
                     setConnectedState(manufacturer, model, serial);
                 }

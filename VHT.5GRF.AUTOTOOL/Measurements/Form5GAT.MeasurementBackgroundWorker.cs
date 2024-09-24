@@ -190,7 +190,7 @@ namespace _5GAutoTool
                             #endregion
                             #region Pout
                             //TODO: TX - Base station output power                            
-                            if (testcaseInTesting.Text.Contains("Base station output power"))
+                            if (testcaseInTesting.Text == "Base station output power")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -234,7 +234,7 @@ namespace _5GAutoTool
                             #endregion
                             #region OCB
                             //TODO: TX - Occupied bandwidth 
-                            if (testcaseInTesting.Text.Contains("Occupied bandwidth"))
+                            if (testcaseInTesting.Text == "Occupied bandwidth")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -281,7 +281,7 @@ namespace _5GAutoTool
                             #endregion
                             #region ACLR1.1
                             //TODO: TX - Adjacent channel leakage power TM1.1
-                            if (testcaseInTesting.Text.Contains("Adjacent channel leakage power TM1.1"))
+                            if (testcaseInTesting.Text == "Adjacent channel leakage power TM1.1")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -337,7 +337,7 @@ namespace _5GAutoTool
                             #endregion
                             #region ACLR1.2
                             //TODO: TX - Adjacent channel leakage power TM1.2
-                            if (testcaseInTesting.Text.Contains("Adjacent channel leakage power TM1.2"))
+                            if (testcaseInTesting.Text == "Adjacent channel leakage power TM1.2")
                             {
                                 mode = "NRTM_12";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -394,7 +394,7 @@ namespace _5GAutoTool
                             #endregion
                             #region OBUE-1.1
                             //TODO: TX - Operating band Unwanted emissions TM1.1
-                            if (testcaseInTesting.Text.Contains("Operating band Unwanted emissions TM1.1"))
+                            if (testcaseInTesting.Text == "Operating band Unwanted emissions TM1.1")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -432,7 +432,7 @@ namespace _5GAutoTool
                             #endregion
                             #region OBUE-1.2
                             //TODO: TX - Operating band Unwanted emissions TM1.2
-                            if (testcaseInTesting.Text.Contains("Operating band Unwanted emissions TM1.2"))
+                            if (testcaseInTesting.Text == "Operating band Unwanted emissions TM1.2")
                             {
                                 mode = "NRTM_12";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -470,7 +470,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-2.0
                             //TODO: TX - Modulation quality TM2.0 
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM2.0"))
+                            if (testcaseInTesting.Text == "Modulation quality TM2.0")
                             {
                                 mode = "NRTM_20";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -515,7 +515,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-2.0a
                             //TODO: TX - Modulation quality TM2.0a
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM2.0a"))
+                            if (testcaseInTesting.Text == "Modulation quality TM2.0a")
                             {
                                 mode = "NRTM_20a";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -562,7 +562,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-3.1
                             //TODO: TX - Modulation quality TM3.1
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM3.1"))
+                            if (testcaseInTesting.Text == "Modulation quality TM3.1")
                             {
                                 mode = "NRTM_31";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -608,7 +608,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-3.1a
                             //TODO: TX - Modulation quality TM3.1a
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM3.1a"))
+                            if (testcaseInTesting.Text == "Modulation quality TM3.1a")
                             {
                                 mode = "NRTM_31a";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -654,7 +654,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-3.2
                             //TODO: TX - Modulation quality TM3.2
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM3.2"))
+                            if (testcaseInTesting.Text == "Modulation quality TM3.2")
                             {
                                 mode = "NRTM_32";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -699,7 +699,7 @@ namespace _5GAutoTool
                             #endregion
                             #region EVM-3.3
                             //TODO: TX - Modulation quality TM3.3
-                            if (testcaseInTesting.Text.Contains("Modulation quality TM3.3"))
+                            if (testcaseInTesting.Text == "Modulation quality TM3.3")
                             {
                                 mode = "NRTM_33";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -745,7 +745,7 @@ namespace _5GAutoTool
 
                             #region FRQERR-2.0
                             //TODO: TX - Frequency error TM2.0
-                            if (testcaseInTesting.Text.Contains("Frequency error TM2.0"))
+                            if (testcaseInTesting.Text == "Frequency error TM2.0")
                             {
                                 mode = "NRTM_20";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -791,7 +791,7 @@ namespace _5GAutoTool
                             #endregion
                             #region FRQERR-2.0a
                             //TODO: TX - Frequency error TM2.0a
-                            if (testcaseInTesting.Text.Contains("Frequency error TM2.0a"))
+                            if (testcaseInTesting.Text == "Frequency error TM2.0a")
                             {
                                 mode = "NRTM_20a";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -837,7 +837,7 @@ namespace _5GAutoTool
 
                             #region FRQERR-3.1
                             //TODO: TX - Frequency error TM3.1
-                            if (testcaseInTesting.Text.Contains("Frequency error TM3.1"))
+                            if (testcaseInTesting.Text == "Frequency error TM3.1")
                             {
                                 mode = "NRTM_31";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -884,7 +884,7 @@ namespace _5GAutoTool
 
                             #region FRQERR-3.1a
                             //TODO: TX - Frequency error TM3.1a
-                            if (testcaseInTesting.Text.Contains("Frequency error TM3.1a"))
+                            if (testcaseInTesting.Text == "Frequency error TM3.1a")
                             {
                                 mode = "NRTM_31a";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -931,7 +931,7 @@ namespace _5GAutoTool
 
                             #region FRQERR-3.2
                             //TODO: TX - Frequency error TM3.2
-                            if (testcaseInTesting.Text.Contains("Frequency error TM3.2"))
+                            if (testcaseInTesting.Text == "Frequency error TM3.2")
                             {
                                 mode = "NRTM_32";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -978,7 +978,7 @@ namespace _5GAutoTool
 
                             #region FRQERR-3.3
                             //TODO: TX - Frequency error TM3.3
-                            if (testcaseInTesting.Text.Contains("Frequency error TM3.3"))
+                            if (testcaseInTesting.Text == "Frequency error TM3.3")
                             {
                                 mode = "NRTM_33";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1024,7 +1024,7 @@ namespace _5GAutoTool
                             #endregion
                             #region DR
                             //TODO: TX - Total power dynamic range
-                            if (testcaseInTesting.Text.Contains("Total power dynamic range"))
+                            if (testcaseInTesting.Text == "Total power dynamic range")
                             {
                                 mode = "NRTM_31";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1056,9 +1056,9 @@ namespace _5GAutoTool
                             }
                             #endregion
 
-                            #region TSE
-                            //TODO: TX - Transmitter spurious emissions
-                            if (testcaseInTesting.Text.Contains("Transmitter spurious emissions"))
+                            #region TSE-G
+                            //TODO: TX - Transmitter spurious emissions - General
+                            if (testcaseInTesting.Text == "Transmitter spurious emissions - General")
                             {
                                 mode = "NRTM_11";
                                 //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1069,187 +1069,215 @@ namespace _5GAutoTool
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
+                                PassFail = pass;
 
+                                MessageBox.Show("Đổi sang Port" + testingPort);
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);
-                                //PassFail = pass;
+                                BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
 
-                                //while (PassFail == pass) // Neu 1 chi tieu FAIL thi thoat vong lap ko do chi tieu khac nua
-                                //{
-                                //    foreach(TestcaseNode node in )
-                                //    {
+                                Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, "", out tseRS);
+                                SaveCSVdata(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-                                //    }
-                                //    for (int i1 = 0; i1 < numbersubmeasClause; i1++)
-                                //    {
-                                //        int count = 0;
-                                //        while (count < 3)
-                                //        {
-                                //            if (measurementBackgroundWorker.CancellationPending) return;
-                                //            System.Threading.Thread.Sleep(1);
-                                //            if (submeasClause[i1, 0] != null)
-                                //            {
-                                //                MessageBox.Show("Đổi sang Port" + testingPort);
-                                //                if (measurementBackgroundWorker.CancellationPending) return;
-                                //                System.Threading.Thread.Sleep(1);
+                                BBU.CHG_RRU_POWER(1000);
 
-                                //                if (submeasClause[i1, 0] == "++ General")
-                                //                {
-                                //                    limitMax = double.Parse(submeasClause[i1, 3]);
-                                //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
-                                //                    // Spurious General 
-                                //                    Measurement.Spur5G(VSA, BBU, "General", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
-                                //                    //==============19.2.2024 save screen shot =====================
-                                //                    SaveCSVdata(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    BBU.CHG_RRU_POWER(1000);
-                                //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                    {
-                                //                        if (tseRS[i2] != null)
-                                //                        {
-                                //                            TSE[0, i2] = tseRS[i2];
-                                //                            if (TSE[0, i2] > 0)
-                                //                            {
-                                //                                reTest = true;
-                                //                            }
-                                //                            else { reTest = false; }
-                                //                        }
-                                //                    }
-                                //                }
-                                //                else if (submeasClause[i1, 0] == "++ Protection")
-                                //                {
-                                //                    limitMax = double.Parse(submeasClause[i1, 3]);
-                                //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
-                                //                    // Spurious Protection
-                                //                    Measurement.Spur5G(VSA, BBU, "Protection", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
-                                //                    //==============19.2.2024 save screen shot =====================
-                                //                    SaveCSVdata(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    BBU.CHG_RRU_POWER(1000);
-                                //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                    {
-                                //                        if (tseRS[i2] != null)
-                                //                        {
-                                //                            TSE[1, i2] = tseRS[i2];
-                                //                            if (TSE[1, i2] > 0)
-                                //                            {
-                                //                                reTest = true;
-                                //                            }
-                                //                            else { reTest = false; }
-                                //                        }
-                                //                    }
-                                //                }
-                                //                else if (submeasClause[i1, 0] == "++ Co existence")
-                                //                {
-                                //                    limitMax = double.Parse(submeasClause[i1, 3]);
-                                //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
-                                //                    // Spurious Co-ex BW100K
-                                //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "100kHz", out tseRS);
-                                //                    //==============19.2.2024 save screen shot =====================
-                                //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                    {
-                                //                        if (tseRS[i2] != null)
-                                //                        {
-                                //                            TSE[2, i2] = tseRS[i2];
-                                //                            if (TSE[2, i2] > 0)
-                                //                            {
-                                //                                reTest = true;
-                                //                            }
-                                //                            else { reTest = false; }
-                                //                        }
-                                //                    }
-                                //                    // Spurious Co-ex BW1M
-                                //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "1MHz", out tseRS);
-                                //                    //==============19.2.2024 save screen shot =====================
-                                //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    BBU.CHG_RRU_POWER(1000);
-                                //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                    {
-                                //                        if (tseRS[i2] != null)
-                                //                        {
-                                //                            TSE[3, i2] = tseRS[i2];
-                                //                            if (TSE[3, i2] > 0)
-                                //                            {
-                                //                                reTest = true;
-                                //                            }
-                                //                            else { reTest = false; }
-                                //                        }
-                                //                    }
-                                //                }
-                                //                else if (submeasClause[i1, 0] == "++ Co location")
-                                //                {
-                                //                    limitMax = double.Parse(submeasClause[i1, 3]);
-                                //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
-                                //                    // Spurious Co-lo 
-                                //                    Measurement.Spur5G(VSA, BBU, "Co-location", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
-                                //                    //==============19.2.2024 save screen shot =====================
-                                //                    SaveCSVdata(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                    BBU.CHG_RRU_POWER(1000);
-                                //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                    {
-                                //                        if (tseRS[i2] != null)
-                                //                        {
-                                //                            TSE[4, i2] = tseRS[i2];
-                                //                            if (TSE[4, i2] > 0)
-                                //                            {
-                                //                                reTest = true;
-                                //                            }
-                                //                            else { reTest = false; }
-                                //                        }
-                                //                    }
-                                //                }
-                                //                // Neu reTest fail
-                                //                if (reTest)
-                                //                {
-                                //                    count++;
-                                //                }
-                                //                else
-                                //                { count = 3; break; }
-                                //            }
-                                //        }
-                                //        //tseRS[] : Mang ket qua tra ve cua moi lan do. tseRS[i] co the la null
-                                //        // TSE[,] : Mang ket qua cua moi lan do 
-                                //        // 
-                                //        nRS = -100;
-                                //        for (int i11 = 0; i11 < tseRS.Length; i11++)
-                                //        {
-                                //            if ((tseRS[i11] != null))
-                                //            {
-                                //                for (int i2 = 0; i2 < tseRS.Length; i2++)
-                                //                {
-                                //                    if ((TSE[i11, i2] != null))
-                                //                    {
-                                //                        if (TSE[i11, i2] > nRS)
-                                //                        {
-                                //                            nRS = TSE[i11, i2];
-                                //                        }
-                                //                    }
-                                //                }
-                                //            }
-                                //        } // Tim max tseRS[]
-                                //        if (nRS > 0) { PassFail = fail; }
-                                //        else { PassFail = pass; }
-                                //        result = Math.Round((double)nRS, 1).ToString();
-                                //    }
-                                //    break; // 
-                                //}
-                                //dataTXSUPR[j, 0] = PassFail;  // Result
-                                //dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
-                                //Log("Ket qua cuoi cung  " + result);
-
+                                for (int i2 = 0; i2 < tseRS.Length; i2++)
+                                {
+                                    if (tseRS[i2] != null)
+                                    {
+                                        TSE[0, i2] = tseRS[i2];
+                                        if (TSE[0, i2] > 0)
+                                        {
+                                            reTest = true;
+                                        }
+                                        else { reTest = false; }
+                                    }
+                                }
                             }
+
+
+                            //lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);
+                            //PassFail = pass;
+
+                            //while (PassFail == pass) // Neu 1 chi tieu FAIL thi thoat vong lap ko do chi tieu khac nua
+                            //{
+                            //    foreach(TestcaseNode node in )
+                            //    {
+
+                            //    }
+                            //    for (int i1 = 0; i1 < numbersubmeasClause; i1++)
+                            //    {
+                            //        int count = 0;
+                            //        while (count < 3)
+                            //        {
+                            //            if (measurementBackgroundWorker.CancellationPending) return;
+                            //            System.Threading.Thread.Sleep(1);
+                            //            if (submeasClause[i1, 0] != null)
+                            //            {
+                            //                MessageBox.Show("Đổi sang Port" + testingPort);
+                            //                if (measurementBackgroundWorker.CancellationPending) return;
+                            //                System.Threading.Thread.Sleep(1);
+
+                            //                if (submeasClause[i1, 0] == "++ General")
+                            //                {
+                            //                    limitMax = double.Parse(submeasClause[i1, 3]);
+                            //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                            //                    // Spurious General 
+                            //                    Measurement.Spur5G(VSA, BBU, "General", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
+                            //                    //==============19.2.2024 save screen shot =====================
+                            //                    SaveCSVdata(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    BBU.CHG_RRU_POWER(1000);
+                            //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                            //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                    {
+                            //                        if (tseRS[i2] != null)
+                            //                        {
+                            //                            TSE[0, i2] = tseRS[i2];
+                            //                            if (TSE[0, i2] > 0)
+                            //                            {
+                            //                                reTest = true;
+                            //                            }
+                            //                            else { reTest = false; }
+                            //                        }
+                            //                    }
+                            //                }
+                            //                else if (submeasClause[i1, 0] == "++ Protection")
+                            //                {
+                            //                    limitMax = double.Parse(submeasClause[i1, 3]);
+                            //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                            //                    // Spurious Protection
+                            //                    Measurement.Spur5G(VSA, BBU, "Protection", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
+                            //                    //==============19.2.2024 save screen shot =====================
+                            //                    SaveCSVdata(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    BBU.CHG_RRU_POWER(1000);
+                            //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                            //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                    {
+                            //                        if (tseRS[i2] != null)
+                            //                        {
+                            //                            TSE[1, i2] = tseRS[i2];
+                            //                            if (TSE[1, i2] > 0)
+                            //                            {
+                            //                                reTest = true;
+                            //                            }
+                            //                            else { reTest = false; }
+                            //                        }
+                            //                    }
+                            //                }
+                            //                else if (submeasClause[i1, 0] == "++ Co existence")
+                            //                {
+                            //                    limitMax = double.Parse(submeasClause[i1, 3]);
+                            //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                            //                    // Spurious Co-ex BW100K
+                            //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "100kHz", out tseRS);
+                            //                    //==============19.2.2024 save screen shot =====================
+                            //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                            //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                    {
+                            //                        if (tseRS[i2] != null)
+                            //                        {
+                            //                            TSE[2, i2] = tseRS[i2];
+                            //                            if (TSE[2, i2] > 0)
+                            //                            {
+                            //                                reTest = true;
+                            //                            }
+                            //                            else { reTest = false; }
+                            //                        }
+                            //                    }
+                            //                    // Spurious Co-ex BW1M
+                            //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "1MHz", out tseRS);
+                            //                    //==============19.2.2024 save screen shot =====================
+                            //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    BBU.CHG_RRU_POWER(1000);
+                            //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                            //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                    {
+                            //                        if (tseRS[i2] != null)
+                            //                        {
+                            //                            TSE[3, i2] = tseRS[i2];
+                            //                            if (TSE[3, i2] > 0)
+                            //                            {
+                            //                                reTest = true;
+                            //                            }
+                            //                            else { reTest = false; }
+                            //                        }
+                            //                    }
+                            //                }
+                            //                else if (submeasClause[i1, 0] == "++ Co location")
+                            //                {
+                            //                    limitMax = double.Parse(submeasClause[i1, 3]);
+                            //                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                            //                    // Spurious Co-lo 
+                            //                    Measurement.Spur5G(VSA, BBU, "Co-location", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
+                            //                    //==============19.2.2024 save screen shot =====================
+                            //                    SaveCSVdata(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    BBU.CHG_RRU_POWER(1000);
+                            //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                            //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                    {
+                            //                        if (tseRS[i2] != null)
+                            //                        {
+                            //                            TSE[4, i2] = tseRS[i2];
+                            //                            if (TSE[4, i2] > 0)
+                            //                            {
+                            //                                reTest = true;
+                            //                            }
+                            //                            else { reTest = false; }
+                            //                        }
+                            //                    }
+                            //                }
+                            //                // Neu reTest fail
+                            //                if (reTest)
+                            //                {
+                            //                    count++;
+                            //                }
+                            //                else
+                            //                { count = 3; break; }
+                            //            }
+                            //        }
+                            //        //tseRS[] : Mang ket qua tra ve cua moi lan do. tseRS[i] co the la null
+                            //        // TSE[,] : Mang ket qua cua moi lan do 
+                            //        // 
+                            //        nRS = -100;
+                            //        for (int i11 = 0; i11 < tseRS.Length; i11++)
+                            //        {
+                            //            if ((tseRS[i11] != null))
+                            //            {
+                            //                for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //                {
+                            //                    if ((TSE[i11, i2] != null))
+                            //                    {
+                            //                        if (TSE[i11, i2] > nRS)
+                            //                        {
+                            //                            nRS = TSE[i11, i2];
+                            //                        }
+                            //                    }
+                            //                }
+                            //            }
+                            //        } // Tim max tseRS[]
+                            //        if (nRS > 0) { PassFail = fail; }
+                            //        else { PassFail = pass; }
+                            //        result = Math.Round((double)nRS, 1).ToString();
+                            //    }
+                            //    break; // 
+                            //}
+                            //dataTXSUPR[j, 0] = PassFail;  // Result
+                            //dataTXSUPR[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // Testing Time
+                            //Log("Ket qua cuoi cung  " + result);
+
+                            //}
                             #endregion
-                            #region ON/OFF Power                            
-                            else if (testcaseInTesting.Text.Contains("Transmitter OFF Power"))
+                            #region ON/OFF Power   
+                            //TODO: TX - Transmitter OFF Power
+                            else if (testcaseInTesting.Text == "Transmitter OFF Power")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1310,7 +1338,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region Trancient Period                            
-                            else if (testcaseInTesting.Text.Contains("Transmitter transient period"))
+                            else if (testcaseInTesting.Text == "Transmitter transient period")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1322,34 +1350,26 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathOnOff, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        limitMax = double.Parse(measClause[i, 3]);
-                                //                        RS = double.Parse(Transient[j, 1]);
-                                //                        if (RS <= limitMax)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = RS.ToString();
-                                //                        dataTransient[j, 0] = PassFail;  // 4 Result
-                                //                        dataTransient[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
-                                //                        dataTransient[j, 2] = result;     // 1 Reading Value
-
-
-
-
+                                RS = double.Parse(Transient[testingPort - 1, 1]);
+                                if (RS <= limitMax)
+                                {
+                                    PassFail = pass;
+                                }
+                                else
+                                {
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                result = RS.ToString();
+                                dataTransient[testingPort - 1, 0] = PassFail;  // 4 Result
+                                dataTransient[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataTransient[testingPort - 1, 2] = result;     // 1 Reading Value
 
                             }
                             #endregion
-                            #region TAE                           
-                            else if (testcaseInTesting.Text.Contains("Time alignment error"))
+                            #region TAE  
+                            //TODO: TX - Time alignment error
+                            else if (testcaseInTesting.Text == "Time alignment error")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1361,55 +1381,43 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
+                                Log("Test time: " + (timeout + 1));
 
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathTX, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Log("Test time: " + (timeout + 1));
-                                //                        limitMin = double.Parse(measClause[i, 2]);
-                                //                        limitMax = double.Parse(measClause[i, 3]);
+                                string taeref = taetmp;
+                                Measurement.TAEMeasurement(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, ref taeref, ref Result);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-                                //                        string taeref = taetmp;
-                                //                        Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        taetmp = taeref;
-                                //                        bool isSuccess = double.TryParse(Result[0], out RS);
-                                //                        if (isSuccess)
-                                //                        {
-                                //                            RS = Math.Round(RS, 1);
-                                //                            if (limitMin > RS || RS > limitMax)
-                                //                            {
-                                //                                PassFail = fail;
-                                //                                reTest = true;
-                                //                            }
-                                //                            else
-                                //                            {
-                                //                                PassFail = pass;
-                                //                            }
-                                //                            result = RS.ToString();
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            result = error;
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        dataTAE[j, 0] = PassFail;  // 4 Result
-                                //                        dataTAE[j, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
-                                //                        dataTAE[j, 2] = result;     // 1 Reading Value
-
-
-
-
-
+                                taetmp = taeref;
+                                bool isSuccess = double.TryParse(Result[0], out RS);
+                                if (isSuccess)
+                                {
+                                    RS = Math.Round(RS, 1);
+                                    if (limitMin > RS || RS > limitMax)
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    else
+                                    {
+                                        PassFail = pass;
+                                    }
+                                    result = RS.ToString();
+                                }
+                                else
+                                {
+                                    result = error;
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                dataTAE[testingPort - 1, 0] = PassFail;  // 4 Result
+                                dataTAE[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataTAE[testingPort - 1, 2] = result;     // 1 Reading Value
 
                             }
                             #endregion
-                            #region IMD-ACLR                          
-                            else if (testcaseInTesting.Text.Contains("Transmitter intermodulation (ACLR)"))
+                            #region IMD-ACLR   
+                            //TODO: TX - Transmitter intermodulation (ACLR) - hoi lai Hieu
+                            else if (testcaseInTesting.Text == "Transmitter intermodulation (ACLR)")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1418,115 +1426,100 @@ namespace _5GAutoTool
                                 System.Threading.Thread.Sleep(1);
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strLimit = ReadValueByHeader(testcaseInTesting.Parameters, "Limit");
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                //                    else if (measClause[i, 0] == "+ Transmitter intermodulation (ACLR)")
-                                //                    {
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-                                //                        BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                        for (int i1 = 0; i1 < 6; i1++)
-                                //                        {
-                                //                            if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
-                                //                            {
-                                //                                MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                //                                BBU.StopProcess();
-                                //                                clearFlag = true;
-                                //                                if (measurementBackgroundWorker.IsBusy == true)
-                                //                                {
-                                //                                    measurementBackgroundWorker.CancelAsync();
-                                //                                }
-                                //                                timerProcess.Stop();
-                                //                                btnConnect_Enable();
-                                //                                lblStatusProgress_TextChanged("Đã dừng");
-                                //                            }
-                                //                        }
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[0] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
 
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[1] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                //MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
 
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[2] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                //BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                //for (int i1 = 0; i1 < 6; i1++)
+                                //{
+                                //    if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
+                                //    {
+                                //        MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                //        BBU.StopProcess();
+                                //        clearFlag = true;
+                                //        if (measurementBackgroundWorker.IsBusy == true)
+                                //        {
+                                //            measurementBackgroundWorker.CancelAsync();
+                                //        }
+                                //        timerProcess.Stop();
+                                //        btnConnect_Enable();
+                                //        lblStatusProgress_TextChanged("Đã dừng");
+                                //    }
+                                //}
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
 
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[3] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                //imdACLR[0] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
 
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[4] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
 
-                                //                        Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdACLR[5] = RS;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        BBU.CHG_RRU_POWER(1000);
+                                //imdACLR[1] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
 
-                                //                        RS = 100;
-                                //                        for (int x = 0; x < 6; x++)
-                                //                        {
-                                //                            if (imdACLR[x] < RS)
-                                //                            {
-                                //                                RS = imdACLR[x];
-                                //                            }
-                                //                        }
-                                //                        Console.WriteLine("Kết quả cuối cùng  " + RS);
-                                //                        if (RS < limitMin)
-                                //                        {
-                                //                            BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        result = Math.Round(RS, 1).ToString();
-                                //                    }
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
 
+                                //imdACLR[2] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
 
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
 
+                                //imdACLR[3] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
 
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
+
+                                //imdACLR[4] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
+
+                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
+
+                                //imdACLR[5] = RS;
+                                //if (measurementBackgroundWorker.CancellationPending) return;
+                                //System.Threading.Thread.Sleep(1);
+                                //BBU.CHG_RRU_POWER(1000);
+
+                                //RS = 100;
+                                //for (int x = 0; x < 6; x++)
+                                //{
+                                //    if (imdACLR[x] < RS)
+                                //    {
+                                //        RS = imdACLR[x];
+                                //    }
+                                //}
+                                //Console.WriteLine("Kết quả cuối cùng  " + RS);
+                                //if (RS < limitMin)
+                                //{
+                                //    BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                //    PassFail = fail;
+                                //    reTest = true;
+                                //}
+                                //else
+                                //{
+                                //    PassFail = pass;
+                                //}
+                                //result = Math.Round(RS, 1).ToString();
 
                             }
                             #endregion
 
-                            #region IMD-SEM                          
-                            else if (testcaseInTesting.Text.Contains("Transmitter intermodulation (SEM)"))
+                            #region IMD-SEM  
+                            //TODO: TX - Transmitter intermodulation (SEM)
+                            else if (testcaseInTesting.Text == "Transmitter intermodulation (SEM)")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1645,8 +1638,9 @@ namespace _5GAutoTool
                             }
                             #endregion
 
-                            #region IMD-TSE                          
-                            else if (testcaseInTesting.Text.Contains("Transmitter intermodulation (SPUR)"))
+                            #region IMD-TSE     
+                            //TODO: TX - Transmitter intermodulation (SPUR)
+                            else if (testcaseInTesting.Text == "Transmitter intermodulation (SPUR)")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1812,8 +1806,9 @@ namespace _5GAutoTool
                             }
                             #endregion
 
-                            #region Intra-SEM                         
-                            else if (testcaseInTesting.Text.Contains("Intra-system SEM"))
+                            #region Intra-SEM 
+                            //TODO: TX - Intra-system SEM
+                            else if (testcaseInTesting.Text == "Intra-system SEM")
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1886,8 +1881,9 @@ namespace _5GAutoTool
                             }
                             #endregion
 
-                            #region Intra-ACLR                          
-                            else if (testcaseInTesting.Text.Contains("Intra-system ACLR"))
+                            #region Intra-ACLR  
+                            //TODO: TX - Intra-system ACLR
+                            else if (testcaseInTesting.Text == "Intra-system ACLR")
                             {
                                 //mode = "NRTM_11";
                                 //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
@@ -1954,8 +1950,7 @@ namespace _5GAutoTool
 
                             #region Uplink Measurement
                             #region RX-Calib
-                            else if (testcaseInTesting.Text.Contains("RX Power Calibration"))
-                            {
+                            else if (testcaseInTesting.Text == "RX Power Calibration")                         {
                                 //                    else if (measClause[i, 0] == "RX Power Calibration" && j == 0)
                                 //                    {
                                 //                        //RRU properties
@@ -2005,7 +2000,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region Psens
-                            else if (testcaseInTesting.Text.Contains("Reference Sensitivity Level"))
+                            else if (testcaseInTesting.Text == "Reference Sensitivity Level")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2056,7 +2051,7 @@ namespace _5GAutoTool
                             #endregion                            
 
                             #region DYN
-                            else if (testcaseInTesting.Text.Contains("Dynamic Range"))
+                            else if (testcaseInTesting.Text == "Dynamic Range")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2097,7 +2092,7 @@ namespace _5GAutoTool
                             #endregion
 
                             #region ICS
-                            else if (testcaseInTesting.Text.Contains("In-Channel Selectivity (ICS)"))
+                            else if (testcaseInTesting.Text == "In-Channel Selectivity (ICS)")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2172,7 +2167,7 @@ namespace _5GAutoTool
                             #endregion
 
                             #region ACS
-                            else if (testcaseInTesting.Text.Contains("Adjacent Channel Selectivity (ACS)"))
+                            else if (testcaseInTesting.Text == "Adjacent Channel Selectivity (ACS)")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2280,7 +2275,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region INB
-                            else if (testcaseInTesting.Text.Contains("Inband Blocking"))
+                            else if (testcaseInTesting.Text == "Inband Blocking")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2369,7 +2364,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region NBB
-                            else if (testcaseInTesting.Text.Contains("Narrow band blocking"))
+                            else if (testcaseInTesting.Text == "Narrow band blocking")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2518,7 +2513,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region OOB
-                            else if (testcaseInTesting.Text.Contains("Out-of-band Blocking"))
+                            else if (testcaseInTesting.Text == "Out-of-band Blocking")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2602,7 +2597,7 @@ namespace _5GAutoTool
                             #endregion
 
                             #region OOB-CoL
-                            else if (testcaseInTesting.Text.Contains("Out-of-band Blocking Co-location"))
+                            else if (testcaseInTesting.Text == "Out-of-band Blocking Co-location")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2668,7 +2663,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region RSE
-                            else if (testcaseInTesting.Text.Contains("Receiver spurious emission"))
+                            else if (testcaseInTesting.Text == "Receiver spurious emission")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2726,7 +2721,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region RX-IMD-G
-                            else if (testcaseInTesting.Text.Contains("General intermodulation"))
+                            else if (testcaseInTesting.Text == "General intermodulation")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
@@ -2851,7 +2846,7 @@ namespace _5GAutoTool
                             }
                             #endregion
                             #region RX-IMD-NBB
-                            else if (testcaseInTesting.Text.Contains("Narrow-band intermodulation"))
+                            else if (testcaseInTesting.Text == "Narrow-band intermodulation")
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);

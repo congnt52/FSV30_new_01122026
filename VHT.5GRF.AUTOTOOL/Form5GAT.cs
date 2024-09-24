@@ -263,6 +263,10 @@ namespace _5GAutoTool
                         {
                             ClearResult();
                         }
+                        //clear TestcaseNodes status but still keep Parameters
+                        ResetTestcaseNodesStatus();
+                        UpdateToTreeView();
+
                         clearFlag = false;
                     }
                     RruSerial = txtRRUSerial.Text;
@@ -465,8 +469,8 @@ namespace _5GAutoTool
             dataRXIMD = new string[2, 32, 2, 4];
 
             //clear TestcaseNodes status but still keep Parameters
-            ResetTestcaseNodesStatus();
-            UpdateToTreeView();
+            //ResetTestcaseNodesStatus();
+            //UpdateToTreeView();
         }
         public void Config()
         {
@@ -970,7 +974,7 @@ namespace _5GAutoTool
         {
             if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }            
             System.Threading.Thread.Sleep(1);
-
+            ProgressLabel($"Setting up environment:{clause}: Port{testingPort}...");
             //tactTime
             timeStep = DateTime.Now;
             //update data RRU
@@ -1005,6 +1009,7 @@ namespace _5GAutoTool
         }
         private void GeneralDataSetupRX(string clause, int testingPort, out double attSetVal)
         {
+            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }
             attSetVal = 0;
             //tactTime
             timeStep = DateTime.Now;
@@ -1013,6 +1018,7 @@ namespace _5GAutoTool
             testCase = "Uplink";
             RRU.CurrentTestingPort = testingPort;
             RRU.CurrentTestingSpec = clause;
+            ProgressLabel($"Setting up environment:{clause}: Port{testingPort}...");
             LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {testingPort} ++++++++");
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (testingPort));
             //doc csv
