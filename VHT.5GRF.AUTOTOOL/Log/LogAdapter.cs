@@ -296,9 +296,10 @@ namespace _5GAutoTool
 
             ListViewItem newItem = new ListViewItem(timestamp);
             string logLvl = (logLevel != LogLevel.DASH) ? $"[{logLevel}]" : "";
-            newItem.SubItems.Add(logLvl);            
-            newItem.SubItems.Add(logMessage);
-            newItem.SubItems.Add(device);
+            string logDevice = (device != "") ? $"[{device}]" : "";
+            newItem.SubItems.Add(logLvl);
+            newItem.SubItems.Add(logDevice);
+            newItem.SubItems.Add(logMessage);            
             newItem.SubItems.Add(source);
             newItem.ForeColor = GetLogLevelColor(logLevel);
             _listView.Items.Add(newItem);
@@ -311,7 +312,8 @@ namespace _5GAutoTool
         public async Task SaveLogToFile(string timestamp, LogLevel logLvl, string logMessage, string device = "", string source = "")
         {
             string serial = mainForm.RruSerial?.Trim() ?? "";
-            string strLogLevel = (logLvl == LogLevel.DASH) ? "" : $"[{logLvl}]";
+            string strLogLevel = (logLvl != LogLevel.DASH) ? $"[{logLvl}]" : "";
+            string strLogDevice = (device != "") ? $"[{device}]" : "";
             string time = DateTime.Now.ToString("ddMMyyyy");
             string directoryPath = Path.Combine(mainForm.directionPathTemplate, "logs", time);
 
@@ -325,7 +327,7 @@ namespace _5GAutoTool
             using (FileStream fs = new FileStream(filepath, FileMode.Append, FileAccess.Write, FileShare.Read))
             using (StreamWriter sWriter = new StreamWriter(fs, Encoding.UTF8))
             {
-                string text = $"{timestamp}:\t{strLogLevel}\t{device}\t{logMessage}";
+                string text = $"{timestamp}:{strLogLevel}\t{strLogDevice}:{logMessage}";
                 await sWriter.WriteLineAsync(text);
             }
         }
@@ -344,9 +346,9 @@ namespace _5GAutoTool
                 case LogLevel.INFO:
                     return Color.White; //Color.FromArgb(173, 216, 230); Màu mặc định
                 case LogLevel.DASH:
-                    return Color.White; //Color.FromArgb(173, 216, 230); Màu mặc định
+                    return Color.White; 
                 default:
-                    return Color.White; //Color.FromArgb(173, 216, 230); Màu mặc định
+                    return Color.White; 
             }
         }
         private List<string[]> ConvertDictToList(Dictionary<string, List<int>> dict)

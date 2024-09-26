@@ -15,6 +15,8 @@ using System.Runtime.InteropServices;
 using System.Drawing;
 using _5GAutoTool.Measurements;
 using System.Xml.Linq;
+using System.Runtime.InteropServices.ComTypes;
+using Keysight.SignalStudio.N7631;
 
 namespace _5GAutoTool
 {
@@ -102,17 +104,17 @@ namespace _5GAutoTool
                 //update to TestcaseNodes
                 TestcaseNodes = testcaseNodes;
                 ProgressLabel($"Create Testcases List from file, done!");
-                foreach (TestcaseNode tc in testcaseNodes)
-                {
-                    Log($"+ {tc.Text}");
-                    if (tc.Nodes.Count > 0)
-                    {
-                        foreach (TestcaseNode node in tc.Nodes)
-                        {
-                            Log($"+ {node.Text}");
-                        }
-                    }
-                }
+                //foreach (TestcaseNode tc in testcaseNodes)
+                //{
+                //    Log($"+ {tc.Text}");
+                //    if (tc.Nodes.Count > 0)
+                //    {
+                //        foreach (TestcaseNode node in tc.Nodes)
+                //        {
+                //            Log($"+ {node.Text}");
+                //        }
+                //    }
+                //}
             }
             catch (Exception ex)
             {
@@ -911,6 +913,47 @@ namespace _5GAutoTool
                 Log("Export file fail", LogLevel.ERROR);
             }
         }
+        public void ExportLogToTxt()
+        {
+            try
+            {
+                string filename = "";
+                string directoryPath = $@"C:\test3gpp\OQC\32T32R10W\results\{testCase}\{DateTime.Now.ToString("ddMMyyyy")}";
+
+                filename = $"{RruSerial.Trim()}_LOG_{DateTime.Now.ToString("HHmm")}_{DateTime.Now.ToString("ddMMyyyy")}.txt";
+                string filePath = $@"{directoryPath}\{filename}";
+                using (StreamWriter writer = new StreamWriter(filePath))
+                {
+                    //print headers
+                    //for(int i = 0; i < lvwLog.Columns.Count; i++)
+                    //{
+                    //    writer.Write(lvwLog.Columns[i].Text);
+                    //    if(i < lvwLog.Columns.Count - 1)
+                    //    {
+                    //        writer.Write("\t");
+                    //    }
+                    //}
+                    //writer.WriteLine();
+
+                    //print data
+                    foreach(ListViewItem item in lvwLog.Items)
+                    {
+                        writer.Write(item.Text);
+                        for(int i = 1;i < lvwLog.Columns.Count;i++)
+                        {
+                            writer.Write("\t" + item.SubItems[i].Text);
+                        }
+                        writer.WriteLine();
+                    }
+                }
+                Log($"Logfile exported to: {filePath}", LogLevel.INFO);
+
+            }
+            catch(Exception ex)
+            {
+                Log("Export logfile: FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
 
         public void DLCsvRecord(string[] data, object[] value, string[] result, string mode, string TM, int nvalue, int nresult, int port)
         {
@@ -1263,9 +1306,9 @@ namespace _5GAutoTool
         }
 
         //19.2.2024 - VSA Screen Shot
-        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq)
+        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq, string passfail="")
         {
-            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6).ToString()}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}.png";
+            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6)}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}_{passfail.ToUpper()}.png";
             vsa.TakeScreenshot(screenShotFilePath);
             System.Threading.Thread.Sleep(3000);
             vsa.SingleSweepOnOff(1); //change to Continous Sweep

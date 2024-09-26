@@ -2,6 +2,7 @@
 using System.ComponentModel.Design;
 using System.IO;
 using System.Net.NetworkInformation;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace _5GAutoTool
 {
@@ -57,11 +58,12 @@ namespace _5GAutoTool
                 Manufacturer = str[0];
                 Model = str[1];
                 Serial = str[2];
-                Log("[N9410A] Connection: SUCCESS! ", LogLevel.SUCCESS);
+                Preset();
+                Log("Connection: SUCCESS! ", LogLevel.SUCCESS);                
             }
             catch (Exception ex)
             {
-                Log("[N9410A] Connection: FAIL! " + ex.Message, LogLevel.ERROR);
+                Log("Connection: FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -72,13 +74,25 @@ namespace _5GAutoTool
                 {
                     AgVisa32.viClose(rm);
                     rm = 0;
-                    Log("[N9410A] Disconnected! " , LogLevel.WARN);
+                    Log("Disconnected! " , LogLevel.WARN);
                 }
             }
             catch (Exception)
             {
 
             }
+        }
+        public void Preset()
+        {
+            string cmd = "SYST:PRES;*OPC?";
+            AgVisa32.viPrintf(xApp, $"{cmd}\n");
+            Log($"[Preset] SEND: {cmd}");
+            //AgVisa32.viPrintf(xApp, "*OPC?\n");
+        }
+        public void ResetStatus()
+        {
+            AgVisa32.viPrintf(xApp, "*CLS\n");
+            Log($"[ClearStatus] SEND: *CLS");
         }
 
         public void SendCmd(string Cmd, out string respond)
@@ -101,6 +115,11 @@ namespace _5GAutoTool
                 Log("M9410A connect: FAIl!" + ex.Message, LogLevel.ERROR);
             }
         }
+        /// <summary>
+        /// USE to wait for the completion of commands that take little or moderate time to execute
+        /// </summary>
+        /// <param name="cmd"></param>
+        /// <param name="response"></param>
         public void SendCommand(string cmd, out string response)
         {
             response = null;
@@ -108,22 +127,21 @@ namespace _5GAutoTool
             {
                 cmd = cmd.Trim();
 
-                AgVisa32.viPrintf(xApp, "*CLS\n");
-                Log($"[M9410A]: [ClearErrors] SEND: *CLS");
+                //AgVisa32.viPrintf(xApp, "*CLS\n");
+                //Log($"[ClearErrors] SEND: *CLS");
 
                 if (!cmd.Contains("*OPC?") && !cmd.Contains("?"))
                 {
                     cmd += ";*OPC?";
-                    
                 }
                 AgVisa32.viPrintf(xApp, $"{cmd}\n");
                 Log($"[M9410A]: [Querry] SEND: {cmd}");
                 AgVisa32.viRead(xApp, out response, 1024);
                 Log($"[M9410A]: [Querry] RECV: {response}");
 
-                AgVisa32.viPrintf(xApp, "*ESR?\n");
-                Log($"[M9410A]: [CheckErrors] SEND: *ESR?");
-                Log($"[M9410A]: [CheckErrors] RECV: {AgVisa32.viRead(xApp, out response, 1024)}");
+                //AgVisa32.viPrintf(xApp, "*ESR?\n");
+                //Log($"[M9410A]: [CheckErrors] SEND: *ESR?");
+                //Log($"[M9410A]: [CheckErrors] RECV: {AgVisa32.viRead(xApp, out response, 1024)}");
                 //if(error != "0")
                 //{
                 //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
@@ -131,9 +149,51 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                Log($"[M9410A] Send command:{cmd} FAIL! " + ex.Message, LogLevel.ERROR);
+                Log($"Send command:{cmd} FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
+
+        public void LoadCommand(string cmd)
+        {
+            try
+            {
+
+                cmd = cmd.Trim();
+                string ESRvalue="";
+                AgVisa32.viPrintf(xApp, "*CLS\n");
+                Log($"[M9410A]: [ClearErrors] SEND: *CLS");            
+
+                AgVisa32.viPrintf(xApp, $"{cmd}\n");
+                Log($"[Command] SEND: {cmd}");
+
+                //waiting
+                AgVisa32.viPrintf(xApp, $"*OPC\n");
+                Log($"[Command] SEND: *OPC");
+
+                AgVisa32.viPrintf(xApp, "*ESR?\n");
+                Log($"[M9410A]: [CheckErrors] SEND: *ESR?");
+
+                while (ESRvalue != "0\n")
+                {
+                    AgVisa32.viPrintf(xApp, "*ESR?\n");
+                    AgVisa32.viRead(xApp, out ESRvalue, 1024);
+                    System.Threading.Thread.Sleep(100);
+                }
+                
+                Log($"[M9410A]: [CheckErrors] RECV: {ESRvalue}");
+
+                
+                //if(error != "0")
+                //{
+                //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
+                //}
+            }
+            catch (Exception ex)
+            {
+                Log($"Send command:{cmd} FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+
         // This d=function for RF input frequency
         public void SetFreqCent(string freq)
         {
@@ -188,7 +248,7 @@ namespace _5GAutoTool
             {
                 string queryResult;
                 string cmd = $":POW:RANG:OPT IMM";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //System.Threading.Thread.Sleep(500);
                 //AgVisa32.viPrintf(xApp, ":POW:RANG:OPT IMM \n");  //[:SENSe]:POWer[:RF]:RANGe:OPTimize IMMediate
                 //System.Threading.Thread.Sleep(500);
@@ -267,8 +327,8 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OBW_{BW}Mhz.state'";
-                SendCommand(cmd, out string response);
+                string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OBW/OBW_{BW}Mhz.state'";
+                LoadCommand(cmd);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OBW_" + BW + "Mhz.state" + "' \n");
                 //Log("M9410A  load OBW measurement: OBW_" + BW + "Mhz");
                 //bool Flag = true;
@@ -308,7 +368,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/NRTM/{NRTMxx}_7D1S2U.state'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "'\n");
                 //System.Threading.Thread.Sleep(10000);
                 //Log("M9410A load " + NRTMxx + " SUCCESSFULLY");
@@ -408,7 +468,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OSTP_POWER.state'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //System.Threading.Thread.Sleep(1);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/OSTP_POWER.state" + "\" \n");
                 //Log("M9410A Channel Power measurement: ");
@@ -450,7 +510,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/SEM/SEM_{BW}Mhz.state'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //System.Threading.Thread.Sleep(1);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "' \n");
                 //Log("M9410A load SEM measurement: SEM_" + BW + "_" + TDDFDD);
@@ -599,7 +659,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_{offset}MHz.state'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //System.Threading.Thread.Sleep(1000);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\" \n");
                 //Log("C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
@@ -649,7 +709,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF{offset}MHz.state'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //System.Threading.Thread.Sleep(1);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + "C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\" \n");
                 //Log("Load File: " + "\"C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
@@ -728,7 +788,7 @@ namespace _5GAutoTool
                     }
                 }
                 string cmd = $":MMEM:LOAD:STAT '{filename}'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "\"" + filename + "\" \n");
                 //Log("M9410A load: " + filename);
             }
@@ -829,7 +889,7 @@ namespace _5GAutoTool
             try
             {
                 string cmd = $":MMEM:STOR:SCR '{filePathVSA}'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //AgVisa32.viPrintf(xApp, $":MMEM:STOR:SCR \"{filePathVSA}\"\n");
                 Log($"[M9410A] Screenshot saved to: {filePathVSA}");
                 //save to remote PC
@@ -845,7 +905,7 @@ namespace _5GAutoTool
             try
             {
                 string cmd = $":MMEM:STOR:TRAC:DATA TRACE1, '{filePathVSA}'";
-                SendCommand(cmd, out string response);
+                LoadCommand(cmd);
                 //AgVisa32.viPrintf(xApp, $":MMEM:STOR:TRAC:DATA TRACE1, \"{filePathVSA}\"\n");
                 Log($"Saved measurement data to: {filePathVSA}");
                 //save to remote PC

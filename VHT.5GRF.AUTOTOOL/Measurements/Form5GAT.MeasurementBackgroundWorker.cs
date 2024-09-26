@@ -107,12 +107,12 @@ namespace _5GAutoTool
                 if (measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 //test: Pending List to Log
-                Log("Remaining Testcases in Testing:");
+                LogDashedLine("--------- Remaining Testcases in Testing ----------------");
                 foreach (TestcaseNode node in TestcasePending)
                 {
                     Log($"+ {node.Text}");
                 }
-                LogDashedLine();
+                LogDashedLine("-------------------------");
 
                 testcaseInTesting = TestcasePending[0];
                 if (testcaseInTesting != null)
@@ -203,8 +203,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        //==============19.2.2024 save screen shot =====================
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-
+                                
 
                                 if (double.TryParse(Result[0], out RS))
                                 {
@@ -230,6 +229,13 @@ namespace _5GAutoTool
                                 dataPout[testingPort - 1, 0] = PassFail;  // 4 Result
                                 dataPout[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                 dataPout[testingPort - 1, 2] = result;     // 1 Reading Value
+                                // take screenshots and change to continous sweep
+                                //if (PassFail == pass || timeout==(loopTime-1))
+                                //{
+                                //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                //    //VSA.SingleSweepOnOff(1); //change to Continous Sweep
+                                //}
+                                
                             }
                             #endregion
                             #region OCB
@@ -246,7 +252,7 @@ namespace _5GAutoTool
                                 limitMin = 0;
 
                                 Measurement.OBW5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
 
                                 double tmp;
@@ -312,12 +318,12 @@ namespace _5GAutoTool
                                         reTest = true;
                                         if (timeout == loopTime - 1)
                                         {
-                                            TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                            //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         }
                                     }
                                     else
                                     {
-                                        TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         PassFail = pass;
 
                                     }
@@ -369,12 +375,12 @@ namespace _5GAutoTool
                                         reTest = true;
                                         if (timeout == loopTime - 1)
                                         {
-                                            TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                            //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         }
                                     }
                                     else
                                     {
-                                        TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         PassFail = pass;
 
                                     }
@@ -407,7 +413,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 RS = Math.Round(dbRS[0], 1);
                                 if (RS > limitMax)
@@ -417,7 +423,7 @@ namespace _5GAutoTool
                                 }
                                 else
                                 {
-                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     PassFail = pass;
 
                                 }
@@ -445,7 +451,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 RS = Math.Round(dbRS[0], 1);
                                 if (RS > limitMax)
@@ -455,7 +461,7 @@ namespace _5GAutoTool
                                 }
                                 else
                                 {
-                                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                     PassFail = pass;
                                     //update TestcaseNode status
 
@@ -483,7 +489,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                 bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
@@ -528,7 +534,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 OFDM[testingPort - 1, 0] = evm[10]; // giá trị OFDM power 2.0a
                                 dataFreqErr[testingPort - 1, 1, 2] = Result[0];
@@ -575,7 +581,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 dataFreqErr[testingPort - 1, 2, 2] = Result[0];
                                 bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 64QAM
@@ -621,7 +627,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 OFDM[testingPort - 1, 1] = evm[10]; // giá trị OFDM power 2.0a
                                 dataFreqErr[testingPort - 1, 3, 2] = Result[0];
@@ -667,7 +673,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 dataFreqErr[testingPort - 1, 4, 2] = Result[0];
                                 bool isSuccess = double.TryParse(evm[1], out RS); //giá trị EVM 16QAM
@@ -712,7 +718,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 dataFreqErr[testingPort - 1, 5, 2] = Result[0];
                                 bool isSuccess = double.TryParse(evm[0], out RS); //giá trị EVM QPSK
@@ -777,7 +783,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -822,7 +828,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -869,7 +875,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -916,7 +922,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -963,7 +969,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -1010,7 +1016,7 @@ namespace _5GAutoTool
                                 {
                                     //do lai 
                                     //Measurement.EVMFreqErr5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out evm, out Result[0]);
-                                    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                    ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                     //dataFreqErr[testingPort - 1, 0, 2] = Result[0];
                                     result = error;
                                     PassFail = fail;
@@ -1079,7 +1085,7 @@ namespace _5GAutoTool
 
                                 Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, "", out tseRS);
                                 SaveCSVdata(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 BBU.CHG_RRU_POWER(1000);
 
@@ -1128,7 +1134,7 @@ namespace _5GAutoTool
                             //                    Measurement.Spur5G(VSA, BBU, "General", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
                             //                    //==============19.2.2024 save screen shot =====================
                             //                    SaveCSVdata(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
-                            //                    TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
                             //                    BBU.CHG_RRU_POWER(1000);
                             //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -1152,7 +1158,7 @@ namespace _5GAutoTool
                             //                    Measurement.Spur5G(VSA, BBU, "Protection", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
                             //                    //==============19.2.2024 save screen shot =====================
                             //                    SaveCSVdata(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
-                            //                    TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
                             //                    BBU.CHG_RRU_POWER(1000);
                             //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -1176,7 +1182,7 @@ namespace _5GAutoTool
                             //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "100kHz", out tseRS);
                             //                    //==============19.2.2024 save screen shot =====================
                             //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                            //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
                             //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
                             //                    {
@@ -1194,7 +1200,7 @@ namespace _5GAutoTool
                             //                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "1MHz", out tseRS);
                             //                    //==============19.2.2024 save screen shot =====================
                             //                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-                            //                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
                             //                    BBU.CHG_RRU_POWER(1000);
                             //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -1218,7 +1224,7 @@ namespace _5GAutoTool
                             //                    Measurement.Spur5G(VSA, BBU, "Co-location", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
                             //                    //==============19.2.2024 save screen shot =====================
                             //                    SaveCSVdata(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
-                            //                    TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
+                            //                    //TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
                             //                    BBU.CHG_RRU_POWER(1000);
                             //                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                             //                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -1303,7 +1309,7 @@ namespace _5GAutoTool
                                 Log(testcaseInTesting.Text + " :Port " + testingPort);
                                 Log("Test time: " + (timeout + 1));
                                 Measurement.OnOffPower5G(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, out Result[0], out Result[1]);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 Log("On/Off Power port " + testingPort + ":" + Result[0] + " dBm/MHz");
                                 Log("On/Off Transient port " + testingPort + ":" + Result[1] + " us");
@@ -1385,7 +1391,7 @@ namespace _5GAutoTool
 
                                 string taeref = taetmp;
                                 Measurement.TAEMeasurement(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, ref taeref, ref Result);
-                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 taetmp = taeref;
                                 bool isSuccess = double.TryParse(Result[0], out RS);
@@ -1451,42 +1457,42 @@ namespace _5GAutoTool
                                 //    }
                                 //}
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
 
                                 //imdACLR[0] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
                                 //System.Threading.Thread.Sleep(1);
 
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
 
                                 //imdACLR[1] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
                                 //System.Threading.Thread.Sleep(1);
 
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
 
                                 //imdACLR[2] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
                                 //System.Threading.Thread.Sleep(1);
 
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
 
                                 //imdACLR[3] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
                                 //System.Threading.Thread.Sleep(1);
 
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
 
                                 //imdACLR[4] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
                                 //System.Threading.Thread.Sleep(1);
 
                                 //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
 
                                 //imdACLR[5] = RS;
                                 //if (measurementBackgroundWorker.CancellationPending) return;
@@ -1565,7 +1571,7 @@ namespace _5GAutoTool
                                 //                        }
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[0] = double.Parse(Result[0]);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -1573,7 +1579,7 @@ namespace _5GAutoTool
 
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "25", measClause[i, 12], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[1] = double.Parse(Result[0]);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -1581,7 +1587,7 @@ namespace _5GAutoTool
 
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-15", measClause[i, 8], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[2] = double.Parse(Result[0]);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -1589,7 +1595,7 @@ namespace _5GAutoTool
 
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "15", measClause[i, 11], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[3] = double.Parse(Result[0]);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
@@ -1597,14 +1603,14 @@ namespace _5GAutoTool
 
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-5", measClause[i, 9], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[4] = double.Parse(Result[0]);
                                 //                        if (measurementBackgroundWorker.CancellationPending) return;
                                 //                        System.Threading.Thread.Sleep(1);
                                 //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out Result[0]);
                                 //                        //==============19.2.2024 save screen shot =====================
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        imdSEM[5] = double.Parse(Result[0]);
                                 //                        BBU.CHG_RRU_POWER(1000);
@@ -1683,7 +1689,7 @@ namespace _5GAutoTool
                                 //                        Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out tseRS);
                                 //                        //==============19.2.2024 save screen shot =====================
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1699,7 +1705,7 @@ namespace _5GAutoTool
                                 //                        //==============19.2.2024 save screen shot =====================
 
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1715,7 +1721,7 @@ namespace _5GAutoTool
                                 //                        //==============19.2.2024 save screen shot =====================
 
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1731,7 +1737,7 @@ namespace _5GAutoTool
                                 //                        //==============19.2.2024 save screen shot =====================
 
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1747,7 +1753,7 @@ namespace _5GAutoTool
                                 //                        //==============19.2.2024 save screen shot =====================
 
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1762,7 +1768,7 @@ namespace _5GAutoTool
                                 //                        Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out tseRS);
                                 //                        //==============19.2.2024 save screen shot =====================
                                 //                        SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
-                                //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
+                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
                                 //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
                                 //                        for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 //                        {
@@ -1849,7 +1855,7 @@ namespace _5GAutoTool
                                 //                        {
                                 //                            BBU.CHG_RRU_POWER(int.Parse(setPower));
                                 //                            Measurement.IntraSem(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], out dbRS[0], out dbRS[1], out dbRS[2], ref RS);
-                                //                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                //                            //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
                                 //                            if (measurementBackgroundWorker.CancellationPending) return;
                                 //                            System.Threading.Thread.Sleep(1);
                                 //                            BBU.CHG_RRU_POWER(1000);
@@ -1927,7 +1933,7 @@ namespace _5GAutoTool
                                 //{
                                 //    BBU.CHG_RRU_POWER(int.Parse(setPower));
                                 //    Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], ref RS);
-                                //    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                 //    if (measurementBackgroundWorker.CancellationPending) return;
                                 //    System.Threading.Thread.Sleep(1);
                                 //    BBU.CHG_RRU_POWER(1000);
@@ -2697,7 +2703,7 @@ namespace _5GAutoTool
                                 BBU.TDDMODE("RX_ONLY");
                                 Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out tseRS);
                                 //==============19.2.2024 save screen shot =====================
-                                TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{testingPort}", setFrequency);
+                                //TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{testingPort}", setFrequency);
                                 nRS = -100;
                                 for (int i1 = 0; i1 < tseRS.Length; i1++)
                                 {
@@ -2979,8 +2985,7 @@ namespace _5GAutoTool
                             if (reTest)
                             {
                                 timeout++;
-                                //timeout = loopTime;
-                                if (timeout == loopTime) //Fail
+                                if (timeout == loopTime) //Fail after n times
                                 {                                    
                                     //TODO: add data to chart 21.2.2024
                                     //if (!testcaseInTesting.Text.Contains("Blocking"))
@@ -3000,7 +3005,10 @@ namespace _5GAutoTool
                                     completedTask++;
                                     timeout = 0;
                                     failedPorts.Add(testingPort);
-
+                                    if (testCase == "Downlink")
+                                    {
+                                        TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                    }
                                     //ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Failed);
                                     ////add result to list view
                                     //string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
@@ -3024,6 +3032,10 @@ namespace _5GAutoTool
                                 //}
                                 completedTask++;
                                 timeout = 0;
+                                if(testCase =="Downlink")
+                                {
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                }
                                 //ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Passed);
                                 ////add result to list view
                                 //string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
@@ -3049,6 +3061,10 @@ namespace _5GAutoTool
                         failedTestList[testcaseInTesting.Text] = failedPorts;
                         ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Failed);
                     }
+                    else
+                    {
+                        ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Passed);
+                    }
                     //refreshing TestcasePending List for 
                     TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);                    
                     testcaseInTesting = TestcasePending.Count > 0? TestcasePending[0]: null;   
@@ -3063,20 +3079,20 @@ namespace _5GAutoTool
             }           
 
             clearFlag = true;
-            //dung phat 
-            VSG1.OnOffSignal(0);
-            VSG2.OnOffSignal(0);
-            VSG3.OnOffSignal(0);
-            BBU.StopProcess();
-            measurementBackgroundWorker.CancelAsync();
-            endingTime = lblRuntime.Text;
-            lblStatusProgress_TextChanged("Đang lưu File kết quả");
-            timerProcess.Stop();
-            ExporttoHtml();
-            ExportListView();
-            //lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
-            txtSerial_TextChanged("");
-            btnConnect_Enable();
+            ////dung phat 
+            //VSG1.OnOffSignal(0);
+            //VSG2.OnOffSignal(0);
+            //VSG3.OnOffSignal(0);
+            //BBU.StopProcess();
+            //measurementBackgroundWorker.CancelAsync();
+            //endingTime = lblRuntime.Text;
+            //lblStatusProgress_TextChanged("Đang lưu File kết quả");
+            //timerProcess.Stop();
+            //ExporttoHtml();
+            //ExportListView();
+            ////lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
+            //txtSerial_TextChanged("");
+            //btnConnect_Enable();
         }
         #endregion
 
@@ -3215,7 +3231,7 @@ namespace _5GAutoTool
 
         //                Measurement.Output5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
         //                bool isSuccess = double.TryParse(Result[0], out RS);
@@ -3256,7 +3272,7 @@ namespace _5GAutoTool
 
         //                Measurement.OBW5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setBandwidth, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
         //                double tmp;
@@ -3317,12 +3333,12 @@ namespace _5GAutoTool
         //                        reTest = true;
         //                        if (timeout == loopTime - 1)
         //                        {
-        //                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                            //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                        }
         //                    }
         //                    else
         //                    {
-        //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                        PassFail = pass;
         //                    }
         //                    result = RS.ToString();
@@ -3364,12 +3380,12 @@ namespace _5GAutoTool
         //                        reTest = true;
         //                        if (timeout == loopTime - 1)
         //                        {
-        //                            TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                            //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                        }
         //                    }
         //                    else
         //                    {
-        //                        TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                        PassFail = pass;
         //                    }
         //                    result = RS.ToString();
@@ -3397,7 +3413,7 @@ namespace _5GAutoTool
 
         //                Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+        //                ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                RS = Math.Round(dbRS[0], 1);
         //                if (RS > limitMax)
@@ -3407,7 +3423,7 @@ namespace _5GAutoTool
         //                }
         //                else
         //                {
-        //                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                    PassFail = pass;
         //                }
         //                result = RS.ToString();
@@ -3427,7 +3443,7 @@ namespace _5GAutoTool
 
         //                Measurement.SEM5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
+        //                ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1));
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                RS = Math.Round(dbRS[0], 1);
         //                if (RS > limitMax)
@@ -3437,7 +3453,7 @@ namespace _5GAutoTool
         //                }
         //                else
         //                {
-        //                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                    PassFail = pass;
         //                }
         //                result = RS.ToString();
@@ -3458,7 +3474,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                dataFreqErr[j, 0, 0] = Result[0];
         //                bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
@@ -3527,7 +3543,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                OFDM[j, 0] = evm[10]; // giá trị OFDM power 2.0a
         //                dataFreqErr[j, 1, 0] = Result[0];
@@ -3598,7 +3614,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                dataFreqErr[j, 2, 0] = Result[0];
         //                bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 64QAM
@@ -3667,7 +3683,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                OFDM[j, 1] = evm[10]; // giá trị OFDM power 2.0a
         //                dataFreqErr[j, 3, 0] = Result[0];
@@ -3737,7 +3753,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                dataFreqErr[j, 4, 0] = Result[0];
         //                bool isSuccess = double.TryParse(evm[1], out RS); //giá trị EVM 16QAM
@@ -3806,7 +3822,7 @@ namespace _5GAutoTool
         //                double.TryParse(measClause[i, 3], out limitMax);
         //                Measurement.EVMFreqErr5G(VSA, BBU, mode, arrAttDL[j], (j + 1), setFrequency, setPower, setBandwidth, out evm, out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                dataFreqErr[j, 5, 0] = Result[0];
         //                bool isSuccess = double.TryParse(evm[0], out RS); //giá trị EVM QPSK
@@ -3926,7 +3942,7 @@ namespace _5GAutoTool
         //                                    Measurement.Spur5G(VSA, BBU, "General", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
         //                                    //==============19.2.2024 save screen shot =====================
         //                                    SaveCSVdata(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
-        //                                    TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                                    //TakeScreenshotVSA(VSA, "General", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                                    BBU.CHG_RRU_POWER(1000);
         //                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -3950,7 +3966,7 @@ namespace _5GAutoTool
         //                                    Measurement.Spur5G(VSA, BBU, "Protection", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
         //                                    //==============19.2.2024 save screen shot =====================
         //                                    SaveCSVdata(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
-        //                                    TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                                    //TakeScreenshotVSA(VSA, "Protection", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                                    BBU.CHG_RRU_POWER(1000);
         //                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -3974,7 +3990,7 @@ namespace _5GAutoTool
         //                                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "100kHz", out tseRS);
         //                                    //==============19.2.2024 save screen shot =====================
         //                                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-        //                                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                                    //TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                                    for (int i2 = 0; i2 < tseRS.Length; i2++)
         //                                    {
@@ -3992,7 +4008,7 @@ namespace _5GAutoTool
         //                                    Measurement.Spur5G(VSA, BBU, "Co-existance", NRTM, arrAttDL[j], j + 1, setFrequency, "1MHz", out tseRS);
         //                                    //==============19.2.2024 save screen shot =====================
         //                                    SaveCSVdata(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
-        //                                    TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                                    //TakeScreenshotVSA(VSA, "Co-existance", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                                    BBU.CHG_RRU_POWER(1000);
         //                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -4016,7 +4032,7 @@ namespace _5GAutoTool
         //                                    Measurement.Spur5G(VSA, BBU, "Co-location", NRTM, arrAttDL[j], j + 1, setFrequency, "", out tseRS);
         //                                    //==============19.2.2024 save screen shot =====================
         //                                    SaveCSVdata(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
-        //                                    TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                                    //TakeScreenshotVSA(VSA, "Co-location", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                                    BBU.CHG_RRU_POWER(1000);
         //                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                                    for (int i2 = 0; i2 < tseRS.Length; i2++)
@@ -4094,7 +4110,7 @@ namespace _5GAutoTool
         //                limitMax = double.Parse(measClause[i, 3]);
         //                Measurement.OnOffPower5G(VSA, BBU, mode, j + 1, arrAttDL[j], setFrequency, out Result[0], out Result[1]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
 
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                Log("On/Off Power port " + (j + 1) + ":" + Result[0] + " dBm/MHz");
@@ -4165,7 +4181,7 @@ namespace _5GAutoTool
         //                string taeref = taetmp;
         //                Measurement.TAEMeasurement(VSA, BBU, mode, (j + 1), arrAttDL[j], setFrequency, ref taeref, ref Result);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                taetmp = taeref;
         //                bool isSuccess = double.TryParse(Result[0], out RS);
@@ -4223,7 +4239,7 @@ namespace _5GAutoTool
         //                }
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[0] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4231,7 +4247,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[1] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4239,7 +4255,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[2] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4247,7 +4263,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[3] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4255,7 +4271,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[4] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4263,7 +4279,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDACLR5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdACLR[5] = RS;
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4326,7 +4342,7 @@ namespace _5GAutoTool
         //                }
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[0] = double.Parse(Result[0]);
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4334,7 +4350,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "25", measClause[i, 12], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[1] = double.Parse(Result[0]);
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4342,7 +4358,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-15", measClause[i, 8], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[2] = double.Parse(Result[0]);
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4350,7 +4366,7 @@ namespace _5GAutoTool
 
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "15", measClause[i, 11], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[3] = double.Parse(Result[0]);
         //                if (measurementBackgroundWorker.CancellationPending) return;
@@ -4358,14 +4374,14 @@ namespace _5GAutoTool
 
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-5", measClause[i, 9], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[4] = double.Parse(Result[0]);
         //                if (measurementBackgroundWorker.CancellationPending) return;
         //                System.Threading.Thread.Sleep(1);
         //                Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out Result[0]);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                imdSEM[5] = double.Parse(Result[0]);
         //                BBU.CHG_RRU_POWER(1000);
@@ -4422,7 +4438,7 @@ namespace _5GAutoTool
         //                Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out tseRS);
         //                //==============19.2.2024 save screen shot =====================
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4438,7 +4454,7 @@ namespace _5GAutoTool
         //                //==============19.2.2024 save screen shot =====================
 
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4454,7 +4470,7 @@ namespace _5GAutoTool
         //                //==============19.2.2024 save screen shot =====================
 
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4470,7 +4486,7 @@ namespace _5GAutoTool
         //                //==============19.2.2024 save screen shot =====================
 
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4486,7 +4502,7 @@ namespace _5GAutoTool
         //                //==============19.2.2024 save screen shot =====================
 
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4501,7 +4517,7 @@ namespace _5GAutoTool
         //                Measurement.IMDTSE5G(VSA, VSG1, BBU, mode, arrAttDL[j], j, setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out tseRS);
         //                //==============19.2.2024 save screen shot =====================
         //                SaveCSVdata(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
-        //                TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
         //                //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -4567,7 +4583,7 @@ namespace _5GAutoTool
         //                {
         //                    BBU.CHG_RRU_POWER(int.Parse(setPower));
         //                    Measurement.IntraACLR5G(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], ref RS);
-        //                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                    if (measurementBackgroundWorker.CancellationPending) return;
         //                    System.Threading.Thread.Sleep(1);
         //                    BBU.CHG_RRU_POWER(1000);
@@ -4617,7 +4633,7 @@ namespace _5GAutoTool
         //                {
         //                    BBU.CHG_RRU_POWER(int.Parse(setPower));
         //                    Measurement.IntraSem(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], out dbRS[0], out dbRS[1], out dbRS[2], ref RS);
-        //                    TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+        //                    //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
         //                    if (measurementBackgroundWorker.CancellationPending) return;
         //                    System.Threading.Thread.Sleep(1);
         //                    BBU.CHG_RRU_POWER(1000);
@@ -5384,7 +5400,7 @@ namespace _5GAutoTool
         //                BBU.TDDMODE("RX_ONLY");
         //                Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, arrAttDL[j], j + 1, setFrequency, setBandwidth, out tseRS);
         //                //==============19.2.2024 save screen shot =====================
-        //                TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{j + 1}", setFrequency);
+        //                //TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{j + 1}", setFrequency);
         //                nRS = -100;
         //                for (int i1 = 0; i1 < tseRS.Length; i1++)
         //                {
@@ -5516,6 +5532,15 @@ namespace _5GAutoTool
             VSG2.OnOffSignal(0);
             VSG3.OnOffSignal(0);
             BBU.StopProcess();
+            measurementBackgroundWorker.CancelAsync();
+            endingTime = lblRuntime.Text;
+            lblStatusProgress_TextChanged("Đang lưu File kết quả");
+            timerProcess.Stop();
+            ExporttoHtml();
+            ExportListView();
+            ExportLogToTxt();
+            txtSerial_TextChanged("");
+            btnConnect_Enable();
 
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             runningTask.Text = "";

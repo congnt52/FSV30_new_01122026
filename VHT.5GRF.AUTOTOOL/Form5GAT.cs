@@ -646,7 +646,7 @@ namespace _5GAutoTool
 
         public void Log(string text, LogLevel logLevel = LogLevel.INFO, string device = "")
         {
-            log.Log(text, logLevel,device,"Form5GAT");            
+            log.Log(text, logLevel, device, "Form5GAT");            
         }
         public void LogDashedLine(string title = "")
         {
@@ -689,6 +689,10 @@ namespace _5GAutoTool
         {
             if (MessageBox.Show(this, "Thoát chương trình?", "Thông báo", MessageBoxButtons.OKCancel) != System.Windows.Forms.DialogResult.OK)
             {
+                if(measurementBackgroundWorker.IsBusy)
+                {
+                    measurementBackgroundWorker.CancelAsync();
+                }
                 e.Cancel = true;
             }
         }
@@ -771,7 +775,9 @@ namespace _5GAutoTool
             lvwLog.HeaderStyle = ColumnHeaderStyle.None;            
             lvwLog.Columns.Add("Timestamp");
             lvwLog.Columns.Add("Level");
+            lvwLog.Columns.Add("Device");
             lvwLog.Columns.Add("Message");
+            lvwLog.Columns.Add("Source");
             lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             log.setInstance(log);
 
