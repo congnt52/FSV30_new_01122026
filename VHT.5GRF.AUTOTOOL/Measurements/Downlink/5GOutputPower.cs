@@ -5,6 +5,8 @@ namespace _5GAutoTool
     class _5GOutputPower
     {
         public Form5GAT mainForm;
+        string Name = "Base station output power";
+        LogAdapter log = LogAdapter.Instance;
         public _5GOutputPower(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -18,7 +20,7 @@ namespace _5GAutoTool
         /// <summary>
         /// Log Adapter
         /// </summary>
-        LogAdapter log = LogAdapter.Instance;
+        
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
             log.Log(text, logLevel,"", "_5GOutputPower");
@@ -28,6 +30,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
+
 
         public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string TXPower)
         {

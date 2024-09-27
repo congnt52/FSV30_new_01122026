@@ -46,12 +46,13 @@ namespace _5GAutoTool
                 Serial = tmp[2].ToString();
                 if (tmp[1].ToString() == "CMW")
                 {
-                    Log("CMW100: Connected IP: " + IP, LogLevel.SUCCESS);
+                    Log("Connected IP: " + IP, LogLevel.SUCCESS);
                     currWaveform = "";
+                    Name = "CMW100";
                 }
                 else
                 {
-                    Log("ERROR: CMW100 Connection fail", LogLevel.ERROR);
+                    Log("Connection FAIL!", LogLevel.ERROR);
                 }
                 Thread.Sleep(500);
                 cmw100.WriteString("*RST;", true);
@@ -59,7 +60,7 @@ namespace _5GAutoTool
             }
             catch (Exception e)
             {
-                Log("ERROR: CMW100" + e.Message, LogLevel.ERROR);
+                Log("Connection FAIL! " + e.Message, LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -93,7 +94,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log($"CMW100 send command:{Cmd} fail", LogLevel.ERROR);
+                Log($"Send command:{Cmd} => FAIL", LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -101,7 +102,7 @@ namespace _5GAutoTool
             try
             {
                 cmw100.WriteString("SOUR:GPRF:GEN:RFS:FREQ " + freqSet, true);
-                Log("CMW100 frequency: " + freqSet);
+                Log("Set frequency: " + freqSet);
             }
             catch (Exception e)
             {
@@ -142,7 +143,8 @@ namespace _5GAutoTool
                     cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
                     Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
 
-                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'");
+                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}';*OPC?");
+                    Log($"{Alias} CMW100 Load waveform: {path}");
                     Log($"{Alias} CMW100 Load waveform: {path}");
 
                     //set trigger - tam thoi ngat bo

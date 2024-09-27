@@ -1,8 +1,6 @@
 ﻿using _5GAutoTool.Measurements;
 using Keysight.KtM941xEx;
 using Newtonsoft.Json.Linq;
-
-//using Microsoft.Office.Interop.Excel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -209,6 +207,7 @@ namespace _5GAutoTool
         public string directionPathLogs = @"C:\test3gpp\OQC\32T32R10W\logs\";
         public string directionPathResults = @"C:\test3gpp\OQC\32T32R10W\results\";
         public string portMappingFile = @"C:\test3gpp\OQC\32T32R10W\templates\AntennaPort_Mapping.xlsx"; //Port Mapping - Redhat
+        bool enRecordLog = false;
 
 
         //khai bao thu muc / duong dan chua cac file CSV suy hao
@@ -266,7 +265,6 @@ namespace _5GAutoTool
                         //clear TestcaseNodes status but still keep Parameters
                         ResetTestcaseNodesStatus();
                         UpdateToTreeView();
-
                         clearFlag = false;
                     }
                     RruSerial = txtRRUSerial.Text;
@@ -370,7 +368,6 @@ namespace _5GAutoTool
             if (measurementBackgroundWorker.IsBusy == true)
             {
                 measurementBackgroundWorker.CancelAsync();
-                Console.WriteLine("Measurement has been Stopped! Please wait until running task completed........");
                 lblStatusProgress_TextChanged("Đang dừng");
             }
             timerProcess.Stop();
@@ -957,104 +954,8 @@ namespace _5GAutoTool
                 rfSwitch1.SetSwitch(nodeA, "N" + (port + 1), out response);
             }
         }
-        private void ShowTestcaseParametersInfo()
-        {
-            //dashline header
-            LogDashedLine(RRU.CurrentTestingSpec + " Info");
-            if (RRU.Testcase == TestCase.TX) VSA.ShowInfoCommand();
-            if (RRU.Testcase == TestCase.RX)
-            {
-                if (VSG1 != null) VSG1.ShowInfoCommand();
-                if (VSG2 != null) VSG2.ShowInfoCommand();
-                if (VSG3 != null) VSG3.ShowInfoCommand();
-            }
-            if (rfSwitch1 != null) rfSwitch1.ShowInfoCommand();
-            if (rfSwitch2 != null) rfSwitch2.ShowInfoCommand();
-            if (rfSwitch3 != null) rfSwitch3.ShowInfoCommand();
-
-            RRU.ShowInfoCommand();
-            //dashline footer
-            LogDashedLine();
-        }
-        private void GeneralDataSetupTX(string losspath, string clause, int testingPort, string mode, out double attSetVal)
-        {
-            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }            
-            System.Threading.Thread.Sleep(1);
-            ProgressLabel($"Setting up environment:{clause}: Port{testingPort}...");
-            //tactTime
-            timeStep = DateTime.Now;
-            //update data RRU
-            RRU.Testcase = TestCase.TX;
-            testCase = "Downlink";
-            RRU.CurrentTestingPort = testingPort;
-            RRU.CurrentTestingSpec = clause;
-            RRU.TestModel = mode;
-            LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {testingPort} ++++++++");
-            lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (testingPort));
-            //doc csv
-            RRU.ReadATTfromCSVdir(rruCSVFilePathTX, "TX", double.Parse(setFrequency));  //23.7.2024 - dang co van de o ham nay test bo lenh nay di
-            string path = $@"{rruCSVFilePathTX}\TX{testingPort}.csv";
-            double.TryParse(setFrequency, out double freq);
-            attSetVal = RRU.ReadATTfromCSVFile(path, freq);
-            
-            Log($"[{RRU.Serial}][PORT:{testingPort}]: ATT Level={RRU.Attenuators[testingPort-1]} dB at f={RRU.SetFrequencyValue / 1000000} MHz");
-            Log($"RRU {RRU.Serial}: Path = {RRU.AttenuatorCSVpath}");
-
-
-
-            //Update vao AttDL[] - tam thoi, sau se bo
-            for (int i = 0; i < RRU.Attenuators.Count; i++)
-            {
-                arrAttDL[i] = RRU.Attenuators[i].ToString();
-            }
-            //update vaof frame ATT
-            frmAttenuator.UpdateAttDL(arrAttDL);            
-
-            RFSwitchRRUPort("TX", testingPort - 1);
-
-        }
-        private void GeneralDataSetupRX(string clause, int testingPort, out double attSetVal)
-        {
-            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }
-            attSetVal = 0;
-            //tactTime
-            timeStep = DateTime.Now;
-            //update data RRU
-            RRU.Testcase = TestCase.RX;
-            testCase = "Uplink";
-            RRU.CurrentTestingPort = testingPort;
-            RRU.CurrentTestingSpec = clause;
-            ProgressLabel($"Setting up environment:{clause}: Port{testingPort}...");
-            LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {testingPort} ++++++++");
-            lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (testingPort));
-            //doc csv
-            if (VSG1 != null)
-            {
-                VSG1.AssignAlias("Wanted Signal");
-
-                //VSG1.ReadATTfromCSVdir(wsCSVFilePathRX, "RX", VSG1.SetFrequencyValue);                
-                string path = $@"{wsCSVFilePathRX}\RX{testingPort}.csv";
-                double.TryParse(setFrequency, out double freq);
-                attSetVal = RRU.ReadATTfromCSVFile(path, freq);
-            }
-            //Log($"{VSG1.Name}: Set ATT_Port{testingPort}={VSG1.Attenuators[testingPort]} dB at f={VSG1.SetFrequencyValue / 1e6} MHz");
-            //Log($"{VSG1.Name}: Path = {VSG1.AttenuatorCSVpath}");
-            //if (VSG2!=null) VSG2.ReadATTfromCSVdir(wsCSVFilePathRX, "ISRX", double.Parse(setFrequency));
-            //if (VSG3!=null) VSG3.ReadATTfromCSVdir(wsCSVFilePathRX, "CWRX", double.Parse(setFrequency));
-            //Update vao AttUL[] - tam thoi, sau se bo
-            //for (int i = 0; i < VSG1.Attenuators.Count; i++)
-            //{
-            //    arrAttUL[i] = VSG1.Attenuators[i].ToString();
-            //}
-            ////update vao frame ATT
-            //frmAttenuator.UpdateAttUL(arrAttUL);
-
-            if (measurementBackgroundWorker.CancellationPending) return;
-            System.Threading.Thread.Sleep(1);
-
-            RFSwitchRRUPort("RX", testingPort+1);           
-
-        }
+   
+        
 
         //19.02.2024 - Chart
         long chartCount = 0;

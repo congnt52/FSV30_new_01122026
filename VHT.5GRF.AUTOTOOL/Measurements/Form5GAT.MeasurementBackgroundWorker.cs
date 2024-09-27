@@ -98,6 +98,8 @@ namespace _5GAutoTool
 
             //10.1.2024 - clear Chart
             //chart1.Series.Clear(); //tam thoi comment lai
+            enRecordLog = true; //start writing log to file
+            PrintMeasurementInfo();
             ProgressLabel($"Measurement Start!");
             LogDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
             //TODO: ========= 18.9.2024 - Background worker define new loop ===========
@@ -5545,6 +5547,7 @@ namespace _5GAutoTool
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             runningTask.Text = "";
             clearFlag = true;
+            enRecordLog = false;
         }
         #endregion
         #region measurementBackgroundWorker_ProgressChanged
@@ -5618,5 +5621,10 @@ namespace _5GAutoTool
 
         }
         #endregion
+
+        private void PrintMeasurementInfo()
+        {
+
+        }
     }
 }
