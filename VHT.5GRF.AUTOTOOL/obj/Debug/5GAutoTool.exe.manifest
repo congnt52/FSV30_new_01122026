@@ -42,14 +42,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1776040">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="5GAutoTool.exe" size="1782696">
       <assemblyIdentity name="5GAutoTool" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>CwasvHNi+G5AWGzuhsPWtwa1Y+Ov+WoQPYYxvd4Odbs=</dsig:DigestValue>
+        <dsig:DigestValue>Z+TIBuEVAa9i+TOVdCemRCmO+yP5c/g5pr99xDl0HNw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -2586,6 +2586,24 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
       <dsig:DigestValue>p0V1oxQDqUyNTbx/Zg3tuKAD93ZF/rPEUxPGX7yBYkQ=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Xml\Downlink.xml" size="4912" writeableType="applicationData">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>hm39lt9OCfavlUSB6w3okZ+ABaA2Q/m5+dDaW0hjk3U=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Xml\Uplink.xml" size="4040" writeableType="applicationData">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>zuIFKz1KYs1Shv3qkbVsdGT7pF8A08Yk6VerkNJ9lZo=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

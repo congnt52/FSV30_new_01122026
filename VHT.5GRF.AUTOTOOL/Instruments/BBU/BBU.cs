@@ -7,7 +7,7 @@
         Server sever;
         string bbuVersion = "0";
         public Form5GAT mainForm;
-        public string Name="BBU";
+        public string Name = "BBU";
         public BBU(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
@@ -65,6 +65,7 @@
             //xeonD.KillHardcode();
             //xeonD.GenerateNRTM(NRTM);
             oam.NRTM(NRTM);
+            System.Threading.Thread.Sleep(1000);
         }
         public void Generate_TAE()
         {
@@ -103,7 +104,7 @@
             oam.cliCommand(cmd);
         }
         public void loginOAM(string IP, int port, out bool flagConnected)
-        {            
+        {
             oam.connection(IP, port, out flagConnected);
         }
         public void CHG_Freq(string freq)

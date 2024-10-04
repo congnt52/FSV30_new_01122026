@@ -45,11 +45,6 @@ namespace _5GAutoTool
         {
             log.Log(text, logLevel);
         }
-        public void DashedLineLog(string title = "")
-        {
-            log.Log(title, LogLevel.DASH);
-        }
-        //==============
     }
     #endregion
 }

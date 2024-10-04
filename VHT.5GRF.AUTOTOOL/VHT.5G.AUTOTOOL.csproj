@@ -780,6 +780,8 @@
     <Content Include="Images\developpers_icons_icons_pack_120568\Red Ball.png" />
     <Content Include="Images\download.jpg" />
     <Content Include="Images\download_1.ico" />
+    <Content Include="Xml\Downlink.xml" />
+    <Content Include="Xml\Uplink.xml" />
     <EmbeddedResource Include="Images\Failed.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>

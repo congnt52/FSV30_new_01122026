@@ -1518,7 +1518,7 @@ namespace _5GAutoTool
 
         public void TDD_MODE(string mode)
         {
-            mode = "CALIB";
+            //mode = "CALIB";
             try
             {
                 if (oam.IsConnected)

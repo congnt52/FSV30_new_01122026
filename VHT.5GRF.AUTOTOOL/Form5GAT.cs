@@ -1,23 +1,15 @@
 ﻿using _5GAutoTool.Measurements;
-using Keysight.KtM941xEx;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
-using System.Xml.Linq;
-using static System.Net.Mime.MediaTypeNames;
-using Application = System.Windows.Forms.Application;
-using Excel = Microsoft.Office.Interop.Excel;
 using Image = System.Drawing.Image;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
 
@@ -236,7 +228,7 @@ namespace _5GAutoTool
             //Reading device information
             ProgressLabel("Reading Measurement Parameter...");
             RruSerial = txtRRUSerial.Text;
-            
+
             frmBBU.infor(out instrBBU, out ipBBU, out port, out userBBU, out passBBU);
 
             //Step 1 Login BBU
@@ -252,7 +244,11 @@ namespace _5GAutoTool
             if (RruSerial.Contains("RU") || RruSerial.Contains("AIO")) //&& rruSerial.Length == 10
             {
                 Config();
-                TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);                
+                //clear TestcaseNodes status but still keep Parameters
+                ResetTestcaseNodesStatus();
+                UpdateToTreeView();
+
+                TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
                 if (TestcasePending.Count > 0 && testingPortList.Count >= 0)
                 {
                     if (clearFlag)
@@ -262,9 +258,6 @@ namespace _5GAutoTool
                         {
                             ClearResult();
                         }
-                        //clear TestcaseNodes status but still keep Parameters
-                        ResetTestcaseNodesStatus();
-                        UpdateToTreeView();
                         clearFlag = false;
                     }
                     RruSerial = txtRRUSerial.Text;
@@ -347,7 +340,7 @@ namespace _5GAutoTool
         }
         private void ChangeTestcaseNodeStatus(TestcaseNode tc, TestcaseStatus status)
         {
-            if(TestcaseNodes.Contains(tc))
+            if (TestcaseNodes.Contains(tc))
             {
                 if (this.InvokeRequired)
                 {
@@ -513,7 +506,7 @@ namespace _5GAutoTool
             ProgressLabel($"Collecting List of Testing Port...");
             testingPortList.Clear();
             for (int i = 0; i < setPort.Length; i++)
-            {                
+            {
                 string chkPortIndex = "chkPort" + (i + 1);
                 CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
                 setPort[i] = checkbox.Checked;
@@ -524,12 +517,12 @@ namespace _5GAutoTool
                     testingPortList.Add(i + 1); //add port  (i + 1) to list of testing port
                 }
             }
-            Log($"Testing Ports List: {string.Join(", ",testingPortList)}");
+            Log($"Testing Ports List: {string.Join(", ", testingPortList)}");
             //Setup RF switches system
             ProgressLabel($"Setting RF switches system...");
-            frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);            
-        }   
-        
+            frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);
+        }
+
         private void txtSerial_TextChanged(string text)
         {
             Label status = lblStatusProgress;
@@ -633,32 +626,32 @@ namespace _5GAutoTool
 
         //++++++++++++++++++++ TREVIEW MENU ITEMS ++++++++++++++++++++++++++++++++
 
-       
-        
+
+
         private void exportToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ExportListView();
         }
-        
+
 
         public void Log(string text, LogLevel logLevel = LogLevel.INFO, string device = "")
         {
-            log.Log(text, logLevel, device, "Form5GAT");            
+            log.Log(text, logLevel, device, "Form5GAT");
         }
         public void LogDashedLine(string title = "")
         {
             log.Log(title, LogLevel.DASH);
         }
 
-        
+
 
         private void ToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             frmRRU.ShowDialog();
         }
         //26.2.2024 - viet lai ham UL CSVLog
-        
-        
+
+
 
         public void VSG1Connection(string IP1, string Cmd1, string instrument1, out string manufacturer1, out string model1, out string serial1)
         {
@@ -686,7 +679,7 @@ namespace _5GAutoTool
         {
             if (MessageBox.Show(this, "Thoát chương trình?", "Thông báo", MessageBoxButtons.OKCancel) != System.Windows.Forms.DialogResult.OK)
             {
-                if(measurementBackgroundWorker.IsBusy)
+                if (measurementBackgroundWorker.IsBusy)
                 {
                     measurementBackgroundWorker.CancelAsync();
                 }
@@ -717,6 +710,117 @@ namespace _5GAutoTool
             }
         }
 
+        private void lvwLog_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                if (lvwLog.FocusedItem != null && lvwLog.FocusedItem.Bounds.Contains(e.Location) == true)
+                {
+                    ContextMenuStrip m = new ContextMenuStrip();
+
+                    // Create context menu items
+                    AddContextMenuItem(m, "ERROR", createTabError_Click);
+                    AddContextMenuItem(m, "SUCCESS", createTabSuccess_Click);
+                    AddContextMenuItem(m, "FAILED", createTabFailed_Click);
+                    AddContextMenuItem(m, "WARN", createTabWarn_Click);
+                    AddContextMenuItem(m, "INFO", createTabInfo_Click);
+
+                    //position
+                    m.Show(lvwLog, new Point(e.X, e.Y));
+                }
+            }
+        }
+        private void AddContextMenuItem(ContextMenuStrip menu, string text, EventHandler clickHandler)
+        {
+            ToolStripMenuItem menuItem = new ToolStripMenuItem(text)
+            {
+                Name = text,
+                Size = new Size(180, 22)
+            };
+            menuItem.Click += clickHandler;
+            menu.Items.Add(menuItem);
+        }
+
+        private void createTabError_Click(object sender, EventArgs e)
+        {
+            CreateFilteredLog(LogLevel.ERROR);
+        }
+        private void createTabSuccess_Click(object sender, EventArgs e)
+        {
+            CreateFilteredLog(LogLevel.SUCCESS);
+        }
+        private void createTabFailed_Click(object sender, EventArgs e)
+        {
+            CreateFilteredLog(LogLevel.FAILED);
+        }
+        private void createTabInfo_Click(object sender, EventArgs e)
+        {
+            CreateFilteredLog(LogLevel.INFO);
+        }
+        private void createTabWarn_Click(object sender, EventArgs e)
+        {
+            CreateFilteredLog(LogLevel.WARN);
+        }
+
+        private void CreateFilteredLog(LogLevel level)
+        {
+            //check if the tab already exists
+            foreach (TabPage tab in tabLogs.TabPages)
+            {
+                if (tab.Text == level.ToString())
+                {
+                    tabLogs.SelectedTab = tab;
+                    return;
+                }
+            }
+
+            //else, create a new tab page
+            TabPage newTab = new TabPage(level.ToString());
+
+            //create a label to close tab
+            //Label closeButton = new Label
+            //{
+            //    Text = "x",
+            //    ForeColor = Color.Red,
+            //    AutoSize = true,
+            //    Cursor = Cursors.Hand,
+            //    Location = new Point(newTab.Width - 20, 5)
+            //};
+            //closeButton.Click += (s, e) => CloseTab(newTab);
+
+            ListView logView = log.ViewLogs.FirstOrDefault(n => n.Name == level.ToString());
+            //logView.FullRowSelect = true;
+            //logView.Dock = DockStyle.Fill;
+            //logView.View = lvwLog.View;
+            //logView.FullRowSelect = lvwLog.FullRowSelect;
+            //logView.GridLines = lvwLog.GridLines;
+            //logView.MultiSelect = lvwLog.MultiSelect;
+            //logView.HideSelection = lvwLog.HideSelection;
+            //logView.Width = lvwLog.Width;
+            //logView.Height = lvwLog.Height;
+            //logView.Anchor = lvwLog.Anchor;
+            //logView.Location = lvwLog.Location;
+            logView.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            if (logView.Items.Count >= 1)
+            {
+                logView.EnsureVisible(logView.Items.Count - 1);
+            }
+
+            newTab.Controls.Add(logView);
+
+            tabLogs.TabPages.Add(newTab);
+            tabLogs.SelectedTab = newTab;
+            // Ensure the close button stays in the top right corner
+            //newTab.Controls.Add(closeButton);
+            //closeButton.BringToFront();
+        }
+
+        private void CloseTab(TabPage tab)
+        {
+            if (tab != null) tabLogs.TabPages.Remove(tab);
+        }
+
+
         private void lblStatusProgress_TextChanged(string text)
         {
             Label status = lblStatusProgress;
@@ -745,6 +849,7 @@ namespace _5GAutoTool
 
         }
 
+
         //VSG3Connection
         //
         public void VSG3Connection(string IP3, string Cmd3, string instrument3, out string manufacturer3, out string model3, out string serial3)
@@ -769,7 +874,7 @@ namespace _5GAutoTool
             //log view
             lvwLog.Clear();
             lvwLog.View = System.Windows.Forms.View.Details;
-            lvwLog.HeaderStyle = ColumnHeaderStyle.None;            
+            lvwLog.HeaderStyle = ColumnHeaderStyle.None;
             lvwLog.Columns.Add("Timestamp");
             lvwLog.Columns.Add("Level");
             lvwLog.Columns.Add("Device");
@@ -777,6 +882,13 @@ namespace _5GAutoTool
             lvwLog.Columns.Add("Source");
             lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             log.setInstance(log);
+            log.CreateLogViews(lvwLog);
+
+            //Edit Log Tab
+            tabLogs.DrawMode = TabDrawMode.OwnerDrawFixed;
+            tabLogs.DrawItem += tabLogs_DrawItem;
+            tabLogs.MouseClick += tabLogs_MouseClick;
+            tabLogs.ItemSize = new Size(50, 25);
 
             string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
             string textFile = directionPathTemplate + "config.txt";
@@ -807,6 +919,49 @@ namespace _5GAutoTool
                 Console.WriteLine(ex.Message);
             }
         }
+
+        private void tabLogs_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            TabPage tabPage = tabLogs.TabPages[e.Index];
+            bool isSelected = e.Index == tabLogs.SelectedIndex;
+            e.DrawBackground();
+
+            // Draw the background color based on selection
+            using (Brush backgroundBrush = new SolidBrush(isSelected ? Color.White : SystemColors.Control))
+            {
+                e.Graphics.FillRectangle(backgroundBrush, e.Bounds);
+            }
+
+            //e.Graphics.FillRectangle(isSelected ? Brushes.White : SystemColors.Control, e.Bounds);
+
+            // Draw the tab header
+            TextRenderer.DrawText(e.Graphics, tabPage.Text + "   ", e.Font, e.Bounds, tabPage.ForeColor);
+
+            // Draw the close button for tabs except the first one
+            if (isSelected && e.Index != 0) // Skip drawing the close button for the first tab
+            {
+                int closeButtonX = e.Bounds.Right - 15;
+                Rectangle closeButtonRect = new Rectangle(closeButtonX, e.Bounds.Top + 2, 15, 15);
+
+                e.Graphics.FillRectangle(Brushes.Transparent, closeButtonRect);
+                e.Graphics.DrawString("x", e.Font, Brushes.Black, closeButtonRect); // Draw the "x"
+            }
+        }
+
+        private void tabLogs_MouseClick(object sender, MouseEventArgs e)
+        {
+            // Check if the user clicked on the close button
+            for (int i = 1; i < tabLogs.TabCount; i++) // Start from 1 to skip the first tab
+            {
+                Rectangle closeButtonRect = new Rectangle(tabLogs.GetTabRect(i).Right - 20, tabLogs.GetTabRect(i).Top + 2, 16, 16);
+                if (closeButtonRect.Contains(e.Location))
+                {
+                    tabLogs.TabPages.RemoveAt(i);
+                    break; // Exit the loop after removing the tab
+                }
+            }
+        }
+
 
         private void diagramsToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -856,9 +1011,9 @@ namespace _5GAutoTool
                 ShowParameters(grdParams, testcaseNode);
                 PrintDataTable(testcaseNode.Parameters);
             }
-            
+
         }
-        
+
         //VSAConnection
         //
         public void VSAConnection(string IP, string Cmd, string instrument, out string manufacturer, out string model, out string serial)
@@ -908,7 +1063,7 @@ namespace _5GAutoTool
             lblRuntime.Text = timeCount.ToString();
         }
         //Update progressbar
-        
+
         //
         //Swap function
         //
@@ -954,8 +1109,8 @@ namespace _5GAutoTool
                 rfSwitch1.SetSwitch(nodeA, "N" + (port + 1), out response);
             }
         }
-   
-        
+
+
 
         //19.02.2024 - Chart
         long chartCount = 0;
@@ -1125,6 +1280,6 @@ namespace _5GAutoTool
                 instruments.Add(VSG3);
             }
         }
-        
+
     }
 }

@@ -1219,6 +1219,58 @@ namespace _5GAutoTool
             return ranges;
         }
 
+        //TODO: Load testcases from xml
+        private List<SpuriousRange> LoadTestPlanFromXML(string filePath)
+        {
+            List<SpuriousRange> ranges = new List<SpuriousRange>();
+            try
+            {
+                //Đọc file XML
+                //log.Info("Load XML file from: " + filePath);
+                Log("Load Testplan from: " + filePath);
+                XDocument document = XDocument.Load(filePath);
+                // Query CorrectionFile path
+                string correctionFileValue = document
+                    .Descendants("Specification")
+                    .Where(spec => (string)spec.Attribute("Name") == "Transmitter Spurious Emissions")
+                    .Elements("CorrectionFile")
+                    .Select(cf => (string)cf)
+                    .FirstOrDefault();
+
+                // Query the data and populate the list
+                ranges = document
+                    .Descendants("Specification")
+                    .Where(spec => ((string)spec.Attribute("Name")).Contains("Transmitter Spurious Emissions"))
+                    .Elements("RangeList")
+                    .Elements("Range")
+                    .Select(r => new SpuriousRange
+                    {
+                        Id = (int)r.Attribute("Id"),
+                        Name = (string)r.Attribute("Name"),
+                        StartFreq = (string)r.Attribute("StartFreq"),
+                        StopFreq = (string)r.Attribute("StopFreq"),
+                        ResBW = (string)r.Attribute("ResBW"),
+                        VidBW = (string)r.Attribute("VidBW"),
+                        RFCoupling = (string)r.Attribute("RFCoupling"),
+                        SweepTime = (string)r.Attribute("sweepTime"),
+                        TraceType = (string)r.Attribute("TraceType"),
+                        Detector = (string)r.Attribute("Detector"),
+                        AveNum = (int)r.Attribute("AveNum"),
+                        Category = (string)r.Attribute("Category"),
+                        ABSStartLim = (string)r.Attribute("ABSStartLim"),
+                        ABSStopLim = (string)r.Attribute("ABSStopLim"),
+                        CorrectionFile = correctionFileValue
+                        //RruFreq = (string)r.Attribute("RruFreq"),
+                        //RruNRTM = (string)r.Attribute("RruNRTM"),
+                    }).ToList();
+            }
+            catch (Exception ew)
+            {
+                //log.Error(ew.Message);
+                Log($"[Read Xml]: {ew.Message}");
+            }
+            return ranges;
+        }
         private void NewSpuriousMeasurement()
         {
             List<SpuriousRange> resultList = new List<SpuriousRange>();
@@ -1483,7 +1535,7 @@ namespace _5GAutoTool
             if (measurementBackgroundWorker.CancellationPending) return;
             System.Threading.Thread.Sleep(1);
 
-            RFSwitchRRUPort("RX", testingPort + 1);
+            RFSwitchRRUPort("RX", testingPort - 1);
 
         }
 

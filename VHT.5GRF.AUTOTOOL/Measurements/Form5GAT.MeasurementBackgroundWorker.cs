@@ -1438,7 +1438,6 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-
                                 //MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
 
                                 //BBU.CHG_RRU_POWER(int.Parse(setPower));
@@ -2007,6 +2006,7 @@ namespace _5GAutoTool
 
                             }
                             #endregion
+                            //TODO: Reference Sensitivity Level
                             #region Psens
                             else if (testcaseInTesting.Text == "Reference Sensitivity Level")
                             {
@@ -3034,7 +3034,7 @@ namespace _5GAutoTool
                                 //}
                                 completedTask++;
                                 timeout = 0;
-                                if(testCase =="Downlink")
+                                if(testCase == "Downlink" && !testcaseInTesting.Text.Contains("Frequency error")) //TODO: tam thoi ngat phan Frequency error 
                                 {
                                     TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
                                 }

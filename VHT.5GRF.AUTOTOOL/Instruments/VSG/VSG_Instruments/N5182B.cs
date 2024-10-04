@@ -56,7 +56,7 @@ namespace _5GAutoTool
                     Manufacturer = "Keysight";
                     //Serial = api.SignalGenerator;
                     Log("LOG: N5182B using N7631C API Connected!", LogLevel.SUCCESS);
-                    Name += $"-IP:{IP}";
+                    Name = $"N5182B-IP:{IP}";
                 }
                 else
                 {

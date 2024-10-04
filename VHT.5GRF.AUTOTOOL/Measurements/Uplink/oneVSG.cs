@@ -64,7 +64,8 @@ namespace _5GAutoTool
             Log($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
             //doc gia tri suy hao cua VSG
             double.TryParse(setPower, out double wantedSignalLevel);
-            double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
+            //double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
+            double tmpPowerThreshold = wantedSignalLevel + double.Parse(setAtt);  //check laij xem la cong hay tru
             try
             {
                 Thread.Sleep(1);
@@ -98,7 +99,7 @@ namespace _5GAutoTool
                 Log($"Cannot get throughtput! {ex.Message}", LogLevel.ERROR);
             }
 
-            return tmpPowerThreshold - vsg1.Attenuators[setPort - 1];
+            return tmpPowerThreshold - double.Parse(setAtt);
         }
 
         public double FindThresholdLevel(BBU bbu, VSG vsg, int port, double freq, double initLevel, double step, out string throughput)

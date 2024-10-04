@@ -1,6 +1,4 @@
-﻿using Agilent.SA.Vsa;
-using Renci.SshNet.Messages;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -8,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 
 namespace _5GAutoTool
 {
@@ -29,7 +26,10 @@ namespace _5GAutoTool
         private List<int> _searchResults;
         private int _currentResultIndex;
 
+        public ListView LvwError;
+
         public Form5GAT mainForm;
+        public List<ListView> ViewLogs { get; private set; } = new List<ListView>();
 
 
 
@@ -50,10 +50,14 @@ namespace _5GAutoTool
         }
 
         public LogAdapter(ListView listView, Form5GAT mainForm)
-        {            
+        {
             this.mainForm = mainForm;
             _listView = listView;
-            _listView.Columns.Clear();
+            //_listView.Columns.Clear();
+
+            //LvwError = CloneListView(_listView);
+
+            CreateLogViews(listView);
         }
 
 
@@ -160,14 +164,14 @@ namespace _5GAutoTool
                 item.BackColor = _listView.BackColor;
             }
         }
-        public void PrintDictionary(List<string> headers, Dictionary<string,List<int>> dict)
+        public void PrintDictionary(List<string> headers, Dictionary<string, List<int>> dict)
         {
-            List <string[]> data = ConvertDictToList(dict);
-            foreach(string[] s in data)
+            List<string[]> data = ConvertDictToList(dict);
+            foreach (string[] s in data)
             {
-                Log(string.Join(" / ",s));
+                Log(string.Join(" / ", s));
             }
-            PrintTable(headers, data); 
+            PrintTable(headers, data);
         }
         //print table to consle
         public void PrintTable(List<string> headers, List<string[]> data)
@@ -208,8 +212,8 @@ namespace _5GAutoTool
             {
                 for (int i = 0; i < numberOfColumns; i++)
                 {
-                    columnWidths[i] = (row[i]!=null)? Math.Max(columnWidths[i], row[i].Length) : columnWidths[i];
-                    columnWidths[i]+=1;
+                    columnWidths[i] = (row[i] != null) ? Math.Max(columnWidths[i], row[i].Length) : columnWidths[i];
+                    columnWidths[i] += 1;
                 }
             }
             return columnWidths;
@@ -220,7 +224,7 @@ namespace _5GAutoTool
             for (int i = 0; i < row.Length; i++)
             {
                 //Console.Write(row[i].PadRight(columnWidths[i] + 2));
-                string tmpData = row[i]??"";
+                string tmpData = row[i] ?? "";
                 rowData += tmpData.PadRight(columnWidths[i]);
             }
             Log(rowData, LogLevel.DASH);
@@ -247,24 +251,25 @@ namespace _5GAutoTool
                 }
             }
         }
-        public async void Log(string text, LogLevel logLevel = LogLevel.INFO, string device = "", string source="")
+        public async void Log(string text, LogLevel logLevel = LogLevel.INFO, string device = "", string source = "")
         {
+            string strTime = DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss") + ":";
             switch (logLevel)
             {
                 case LogLevel.ERROR:
-                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.ERROR, text, device, source);
+                    await Append(strTime, LogLevel.ERROR, text, device, source);
                     break;
                 case LogLevel.WARN:
-                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.WARN, text, device, source);
+                    await Append(strTime, LogLevel.WARN, text, device, source);
                     break;
                 case LogLevel.SUCCESS:
-                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.SUCCESS, text, device, source);
+                    await Append(strTime, LogLevel.SUCCESS, text, device, source);
                     break;
                 case LogLevel.FAILED:
-                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.FAILED, text, device, source);
+                    await Append(strTime, LogLevel.FAILED, text, device, source);
                     break;
                 case LogLevel.INFO:
-                    await Append(DateTime.Now.ToString("dd/MM/yyyy HH:mm.ss"), LogLevel.INFO, text, device, source);
+                    await Append(strTime, LogLevel.INFO, text, device, source);
                     break;
                 case LogLevel.DASH:
                     await Append("", LogLevel.DASH, text);
@@ -272,7 +277,7 @@ namespace _5GAutoTool
             }
 
         }
-        private async Task Append(string timestamp, LogLevel logLevel, string logMessage, string device="", string source="")
+        private async Task Append(string timestamp, LogLevel logLevel, string logMessage, string device = "", string source = "")
         {
             await Task.Run(() =>
             {
@@ -287,10 +292,10 @@ namespace _5GAutoTool
             });
 
             // Save to log file
-            await SaveLogToFile(timestamp, logLevel, logMessage, device, source) ;
+            await SaveLogToFile(timestamp, logLevel, logMessage, device, source);
         }
- 
-        private void AddLogToListView(string timestamp, LogLevel logLevel, string logMessage, string device= "", string source = "")
+
+        private void AddLogToListView(string timestamp, LogLevel logLevel, string logMessage, string device = "", string source = "")
         {
             _listView.BeginUpdate();
 
@@ -299,7 +304,7 @@ namespace _5GAutoTool
             string logDevice = (device != "") ? $"[{device}]" : "";
             newItem.SubItems.Add(logLvl);
             newItem.SubItems.Add(logDevice);
-            newItem.SubItems.Add(logMessage);            
+            newItem.SubItems.Add(logMessage);
             newItem.SubItems.Add(source);
             newItem.ForeColor = GetLogLevelColor(logLevel);
             _listView.Items.Add(newItem);
@@ -308,6 +313,29 @@ namespace _5GAutoTool
             _listView.EnsureVisible(_listView.Items.Count - 1);
 
             _listView.EndUpdate();
+
+            //add log to listview filtered
+            ListViewItem cloneItem = (ListViewItem)newItem.Clone();
+
+            //ViewLogs[0].Items.Add(cloneItem);
+
+            ListView filteredLog = ViewLogs.FirstOrDefault(n => n.Name == logLevel.ToString());
+            filteredLog.Items.Add(cloneItem);
+            filteredLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            filteredLog.EnsureVisible(filteredLog.Items.Count - 1);
+
+            //foreach (ListView view in ViewLogs)
+            //{
+            //    if (view.Name == logLevel.ToString())
+            //    {
+            //        view.Items.Add(cloneItem);
+            //        view.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            //        view.EnsureVisible(view.Items.Count - 1);
+            //        break;
+            //    }
+            //}
+
+
         }
         public async Task SaveLogToFile(string timestamp, LogLevel logLvl, string logMessage, string device = "", string source = "")
         {
@@ -344,25 +372,102 @@ namespace _5GAutoTool
                 case LogLevel.FAILED:
                     return Color.Red;
                 case LogLevel.INFO:
-                    return Color.White; //Color.FromArgb(173, 216, 230); Màu mặc định
+                    return Color.Black; //Color.FromArgb(173, 216, 230); Màu mặc định
                 case LogLevel.DASH:
-                    return Color.White; 
+                    return Color.Black;
                 default:
-                    return Color.White; 
+                    return Color.Black;
             }
         }
         private List<string[]> ConvertDictToList(Dictionary<string, List<int>> dict)
         {
             List<string[]> result = new List<string[]>();
-            
+
             foreach (var entry in dict)
             {
-                string[] values = new string[] {entry.Key, string.Join(", ",entry.Value)};
+                string[] values = new string[] { entry.Key, string.Join(", ", entry.Value) };
 
                 // Add the array to the result list
-                result.Add(values);            }
+                result.Add(values);
+            }
 
             return result;
         }
+        public ListView CloneListView(ListView source)
+        {
+            ListView clonedListView = new ListView
+            {
+                Dock = DockStyle.Fill,
+                View = source.View,
+                FullRowSelect = source.FullRowSelect,
+                GridLines = source.GridLines,
+                MultiSelect = source.MultiSelect,
+                HideSelection = source.HideSelection
+            };
+
+            // Clone columns
+            foreach (ColumnHeader column in source.Columns)
+            {
+                clonedListView.Columns.Add((ColumnHeader)column.Clone());
+            }
+
+            // Clone items
+            foreach (ListViewItem item in source.Items)
+            {
+                clonedListView.Items.Add((ListViewItem)item.Clone());
+            }
+
+            return clonedListView;
+        }
+        private ListView CreateNewListViewFromSource(ListView source)
+        {
+            ListView clonedListView = new ListView
+            {
+                Dock = DockStyle.Fill,
+                View = source.View,
+                FullRowSelect = source.FullRowSelect,
+                GridLines = source.GridLines,
+                MultiSelect = source.MultiSelect,
+                HideSelection = source.HideSelection
+            };
+
+            // Clone columns
+            foreach (ColumnHeader column in source.Columns)
+            {
+                clonedListView.Columns.Add((ColumnHeader)column.Clone());
+            }
+
+            return clonedListView;
+        }
+        public void CreateLogViews(ListView source)
+        {
+            ViewLogs.Clear();
+            foreach (var level in Enum.GetValues(typeof(LogLevel)))
+            {
+                ListView logView = new ListView
+                {
+                    Name = level.ToString(),
+                    Dock = source.Dock,
+                    View = source.View,
+                    FullRowSelect = source.FullRowSelect,
+                    GridLines = source.GridLines,
+                    MultiSelect = source.MultiSelect,
+                    HideSelection = source.HideSelection,
+                    Width = source.Width,
+                    Height = source.Height,
+                    Anchor = source.Anchor,
+                    Location = source.Location,
+                    HeaderStyle = source.HeaderStyle,
+                    Scrollable = true,
+                };
+                foreach (ColumnHeader header in source.Columns)
+                {
+                    logView.Columns.Add((ColumnHeader)header.Clone());
+                }
+
+                ViewLogs.Add(logView);
+            }
+        }
+
     }
 }
