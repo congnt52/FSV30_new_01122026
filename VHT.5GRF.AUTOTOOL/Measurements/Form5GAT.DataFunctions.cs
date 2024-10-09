@@ -380,6 +380,7 @@ namespace _5GAutoTool
             }
             PrintTable(headers, rowData);
         }
+        
         private string ReadValueByHeader(DataTable dt, string headerName, int rowIndex = 0)
         {
             string strVal = "";
@@ -1080,7 +1081,7 @@ namespace _5GAutoTool
         private void portMappingFromExcel(string filename)
         {
             //xoa list
-            portMappings.Clear();
+            PortMappings.Clear();
             int xRan = -1;
             int stream = -1;
 
@@ -1132,7 +1133,7 @@ namespace _5GAutoTool
                                     }
 
                                     PortMapping port = new PortMapping(portNum, xRan, stream);
-                                    portMappings.Add(port);
+                                    PortMappings.Add(port);
                                 }
                             }
                         }
@@ -1165,6 +1166,14 @@ namespace _5GAutoTool
                 GC.WaitForPendingFinalizers();
             }
         }
+
+        private void PortListClearData(List<PortMapping> portList)
+        {
+            foreach(PortMapping port in portList)
+            {
+                port.Clear();
+            }
+        } 
 
         //TODO:Read data from XML - 13.6.2024
         private List<SpuriousRange> ReadSpurRangeFromXML(string filePath)
@@ -1519,6 +1528,8 @@ namespace _5GAutoTool
                 string path = $@"{wsCSVFilePathRX}\RX{testingPort}.csv";
                 double.TryParse(setFrequency, out double freq);
                 attSetVal = RRU.ReadATTfromCSVFile(path, freq);
+                Log($"{VSG1.Name}: Set ATT_Port{testingPort}={attSetVal} dB at f={freq / 1e6} MHz");
+                Log($"{VSG1.Name}: Path = {path}");
             }
             //Log($"{VSG1.Name}: Set ATT_Port{testingPort}={VSG1.Attenuators[testingPort]} dB at f={VSG1.SetFrequencyValue / 1e6} MHz");
             //Log($"{VSG1.Name}: Path = {VSG1.AttenuatorCSVpath}");
@@ -1536,7 +1547,6 @@ namespace _5GAutoTool
             System.Threading.Thread.Sleep(1);
 
             RFSwitchRRUPort("RX", testingPort - 1);
-
         }
 
     }

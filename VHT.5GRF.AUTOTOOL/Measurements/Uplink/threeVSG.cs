@@ -41,7 +41,7 @@ namespace _5GAutoTool
             string throughput;
 
             //ServerRedhat - finding PortMapping
-            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            currPort = mainForm.PortMappings.FirstOrDefault(item => item.Port == setPort);
             bbu.SwitchGroup(currPort.XRanIndex.ToString());
 
             //double _setAtt = double.Parse(setAtt);

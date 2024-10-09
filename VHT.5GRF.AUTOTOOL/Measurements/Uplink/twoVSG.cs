@@ -55,7 +55,7 @@ namespace _5GAutoTool
             string throughput = "ERROR";
             string isPower = "";
             //ServerRedhat - finding PortMapping and switch group port
-            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            currPort = mainForm.PortMappings.FirstOrDefault(item => item.Port == setPort);
             bbu.SwitchGroup(currPort.XRanIndex.ToString());
             //for debugging
             Log($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");

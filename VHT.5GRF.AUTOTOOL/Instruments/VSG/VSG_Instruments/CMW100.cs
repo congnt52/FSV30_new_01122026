@@ -10,6 +10,7 @@ namespace _5GAutoTool
         public Form5GAT mainForm;
         public string Alias;
         public string Name="CMW100A";
+        public double TriggerDelay = 0;
         string currWaveform = "";
         public CMW100(Form5GAT mMainForm)
         {
@@ -140,23 +141,24 @@ namespace _5GAutoTool
                 if (path != currWaveform)
                 {
                     // select ARB mode
-                    cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB");
+                    cmw100.WriteString("SOUR:GPRF:GEN:BBM ARB", true);
                     Console.WriteLine($"{Alias}: CMW100 Select ARB mode");
 
                     //cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}';*OPC?");
                     //Log($"{Alias} CMW100 Load waveform: {path}");
 
                     //set trigger - tam thoi ngat bo
-                    string trigName = "Base1: External TRIG IN";
-                    double trigDelay = 9.9799e-3; // 9.9883e-3;
-                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​SOUR '{trigName}'");
-                    Log($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
-                    cmw100.WriteString($"TRIG:​GPRF:​GEN:​ARB:​​DEL {trigDelay}");
-                    Log($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
+                    //string trigName = "Base1: External TRIG IN";
+                    //double trigDelay = 9.986e-3; // 9.9883e-3;
+                    //cmw100.WriteString($"TRIG:GPRF:GEN:ARB:SOUR '{trigName}'", true); // TRIG:​GPRF:​GEN:​ARB:​​SOUR 'Base1: External TRIG IN'
+                    //Log($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
+                    //cmw100.WriteString($"TRIG:GPRF:GEN:ARB:​DEL {trigDelay}");
+                    //Log($"{Alias}: CMW100 Set trigger delay: {trigDelay} s ");
+                    SetTrigger("Base1: External TRIG IN", TriggerDelay);
                     currWaveform = path;
 
                     //test
-                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}';*OPC?");
+                    cmw100.WriteString($"SOUR:GPRF:GEN:ARB:FILE '{path}'", true);
                     Log($"{Alias} CMW100 Load waveform: {path}");
 
                 }
@@ -169,6 +171,22 @@ namespace _5GAutoTool
             catch (Exception e)
             {
                 Log($"ERROR: {Alias} CMW100 load file FAIL! {e.Message}", LogLevel.ERROR);
+            }
+        }
+
+        public void SetTrigger(string triggerName, double delay)
+        {
+            try
+            {
+                cmw100.WriteString($"TRIG:GPRF:GEN:ARB:SOUR '{triggerName}'", true);
+                Log($"{Alias}: CMW100 Set trigger input: External TRIG IN ");
+
+                cmw100.WriteString($"TRIG:GPRF:GEN:ARB:DEL {delay}", true);
+                Log($"{Alias}: Set trigger delay: {delay} s");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Set trigger delay => FAIL! {e.Message}");
             }
         }
 

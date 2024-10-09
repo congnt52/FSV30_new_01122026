@@ -135,6 +135,22 @@ namespace _5GAutoTool
                     //create a List to store Fail Ports
                     List<int> failedPorts = new List<int>();
 
+                    //create Testing port list after each Testcase
+                    ProgressLabel($"Collecting List of Testing Port...");
+                    PopulateTestingPortList();
+                    //Re-arrange Testing port list by MeasMode
+                    string strMeasMode = ReadValueByHeader(testcaseInTesting.Parameters, "MultiMeas");
+                    bool isMultiMeas = (strMeasMode.ToUpper() == "TRUE") ? true : false;
+                    if (testingMode == "RX" && isMultiMeas)
+                    {
+                        //re-arrange testingPortList in groups
+                        ReArrangeTestingPortList(PortMappings);
+                    }
+                    Log($"Testing Ports List: {string.Join(", ", testingPortList)}");
+
+                    //Clear data MappingPort List
+                    ProgressLabel($"Clearing List of Testing Port...");
+                    PortListClearData(PortMappings);
                     //TODO: run sequence testing port in list
                     foreach (int testingPort in testingPortList)
                     {
@@ -2006,7 +2022,7 @@ namespace _5GAutoTool
 
                             }
                             #endregion
-                            //TODO: Reference Sensitivity Level
+                            //TODO: RX - Reference Sensitivity Level
                             #region Psens
                             else if (testcaseInTesting.Text == "Reference Sensitivity Level")
                             {
@@ -2018,12 +2034,16 @@ namespace _5GAutoTool
                                 string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
                                 string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
                                 string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
-
+                              
                                 //kiem tra neu dang khai bao vsg2 va vsg3 thi tat RF out
 
                                 if (VSG2 != null)
@@ -2038,7 +2058,8 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, out tp);
+                                ProgressLabel($"Measuring Testcase:{testcaseInTesting.Text}, port = {testingPort}...");
+                                double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, out tp);
                                 if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(strWSPwr)))
                                 {
                                     PassFail = pass;
@@ -2076,10 +2097,14 @@ namespace _5GAutoTool
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
 
-                                Measurement.oneVSGMode(VSG1, BBU, "DR", repeat, strLimMin, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, out tp);
+                                Measurement.oneVSGMode(VSG1, BBU, "DR", repeat, strLimMin, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, out tp);
                                 if (tp >= 95)
                                 {
                                     PassFail = pass;
@@ -2121,6 +2146,10 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
+
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2198,6 +2227,10 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
+
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2308,6 +2341,10 @@ namespace _5GAutoTool
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+
                                 string wsPower = strWSPwr;
                                 string isPower = strISPwr;
                                 //double.TryParse(deltaFoob.Text, out double delta_Foob); //in MHz
@@ -2391,6 +2428,9 @@ namespace _5GAutoTool
                                 string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
                                 string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2540,6 +2580,9 @@ namespace _5GAutoTool
                                 string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
                                 string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2624,6 +2667,9 @@ namespace _5GAutoTool
                                 string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
                                 string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2749,6 +2795,9 @@ namespace _5GAutoTool
                                 string isCWOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetL");
                                 string isCWOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetR");
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2874,6 +2923,9 @@ namespace _5GAutoTool
                                 string isCWOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetL");
                                 string isCWOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "ISCWOffsetR");
 
+                                string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                double.TryParse(strWSTrigDelay, out double wsTrigDelay);
+                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);

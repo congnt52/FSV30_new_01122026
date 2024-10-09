@@ -14,6 +14,7 @@ namespace _5GAutoTool
         public Form5GAT mainForm;
         public string Alias;
         public string Name = "SMW200A";
+        public double TriggerDelay = 0;
         private bool rfON, iqON;
 
         public SMW200A(Form5GAT mMainForm)

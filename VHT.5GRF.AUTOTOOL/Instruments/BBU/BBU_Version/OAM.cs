@@ -351,7 +351,7 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Log("tatus: " + json.status);
+                    Log("[RECV]: " + json.status);
                     if (json.status == 0)
                     {
                         foreach (Root item in json.data)
@@ -378,7 +378,7 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Log("tatus: " + json.status);
+                    Log("[RECV]: " + json.status);
                     if (json.status == 0)
                     {
                         Log("CLI CHG Freq status: " + Freq + " " + json.status);
@@ -405,7 +405,7 @@ namespace _5GAutoTool
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Log("tatus: " + json.status);
+                    Log("[RECV]: " + json.status);
                     if (json.status == 0)
                     {
                         Log("Switch Mode CALIB: " + mode + ": " + json.status);

@@ -39,6 +39,7 @@ public class VSG:IInstrument
         public string TypeOfSignal;
         private double currentSetFrequency;
         public string Alias;
+        public double TriggerDelay = 0;
 
 
         public N5182B N5182b;
@@ -366,6 +367,20 @@ public class VSG:IInstrument
                 m9410a.SetPower(powerSet);
                 System.Threading.Thread.Sleep(2000);
                 m9410a.RFOnOff(1);
+            }
+        }
+
+        public void SetTriggerDelay(double delay)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                N5182b.TriggerDelay = delay;
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+
+
+                cmw100.TriggerDelay = delay;
             }
         }
 

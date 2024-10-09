@@ -12,6 +12,7 @@ namespace _5GAutoTool
         public Form5GAT mainForm;
         public string Alias;
         public string Name = "N5182B";
+        public double TriggerDelay = 0;
         //public Keysight.SignalStudio.N7631.Api api;
         string currLoadPath = "";
         string currFreq = "";
@@ -55,17 +56,17 @@ namespace _5GAutoTool
                     
                     Manufacturer = "Keysight";
                     //Serial = api.SignalGenerator;
-                    Log("LOG: N5182B using N7631C API Connected!", LogLevel.SUCCESS);
-                    Name = $"N5182B-IP:{IP}";
+                    Log("Connection: SUCCESS!(N7631C API)", LogLevel.SUCCESS);
+                    Name = $"N5182B";
                 }
                 else
                 {
-                    Log("ERROR: N7631C Connection fail", LogLevel.ERROR);
+                    Log("Connection => FAIL!", LogLevel.ERROR);
                 }
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B Connection fail", LogLevel.ERROR);
+                Log("Connection => FAIL!", LogLevel.ERROR);
             }
         }
         public void Disconnect()
@@ -73,7 +74,7 @@ namespace _5GAutoTool
             try
             {
                 //api.Close();
-                Log("LOG: N5182B preset N7631C API!");
+                Log("Connection => CLOSE! (Preset)", LogLevel.WARN);
                 api.Preset();
                 //N5182b.IO.Close();
             }
@@ -98,7 +99,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("N5182B connect: fail", LogLevel.ERROR);
+                Log("Connection => FAIL!", LogLevel.ERROR);
             }
         }
         public void SetFreq(string freqSet)
@@ -109,14 +110,14 @@ namespace _5GAutoTool
                 //N5182b.WriteString("FREQ " + freqSet + "Hz", true);
                 //Log("N5182B frequency: " + freqSet);
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                Log($"LOG: N5182B set frequency to {freqSet}");
+                Log($"Set frequency: {double.Parse(freqSet) / 1e6} MHz");
                 api.SignalGenerator.Frequency = double.Parse(freqSet);
                 //api.Download();
                 api.UpdateToInstrument();
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B setup frequency fail", LogLevel.ERROR);
+                Log("Set frequency => FAIL!", LogLevel.ERROR);
             }
         }
         public void SetPower(string setPower)
@@ -127,13 +128,13 @@ namespace _5GAutoTool
                 //N5182b.WriteString(":POW " + setPower + "DBM", true);
                 //Log("N5182B setup power: " + setPower + "dBm");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                Log($"LOG: N5182B setup power {setPower} dBm");
+                Log($"Set power: {setPower} dBm");
                 api.SignalGenerator.Amplitude = double.Parse(setPower);
                 api.UpdateToInstrument();
             }
             catch (Exception)
             {
-                Log("N5182B setup power: Fail", LogLevel.ERROR);
+                Log("Set power => FAILED!", LogLevel.ERROR);
             }
         }
 
@@ -176,16 +177,16 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(100);
-                    Log("LOG: N5182B open file G-FRC-A1-5.scp");
+                    Log($"Loaded file G-FRC-A1-5.scp {positionCmd}");
                     api.OpenSetupFile(positionCmd);
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
                     {
-                        Log($"ERROR: {err}", LogLevel.ERROR);
+                        Log($"{err}", LogLevel.ERROR);
                     }
                     else
                     {
-                        Log($"LOG: N5182B load file FRC at frequency {freqSet} Hz");
+                        Log($"Load file FRC at frequency {freqSet} Hz");
                         api.SignalGenerator.Frequency = double.Parse(freqSet);
                         Log($"LOG: FRC at RBoffset {NRULSCHRBOffset}");
                         SetRBOffset(NRULSCHRBOffset);
@@ -197,12 +198,12 @@ namespace _5GAutoTool
                 }
                 catch
                 {
-                    Log($"{Alias}: Open file {currLoadPath}");
+                    Log($"Loaded file {currLoadPath}");
                 }
             }
             else
             {
-                Log($"{Alias}: N5182B open file {positionCmd}");
+                Log($"Loaded file {positionCmd}");
             }
             
         }

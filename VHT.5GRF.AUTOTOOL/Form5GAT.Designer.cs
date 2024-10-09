@@ -1269,7 +1269,7 @@
             this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(10, 6);
             this.chart1.Name = "chart1";
-            this.chart1.Size = new System.Drawing.Size(984, 283);
+            this.chart1.Size = new System.Drawing.Size(989, 293);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
             title2.Name = "Power";
@@ -1288,15 +1288,13 @@
             // 
             // grdParams
             // 
-            this.grdParams.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.grdParams.BackgroundColor = System.Drawing.SystemColors.Window;
             this.grdParams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.grdParams.Location = new System.Drawing.Point(12, 7);
+            this.grdParams.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grdParams.Location = new System.Drawing.Point(3, 3);
             this.grdParams.Name = "grdParams";
             this.grdParams.RowHeadersWidth = 51;
-            this.grdParams.Size = new System.Drawing.Size(432, 382);
+            this.grdParams.Size = new System.Drawing.Size(430, 363);
             this.grdParams.TabIndex = 0;
             // 
             // tabLogs
@@ -1327,6 +1325,7 @@
             // 
             this.lvwLog.BackColor = System.Drawing.SystemColors.Window;
             this.lvwLog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lvwLog.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lvwLog.ForeColor = System.Drawing.SystemColors.Highlight;
             this.lvwLog.FullRowSelect = true;
             this.lvwLog.HideSelection = false;

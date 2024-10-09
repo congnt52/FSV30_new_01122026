@@ -10,6 +10,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Image = System.Drawing.Image;
 using Series = System.Windows.Forms.DataVisualization.Charting.Series;
 
@@ -211,7 +212,7 @@ namespace _5GAutoTool
         public string cwCSVFilePathRX = @"C:\test3gpp\Configurations\LossConfig\Receivers\Cwsignal";
         public string RXspurFilePath = @"C:\test3gpp\Configurations\LossConfig\Receivers\RXSpurious";
         public PortMapping currPort = new PortMapping();
-        public List<PortMapping> portMappings = new List<PortMapping>();
+        public List<PortMapping> PortMappings = new List<PortMapping>();
         public List<TestcaseNode> TestcaseNodes = new List<TestcaseNode>();
         string treeViewName = "root";
         ImageList imageList = new ImageList();
@@ -272,7 +273,7 @@ namespace _5GAutoTool
 
                     }
                     timerProcess.Start();
-                    connectionCheckTimer.Start();
+                    //connectionCheckTimer.Start(); //tam thoi khong thuc hien kiem tra
                     btnStop.Enabled = true;
                     //calculate Progressbar
                     UpdateProgressBar(0);
@@ -384,19 +385,19 @@ namespace _5GAutoTool
             {
                 Log($@"Socket connected to {ipBBU}", LogLevel.SUCCESS);
                 BBU.StopProcess();
-                lblStatusProgress.Text = "Đã đồng bộ";
-                btnConnect.Enabled = false;
-                //int sync_cpri = BBU.check_CPRI_SYNC();
-                //if (sync_cpri == 1)
-                //{
-                //    lblStatusProgress.Text = "Chưa đồng bộ";
-                //}
-                //else
-                //{
+                //lblStatusProgress.Text = "Đã đồng bộ";
+                //btnConnect.Enabled = false;
+                int sync_cpri = BBU.check_CPRI_SYNC();
+                if (sync_cpri == 1)
+                {
+                    lblStatusProgress.Text = "Chưa đồng bộ";
+                }
+                else
+                {
 
-                //    lblStatusProgress.Text = "Đã đồng bộ";
-                //    btnConnect.Enabled = false;
-                //}
+                    lblStatusProgress.Text = "Đã đồng bộ";
+                    btnConnect.Enabled = false;
+                }
             }
             else
             {
@@ -503,21 +504,23 @@ namespace _5GAutoTool
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = RruSerial;
             //Collecting List of Testing Port
-            ProgressLabel($"Collecting List of Testing Port...");
-            testingPortList.Clear();
-            for (int i = 0; i < setPort.Length; i++)
-            {
-                string chkPortIndex = "chkPort" + (i + 1);
-                CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
-                setPort[i] = checkbox.Checked;
-                if (checkbox.Checked)
-                {
-                    numberPortChecked++;
-                    //26.5.2024 - update cho phan redhat
-                    testingPortList.Add(i + 1); //add port  (i + 1) to list of testing port
-                }
-            }
-            Log($"Testing Ports List: {string.Join(", ", testingPortList)}");
+            //ProgressLabel($"Collecting List of Testing Port...");
+            //PopulateTestingPortList();
+            //====code cu =======
+            //testingPortList.Clear();
+            //for (int i = 0; i < setPort.Length; i++)
+            //{
+            //    string chkPortIndex = "chkPort" + (i + 1);
+            //    CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
+            //    setPort[i] = checkbox.Checked;
+            //    if (checkbox.Checked)
+            //    {
+            //        numberPortChecked++;
+            //        //26.5.2024 - update cho phan redhat
+            //        testingPortList.Add(i + 1); //add port  (i + 1) to list of testing port
+            //    }
+            //}
+            //Log($"Testing Ports List: {string.Join(", ", testingPortList)}");
             //Setup RF switches system
             ProgressLabel($"Setting RF switches system...");
             frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);
@@ -1263,6 +1266,47 @@ namespace _5GAutoTool
                     Console.WriteLine($"[{DateTime.Now.ToString("hh:mm:ss:fff")}] {instruments[i].GetType().Name}  is not connected!");
                 }
             }
+        }
+        private void PopulateTestingPortList()
+        {
+            testingPortList.Clear();
+            for (int i = 0; i < setPort.Length; i++)
+            {
+                string chkPortIndex = "chkPort" + (i + 1);
+                CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
+                setPort[i] = checkbox.Checked;
+                if (checkbox.Checked)
+                {
+                    testingPortList.Add(i + 1);
+                }
+            }
+        }
+        private void ReArrangeTestingPortList(List<PortMapping> portMappings)
+        {
+            List<int> tmp = new List<int>();
+            int groupNum = GetPortMappingGroupNumber(portMappings);
+            for (int i = 1; i <= groupNum; i++)
+            {
+                foreach (PortMapping port in portMappings)
+                {
+                    if(port.XRanIndex == i && testingPortList.Contains(port.Port))
+                    {
+                        tmp.Add(port.Port);
+                    }
+                }
+            }
+            testingPortList.Clear();
+            testingPortList = tmp;
+
+        }
+        private int GetPortMappingGroupNumber(List<PortMapping> portList)
+        {
+            int number = 0;
+            foreach(PortMapping port in portList)
+            {
+                number = (port.XRanIndex > number)? port.XRanIndex : number;
+            }
+            return number;
         }
         private void AddInstrumenttoList()
         {

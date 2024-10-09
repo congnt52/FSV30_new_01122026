@@ -8,6 +8,7 @@ namespace _5GAutoTool
         public Form5GAT mainForm;
         public string Alias;
         public string Name = "M9410A";
+        public double TriggerDelay = 0;
 
         public M9410a(Form5GAT mMainForm)
         {

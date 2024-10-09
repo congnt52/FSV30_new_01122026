@@ -50,7 +50,7 @@ namespace _5GAutoTool
             {
                 rfs = new Telnet(ip, port);
                 rfs.WriteLine(":MN?");
-                Log($"[RFS]");
+                Log($"[RFS] [Querry] SEND::MN?");
                 string s = rfs.Read();
                 connReturn = s.IndexOf("MN=ZTVX-16-18-S") + s.IndexOf("MN=ZTVX-8-18-S");
                 if (s.Contains("MN=ZTVX")) //Model ZTVX

@@ -35,14 +35,6 @@ namespace _5GAutoTool
         PortMapping currPort;
 
         //TODO: Define Measurement function for SEN and DYN items
-        // Parameters
-        // vsg1 
-        // bbu
-        // mode: "SEN", "DYN"
-        //chu y: setpower la gia tri cong suat theo 3gpp
-        /// <summary>
-        /// Log Adapter
-        /// </summary>
         LogAdapter log = LogAdapter.Instance;
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
@@ -53,19 +45,27 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
+        public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq,bool isMultiMeas, out double TP)
         {
             TP = -1;
             string throughput = "";
             //ServerRedhat - finding PortMapping
-            currPort = mainForm.portMappings.FirstOrDefault(item => item.Port == setPort);
+            currPort = mainForm.PortMappings.FirstOrDefault(item => item.Port == setPort);
             bbu.SwitchGroup(currPort.XRanIndex.ToString());
             //for debugging
-            Log($"Current Testing Port = {currPort.Port}\tXran = {currPort.XRanIndex}\tStream = {currPort.StreamIndex}");
+            Log($"Current Testing Port = {currPort.Port} \tXran = {currPort.XRanIndex} \tStream = {currPort.StreamIndex}");
             //doc gia tri suy hao cua VSG
             double.TryParse(setPower, out double wantedSignalLevel);
             //double tmpPowerThreshold = wantedSignalLevel + vsg1.Attenuators[setPort - 1];  //check laij xem la cong hay tru
             double tmpPowerThreshold = wantedSignalLevel + double.Parse(setAtt);  //check laij xem la cong hay tru
+
+            //09.10.2024 - case do dong thoi 8 kenh
+            if(isMultiMeas && currPort.IsPassed)
+            {
+                writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), currPort.Result, out TP);
+                return tmpPowerThreshold - double.Parse(setAtt); ;
+            }
+
             try
             {
                 Thread.Sleep(1);
@@ -92,6 +92,10 @@ namespace _5GAutoTool
                 {
                     throughput = GetThroughput(bbu, mode, currPort.StreamIndex);
                     writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), throughput, out TP);
+                    if(isMultiMeas)
+                    {
+                        WriteThroughputToPortGroup(throughput,currPort.XRanIndex);
+                    }
                 }
             }
             catch (Exception ex)
@@ -457,6 +461,26 @@ namespace _5GAutoTool
                 double.TryParse(tmpArr[(currPort.StreamIndex - 1) % tmpArr.Length], out tmpTP);
             }
             return tmpTP;
+        }
+        private void WriteThroughputToPortGroup(string throughput, int group)
+        {
+            //split throughput string
+            tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            for(int i = 1; i <= tmpArr.Length; i++)
+            {
+                foreach (PortMapping port in mainForm.PortMappings)
+                {
+                    if (port.XRanIndex == group && port.StreamIndex == i)
+                    {
+                        port.Result = tmpArr[i-1];
+                        //test only
+                        //port.Result = tmpArr[0]; //only test voi he cu
+
+                        double.TryParse(port.Result, out double tp);
+                        port.IsPassed = (tp >= 95);
+                    }
+                }
+            }           
         }
         private void countdownTimerInSecond(int iSec, string message)
         {
