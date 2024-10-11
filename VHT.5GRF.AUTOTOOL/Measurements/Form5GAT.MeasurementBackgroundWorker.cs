@@ -131,7 +131,7 @@ namespace _5GAutoTool
                     testcaseInTesting.Status = TestcaseStatus.Running;
                     ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Running);
                     //UpdateNodeStatusToTreeView(testcaseInTesting, trvTestCases.Nodes[0]);
-                    
+
                     //create a List to store Fail Ports
                     List<int> failedPorts = new List<int>();
 
@@ -156,7 +156,7 @@ namespace _5GAutoTool
                     {
                         if (measurementBackgroundWorker.CancellationPending) return;
                         System.Threading.Thread.Sleep(1);
-                        
+
                         while (timeout < loopTime)
                         {
                             ProgressLabel($"Measuring Port:{testingPort}");
@@ -221,7 +221,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMin, out limitMin);
 
                                 Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        //==============19.2.2024 save screen shot =====================
-                                
+
 
                                 if (double.TryParse(Result[0], out RS))
                                 {
@@ -247,13 +247,13 @@ namespace _5GAutoTool
                                 dataPout[testingPort - 1, 0] = PassFail;  // 4 Result
                                 dataPout[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                 dataPout[testingPort - 1, 2] = result;     // 1 Reading Value
-                                // take screenshots and change to continous sweep
-                                //if (PassFail == pass || timeout==(loopTime-1))
-                                //{
-                                //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
-                                //    //VSA.SingleSweepOnOff(1); //change to Continous Sweep
-                                //}
-                                
+                                                                           // take screenshots and change to continous sweep
+                                                                           //if (PassFail == pass || timeout==(loopTime-1))
+                                                                           //{
+                                                                           //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                                                           //    //VSA.SingleSweepOnOff(1); //change to Continous Sweep
+                                                                           //}
+
                             }
                             #endregion
                             #region OCB
@@ -1930,8 +1930,8 @@ namespace _5GAutoTool
 
                                 //double limitInterfer, limitInterferSetup;
 
-                                
-                                
+
+
                                 //double.TryParse(measClause[i, 13], out limitInterferSetup);
                                 //if (limitInterfer < limitInterferSetup)
                                 //{
@@ -1973,54 +1973,49 @@ namespace _5GAutoTool
 
                             #region Uplink Measurement
                             #region RX-Calib
-                            else if (testcaseInTesting.Text == "RX Power Calibration")                         {
-                                //                    else if (measClause[i, 0] == "RX Power Calibration" && j == 0)
-                                //                    {
-                                //                        //RRU properties
-                                //                        VSG1.SetFrequencyValue = double.Parse(setFrequency);
-                                //                        GeneralDataSetupRX(measClause[i, 0], j);
+                            else if (testcaseInTesting.Text == "RX Power Calibration" && testingPort == testingPortList.Min())
+                            {
+                                //RRU properties
+                                VSG1.SetFrequencyValue = double.Parse(setFrequency);
 
-                                //                        bool flagrx = true;
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                bool flagrx = true;
+                                GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
-                                //                        BBU.StopProcess();
+                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
 
-                                //                        Measurement.calibRX(BBU, rfSwitch1, rfSwitch2, rfSwitch3, VSG1, setFrequency, "-30", out RS, out flagrx);
-                                //                        if (flagrx == true)
-                                //                        {
-                                //                            if (RS <= limitMax)
-                                //                            {
-                                //                                result = RS.ToString();
-                                //                                PassFail = "PASS";
-                                //                            }
-                                //                            else
-                                //                            {
-                                //                                PassFail = "FAIL";
-                                //                                result = RS.ToString();
-                                //                            }
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = "FAIL";
-                                //                            result = RS.ToString();
-                                //                        }
-                                //                        dataCalibRx[0] = measClause[i, 2]; // 0 Min limit
-                                //                        dataCalibRx[1] = result;     // 1 Reading Value
-                                //                        dataCalibRx[2] = measClause[i, 3]; // 2 Max limit
-                                //                        dataCalibRx[3] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
-                                //                        dataCalibRx[4] = PassFail;  // 4 Result
-                                //                        ListViewShow("PORT" + (j + 1), measClause[i, 0].Remove(0, 2), measClause[i, 1], measClause[i, 2], result, measClause[i, 3], mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
-                                //                    }
+                                double.TryParse(strLimMax, out limitMax);
+                                double.TryParse(strLimMin, out limitMin);
+                                BBU.StopProcess();
 
-
-
-
-
-
+                                Measurement.calibRX(BBU, testingPortList, VSG1, setFrequency, strWSPwr, out RS, out flagrx);
+                                if (flagrx == true)
+                                {
+                                    if (RS <= limitMax)
+                                    {
+                                        result = RS.ToString();
+                                        PassFail = "PASS";
+                                    }
+                                    else
+                                    {
+                                        PassFail = "FAIL";
+                                        result = RS.ToString();
+                                    }
+                                }
+                                else
+                                {
+                                    PassFail = "FAIL";
+                                    result = RS.ToString();
+                                }
+                                dataCalibRx[testingPort - 1, 0] = strLimMin; // 0 Min limit
+                                dataCalibRx[testingPort - 1, 1] = result;     // 1 Reading Value
+                                dataCalibRx[testingPort - 1, 2] = strLimMax; // 2 Max limit
+                                dataCalibRx[testingPort - 1, 3] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataCalibRx[testingPort - 1, 4] = PassFail;  // 4 Result
+                                ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strLimMin, strLimMax, result, strLimMin, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
                             }
+
                             #endregion
                             //TODO: RX - Reference Sensitivity Level
                             #region Psens
@@ -2037,13 +2032,13 @@ namespace _5GAutoTool
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
 
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
                                 int.TryParse(strRepeat, out int repeat);
                                 double.TryParse(strStep, out double stepdB);
-                              
+
                                 //kiem tra neu dang khai bao vsg2 va vsg3 thi tat RF out
 
                                 if (VSG2 != null)
@@ -2099,7 +2094,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -2149,7 +2144,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2168,7 +2163,7 @@ namespace _5GAutoTool
                                     Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
-                                    
+
                                 }
 
                                 //IS at upper edge
@@ -2181,7 +2176,7 @@ namespace _5GAutoTool
                                 LogDashedLine();
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL,  stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, strISPwr, isFreq, null, null, out tp);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "ICS", wsOffsetH, isOffsetL, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, strISPwr, isFreq, null, null, out tp);
                                 tp = Math.Min(tmpTP, tp);
                                 if (tp >= 95 & tp <= 100)
                                 {
@@ -2230,7 +2225,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2243,10 +2238,10 @@ namespace _5GAutoTool
                                 string isFreqLower = Convert.ToString(double.Parse(setFrequency) - (double.Parse(setBandwidth) * 1e6) / 2 - (double.Parse(offset) * 1e6));
 
 
-                                
-                                
-                                
-                                
+
+
+
+
                                 //upper
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -2258,7 +2253,7 @@ namespace _5GAutoTool
                                     double.TryParse(setFrequency, out double freq);
                                     double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
                                     Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
-                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}"); 
+                                    Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                 }
 
@@ -2343,7 +2338,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 string wsPower = strWSPwr;
                                 string isPower = strISPwr;
@@ -2430,7 +2425,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2582,7 +2577,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2669,7 +2664,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2797,7 +2792,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2872,7 +2867,7 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetL,IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort , wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
                                 dataRXIMD[0, testingPort - 1, 1, 2] = tp.ToString();
 
                                 if (double.Parse(dataRXIMD[0, testingPort - 1, 0, 2]) > double.Parse(dataRXIMD[0, testingPort - 1, 1, 2]))
@@ -2925,7 +2920,7 @@ namespace _5GAutoTool
 
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
-                                VSG1.SetTriggerDelay(wsTrigDelay *1e-3);
+                                VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -3040,7 +3035,7 @@ namespace _5GAutoTool
                             {
                                 timeout++;
                                 if (timeout == loopTime) //Fail after n times
-                                {                                    
+                                {
                                     //TODO: add data to chart 21.2.2024
                                     //if (!testcaseInTesting.Text.Contains("Blocking"))
                                     //{
@@ -3086,7 +3081,7 @@ namespace _5GAutoTool
                                 //}
                                 completedTask++;
                                 timeout = 0;
-                                if(testCase == "Downlink" && !testcaseInTesting.Text.Contains("Frequency error")) //TODO: tam thoi ngat phan Frequency error 
+                                if (testCase == "Downlink" && !testcaseInTesting.Text.Contains("Frequency error")) //TODO: tam thoi ngat phan Frequency error 
                                 {
                                     TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
                                 }
@@ -3101,12 +3096,16 @@ namespace _5GAutoTool
                             }
                         }
                         //TODO: After a port measurement finish.
-                        UpdateProgressBar(completedTask);                        
+                        UpdateProgressBar(completedTask);
                         //add to Result listview
                         string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                         string strMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                         string strMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                        ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
+                        if (testcaseInTesting.Text != "RX Power Calibration")
+                        {
+                            ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
+                        }
+                        
                     }
 
                     //TODO: After Testcase measurement finish, If there are any failed ports, add them to the dictionary
@@ -3120,17 +3119,17 @@ namespace _5GAutoTool
                         ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Passed);
                     }
                     //refreshing TestcasePending List for 
-                    TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);                    
-                    testcaseInTesting = TestcasePending.Count > 0? TestcasePending[0]: null;   
-                }               
+                    TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
+                    testcaseInTesting = TestcasePending.Count > 0 ? TestcasePending[0] : null;
+                }
             }
             //TODO: After all testcases measurement fisnish, print table fail port lists
-            if(failedTestList.Count > 0)
+            if (failedTestList.Count > 0)
             {
                 Log("Failed Measurement List:");
                 List<string> headers = new List<string> { "Specification Name", "Failed Port List" };
                 log.PrintDictionary(headers, failedTestList);
-            }           
+            }
 
             clearFlag = true;
             ////dung phat 
@@ -5657,7 +5656,7 @@ namespace _5GAutoTool
                 {
                     value = 0;
                 };
-                lblProgressVal.Text = (max > 0) ? $"{value/max}%" : "0%";
+                lblProgressVal.Text = (max > 0) ? $"{value / max}%" : "0%";
 
             }));
 
@@ -5667,7 +5666,7 @@ namespace _5GAutoTool
         {
             //calculate Progressbar
             List<TestcaseNode> TestcaseNa = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Na);
-            int progressBarMax = testingPortList.Count*(TestcaseNodes.Count - TestcaseNa.Count);
+            int progressBarMax = testingPortList.Count * (TestcaseNodes.Count - TestcaseNa.Count);
             prgLoad_ValueChange(progressBarMax, value);
             measurementBackgroundWorker.ReportProgress(value, progressBarMax);
 

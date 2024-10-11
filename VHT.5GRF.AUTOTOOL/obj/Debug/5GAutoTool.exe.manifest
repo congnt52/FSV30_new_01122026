@@ -49,7 +49,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>/KH9tr1G4pLnbcK1xHAB/kgxYtHMfJwYbypB03zAYOY=</dsig:DigestValue>
+        <dsig:DigestValue>jQioRO7mf0ZLeyS/ZCX1NGGalGRqhlw1fthO5XCYpJM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

@@ -180,7 +180,7 @@ namespace _5GAutoTool
         //TestCaseTreeView testCaseTreeView;
 
         // data uplink
-        string[] dataCalibRx = new string[5];
+        string[,] dataCalibRx = new string[32, 5];
         string[,] dataPsen = new string[32, 4];     // 8 port || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
         string[,] dataDR = new string[32, 4];       // 8 port || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power
         string[,] dataICS = new string[32, 4];  // 8 port  || 0 PASS/FAIL, 1 testing time, 2 throughPut, 3 Testing Power

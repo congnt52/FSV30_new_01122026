@@ -29,78 +29,57 @@ namespace _5GAutoTool
         //==============
 
         // TODO: CalibRx function to calibrate Rx gain
-        public void Calibrx(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string freqSet, string power, out double rxDeviation, out bool flagrx)
+        public void Calibrx(BBU bbu, List<int> testingportList, VSG vsg1, string freqSet, string power, out double rxDeviation, out bool flagrx)
         {
-            double[] RXpower = new double[32];
+            double[] RXpower = new double[testingportList.Count()];
             string respond = null;
             bool flagStart = false;
             bool flag = true;
             flagrx = true;
             rxDeviation = 0;
+            double attSetVal = 0;
             double rxPowerMean = 0;
             double rxMinPower = 0;
-            for (int i = 0; i < 32; i++)
+            double[] attVal = new double[testingportList.Count()];
+
+            foreach (int i in testingportList)
             {
                 bbu.CHG_RX_GAIN(i.ToString(), "0");
+                attVal[testingportList.IndexOf(i)] = mainForm.GeneralDataSetupRX("RX", i , out attVal[testingportList.IndexOf(i)]);
+                attVal.Append(attVal[testingportList.IndexOf(i)]);             
             }
             bbu.StartRXCalib(out flagStart);
-            vsg1.SetNRTM11FDD("-30", freqSet);
+            vsg1.SetCWWaveform(power, freqSet);
             while (flag)
             {
                 if (flagStart)
                 {
-                    for (int i = 0; i < 32; i++)
+                    foreach(int i in testingportList)
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                         System.Threading.Thread.Sleep(1);
-                        if (i == 0) { bbu.Switch("1"); }
-                        else if (i == 8) { bbu.Switch("3"); }
-                        else if (i == 16) { bbu.Switch("4"); }
-                        else if (i == 24) { bbu.Switch("2"); }
-                        if (i < 16)
-                        {
-                            sw1.SetSwitch("A2", "N1", out respond);
-                            // Su dung rfSwitch 2 do tu Tx1 - Tx16
-                            sw2.SetSwitch("A1", "N" + (i + 1), out respond);
-                        }
-                        else
-                        {
-                            sw1.SetSwitch("A2", "N2", out respond);
-                            // Su dung rfSwtich 3 do tu Tx17 - Tx32
-                            sw3.SetSwitch("A1", "N" + (i - 15), out respond);
-                        }
-                        System.Threading.Thread.Sleep(3000);
+                        //attSetVal = mainForm.GeneralDataSetupRX("RX", i ,out attSetVal); // Set suy hao va switch tung port RX
+                        string portpower = (attVal[testingportList.IndexOf(i)] - attVal[0] + double.Parse(power)).ToString();
+                        //vsg1.setParameter(1,portpower,freqSet);
+                        vsg1.SetPower(portpower);
                         if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                        bbu.SampleRXCalib((i + 1), out rxPowerMean);
+                        bbu.SampleRXCalib(i, out rxPowerMean);
                     }
                     bbu.FinishRXCalib(out rxMinPower);
                     if (rxMinPower > (-50))
                     {
-                        for (int i = 0; i < 32; i++)
+                        //
+                        foreach (int i in testingportList)
                         {
                             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                             System.Threading.Thread.Sleep(1);
-                            if (i == 0) { bbu.Switch("1"); }
-                            else if (i == 8) { bbu.Switch("3"); }
-                            else if (i == 16) { bbu.Switch("4"); }
-                            else if (i == 24) { bbu.Switch("2"); }
-                            if (i < 16)
-                            {
-                                sw1.SetSwitch("A2", "N1", out respond);
-                                // Su dung rfSwitch 2 do tu Tx1 - Tx16
-                                sw2.SetSwitch("A1", "N" + (i + 1), out respond);
-                            }
-                            else
-                            {
-                                sw1.SetSwitch("A2", "N2", out respond);
-                                // Su dung rfSwtich 3 do tu Tx17 - Tx32
-                                sw3.SetSwitch("A1", "N" + (i - 15), out respond);
-                            }
-                            System.Threading.Thread.Sleep(2000);
+                            string portpower = (attVal[testingportList.IndexOf(i)] - attVal[0] + double.Parse(power)).ToString();
+                            //vsg1.setParameter(1, portpower, freqSet);
+                            vsg1.SetPower(portpower);
                             if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                            bbu.SampleRXCalib((i + 1), out rxPowerMean);
-                            Log("RSSI : Port" + (i + 1) + ": " + rxPowerMean + "dbfs");
-                            RXpower[i] = rxPowerMean;
+                            bbu.SampleRXCalib(i, out rxPowerMean);
+                            Log("RSSI : Port" + i + ": " + rxPowerMean + "dbfs");
+                            RXpower[testingportList.IndexOf(i)] = rxPowerMean;
                         }
                         rxDeviation = Math.Round(Math.Abs(RXpower.Max() - RXpower.Min()), 2);
                         Log("Do lech RX Power: " + RXpower.Max() + " - " + RXpower.Min() + " = " + rxDeviation + "dB");

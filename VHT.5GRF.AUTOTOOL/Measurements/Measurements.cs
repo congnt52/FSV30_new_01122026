@@ -169,9 +169,10 @@ namespace _5GAutoTool
         {
             calibTXPower.calibTX(vsa, bbu, rru, totalchn, channarr, NRTM, setAtt, setFreq, gainDefault, powerExpected, out powerMeas, out rruReadingPower, out gainTX);
         }
-        public void calibRX(BBU bbu, RFSwitch sw1, RFSwitch sw2, RFSwitch sw3, VSG vsg1, string setFreq, string power, out double rxDeviation, out bool flag)
+        public void calibRX(BBU bbu, List<int> testingportList, VSG vsg1, string setFreq, string power, out double rxDeviation, out bool flag)
         {
-            calibrx.Calibrx(bbu, sw1, sw2, sw3, vsg1, setFreq, power, out rxDeviation, out flag);
+            
+            calibrx.Calibrx(bbu, testingportList, vsg1, setFreq, power, out rxDeviation, out flag);
         }
         #endregion
     }

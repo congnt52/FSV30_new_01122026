@@ -708,8 +708,8 @@ public class VSG:IInstrument
                 //System.Threading.Thread.Sleep(500);
                 N5182b.CWSignal();
                 N5182b.SetFreq(freqSet);
-                N5182b.SetPower(powerSet);
-                System.Threading.Thread.Sleep(500);
+                //N5182b.SetPower(powerSet);
+                //System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(0);
                 N5182b.RFOnOff(1);
             }
@@ -877,7 +877,7 @@ public class VSG:IInstrument
                 //System.Threading.Thread.Sleep(500);
                 N5182b.FR1_NRTM11_FDD(freqSet);
                 //N5182b.SetFreq(freqSet);
-                N5182b.SetPower(powerSet);
+                //N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(1);
                 N5182b.RFOnOff(1);

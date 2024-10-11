@@ -542,16 +542,26 @@ namespace _5GAutoTool
         // TODO: Phat song sin
         public void CWSignal()
         {
+            string positionCmd = "C:\\test3gpp\\waveforms\\CW_signal.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                api.NR5GWaveformSettings.NRCarriers[0].CarrierType = CarrierType.CW;
-                api.Generate();
-                api.Download();
+                api.OpenSetupFile(positionCmd);
+                string err = api.ReadError();
+                if (!String.IsNullOrEmpty(err))
+                {
+                    Log($"ERROR: {err}", LogLevel.ERROR);
+                }
+                else
+                {
+                    Log("LOG: N5182B load CW_signal successful");
+                    api.Generate();
+                    api.Download();
+                }
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail", LogLevel.ERROR);
+                Log("ERROR: N5182B load CW_signal fail", LogLevel.ERROR);
             }
         }
 
@@ -696,8 +706,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"LOG: N5182B setups frequency {freqSet} Hz");
-                    api.SignalGenerator.Frequency = double.Parse(freqSet);
+                    //Log($"LOG: N5182B setups frequency {freqSet} Hz");
+                    //api.SignalGenerator.Frequency = double.Parse(freqSet);
                     Log("LOG: N5182B load file NRTM11_FDD.scp");
                     api.Generate();
                     api.Download();

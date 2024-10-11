@@ -1505,9 +1505,9 @@ namespace _5GAutoTool
 
         }
 
-        private void GeneralDataSetupRX(string clause, int testingPort, out double attSetVal)
+        public double GeneralDataSetupRX(string clause, int testingPort, out double attSetVal)
         {
-            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }
+            if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return attSetVal; }
             attSetVal = 0;
             //tactTime
             timeStep = DateTime.Now;
@@ -1543,9 +1543,9 @@ namespace _5GAutoTool
             ////update vao frame ATT
             //frmAttenuator.UpdateAttUL(arrAttUL);
 
-            if (measurementBackgroundWorker.CancellationPending) return;
+            if (measurementBackgroundWorker.CancellationPending) return attSetVal;
             System.Threading.Thread.Sleep(1);
-
+            return attSetVal;
             RFSwitchRRUPort("RX", testingPort - 1);
         }
 
