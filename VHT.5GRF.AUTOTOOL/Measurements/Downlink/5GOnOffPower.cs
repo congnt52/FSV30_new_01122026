@@ -50,6 +50,8 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(5000);
                 vsa.SingleSweepOnOff(0);
                 vsa.OnOffMeasurement(Mode, NRTM, out OffPower, out TransPeriod, port);
+                // Kill NRTM before switch next port
+                //bbu.KillHardcode();
 
             }
             catch (Exception ex)

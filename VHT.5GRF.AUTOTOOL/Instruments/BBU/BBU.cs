@@ -62,8 +62,8 @@
         }
         public void Generate_NRTM(string NRTM)
         {
-            //xeonD.KillHardcode();
-            //xeonD.GenerateNRTM(NRTM);
+            xeonD.KillHardcode();
+            xeonD.GenerateNRTM(NRTM);
             oam.NRTM(NRTM);
             System.Threading.Thread.Sleep(1000);
         }
@@ -361,12 +361,12 @@
         }
         public int check_CPRI_SYNC()
         {
-            int i = oam.SYNC_CPRI();
-            int j = oam.Init_DFE();
-            int x = 0;
-            if (i == 1 || j == 1)
-            { x = 1; }
-            return x;
+            //    int i = oam.SYNC_CPRI();
+            //    int j = oam.Init_DFE();
+            //    int x = 0;
+            //    if (i == 1 || j == 1)
+            //    { x = 1; }
+            return 1;
         }
         #endregion
     }

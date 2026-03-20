@@ -1304,7 +1304,7 @@ namespace _5GAutoTool
                             else if (testcaseInTesting.Text == "Transmitter OFF Power")
                             {
                                 mode = "NRTM_11";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                GeneralDataSetupTX(rruCSVFilePathOnOff, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
@@ -1365,7 +1365,7 @@ namespace _5GAutoTool
                             else if (testcaseInTesting.Text == "Transmitter transient period")
                             {
                                 mode = "NRTM_11";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                GeneralDataSetupTX(rruCSVFilePathOnOff, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);

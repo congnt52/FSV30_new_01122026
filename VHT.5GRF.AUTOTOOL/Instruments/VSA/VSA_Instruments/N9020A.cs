@@ -142,6 +142,9 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 SendCommand("CCAR:REF " + freq + "Hz");
                 Log("Set center frequency: " + freq);
+
+                SendCommand("DISP:EVM:WIND3:X:RLEV " + freq);
+                Log("Set window center frequency: " + freq);
             }
             catch (Exception ex)
             {
@@ -395,6 +398,90 @@ namespace _5GAutoTool
                 Log("EVM Measurement: FAIL", LogLevel.ERROR);
             }
         }
+        public void TAEMeas(int port, string NRTM, out string[] tae)
+        {
+            string[] data = new string[] { "Channel Power (dBm)", "Channel Power Active (dBm)", "EVM (%rms)", "EVM Peak (%)", "Freq Error (Hz)", "Symbol Clock Error (ppm)", "IQ Offset (dB)", "Time offset (s)" };
+
+            tae = evmN9020;
+            string freqErr = "";
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                n9020a.WriteString("READ:EVM?", true);
+                System.Threading.Thread.Sleep(4000);
+                object[] n9020A_EVM;
+                n9020A_EVM = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                string[] evmN9020A = new string[]
+                {
+                    n9020A_EVM[0].ToString(),
+                    n9020A_EVM[22].ToString(),
+                    n9020A_EVM[1].ToString(),
+                    n9020A_EVM[2].ToString(),
+                    n9020A_EVM[3].ToString(),
+                    n9020A_EVM[4].ToString(),
+                    n9020A_EVM[5].ToString(),
+                    n9020A_EVM[6].ToString(),
+                };
+                evmN9020[10] = n9020A_EVM[0].ToString();
+                freqErr = n9020A_EVM[3].ToString();
+                mainForm.DLCsvRecord(data, evmN9020A, null, "EVM_FreqError", NRTM, evmN9020A.Length, 0, port);
+                Log("OFDM Power: " + evmN9020[10] + "\n" + "Freq " + freqErr + "\n" + "EVM: " + n9020A_EVM[1].ToString() + "TAE (us): " + n9020A_EVM[6].ToString() );
+            }
+            catch
+            {
+                Log("TAE Measurement: FAIL", LogLevel.ERROR);
+            }
+        }
+        // TODO:
+        // Chon Port 1 lam Ref
+        //  Do Tae cua cac Port khac: Time Offset PortX - Time Offset Port1
+        //
+
+        public void newTAEMeas(string mode, string testmodel, int port, ref string taeref, ref string[] tae)
+        {
+            object[] froffsettmp = new object[] { 0 };
+            //taeref = "0";
+            string taeport;
+            try
+            {
+                string[] data = new string[] { "Channel Power (dBm)", "Channel Power Active (dBm)", "EVM (%rms)", "EVM Peak (%)", "Freq Error (Hz)", "Symbol Clock Error (ppm)", "IQ Offset (dB)", "Time offset (s)", "TAE (ns)" };
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                n9020a.WriteString("READ:EVM?", true);
+
+                froffsettmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                string[] evmN9020A = new string[]
+    {
+                    froffsettmp[0].ToString(),
+                    froffsettmp[22].ToString(),
+                    froffsettmp[1].ToString(),
+                    froffsettmp[2].ToString(),
+                    froffsettmp[3].ToString(),
+                    froffsettmp[4].ToString(),
+                    froffsettmp[5].ToString(),
+                    froffsettmp[6].ToString(),
+    };
+                if (port == 1)
+                {                    
+                    taeref = (froffsettmp[6]).ToString();                   
+                }
+                
+                taeport = froffsettmp[6].ToString();
+                //tae[port] = (double.Parse(taeport) - double.Parse(taeref)).ToString();
+                // unit us
+                tae = new string[] { ((double.Parse(taeport) - double.Parse(taeref)) * 1000000000).ToString() };
+                
+                string froffstart = (froffsettmp[6]).ToString();
+                Log("Time offset: " + froffstart + " s");
+                //Log($"Time Alignment Error: {tae.ToString()} ns");
+                mainForm.DLCsvRecord(data, evmN9020A, tae, mode, testmodel, data.Length - 1, 1, port);
+            }
+            catch
+            {
+                Log("N9020a TAE measurement: FAIL", LogLevel.ERROR);
+            }
+        }
         public void OFDMPower(out string power)
         {
             power = "ERROR";
@@ -565,14 +652,14 @@ namespace _5GAutoTool
                 //Freq
                 string FreqNegative1 = n9020a_SEM[14].ToString();
                 string FreqPositive1 = n9020a_SEM[19].ToString();
-                int Freq1 = Math.Max(Math.Abs(int.Parse(FreqNegative1)), Math.Abs(int.Parse(FreqPositive1)));
+                double Freq1 = Math.Max(Math.Abs(double.Parse(FreqNegative1)), Math.Abs(double.Parse(FreqPositive1)));
                 string FreqNegative2 = n9020a_SEM[24].ToString();
                 string FreqPositive2 = n9020a_SEM[29].ToString();
-                int Freq2 = Math.Max(Math.Abs(int.Parse(FreqNegative2)), Math.Abs(int.Parse(FreqPositive2)));
+                double Freq2 = Math.Max(Math.Abs(double.Parse(FreqNegative2)), Math.Abs(double.Parse(FreqPositive2)));
                 string FreqNegative3 = n9020a_SEM[34].ToString();
                 string FreqPositive3 = n9020a_SEM[39].ToString();
-                int Freq3 = Math.Max(Math.Abs(int.Parse(FreqNegative3)), Math.Abs(int.Parse(FreqPositive3)));
-                int[] Freq = new int[] { Freq1, Freq2, Freq3 };
+                double Freq3 = Math.Max(Math.Abs(double.Parse(FreqNegative3)), Math.Abs(double.Parse(FreqPositive3)));
+                double[] Freq = new double[] { Freq1, Freq2, Freq3 };
                 #endregion
                 Log(absPower1 + "\n" + absPower2 + "\n" + absPower3 + "\n" + absPower4 + "\n" + absPower5 + "\n" + absPower6 + "\n");
                 double tmp1 = Math.Max(double.Parse(limit1), double.Parse(limit2));

@@ -374,19 +374,19 @@ namespace _5GAutoTool
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send("CHG FREQ: CellId=1, absolute_frequency_center=" + Freq + ";");
-                    var header = new OamHeader();
-                    var received = oam.Receive(header);
-                    Data json = JsonConvert.DeserializeObject<Data>(received);
-                    Log("[RECV]: " + json.status);
-                    if (json.status == 0)
-                    {
-                        Log("CLI CHG Freq status: " + Freq + " " + json.status);
-                    }
-                    else
-                    {
-                        Log("CLI CHG Freq status: " + json.status);
-                    }
+                    //oam.Send("CHG FREQ: CellId=1, absolute_frequency_center=" + Freq + ";");
+                    //var header = new OamHeader();
+                    //var received = oam.Receive(header);
+                    //Data json = JsonConvert.DeserializeObject<Data>(received);
+                    //Log("[RECV]: " + json.status);
+                    //if (json.status == 0)
+                    //{
+                    //    Log("CLI CHG Freq status: " + Freq + " " + json.status);
+                    //}
+                    //else
+                    //{
+                    //    Log("CLI CHG Freq status: " + json.status);
+                    //}
                 }
             }
             catch (Exception e)
