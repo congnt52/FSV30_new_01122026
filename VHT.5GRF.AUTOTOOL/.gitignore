@@ -1,0 +1,7 @@
+# ignore file build
+*.exe
+*.dll
+# ignore folder build
+bin/
+obj/
+build/
