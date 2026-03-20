@@ -41,7 +41,7 @@
 
                 if (sameMode != Mode)
                 {
-                    vsa.LoadMeasurementSetup("ACLR_100Mhz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup("ACLR_50Mhz_TDD", setFreq);
                     bbu.Generate_NRTM(NRTM);
                     sameMode = Mode;
                 }

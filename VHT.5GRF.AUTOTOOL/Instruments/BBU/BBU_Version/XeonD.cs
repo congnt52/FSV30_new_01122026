@@ -180,7 +180,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz;" +
                 " ./run_o_du_4t4r_TAE.sh");
                 Log("XEON D: Run TAE data");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -197,8 +197,8 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G;" +
-                "./run_o_du_4t4r_TM1.1.sh");
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz;" +
+                "./run_o_du_TM1.1.sh");
                 Log("XEON D: Run NR-TM11");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
                 GenNRTM.Execute();
@@ -215,7 +215,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM1.2.sh");
                 Log("XEON D: Run NR-TM12");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -233,7 +233,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM2.0.sh");
                 Log("XEON D: Run NR-TM20");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -251,7 +251,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM2.0a.sh");
                 Log("XEON D: Run NR-TM20a");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -269,7 +269,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM3.1.sh");
                 Log("XEON D: Run NR-TM31");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -287,7 +287,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM3.1a.sh");
                 Log("XEON D: Run NR-TM31a");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -305,7 +305,7 @@ namespace _5GAutoTool
             try
             {
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM3.2.sh");
                 Log("XEON D: Run NR-TM32");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -324,7 +324,7 @@ namespace _5GAutoTool
             {
                 if (backgroundWorker_NRTM.CancellationPending) return;
                 string sGeneratNRTestModel = string.Format
-                ("cd /home/test3gpprru/oran/downlinkc6/oran_hardcode_25G/;" +
+                ("cd /nr_sw/test3gpprru/qru/downlinkc6/50mhz/;" +
                 "./run_o_du_4t4r_TM3.3.sh");
                 Log("XEON D: Run NR-TM33");
                 var GenNRTM = xeonD.CreateCommand(sGeneratNRTestModel);
@@ -409,7 +409,7 @@ namespace _5GAutoTool
 
         public void L1sh_Port1(object sender, DoWorkEventArgs e)
         {
-            string Command = string.Format("cd /home/test3gpprru/oran/uplinkc7_25G;" +
+            string Command = string.Format("cd /nr_sw/test3gpprru/qru/uplinkc7_25G;" +
             "./pre_run_l1.sh port1");
             var TransferCardCmd = xeonD.CreateCommand(Command);
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(25);
@@ -428,7 +428,7 @@ namespace _5GAutoTool
         }
         public void L1sh_Port2(object sender, DoWorkEventArgs e)
         {
-            string Command = string.Format("cd /home/test3gpprru/oran/uplinkc7_25G;" +
+            string Command = string.Format("cd /nr_sw/test3gpprru/qru/uplinkc7_25G;" +
             "./pre_run_l1.sh port2");
             var TransferCardCmd = xeonD.CreateCommand(Command);
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(25);
@@ -447,7 +447,7 @@ namespace _5GAutoTool
         }
         public void L1sh_Port3(object sender, DoWorkEventArgs e)
         {
-            string Command = string.Format("cd /home/test3gpprru/oran/uplinkc7_25G;" +
+            string Command = string.Format("cd /nr_sw/test3gpprru/qru/uplinkc7_25G;" +
             "./pre_run_l1.sh port3");
             var TransferCardCmd = xeonD.CreateCommand(Command);
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(25);
@@ -466,7 +466,7 @@ namespace _5GAutoTool
         }
         public void L1sh_Port4(object sender, DoWorkEventArgs e)
         {
-            string Command = string.Format("cd /home/test3gpprru/oran/uplinkc7_25G;" +
+            string Command = string.Format("cd /nr_sw/test3gpprru/qru/uplinkc7_25G;" +
             "./pre_run_l1.sh port4");
             var TransferCardCmd = xeonD.CreateCommand(Command);
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(25);
@@ -487,7 +487,7 @@ namespace _5GAutoTool
         public void ThroughPut(string mode, out string through_put_value)
         {
             through_put_value = "";
-            string Command = string.Format("cd /home/test3gpprru/oran/uplinkc7_25G/testmac;" +
+            string Command = string.Format("cd /nr_sw/test3gpprru/qru/uplinkc7_25G/testmac;" +
             "./l2.sh nSlot=2000 testfile=" + "\"" + "ul_c7/c7_" + mode + ".cfg" + "\"");
             var TransferCardCmd = xeonD.CreateCommand(Command);
             TransferCardCmd.CommandTimeout = TimeSpan.FromSeconds(25);
@@ -571,7 +571,7 @@ namespace _5GAutoTool
             try
             {
                 string Command = string.Format
-                ("cd /home/test3gpprru/uplinkc7/bin/l1/;" +
+                ("cd /nr_sw/test3gpprru/uplinkc7/bin/l1/;" +
                 "./l1.sh -rfmode");
                 var TransferCardCmd = xeonD.CreateCommand(Command);
                 TransferCardCmd.Execute();
@@ -591,7 +591,7 @@ namespace _5GAutoTool
             try
             {
                 string Command = string.Format
-                ("cd /home/test3gpprru/uplinkc7/bin/testmac/;" +
+                ("cd /nr_sw/test3gpprru/uplinkc7/bin/testmac/;" +
                 "./l2.sh --testfile=testmac_tae.cfg");
                 var TransferCardCmd = xeonD.CreateCommand(Command);
                 TransferCardCmd.Execute();

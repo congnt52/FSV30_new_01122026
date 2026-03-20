@@ -1372,7 +1372,7 @@ namespace _5GAutoTool
             string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6)}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}_{passfail.ToUpper()}.png";
             vsa.TakeScreenshot(screenShotFilePath);
             System.Threading.Thread.Sleep(3000);
-            vsa.SingleSweepOnOff(1); //change to Continous Sweep
+            //vsa.SingleSweepOnOff(1); //change to Continous Sweep
         }
         // 22.3.2024 - VSA Store CSV trace
         public void SaveCSVdata(VSA vsa, string testCase, string specName, string port, string freq)
@@ -1483,8 +1483,8 @@ namespace _5GAutoTool
             LogDashedLine($"++++++++ {RRU.CurrentTestingSpec}:Port {testingPort} ++++++++");
             lblStatusProgress_TextChanged(RRU.CurrentTestingSpec + " :Port " + (testingPort));
             //doc csv
-            RRU.ReadATTfromCSVdir(rruCSVFilePathTX, "TX", double.Parse(setFrequency));  //23.7.2024 - dang co van de o ham nay test bo lenh nay di
-            string path = $@"{rruCSVFilePathTX}\TX{testingPort}.csv";
+            RRU.ReadATTfromCSVdir(losspath, "TX", double.Parse(setFrequency));  //23.7.2024 - dang co van de o ham nay test bo lenh nay di
+            string path = $@"{losspath}\TX{testingPort}.csv";
             double.TryParse(setFrequency, out double freq);
             attSetVal = RRU.ReadATTfromCSVFile(path, freq);
 

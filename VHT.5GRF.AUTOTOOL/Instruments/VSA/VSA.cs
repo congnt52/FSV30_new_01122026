@@ -388,18 +388,18 @@ namespace _5GAutoTool
                     //n9020a.LoadTXPower();
                     n9020a.LoadNRTMSetup("NRTM_11");
                 }
-                else if (selectmeasurement == "ACLR_100Mhz_TDD")
+                else if (selectmeasurement == "ACLR_50Mhz_TDD")
                 {
-                    n9020a.LoadACLRSetup("100", "TDD");
+                    n9020a.LoadACLRSetup("50", "TDD");
                 }
                 else if (selectmeasurement == "OBW_100MHz_TDD")
                 {
                     n9020a.LoadOBWSetup("100", "TDD");
                     n9020a.SetFreqCent(Freq);
                 }
-                else if (selectmeasurement == "SEM_100MHz_TDD")
+                else if (selectmeasurement == "SEM_50MHz_TDD")
                 {
-                    n9020a.LoadSEMSetup("100", "TDD");
+                    n9020a.LoadSEMSetup("50", "TDD");
                 }
                 else if (selectmeasurement == "ONOFFPower_100Mhz_3D")
                 {
@@ -719,6 +719,11 @@ namespace _5GAutoTool
                 {
                     n9020a.LoadTransONOFFSetup("100", "3D");
                 }
+                else if (selectmeasurement == "TAE_100Mhz_TDD")
+                {
+                    //n9020a.LoadTransONOFFSetup("50", "3D");
+                    n9020a.LoadNRTMSetup("NRTM_11");
+                }
             }
             else if (instrumentVSA == "N9020B")
             {
@@ -819,6 +824,10 @@ namespace _5GAutoTool
             {
                 Log("VSA select measurement: FAIL! ", LogLevel.ERROR);
             }
+        }
+        public void LoadACLRSetup(string Freq, string mode, string RBW, string setBW)
+        {
+
         }
         public void LoadIMDSetup(string offSet, string Mode, string freq)
         {
@@ -1208,6 +1217,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
+                n9020a.newTAEMeas(mode, TM, port, ref taeref, ref tae);
             }
             else
             {
