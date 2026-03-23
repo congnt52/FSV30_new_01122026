@@ -29,7 +29,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, out string tae)
+        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, string setFreq, string setBW, out string tae)
         {
             tae = "ERROR";
             Mode = "TAE_7D1S2U_100MHz";
@@ -38,7 +38,7 @@ namespace _5GAutoTool
                 if (Mode != sameMode)
                 {
                     vsa.LoadMeasurementSetup("TAE_7D1S2U_100MHz", setFreq);
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 
@@ -53,7 +53,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void NewTAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string att, string setFreq, ref string taeref, ref string[] tae)
+        public void NewTAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string att, string setFreq, string setBW, ref string taeref, ref string[] tae)
         {
             //taeref = "0";
             tae = new string[] { };
@@ -63,7 +63,7 @@ namespace _5GAutoTool
                 if (Mode != sameMode)
                 {
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 

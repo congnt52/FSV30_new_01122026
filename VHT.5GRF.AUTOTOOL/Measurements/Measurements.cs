@@ -75,10 +75,10 @@ namespace _5GAutoTool
         {
             meas5GSEM.SEMMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out absP1, out absP2, out absP3, out semLimit);
         }
-        public void Spur5G(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setRBW, out double?[] spur)
+        public void Spur5G(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setBW, string setRBW, out double?[] spur)
         {
             //meas5GSpur.SpurTest(vsa, mode, NRTM, setAtt, port, setFreq, setRBW, out spur);
-            meas5GSpur.SpurMeasurement(vsa, bbu, mode, NRTM, setAtt, port, setFreq, setRBW, out spur);
+            meas5GSpur.SpurMeasurement(vsa, bbu, mode, NRTM, setAtt, port, setFreq, setBW, setRBW, out spur);
         }
         public void IMDACLR5G(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
         {
@@ -94,13 +94,13 @@ namespace _5GAutoTool
         {
             meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
         }
-        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
+        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, string setBW, out string OnOffPower, out string TransPeriod)
         {
-            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, out OnOffPower, out TransPeriod);
+            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, setBW, out OnOffPower, out TransPeriod);
         }
-        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string Att, string setFreq, ref string taeref, ref string[] TAE)
+        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string Att, string setFreq, string setBW, ref string taeref, ref string[] TAE)
         {
-            meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, ref taeref, ref TAE);
+            meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, setBW, ref taeref, ref TAE);
             //meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
         }
         public void IntraACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, ref double intraACLR)

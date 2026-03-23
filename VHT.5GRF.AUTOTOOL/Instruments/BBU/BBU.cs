@@ -67,6 +67,14 @@
             oam.NRTM(NRTM);
             System.Threading.Thread.Sleep(1000);
         }
+
+        public void Generate_NRTM(string NRTM, string Bandwidth)
+        {
+            xeonD.KillHardcode();
+            xeonD.GenerateNRTM(NRTM);
+            oam.NRTM(NRTM, Bandwidth);
+            System.Threading.Thread.Sleep(1000);
+        }
         public void Generate_TAE()
         {
             xeonD.GenerateNRTM("TAE");

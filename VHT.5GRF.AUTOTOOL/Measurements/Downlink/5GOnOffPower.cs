@@ -30,7 +30,7 @@ namespace _5GAutoTool
         }
         //==============
 
-        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string setAtt, string setFreq, out string OffPower, out string TransPeriod)
+        public void OnOffPowerMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string setAtt, string setFreq, string setBW, out string OffPower, out string TransPeriod)
         {
             OffPower = "ERROR";
             TransPeriod = "ERROR";
@@ -40,7 +40,7 @@ namespace _5GAutoTool
                 if (Mode != sameMode)
                 {
                     vsa.LoadMeasurementSetup("ONOFFPower_100Mhz_3D", setFreq);
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 

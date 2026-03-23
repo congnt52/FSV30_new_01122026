@@ -43,7 +43,7 @@ namespace _5GAutoTool
 
                 if (Mode != sameMode)
                 {
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     vsa.LoadIMDSetup(offSet, "TSE", setFreq);
                     sameMode = Mode;
                 }

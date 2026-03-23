@@ -524,6 +524,65 @@ namespace _5GAutoTool
 
         }
 
+        public void NRTM(string NRTM, string Bandwidth)
+        {
+            string TM = "TM1.1";
+            switch (NRTM)
+            {
+                case "NRTM_11":
+                    TM = "TM1.1";
+                    break;
+                case "NRTM_12":
+                    TM = "TM1.2";
+                    break;
+                case "NRTM_20":
+                    TM = "TM2.0";
+                    break;
+                case "NRTM_20a":
+                    TM = "TM2.0a";
+                    break;
+                case "NRTM_31":
+                    TM = "TM3.1";
+                    break;
+                case "NRTM_31a":
+                    TM = "TM3.1a";
+                    break;
+                case "NRTM_32":
+                    TM = "TM3.2";
+                    break;
+                case "NRTM_33":
+                    TM = "TM3.3";
+                    break;
+            }
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    string cmd = $"TST NRTM: DUId=1, TM={TM}, bandwidth={Bandwidth};";
+                    oam.Send(cmd);
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            Log(item.Sample0 + "\n" + item.Sample1 + "\n" + item.Sample2);
+                        }
+                    }
+                    else
+                    {
+                        Log("CLI NRTM command: FAIL");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
+            }
+
+        }
+
         // TODO: RXSENS function for measuring SEN item
         public void RXSENS(int port, out double TP)
         {

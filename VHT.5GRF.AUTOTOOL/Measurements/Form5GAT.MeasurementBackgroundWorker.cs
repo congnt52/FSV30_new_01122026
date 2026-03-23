@@ -1101,7 +1101,7 @@ namespace _5GAutoTool
 
                                 BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
 
-                                Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, "", out tseRS);
+                                Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, "", out tseRS);
                                 SaveCSVdata(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                 //TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
@@ -1326,7 +1326,7 @@ namespace _5GAutoTool
                                 lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);
                                 Log(testcaseInTesting.Text + " :Port " + testingPort);
                                 Log("Test time: " + (timeout + 1));
-                                Measurement.OnOffPower5G(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, out Result[0], out Result[1]);
+                                Measurement.OnOffPower5G(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, setBandwidth, out Result[0], out Result[1]);
                                 //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 Log("On/Off Power port " + testingPort + ":" + Result[0] + " dBm/MHz");
@@ -1408,7 +1408,7 @@ namespace _5GAutoTool
                                 Log("Test time: " + (timeout + 1));
 
                                 string taeref = taetmp;
-                                Measurement.TAEMeasurement(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, ref taeref, ref Result);
+                                Measurement.TAEMeasurement(VSA, BBU, mode, testingPort, attSetVal.ToString(), setFrequency, setBandwidth, ref taeref, ref Result);
                                 //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 taetmp = taeref;
@@ -2744,7 +2744,7 @@ namespace _5GAutoTool
                                 lblStatusProgress_TextChanged($"{testcaseInTesting.Text} Port {testingPort}");
                                 MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
                                 BBU.TDDMODE("RX_ONLY");
-                                Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out tseRS);
+                                Measurement.Spur5G(VSA, BBU, "Rx-Spurious", NRTM, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, "", out tseRS);
                                 //==============19.2.2024 save screen shot =====================
                                 //TakeScreenshotVSA(VSA, "RX", "Rx-Spurious", $"P{testingPort}", setFrequency);
                                 nRS = -100;

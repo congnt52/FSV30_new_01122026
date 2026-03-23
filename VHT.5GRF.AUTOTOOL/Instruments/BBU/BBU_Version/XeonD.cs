@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
-using Agilent.SA.Vsa;
+//using Agilent.SA.Vsa;
 using SSH = Renci.SshNet;
 using Renci.SshNet.Common;
 
