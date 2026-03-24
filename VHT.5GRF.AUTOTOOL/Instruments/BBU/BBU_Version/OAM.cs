@@ -711,6 +711,38 @@ namespace _5GAutoTool
                 Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
+        // TST RXSENS: DUId=1, NumberSlot=8000, RBOffset=0, bandwidth=50;
+        public void NEW_RXSENS(string Bandwidth, string RBOffset, out string TP)
+        {
+            TP = "";
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    oam.Send($"TST RXSENS: DUId=1, NumberSlot=8000, RBOffset={RBOffset}, bandwidth={Bandwidth};");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP += (item.TP).Substring(1, 5) + " ";//lay theo dung gia tri doc ve
+                        }
+                    }
+                    else
+                    {
+                        Log("command RXSENS: FAIL");
+                    }
+                    Log(TP);
+                }
+            }
+            catch (Exception e)
+            {
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
+            }
+        }
         public void NEW_RXDYN(out string TP)
         {
             TP = "";
@@ -1775,40 +1807,6 @@ namespace _5GAutoTool
                 Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
-
-        public void RXSENS_V2(string Bandwidth, out string TP)
-        {
-            TP = "";
-            try
-            {
-                if (oam.IsConnected)
-                {
-                    string cli = "SHW RXSENS_V2: DUId=1;";
-                    oam.Send(cli);
-                    Log("Send command: " + cli);
-                    var header = new OamHeader();
-                    var received = oam.Receive(header);
-                    Data json = JsonConvert.DeserializeObject<Data>(received);
-                    string json1 = JsonConvert.SerializeObject(json);
-                    if (json.status == 0)
-                    {
-                        foreach (Root item in json.data)
-                        {
-                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
-                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
-                        }
-                    }
-                    else
-                    {
-                        Log("command RXSENS_V2: FAIL", LogLevel.ERROR);
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
-            }
-        }
         public void RXSENS_V3(out string TP)
         {
             TP = "";
@@ -1865,16 +1863,6 @@ namespace _5GAutoTool
                         default:
                             break;
                     }
-
-                    //if (AntPort < 8)
-                    //{
-                    //    ConvertPort = AntPort;
-                    //}
-                    //else
-                    //{
-                    //    ConvertPort = AntPort - 8;
-                    //}
-
                     string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + ";";
                     oam.Send(cli);
                     Log($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort};");
@@ -1900,6 +1888,57 @@ namespace _5GAutoTool
 
             return isSuccess;
         }
+        //TODO: public bool STR_RXSENS_V2(string Bandwitdth, string RBOffset, int AntPort)
+        // Chay theo tung Bandwidth va RBOffset
+        // Syntax: STR RXSENS_V2: DUId=1, AntennaPort=1, RBOffset=0, bandwidth=50;
+        public bool STR_RXSENS_V2(string Bandwidth, string RBOffset, int AntPort)
+        {
+            bool isSuccess = false;
+
+            try
+            {
+                int ConvertPort = 0;
+                string rruType = mainForm.RruType;
+                Log($"PORT={AntPort}, RRU TYPE={rruType}");
+                if (oam.IsConnected)
+                {
+                    switch (rruType)
+                    {
+                        case "8T8R":
+                            ConvertPort = (AntPort % 4 == 0) ? 4 : (AntPort % 4);
+                            break;
+                        case "32T32R":
+                            ConvertPort = (AntPort % 8 == 0) ? 8 : (AntPort % 8);
+                            break;
+                        default:
+                            break;
+                    }
+                    string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + " RBOffset=" + RBOffset + " Bandwidth=" + Bandwidth + ";";
+                    oam.Send(cli);
+                    Log($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort}, RBOffset={RBOffset}, bandwidth={Bandwidth};");
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    string json1 = JsonConvert.SerializeObject(json);
+                    if (json.status == 0)
+                    {
+                        Log("command STR_RXSENS_V2: PASS", LogLevel.SUCCESS);
+                        isSuccess = true;
+                    }
+                    else
+                    {
+                        Log("command STR_RXSENS_V2: FAIL", LogLevel.ERROR);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log("<STR_RXSENS_V2> OAM Exception: " + e.Message, LogLevel.ERROR);
+            }
+
+            return isSuccess;
+        }
+
         public bool STR_RXSENS_V3(int AntPort)
         {
             bool isSuccess = false;

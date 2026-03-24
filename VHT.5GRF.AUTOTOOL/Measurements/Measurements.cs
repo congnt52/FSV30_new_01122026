@@ -144,9 +144,9 @@ namespace _5GAutoTool
 
         #region Methods
         //uplink
-        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, bool isMultiMeas, out double TP)
+        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, bool isMultiMeas, string RBOffset, string Bandwidth, out double TP)
         {
-            return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, isMultiMeas, out TP);
+            return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, isMultiMeas, RBOffset, Bandwidth, out TP);
         }
 
         public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)

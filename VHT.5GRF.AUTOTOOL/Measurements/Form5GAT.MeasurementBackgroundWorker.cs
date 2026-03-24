@@ -2030,6 +2030,9 @@ namespace _5GAutoTool
                                 string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
                                 string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
 
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
                                 VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
@@ -2054,7 +2057,7 @@ namespace _5GAutoTool
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
                                 ProgressLabel($"Measuring Testcase:{testcaseInTesting.Text}, port = {testingPort}...");
-                                double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, out tp);
+                                double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, wsOffsetL, setBandwidth.ToString(), out tp);
                                 if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(strWSPwr)))
                                 {
                                     PassFail = pass;
@@ -2086,6 +2089,9 @@ namespace _5GAutoTool
                                 string strISPwr = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
                                 string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
                                 string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
+                                string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
+                                string isOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
+                                string wsOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2099,7 +2105,7 @@ namespace _5GAutoTool
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
 
-                                Measurement.oneVSGMode(VSG1, BBU, "DR", repeat, strLimMin, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, out tp);
+                                Measurement.oneVSGMode(VSG1, BBU, "DR", repeat, strLimMin, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, wsOffsetL, setBandwidth.ToString(), out tp);
                                 if (tp >= 95)
                                 {
                                     PassFail = pass;

@@ -137,6 +137,12 @@
         {
             return oam.STR_RXSENS_V2(AntPort);
         }
+        //STR_RXSENS_V2(string Bandwitdth, string RBOffset, int AntPort)
+        public bool STR_RXSENS_V2(string Bandwidth, string RBOffset, int AntPort)
+        {
+            return oam.STR_RXSENS_V2(Bandwidth, RBOffset, AntPort);
+        }
+
         public bool STR_RXSENS_V3(int AntPort)
         {
             return oam.STR_RXSENS_V3(AntPort);
@@ -145,6 +151,11 @@
         public void NEW_RXSENS(string RbOffset, out string TP)
         {
             oam.NEW_RXSENS(RbOffset, out TP);
+        }
+
+        public void NEW_RXSENS(string Bandwidth, string RbOffset, out string TP)
+        {
+            oam.NEW_RXSENS(Bandwidth, RbOffset, out TP);
         }
 
         public void RXDYN(int port, out string TP)
