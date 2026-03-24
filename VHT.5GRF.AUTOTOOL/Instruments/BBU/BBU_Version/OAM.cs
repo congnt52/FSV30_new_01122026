@@ -1775,6 +1775,40 @@ namespace _5GAutoTool
                 Log("OAM Exception: " + e.Message, LogLevel.ERROR);
             }
         }
+
+        public void RXSENS_V2(string Bandwidth, out string TP)
+        {
+            TP = "";
+            try
+            {
+                if (oam.IsConnected)
+                {
+                    string cli = "SHW RXSENS_V2: DUId=1;";
+                    oam.Send(cli);
+                    Log("Send command: " + cli);
+                    var header = new OamHeader();
+                    var received = oam.Receive(header);
+                    Data json = JsonConvert.DeserializeObject<Data>(received);
+                    string json1 = JsonConvert.SerializeObject(json);
+                    if (json.status == 0)
+                    {
+                        foreach (Root item in json.data)
+                        {
+                            //TP += Math.Round(double.Parse((item.TP).Substring(1, 5)), 1).ToString() + " ";
+                            TP = (item.TP).Substring(1, 5);//lay theo dung gia tri doc ve
+                        }
+                    }
+                    else
+                    {
+                        Log("command RXSENS_V2: FAIL", LogLevel.ERROR);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log("OAM Exception: " + e.Message, LogLevel.ERROR);
+            }
+        }
         public void RXSENS_V3(out string TP)
         {
             TP = "";
