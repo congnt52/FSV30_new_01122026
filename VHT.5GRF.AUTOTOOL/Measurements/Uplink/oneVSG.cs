@@ -21,7 +21,8 @@ namespace _5GAutoTool
         public oneVSG(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
-            AttenuatorPath = mainForm.isCSVFilePathRX;
+            //AttenuatorPath = mainForm.isCSVFilePathRX;
+            AttenuatorPath = mainForm.wsCSVFilePathRX;            
         }
         string Mode = "";
         public void Reset()
@@ -83,10 +84,11 @@ namespace _5GAutoTool
                 Log($"Expected Power Level: {wantedSignalLevel} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
-                    double initPwr = double.Parse(spec);
+                    double initPwr = double.Parse(setPower);
                     double freq = double.Parse(setFreq);
                     double threshold = FindThresholdLevel(bbu, vsg1, setPort, freq, initPwr, step, RBOffset, Bandwidth, out throughput);
                     writeCSVThroughputValue(mode, setPort, setFreq, threshold.ToString(), throughput, out TP);
+                    tmpPowerThreshold = threshold + double.Parse(setAtt);
                 }
                 else
                 {
@@ -119,14 +121,14 @@ namespace _5GAutoTool
             double factor = 0.0; // -1 => TP at initial Power is Pass, decrease Power Level / 1 => TP at initial Power is Fail, increase Power Level;  
 
             // Read attenuation and set VSG power level
-            string path = $@"{AttenuatorPath}/ISRX{port}.csv";
+            string path = $@"{AttenuatorPath}/RX{port}.csv";
             double attVal = vsg.ReadATTfromCSVFile(path, freq);
             Log($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
-            double currentPowerLevel = initLevel - attVal;
+            double currentPowerLevel = initLevel + attVal;
             vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString());
 
-            double limLow = currentPowerLevel - 0.1 * Math.Abs(initLevel);
-            double limHigh = currentPowerLevel + 0.1 * Math.Abs(initLevel);
+            double limLow = currentPowerLevel - 5.0;
+            double limHigh = currentPowerLevel + 5.0;
 
             // Start TestMac
             bool isRunTM = StartL1TestMac(L1TestMacMode.RXSENS_V2, bbu, port, RBoffset, Bandwidth);
@@ -145,13 +147,14 @@ namespace _5GAutoTool
 
                     //print log
                     DashedLineLog("-----");
-                    Log($"Expected Power Level = {currentPowerLevel + attVal} dBm");
-                    Log($"Set VSG Output Power = {currentPowerLevel}dBm [ATT:{attVal}dB] at frequency = {freq / 1e6}MHz");
+                    Log($"Expected Power Level = {currentPowerLevel - attVal} dBm");
+                    Log($"Attenuator value at frequency {freq} Hz: {attVal}");
+                    Log($"Set VSG Output Power = {currentPowerLevel} dBm");
 
                     //get throughput
                     bbu.RXSENS_V2(out string throughputString);
                     tmpThroughput = GetthroughputFromString(throughputString, port);
-                    string tmpLog = $"Throughput[Port{port}] = {throughput}% at Expected Power Level = {currentPowerLevel + attVal}dBm / frequency = {freq / 1e6} MHz";
+                    string tmpLog = $"Thoughput [Port{port}] = {tmpThroughput}% at Power Level = {currentPowerLevel - attVal}dBm";
 
                     currentTestPass = tmpThroughput >= 95;
 
@@ -183,9 +186,9 @@ namespace _5GAutoTool
                             {
                                 if (currentTestPass)
                                 {
-                                    Log($"At Threshold[Port{port}] = {currentPowerLevel + attVal}dBm, throughput = {throughput}%");
+                                    Log($"At Threshold[Port{port}] = {currentPowerLevel - attVal}dBm, throughput = {throughput}%");
                                     Log("Threshold Investigation done!", LogLevel.SUCCESS);
-                                    threshold = currentPowerLevel + attVal;
+                                    threshold = currentPowerLevel - attVal;
                                     break;
                                 }
                                 else
@@ -197,10 +200,18 @@ namespace _5GAutoTool
                                 }
                             }
                         }
+                        else if (currentTestPass)
+                        {
+                            //giam cong suat
+                            previousTestPass = currentTestPass; 
+                            currentPowerLevel += (factor * step);
+                            repeatCheck = 1;
+                        }
                         else
                         {
+                            //tang cong suat
                             previousTestPass = currentTestPass;
-                            currentPowerLevel += (factor * step);
+                            currentPowerLevel -= (factor * step);
                             repeatCheck = 1;
                         }
                     }

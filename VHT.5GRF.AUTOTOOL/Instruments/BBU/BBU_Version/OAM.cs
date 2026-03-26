@@ -1913,9 +1913,10 @@ namespace _5GAutoTool
                         default:
                             break;
                     }
-                    string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + ConvertPort.ToString() + " RBOffset=" + RBOffset + " Bandwidth=" + Bandwidth + ";";
+                    //STR RXSENS_V2: DUId=1, AntennaPort=0, RBOffset=0, bandwidth=50;
+                    string cli = "STR RXSENS_V2: DUId=1, AntennaPort=" + (ConvertPort - 1).ToString() + ", RBOffset=" + RBOffset + ", bandwidth=" + Bandwidth + ";";
                     oam.Send(cli);
-                    Log($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort}, RBOffset={RBOffset}, bandwidth={Bandwidth};");
+                    Log($"Send command: STR RXSENS_V2: DUId=1, AntennaPort={ConvertPort - 1}, RBOffset={RBOffset}, bandwidth={Bandwidth};");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);
