@@ -2027,6 +2027,7 @@ namespace _5GAutoTool
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
+                                string strWSPwrSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                                 string strRepeat = ReadValueByHeader(testcaseInTesting.Parameters, "repeatNumber");
                                 string strStep = ReadValueByHeader(testcaseInTesting.Parameters, "Step (dB)");
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
@@ -2058,7 +2059,7 @@ namespace _5GAutoTool
                                 System.Threading.Thread.Sleep(1);
                                 ProgressLabel($"Measuring Testcase:{testcaseInTesting.Text}, port = {testingPort}...");
                                 double ReferenceSensitivityThreshold = Measurement.oneVSGMode(VSG1, BBU, "SEN", repeat, strLimMax, stepdB, attSetVal.ToString(), testingPort, strWSPwr, setFrequency, isMultiMeas, wsOffsetL, setBandwidth.ToString(), out tp);
-                                if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(strWSPwr)))
+                                if ((tp >= 95) && (ReferenceSensitivityThreshold <= double.Parse(strWSPwrSpec)))
                                 {
                                     PassFail = pass;
                                 }

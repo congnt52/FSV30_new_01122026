@@ -203,7 +203,8 @@ namespace _5GAutoTool
                         else if (currentTestPass)
                         {
                             //giam cong suat
-                            previousTestPass = currentTestPass; 
+                            previousTestPass = currentTestPass;
+                            Log($"Decrease Power Level {step}dB from {currentPowerLevel} dBm to {currentPowerLevel - step} dBm");
                             currentPowerLevel += (factor * step);
                             repeatCheck = 1;
                         }
@@ -211,6 +212,7 @@ namespace _5GAutoTool
                         {
                             //tang cong suat
                             previousTestPass = currentTestPass;
+                            Log($"Incresae Power Level {step}dB from {currentPowerLevel} dBm to {currentPowerLevel + step} dBm");
                             currentPowerLevel -= (factor * step);
                             repeatCheck = 1;
                         }
