@@ -390,14 +390,14 @@ namespace _5GAutoTool
         }
 
         // TODO: Load Intefering signal 5G NR in ACS at freqSet Hz
-        public void SetACSInterferenceSignal(string freqSet)
+        public void SetACSInterferenceSignal(string freqSet, string BW)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\ACS_DFT-s-OFDM_100RB.scp";
+            string positionCmd = "C:\\test3gpp\\waveforms\\50mhz\\ACS_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file ACS_DFT-s-OFDM_100RB.scp");
+                Log("LOG: N5182B open file ACS_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))

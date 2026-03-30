@@ -555,14 +555,14 @@ public class VSG:IInstrument
             }
         }
         // Load test vector Adjacent Channel Selectivity
-        public void SetACSWaveform(string powerSet, string freqSet)
+        public void SetACSWaveform(string powerSet, string freqSet, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.SetACSInterferenceSignal(freqSet);
+                N5182b.SetACSInterferenceSignal(freqSet, BW);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(1);
