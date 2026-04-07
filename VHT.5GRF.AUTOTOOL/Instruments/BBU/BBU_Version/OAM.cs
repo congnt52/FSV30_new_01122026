@@ -775,14 +775,15 @@ namespace _5GAutoTool
             }
         }
 
-        public void NEW_RXDYN(string RbOffset, out string TP)
+        //TST RXDYN: DUId=1, NumberSlot=8000, RBOffset=0, bandwidth=50;
+        public void NEW_RXDYN(string BW, string RbOffset, out string TP)
         {
             TP = "";
             try
             {
                 if (oam.IsConnected)
                 {
-                    oam.Send($"TST RXDYN: DUId=1, NumberSlot=8000; RBOffset={RbOffset}");
+                    oam.Send($"TST RXDYN: DUId=1, NumberSlot=8000, RBOffset={RbOffset}, bandwidth={BW};");
                     var header = new OamHeader();
                     var received = oam.Receive(header);
                     Data json = JsonConvert.DeserializeObject<Data>(received);

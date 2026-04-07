@@ -2083,6 +2083,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2093,6 +2094,7 @@ namespace _5GAutoTool
                                 string wsOffsetL = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetL");
                                 string isOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "ISNROffsetR");
                                 string wsOffsetH = ReadValueByHeader(testcaseInTesting.Parameters, "WSOffsetR");
+                                string isAwgnSNR = ReadValueByHeader(testcaseInTesting.Parameters, "IS");
 
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
@@ -2131,6 +2133,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2166,8 +2169,8 @@ namespace _5GAutoTool
                                     isFreq = VSG2.SetFrequencyValue.ToString(); //23.2.2024
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
 
@@ -2210,6 +2213,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2258,8 +2262,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                 }
@@ -2279,8 +2283,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
                                 }
 
@@ -2322,6 +2326,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2385,12 +2390,12 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = isFreqLowerFrom;
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                 }
-                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), setBandwidth,out tp);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", wsRbOffset, isRbOffset, isFreqSweep, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), setBandwidth,out tp);
                                 if (tp >= 95 && tp <= 100)
                                 {
                                     PassFail = pass;
@@ -2415,6 +2420,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2465,8 +2471,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
                                 }
                                 if (arrRBoffsetR.Length > 0)
@@ -2510,8 +2516,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
                                 }
                                 if (arrRBoffsetL.Length > 0)
@@ -2567,6 +2573,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2654,6 +2661,7 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
 
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
@@ -2781,6 +2789,8 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
+
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
@@ -2831,8 +2841,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqUpper);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                     VSG3.Alias = "CW";
@@ -2840,6 +2850,7 @@ namespace _5GAutoTool
                                     string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double cwfreq);
                                     double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    VSG3.AttenuatorLevel = cwAttSetVal;
                                     Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
 
@@ -2847,7 +2858,7 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, setBandwidth, out tp);
                                 dataRXIMD[0, testingPort - 1, 0, 2] = tp.ToString();
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2858,8 +2869,8 @@ namespace _5GAutoTool
                                     VSG2.SetFrequencyValue = double.Parse(isFreqLower);
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
-                                    double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
-                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
+                                    VSG2.AttenuatorLevel = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={VSG2.AttenuatorLevel} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                     VSG3.Alias = "CW";
@@ -2867,6 +2878,7 @@ namespace _5GAutoTool
                                     string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double cwfreq);
                                     double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    VSG3.AttenuatorLevel = cwAttSetVal;
                                     Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
 
@@ -2874,7 +2886,7 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "GenIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, setBandwidth, out tp);
                                 dataRXIMD[0, testingPort - 1, 1, 2] = tp.ToString();
 
                                 if (double.Parse(dataRXIMD[0, testingPort - 1, 0, 2]) > double.Parse(dataRXIMD[0, testingPort - 1, 1, 2]))
@@ -2909,6 +2921,8 @@ namespace _5GAutoTool
                             {
                                 VSG1.SetFrequencyValue = double.Parse(setFrequency);
                                 GeneralDataSetupRX(testcaseInTesting.Text, testingPort, out attSetVal);
+                                VSG1.AttenuatorLevel = attSetVal;
+
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 string strWSPwr = ReadValueByHeader(testcaseInTesting.Parameters, "WS");
@@ -2962,6 +2976,7 @@ namespace _5GAutoTool
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
                                     double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    VSG2.AttenuatorLevel = isAttSetVal;
                                     Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
@@ -2977,7 +2992,7 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, out tp);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetR, IS1RBOffsetR, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqUpper, cwFreqUpper, setBandwidth, out tp);
                                 dataRXIMD[1, testingPort - 1, 0, 2] = tp.ToString();
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -2990,6 +3005,7 @@ namespace _5GAutoTool
                                     string path = $@"{isCSVFilePathRX}\ISRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double freq);
                                     double isAttSetVal = VSG2.ReadATTfromCSVFile(path, VSG2.SetFrequencyValue);
+                                    VSG2.AttenuatorLevel = isAttSetVal;
                                     Log($"{VSG2.Alias}: Set ATT_Port{testingPort}={isAttSetVal} dB at f={VSG2.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
@@ -2998,6 +3014,7 @@ namespace _5GAutoTool
                                     string pathCW = $@"{isCSVFilePathRX}\CWRX{testingPort}.csv";
                                     double.TryParse(setFrequency, out double cwfreq);
                                     double cwAttSetVal = VSG3.ReadATTfromCSVFile(path, VSG3.SetFrequencyValue);
+                                    VSG3.AttenuatorLevel = cwAttSetVal;
                                     Log($"{VSG3.Alias}: Set ATT_Port{testingPort}={cwAttSetVal} dB at f={VSG3.SetFrequencyValue / 1e6}MHz");
                                     Log($"{VSG3.Alias}: CSV Path:{VSG3.AttenuatorCSVpath}");
 
@@ -3006,7 +3023,7 @@ namespace _5GAutoTool
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
-                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, out tp);
+                                Measurement.threeVSGMode(VSG1, VSG2, VSG3, BBU, "NBIMD", wsOffsetL, IS1RBOffsetL, stepdB, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqLower, cwFreqLower, setBandwidth, out tp);
                                 dataRXIMD[1, testingPort - 1, 1, 2] = tp.ToString();
 
                                 if (double.Parse(dataRXIMD[1, testingPort - 1, 0, 2]) > double.Parse(dataRXIMD[1, testingPort - 1, 1, 2]))

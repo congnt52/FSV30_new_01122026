@@ -427,19 +427,63 @@ public class VSG:IInstrument
                 m9410a.RFOnOff(1);
             }
         }
-        // TODO: Load test vector Dynamic Range
-        public void SetDRWaveform(string powerSet, string freqSet)
+
+        public void SetPsenWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
-                //System.Threading.Thread.Sleep(500);
-                N5182b.LoadGRFA25(freqSet);
+                //System.Threading.Thread.Sleep(1000);                               
+                N5182b.LoadGFR1A15(freqSet, RBOffset, BW);
+                //N5182b.SetFreq(freqSet); 
                 N5182b.SetPower(powerSet);
-                System.Threading.Thread.Sleep(500);
+
+                System.Threading.Thread.Sleep(1000);
                 N5182b.MODOnOff(1);
                 N5182b.RFOnOff(1);
+            }
+            else if (instrumentVSG == "CMW100")
+            {
+                cmw100.LoadGFR1A15(freqSet, RBOffset);
+                cmw100.SetFreq(freqSet);
+                cmw100.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                cmw100.RFOnOff("ON");
+            }
+            else if (instrumentVSG == "SMW200A")
+            {
+                smw200a.LoadGFR1A15(freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetFreq(1, freqSet);
+                System.Threading.Thread.Sleep(2000);
+                smw200a.SetPower(1, powerSet);
+                System.Threading.Thread.Sleep(500);
+                smw200a.RFOnOff(1, 1);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                string filename = "FRC-A1-5-51rb_7d1s2u_oran.state";
+                m9410a.LoadGFR1A15(freqSet);
+                m9410a.SetFreq(freqSet);
+                m9410a.SetPower(powerSet);
+                System.Threading.Thread.Sleep(500);
+                m9410a.RFOnOff(1);
+            }
+        }
+        // TODO: Load test vector Dynamic Range
+        public void SetDRWaveform(string powerSet, string freqSet)
+        {
+            if (instrumentVSG == "N5182B")
+            {
+                ////N5182b.MODOnOff(0);
+                ////N5182b.RFOnOff(0);
+                ////System.Threading.Thread.Sleep(500);
+                //N5182b.LoadGRFA25(freqSet);
+                //N5182b.SetPower(powerSet);
+                //System.Threading.Thread.Sleep(500);
+                //N5182b.MODOnOff(1);
+                //N5182b.RFOnOff(1);
             }
             else if (instrumentVSG == "CMW100")
             {
@@ -457,14 +501,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetDRWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetDRWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //ystem.Threading.Thread.Sleep(500);
-                N5182b.LoadGRFA25(freqSet, RBOffset);
+                N5182b.LoadGRFA25(freqSet, RBOffset, BW);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(1);
@@ -476,14 +520,14 @@ public class VSG:IInstrument
             }
         }
         // Load test vector In-channel selectivity
-        public void SetICSLowerWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetICSLowerWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
+                N5182b.SetICSInterferenceSignal(freqSet, RBOffset, BW);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -527,14 +571,14 @@ public class VSG:IInstrument
             }
         }
         // Load test vector In-channel selectivity
-        public void SetICSWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetICSWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.SetICSInterferenceSignal(freqSet, RBOffset);
+                N5182b.SetICSInterferenceSignal(freqSet, RBOffset, BW);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -1094,6 +1138,11 @@ public class VSG:IInstrument
                 tmp = true;
             }
             return tmp;
+        }
+
+        public void GetAttValue()
+        {
+            AttenuatorLevel = ReadATTfromCSVFile(AttenuatorCSVpath, SetFrequencyValue);
         }
     }
 }

@@ -77,7 +77,7 @@ namespace _5GAutoTool
                     }
                     else if (mode == "DR")
                     {
-                        vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq);
+                        vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq, RBOffset, Bandwidth);
                     }
                 }
 
@@ -265,7 +265,7 @@ namespace _5GAutoTool
                 }
                 else if (mode == "DR")
                 {
-                    bbu.NEW_RXDYN(RBoffset, out throughput);
+                    bbu.NEW_RXDYN(out throughput);
                 }
             }
             catch (Exception ex)
@@ -288,7 +288,7 @@ namespace _5GAutoTool
                 }
                 else if (mode == "DR")
                 {
-                    bbu.NEW_RXDYN(RBoffset, out throughput);
+                    bbu.NEW_RXDYN(Bandwidth, RBoffset, out throughput);
                 }
             }
             catch (Exception ex)

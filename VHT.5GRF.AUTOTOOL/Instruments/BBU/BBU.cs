@@ -168,9 +168,9 @@
             oam.NEW_RXDYN(out TP);
         }
 
-        public void NEW_RXDYN(string RbOffset, out string TP)
+        public void NEW_RXDYN(string BW, string RbOffset, out string TP)
         {
-            oam.NEW_RXDYN(RbOffset, out TP);
+            oam.NEW_RXDYN(BW, RbOffset, out TP);
         }
         public void StopProcess()
         {

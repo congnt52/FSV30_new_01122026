@@ -49,6 +49,7 @@ namespace _5GAutoTool
             try
             {
                 rfs = new Telnet(ip, port);
+                ShowInfoCommand();
                 rfs.WriteLine(":MN?");
                 Log($"[RFS] [Querry] SEND::MN?");
                 string s = rfs.Read();
