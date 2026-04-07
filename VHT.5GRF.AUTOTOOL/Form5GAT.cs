@@ -1085,7 +1085,7 @@ namespace _5GAutoTool
             string nodeA = "";
             //Quy uoc port bat dau = 0
             if (testcase == "TX") nodeA = "A";
-            if (testcase == "RX") nodeA = "B";
+            if (testcase == "RX") nodeA = "A";
             //he 3 switch
             if (rfSwitch2.Status == "Connected" & rfSwitch3.Status == "Connected")  //05.3.2024 - tam thoi ngat bo kiem tra switch1
             {
