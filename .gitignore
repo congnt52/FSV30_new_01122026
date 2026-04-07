@@ -1,3 +1,10 @@
 *.exe
 bin/Release
 bin/Debug
+
+.vs/
+*.suo
+*.user
+*.vsdix
+*.cache
+*.log
