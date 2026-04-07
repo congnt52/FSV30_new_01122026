@@ -5,7 +5,7 @@ using System.Linq;
 using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading;
-using Agilent.SA.Vsa;
+//using Agilent.SA.Vsa;
 using Newtonsoft.Json.Linq;
 
 namespace _5GAutoTool

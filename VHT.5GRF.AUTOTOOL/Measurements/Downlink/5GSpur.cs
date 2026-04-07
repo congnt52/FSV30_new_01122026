@@ -31,7 +31,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public void SpurMeasurement(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setRBW, out double?[] spur)
+        public void SpurMeasurement(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setBW, string setRBW, out double?[] spur)
         {
             spur = tmp;
             try
@@ -57,7 +57,7 @@ namespace _5GAutoTool
                     {
                         vsa.LoadMeasurementSetup("Spur_100MHz_TDD", setFreq, mode, setRBW);
                         System.Threading.Thread.Sleep(5000);
-                        bbu.Generate_NRTM(NRTM);
+                        bbu.Generate_NRTM(NRTM, setBW);
                         vsa.SingleSweepOnOff(0);
                         System.Threading.Thread.Sleep(1000);
                         vsa.SpurMeasurement(port, setAtt, setFreq, out spur);

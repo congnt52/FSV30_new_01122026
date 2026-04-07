@@ -34,7 +34,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string cwFreq, string Bandwidth, out double TP)
 
         {
             TP = 0;
@@ -49,9 +49,9 @@ namespace _5GAutoTool
             double _isPower = double.Parse(isPowerStr);
             // Cw signal power equal Interferting signal power
             double _cwPower = double.Parse(isPowerStr);
-            double _wsATT = vsg1.Attenuators[setPort - 1];
-            double _isATT = vsg2.Attenuators[setPort - 1];
-            double _cwATT = vsg3.Attenuators[setPort - 1];
+            double _wsATT = vsg1.AttenuatorLevel;
+            double _isATT = vsg2.AttenuatorLevel;
+            double _cwATT = vsg3.AttenuatorLevel;
 
             Log($"{vsg1.Name}: Expected Power Level={_wsPower} dBm\tATT Level={_wsATT} dB");
             Log($"{vsg2.Name}: Expected Power Level={_isPower} dBm\tATT Level={_isATT} dB");
@@ -69,7 +69,7 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 //doc gia tri suy hao cua VSGs
 
-                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
+                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset, Bandwidth);
                 if (mode == "GenIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
                     vsg2.SetGeneralIMDWaveformLower(isPower, isFreq);
@@ -90,7 +90,7 @@ namespace _5GAutoTool
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
                 //bbu.NEW_RXSENS(out throughput);
-                bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
                 writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, isFreq, isPowerStr, cwFreq, isPowerStr, throughput, out TP);
                 //tmpArr = throughput.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 //int index = (setPort-1) % tmpArr.Length;

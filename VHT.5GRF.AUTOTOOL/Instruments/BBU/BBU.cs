@@ -67,6 +67,14 @@
             oam.NRTM(NRTM);
             System.Threading.Thread.Sleep(1000);
         }
+
+        public void Generate_NRTM(string NRTM, string Bandwidth)
+        {
+            xeonD.KillHardcode();
+            xeonD.GenerateNRTM(NRTM);
+            oam.NRTM(NRTM, Bandwidth);
+            System.Threading.Thread.Sleep(1000);
+        }
         public void Generate_TAE()
         {
             xeonD.GenerateNRTM("TAE");
@@ -129,6 +137,12 @@
         {
             return oam.STR_RXSENS_V2(AntPort);
         }
+        //STR_RXSENS_V2(string Bandwitdth, string RBOffset, int AntPort)
+        public bool STR_RXSENS_V2(string Bandwidth, string RBOffset, int AntPort)
+        {
+            return oam.STR_RXSENS_V2(Bandwidth, RBOffset, AntPort);
+        }
+
         public bool STR_RXSENS_V3(int AntPort)
         {
             return oam.STR_RXSENS_V3(AntPort);
@@ -137,6 +151,11 @@
         public void NEW_RXSENS(string RbOffset, out string TP)
         {
             oam.NEW_RXSENS(RbOffset, out TP);
+        }
+
+        public void NEW_RXSENS(string Bandwidth, string RbOffset, out string TP)
+        {
+            oam.NEW_RXSENS(Bandwidth, RbOffset, out TP);
         }
 
         public void RXDYN(int port, out string TP)
@@ -149,9 +168,9 @@
             oam.NEW_RXDYN(out TP);
         }
 
-        public void NEW_RXDYN(string RbOffset, out string TP)
+        public void NEW_RXDYN(string BW, string RbOffset, out string TP)
         {
-            oam.NEW_RXDYN(RbOffset, out TP);
+            oam.NEW_RXDYN(BW, RbOffset, out TP);
         }
         public void StopProcess()
         {

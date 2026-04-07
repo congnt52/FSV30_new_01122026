@@ -38,7 +38,7 @@ namespace _5GAutoTool
                 if (Mode != sameMode)
                 {
                     vsa.LoadMeasurementSetup(Mode, setFreq);
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 

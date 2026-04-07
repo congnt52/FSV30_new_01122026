@@ -21,7 +21,8 @@ namespace _5GAutoTool
         public oneVSG(Form5GAT mMainForm)
         {
             mainForm = mMainForm;
-            AttenuatorPath = mainForm.isCSVFilePathRX;
+            //AttenuatorPath = mainForm.isCSVFilePathRX;
+            AttenuatorPath = mainForm.wsCSVFilePathRX;            
         }
         string Mode = "";
         public void Reset()
@@ -45,7 +46,7 @@ namespace _5GAutoTool
             log.Log(title, LogLevel.DASH);
         }
         //==============
-        public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq,bool isMultiMeas, out double TP)
+        public double Measurement(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, bool isMultiMeas, string RBOffset, string Bandwidth, out double TP)
         {
             TP = -1;
             string throughput = "";
@@ -76,21 +77,23 @@ namespace _5GAutoTool
                     }
                     else if (mode == "DR")
                     {
-                        vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq);
+                        vsg1.SetDRWaveform(tmpPowerThreshold.ToString(), setFreq, RBOffset, Bandwidth);
                     }
                 }
 
                 Log($"Expected Power Level: {wantedSignalLevel} dBm");
                 if (step > 0.0) // Do throughput theo step
                 {
-                    double initPwr = double.Parse(spec);
+                    double initPwr = double.Parse(setPower);
                     double freq = double.Parse(setFreq);
-                    double threshold = FindThresholdLevel(bbu, vsg1, setPort, freq, initPwr, step, out throughput);
+                    double threshold = FindThresholdLevel(bbu, vsg1, setPort, freq, initPwr, step, RBOffset, Bandwidth, out throughput);
                     writeCSVThroughputValue(mode, setPort, setFreq, threshold.ToString(), throughput, out TP);
+                    tmpPowerThreshold = threshold + double.Parse(setAtt);
                 }
                 else
                 {
-                    throughput = GetThroughput(bbu, mode, currPort.StreamIndex);
+                    //throughput = GetThroughput(bbu, mode, currPort.StreamIndex);
+                    throughput = GetThroughput(bbu, mode, RBOffset, currPort.StreamIndex, Bandwidth);
                     writeCSVThroughputValue(mode, setPort, setFreq, wantedSignalLevel.ToString(), throughput, out TP);
                     if(isMultiMeas)
                     {
@@ -106,7 +109,7 @@ namespace _5GAutoTool
             return tmpPowerThreshold - double.Parse(setAtt);
         }
 
-        public double FindThresholdLevel(BBU bbu, VSG vsg, int port, double freq, double initLevel, double step, out string throughput)
+        public double FindThresholdLevel(BBU bbu, VSG vsg, int port, double freq, double initLevel, double step, string RBoffset, string Bandwidth, out string throughput)
         {
             throughput = "";
             double tmpThroughput = -1;
@@ -118,17 +121,17 @@ namespace _5GAutoTool
             double factor = 0.0; // -1 => TP at initial Power is Pass, decrease Power Level / 1 => TP at initial Power is Fail, increase Power Level;  
 
             // Read attenuation and set VSG power level
-            string path = $@"{AttenuatorPath}/ISRX{port}.csv";
+            string path = $@"{AttenuatorPath}/RX{port}.csv";
             double attVal = vsg.ReadATTfromCSVFile(path, freq);
             Log($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
-            double currentPowerLevel = initLevel - attVal;
+            double currentPowerLevel = initLevel + attVal;
             vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString());
 
-            double limLow = currentPowerLevel - 0.1 * Math.Abs(initLevel);
-            double limHigh = currentPowerLevel + 0.1 * Math.Abs(initLevel);
+            double limLow = currentPowerLevel - 5.0;
+            double limHigh = currentPowerLevel + 5.0;
 
             // Start TestMac
-            bool isRunTM = StartL1TestMac(L1TestMacMode.RXSENS_V2, bbu, port);
+            bool isRunTM = StartL1TestMac(L1TestMacMode.RXSENS_V2, bbu, port, RBoffset, Bandwidth);
             DashedLineLog("--- Start PSens Threshold Investigation ---");
             System.Threading.Timer timerSequence = new System.Threading.Timer(TimeCycle, null, 0, 800);
             while (isRunTM && currentPowerLevel >= limLow && currentPowerLevel <= limHigh)
@@ -144,13 +147,14 @@ namespace _5GAutoTool
 
                     //print log
                     DashedLineLog("-----");
-                    Log($"Expected Power Level = {currentPowerLevel + attVal} dBm");
-                    Log($"Set VSG Output Power = {currentPowerLevel}dBm [ATT:{attVal}dB] at frequency = {freq / 1e6}MHz");
+                    Log($"Expected Power Level = {currentPowerLevel - attVal} dBm");
+                    Log($"Attenuator value at frequency {freq} Hz: {attVal}");
+                    Log($"Set VSG Output Power = {currentPowerLevel} dBm");
 
                     //get throughput
                     bbu.RXSENS_V2(out string throughputString);
                     tmpThroughput = GetthroughputFromString(throughputString, port);
-                    string tmpLog = $"Throughput[Port{port}] = {throughput}% at Expected Power Level = {currentPowerLevel + attVal}dBm / frequency = {freq / 1e6} MHz";
+                    string tmpLog = $"Thoughput [Port{port}] = {tmpThroughput}% at Power Level = {currentPowerLevel - attVal}dBm";
 
                     currentTestPass = tmpThroughput >= 95;
 
@@ -182,9 +186,9 @@ namespace _5GAutoTool
                             {
                                 if (currentTestPass)
                                 {
-                                    Log($"At Threshold[Port{port}] = {currentPowerLevel + attVal}dBm, throughput = {throughput}%");
+                                    Log($"At Threshold[Port{port}] = {currentPowerLevel - attVal}dBm, throughput = {throughput}%");
                                     Log("Threshold Investigation done!", LogLevel.SUCCESS);
-                                    threshold = currentPowerLevel + attVal;
+                                    threshold = currentPowerLevel - attVal;
                                     break;
                                 }
                                 else
@@ -196,10 +200,20 @@ namespace _5GAutoTool
                                 }
                             }
                         }
+                        else if (currentTestPass)
+                        {
+                            //giam cong suat
+                            previousTestPass = currentTestPass;
+                            Log($"Decrease Power Level {step}dB from {currentPowerLevel} dBm to {currentPowerLevel - step} dBm");
+                            currentPowerLevel += (factor * step);
+                            repeatCheck = 1;
+                        }
                         else
                         {
+                            //tang cong suat
                             previousTestPass = currentTestPass;
-                            currentPowerLevel += (factor * step);
+                            Log($"Incresae Power Level {step}dB from {currentPowerLevel} dBm to {currentPowerLevel + step} dBm");
+                            currentPowerLevel -= (factor * step);
                             repeatCheck = 1;
                         }
                     }
@@ -251,7 +265,30 @@ namespace _5GAutoTool
                 }
                 else if (mode == "DR")
                 {
-                    bbu.NEW_RXDYN(RBoffset, out throughput);
+                    bbu.NEW_RXDYN(out throughput);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log($"Cannot get throughput! {ex.Message}", LogLevel.ERROR);
+                throw;
+            }
+            return throughput;
+        }
+
+        // TODO: GetThroughput with RBOffset, Bandwidth
+        public string GetThroughput(BBU bbu, string mode, string RBoffset, int setPort, string Bandwidth)
+        {
+            string throughput = "";
+            try
+            {
+                if (mode == "SEN")
+                {
+                    bbu.NEW_RXSENS(Bandwidth, RBoffset, out throughput);
+                }
+                else if (mode == "DR")
+                {
+                    bbu.NEW_RXDYN(Bandwidth, RBoffset, out throughput);
                 }
             }
             catch (Exception ex)
@@ -389,6 +426,87 @@ namespace _5GAutoTool
                         countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
                         Log($"Waiting for {tm} restart again");
                         startL1 = bbu.STR_RXSENS_V2(port);
+                    }
+
+                    if (startL1)
+                    {
+                        Log("Setting Measurement Environment...");
+                        //waiting for 25s to restart L1TestMac again
+                        countdownTimerInSecond(20, $"Waiting for preseting {tm}");
+                        while (!bbu.VALIDATEFILEOUT_RXSENS_V2())
+                        {
+                            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                            {
+                                break;
+                            }
+                            System.Threading.Thread.Sleep(1);
+                        }
+                        Log("Start Measurement!");
+                        isStart = true;
+                    }
+                    else
+                    {
+                        Log($"Cannot start {tm}", LogLevel.ERROR);
+                        isStart = false;
+                    }
+                    return isStart;
+                case L1TestMacMode.RXSENS_V3:
+                    startL1 = bbu.STR_RXSENS_V3(port);
+                    if (!startL1)
+                    {
+                        bbu.STOP_L1TESTMAC_V3();
+                        //waiting for 30s to restart L1TestMac again
+                        countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
+                        Log($"Waiting for {tm} restart again");
+                        startL1 = bbu.STR_RXSENS_V3(port);
+                    }
+
+                    if (startL1)
+                    {
+                        Log("Setting Measurement Environment...");
+                        //waiting for 25s to restart L1TestMac again
+                        countdownTimerInSecond(20, $"Waiting for preseting {tm}");
+                        while (!bbu.VALIDATEFILEOUT_RXSENS_V3())
+                        {
+                            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                            {
+                                break;
+                            }
+                            System.Threading.Thread.Sleep(1);
+                        }
+                        Log("Start Measurement!");
+                        isStart = true;
+                    }
+                    else
+                    {
+                        Log($"Cannot start {tm}", LogLevel.ERROR);
+                        isStart = false;
+                    }
+                    return isStart;
+                default:
+                    return false;
+            }
+        }
+
+        public bool StartL1TestMac(L1TestMacMode tm, BBU bbu, int port, string RBoffset, string Bandwidth)
+        {
+            bool isStart;
+            bool startL1;
+
+            switch (tm)
+            {
+                case L1TestMacMode.RXSEN:
+                    return true;
+                case L1TestMacMode.RXSENS_V2:
+                    //string Bandwidth, string RBOffset
+                    startL1 = bbu.STR_RXSENS_V2(Bandwidth, RBoffset, port);
+                    if (!startL1)
+                    {
+                        bbu.STOP_L1TESTMAC();
+                        //waiting for 30s to restart L1TestMac again
+                        countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
+                        Log($"Waiting for {tm} restart again");
+                        startL1 = bbu.STR_RXSENS_V2(Bandwidth, RBoffset, port);
                     }
 
                     if (startL1)

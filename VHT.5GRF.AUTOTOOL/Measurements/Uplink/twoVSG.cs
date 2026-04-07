@@ -49,7 +49,7 @@ namespace _5GAutoTool
         /// THỰC HIỆN CÁC BÀI ĐO CHƯỜNG 7 SỬ DỤNG 1 VSG TẠO TÍN HIỆU WANTED VÀ 1 VSG TẠO TÍN HIỆU NHIỄU
         /// Bao gồm các bài đo: ACS, ICS, NBB, INB, OOB
         /// </summary>   
-        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
+        public void Measurement(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPowerStr, string wsFreq, string isPowerStr, string isFreq, string isLowerFreqRange, string isUpperFreqRange, string Bandwidth, out double TP)
         {
             TP = -1;
             string throughput = "ERROR";
@@ -63,13 +63,15 @@ namespace _5GAutoTool
             //double _setAtt = double.Parse(setAtt);
             double _wsPower = double.Parse(wsPowerStr);
             double _isPower = double.Parse(isPowerStr);
-            double _wsATT = vsg1.Attenuators[setPort - 1];
+            //double _wsATT = vsg1.Attenuators[setPort - 1];
+            double _wsATT = vsg1.AttenuatorLevel;
             Log($"{vsg1.Name}: Expected Power Level={_wsPower}dBm, ATT_Port{setPort} Level={_wsATT}dB");
             string wsPower = (_wsPower + _wsATT).ToString("N3"); //công suất tai cong output cua VSG1 WS
 
             if (mode != "OOB2" && mode != "OOB1" && mode != "INB2")
             {
-                double _isATT = vsg2.Attenuators[setPort - 1];
+                //double _isATT = vsg2.Attenuators[setPort - 1];
+                double _isATT = vsg2.AttenuatorLevel;
                 Log($"{vsg2.Alias}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
                 isPower = (_isPower + _isATT).ToString("N3"); //công suất tai cong output cua VSG2 IS - 3 numerics
             }
@@ -96,27 +98,27 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1);
                 //Generate wanted signal_Chung cho tất cả các bài
                 //vsg1.SetPsenWaveform(wsPower, wsFreq);
-                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset);
+                vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset, Bandwidth);
                 vsg1.OnOffSignal(1);
                 //vsg2.OnOffSignal(1);
                 //Generate inferrence signal
                 switch (mode)
                 {
                     case "ACS":
-                        vsg2.SetACSWaveform(isPower, isFreq);
-                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
+                        vsg2.SetACSWaveform(isPower, isFreq, Bandwidth);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM";
                         vsg1.setParameter(1, wsPower, wsFreq);
                         vsg2.setParameter(2, isPower, isFreq);
-                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                        bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
                     case "ICS":
-                        vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset);
-                        vsg2.TypeOfSignal = "DFT-s-OFDM_50RBs";
+                        vsg2.SetICSWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM";
                         vsg1.setParameter(1, wsPower, wsFreq); //smw200a 
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
-                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                        bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
@@ -126,7 +128,7 @@ namespace _5GAutoTool
                         vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
                         vsg1.setParameter(1, wsPower, wsFreq); //smw200a
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
-                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                        bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;
@@ -159,7 +161,7 @@ namespace _5GAutoTool
                         //System.Threading.Thread.Sleep(2000);
                         vsg2.setParameter(2, isPower, isFreq);
                         vsg2.TypeOfSignal = "DFT-s-OFDM_1RB";
-                        bbu.NEW_RXSENS(WsRBOffset, out throughput);
+                        bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
                         //26.2.2024 - sua code
                         writeCSVThroughputValue(mode, setPort, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, throughput, out TP);
                         break;

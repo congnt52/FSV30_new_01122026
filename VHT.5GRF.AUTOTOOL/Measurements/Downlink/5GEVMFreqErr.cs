@@ -52,7 +52,7 @@
                 if (NRTM != oldNRTM)
                 {
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
-                    bbu.Generate_NRTM(NRTM);
+                    bbu.Generate_NRTM(NRTM, setBW);
                     oldNRTM = NRTM;
                 }
 

@@ -75,10 +75,10 @@ namespace _5GAutoTool
         {
             meas5GSEM.SEMMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out absP1, out absP2, out absP3, out semLimit);
         }
-        public void Spur5G(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setRBW, out double?[] spur)
+        public void Spur5G(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setBW, string setRBW, out double?[] spur)
         {
             //meas5GSpur.SpurTest(vsa, mode, NRTM, setAtt, port, setFreq, setRBW, out spur);
-            meas5GSpur.SpurMeasurement(vsa, bbu, mode, NRTM, setAtt, port, setFreq, setRBW, out spur);
+            meas5GSpur.SpurMeasurement(vsa, bbu, mode, NRTM, setAtt, port, setFreq, setBW, setRBW, out spur);
         }
         public void IMDACLR5G(VSA vsa, VSG vsg1, BBU bbu, int port, string NRTM, string setAtt, string setFreq, string setBW, string offSet, string isPower, out double IMDACLR)
         {
@@ -94,13 +94,13 @@ namespace _5GAutoTool
         {
             meas5GIMDTSE.IMDTSEmissionMeasurement(vsa, vsg1, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, offSet, isPower, out imdTSE);
         }
-        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, out string OnOffPower, out string TransPeriod)
+        public void OnOffPower5G(VSA vsa, BBU bbu, string NRTM, int j, string setAtt, string setFreq, string setBW, out string OnOffPower, out string TransPeriod)
         {
-            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, out OnOffPower, out TransPeriod);
+            meas5GOnOff.OnOffPowerMeasurement(vsa, bbu, NRTM, j, setAtt, setFreq, setBW, out OnOffPower, out TransPeriod);
         }
-        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string Att, string setFreq, ref string taeref, ref string[] TAE)
+        public void TAEMeasurement(VSA vsa, BBU bbu, string NRTM, int port, string Att, string setFreq, string setBW, ref string taeref, ref string[] TAE)
         {
-            meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, ref taeref, ref TAE);
+            meas5GTAE.NewTAEMeasurement(vsa, bbu, NRTM, port, Att, setFreq, setBW, ref taeref, ref TAE);
             //meas5GTAE.TAEMeasurement(vsa, bbu, NRTM, Att, setFreq, out TAE);
         }
         public void IntraACLR5G(VSA vsa, VSG vsg1, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, string isPower, ref double intraACLR)
@@ -144,9 +144,9 @@ namespace _5GAutoTool
 
         #region Methods
         //uplink
-        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, bool isMultiMeas, out double TP)
+        public double oneVSGMode(VSG vsg1, BBU bbu, string mode, int repeatNumber, string spec, double step, string setAtt, int setPort, string setPower, string setFreq, bool isMultiMeas, string RBOffset, string Bandwidth, out double TP)
         {
-            return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, isMultiMeas, out TP);
+            return meas5GoneVSG.Measurement(vsg1, bbu, mode, repeatNumber, spec, step, setAtt, setPort, setPower, setFreq, isMultiMeas, RBOffset, Bandwidth, out TP);
         }
 
         public void oneVSGModeCharacterise(VSG vsg1, BBU bbu, string mode, double step, string setAtt, int setPort, string setPower, string setFreq, out double TP)
@@ -154,14 +154,14 @@ namespace _5GAutoTool
             meas5GoneVSG.InvestigateReciver5GCharacteristic(vsg1, bbu, mode, step, setAtt, setPort, setPower, setFreq, out TP);
         }
 
-        public void twoVSGMode(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, string isLowerFreqRange, string isUpperFreqRange, out double TP)
+        public void twoVSGMode(VSG vsg1, VSG vsg2, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string isFreq, string isLowerFreqRange, string isUpperFreqRange, string isBandwidth, out double TP)
         {
-            meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, isLowerFreqRange, isUpperFreqRange, out TP);
+            meas5GtwoVSG.Measurement(vsg1, vsg2, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, isFreq, isLowerFreqRange, isUpperFreqRange, isBandwidth, out TP);
         }
 
-        public void threeVSGMode(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, out double TP)
+        public void threeVSGMode(VSG vsg1, VSG vsg2, VSG vsg3, BBU bbu, string mode, string WsRBOffset, string IsRBOffset, double step, string setAtt, int setPort, string wsPower, string wsFreq, string isPower, string is1Freq, string is2Freq, string Bandwidth, out double TP)
         {
-            meas5GthreeVSG.Measurement(vsg1, vsg2, vsg3, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, is1Freq, is2Freq, out TP);
+            meas5GthreeVSG.Measurement(vsg1, vsg2, vsg3, bbu, mode, WsRBOffset, IsRBOffset, step, setAtt, setPort, wsPower, wsFreq, isPower, is1Freq, is2Freq, Bandwidth, out TP);
         }
 
         // calib tool tx

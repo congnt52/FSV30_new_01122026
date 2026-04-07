@@ -1544,9 +1544,9 @@ namespace _5GAutoTool
             //frmAttenuator.UpdateAttUL(arrAttUL);
 
             if (measurementBackgroundWorker.CancellationPending) return attSetVal;
-            System.Threading.Thread.Sleep(1);
-            return attSetVal;
+            System.Threading.Thread.Sleep(1);            
             RFSwitchRRUPort("RX", testingPort - 1);
+            return attSetVal;
         }
 
     }
