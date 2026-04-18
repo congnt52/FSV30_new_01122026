@@ -2342,7 +2342,12 @@ namespace _5GAutoTool
                                 string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
                                 string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
+                                //17042026
+                                string ISSweepRange = ReadValueByHeader(testcaseInTesting.Parameters, "ISSweepRange(MHz)");
+                                string SweepStep = ReadValueByHeader(testcaseInTesting.Parameters, "SweepStep(MHz)");
 
+                                string[] SweepRange = ISSweepRange.Split('-');
+                                ///
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
                                 int.TryParse(strRepeat, out int repeat);
@@ -2361,11 +2366,12 @@ namespace _5GAutoTool
                                 Log($"Delta FOOB: {deltaFoobMHz} MHz");
                                 double.TryParse(setFrequency, out double tmpFc);  //in Hz                                  
                                                                                   //define temp variables to store the worst case
-                                double isFrequencyMinL = 0;
-                                double isFrequencyMinR = 0;
-                                double isThroughputMinL = 110;
-                                double isThroughputMinR = 110;
-                                double isFreqSweep = 1e6; //sweep 1MHz
+                                //double isFrequencyMinL = 0;
+                                //double isFrequencyMinR = 0;
+                                //double isThroughputMinL = 110;
+                                //double isThroughputMinR = 110;
+                                //double.TryParse(SweepStep, out double isFreqSweep); //sweep 1MHz
+                                double isFreqSweep = double.Parse(SweepStep) * 1e6;
 
                                 //Left side
                                 //WS set RbOffset = 223 => TBD
@@ -2375,11 +2381,11 @@ namespace _5GAutoTool
                                 double isLowerOffset = double.Parse(isOffsetL) * 1e6; //=30MHz = 30*1e6 Hz
                                 double isUpperOffset = double.Parse(isOffsetR) * 1e6;
                                 double isFreqLowerTo = double.Parse(setFrequency) - double.Parse(setBandwidth) * 1e6 / 2 - isLowerOffset;
-                                double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;
+                                double isFreqLowerFrom = RRU.ChannelBWBottom - delta_Foob;                                
                                 double isFreqUpperFrom = double.Parse(setFrequency) + double.Parse(setBandwidth) * 1e6 / 2 + isUpperOffset;
-                                //double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
-
-                                double isFreq = isFreqLowerFrom;
+                                double isFreqUpperTo = RRU.ChannelBWTop + delta_Foob;
+                                
+                                double isFreqStart = isFreqLowerFrom;
                                 string wsRbOffset = wsOffsetL;
                                 string isRbOffset = IS1RBOffsetL;
 
@@ -2395,7 +2401,7 @@ namespace _5GAutoTool
                                     Log($"{VSG2.Alias}: CSV Path:{VSG2.AttenuatorCSVpath}");
 
                                 }
-                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB", wsRbOffset, isRbOffset, isFreqSweep, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreq.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), setBandwidth,out tp);
+                                Measurement.twoVSGMode(VSG1, VSG2, BBU, "INB2", wsRbOffset, isRbOffset, isFreqSweep, attSetVal.ToString(), testingPort, wsPower, setFrequency, isPower, isFreqStart.ToString(), isFreqLowerTo.ToString(), isFreqUpperFrom.ToString(), setBandwidth,out tp);
                                 if (tp >= 95 && tp <= 100)
                                 {
                                     PassFail = pass;

@@ -73,7 +73,7 @@ namespace _5GAutoTool
                 {
                     if (mode == "SEN")
                     {
-                        vsg1.SetPsenWaveform(tmpPowerThreshold.ToString(), setFreq);
+                        vsg1.SetPsenWaveform(tmpPowerThreshold.ToString(), setFreq, RBOffset, Bandwidth);
                     }
                     else if (mode == "DR")
                     {

@@ -89,9 +89,9 @@ namespace _5GAutoTool
             L1TestMacV2Start = false;
             L1TestMacV3Start = false;
 
-            string isType = null;
-            double _isFreqLimitLeft = mainForm.channelBWLower - mainForm.deltaFoobValue;
-            double _isFreqLimitRight = mainForm.channelBWUpper + mainForm.deltaFoobValue;
+            //string isType = null;
+            double _isFreqLimitLeft = mainForm.RRU.ChannelBWBottom - mainForm.deltaFoobValue;
+            double _isFreqLimitRight = mainForm.RRU.ChannelBWTop + mainForm.deltaFoobValue;
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -124,8 +124,8 @@ namespace _5GAutoTool
                         break;
                     case "INB":
                         //vsg2.SetIBBWaveform(isPower, isFreq);
-                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM";
+                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                         vsg1.setParameter(1, wsPower, wsFreq); //smw200a
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
                         bbu.NEW_RXSENS(Bandwidth, WsRBOffset, out throughput);
@@ -134,26 +134,26 @@ namespace _5GAutoTool
                         break;
                     case "INB2":
                         //measuring INB with TM run continuosly in xx (s)
-                        vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset);
+                        vsg2.TypeOfSignal = "DFT-s-OFDM";
+                        vsg2.SetIBBWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                         vsg1.setParameter(1, wsPower, wsFreq); //smw200a                      
                         vsg2.setParameter(2, isPower, isFreq); //smw200a
-                        inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), out TP);
+                        inbMeasurementInSequence(bbu, vsg2, mode, setPort, step, 10000, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, _isFreqLimitLeft.ToString(), isLowerFreqRange, isUpperFreqRange, _isFreqLimitRight.ToString(), Bandwidth, out TP);
                         break;
                     case "NBB":
                         if (vsg2.Model != "SMW200A")
                         {
-                            vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
+                            vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                         }
                         else
                         {
                             if (double.Parse(wsFreq) < double.Parse(isFreq)) //Nhieu ben phai
                             {
-                                vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset);
+                                vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                             }
                             else
                             {
-                                vsg2.SetNBBLowerWaveform(isPower, isFreq, IsRBOffset); //nhieu ben trai
+                                vsg2.SetNBBLowerWaveform(isPower, isFreq, IsRBOffset, Bandwidth); //nhieu ben trai
                             }
                         }
                         //vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);
@@ -227,7 +227,7 @@ namespace _5GAutoTool
 
         }
         //bai do inband theo phuong an chay TM lien tuc - 01.03.2024
-        private void inbMeasurementInSequence(BBU bbu, VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq, string isPower, string IsRBOffset, string isLowerFreqFrom, string isLowerFreqTo, string isUpperFreqFrom, string isUpperFreqTo, out double TP)
+        private void inbMeasurementInSequence(BBU bbu, VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq, string isPower, string IsRBOffset, string isLowerFreqFrom, string isLowerFreqTo, string isUpperFreqFrom, string isUpperFreqTo, string BW, out double TP)
         {
             TP = -1;
             double minTP = -1; //out of range 0-100            
@@ -253,14 +253,14 @@ namespace _5GAutoTool
             if (runningMode)
             {
                 //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
-                L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);
+                L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
                     bbu.STOP_L1TESTMAC_V3();
                     //waiting for 30s to restart L1TestMac again
                     countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                    L1TestMacV3Start = bbu.STR_RXSENS_V3(currPort.StreamIndex);
+                    L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
                 }
                 //start RxSen_V2 fail => Dung do
                 if (L1TestMacV3Start)
@@ -268,7 +268,7 @@ namespace _5GAutoTool
                     Log("Setting Measurement Environment...");
                     //waiting for 25s to restart L1TestMac again
                     countdownTimerInSecond(25, "Waiting for preseting Testmac");
-                    while (!bbu.VALIDATEFILEOUT_RXSENS_V3())  //sua thanh V3 sau khi update OAM
+                    while (!bbu.VALIDATEFILEOUT_RXSENS_V2())  //sua thanh V3 sau khi update OAM
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending)
                         {
@@ -313,7 +313,7 @@ namespace _5GAutoTool
                                 System.Threading.Thread.Sleep(1);
 
                                 //Đọc throughput về
-                                bbu.RXSENS_V3(out throughput); //sua sau khi update OAM
+                                bbu.RXSENS_V2(out throughput); //sua sau khi update OAM
                                 System.Threading.Thread.Sleep(1);
                                 double tempTP = GetthroughputFromString(throughput, setPort);
                                 if ((tempTP >= 95 && tempTP <= 100) || testCount == 3)

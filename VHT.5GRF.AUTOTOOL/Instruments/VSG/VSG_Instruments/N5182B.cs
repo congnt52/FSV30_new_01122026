@@ -504,7 +504,7 @@ namespace _5GAutoTool
         // TODO: Load Intefering signal In-band blocking OFDM 100RB - SCS 15Khz
         public void InbandBlockingSignal(string freqSet)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -531,9 +531,9 @@ namespace _5GAutoTool
                 Log("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
-        public void InbandBlockingSignal(string freqSet, string RBOffset)
+        public void InbandBlockingSignal(string freqSet, string RBOffset, string BW)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{BW}mhz\\INB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -547,7 +547,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
+                    Log("LOG: N5182B load file INB_DFT-s-OFDM.scp");
                     Log($"LOG: Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     Log($"LOG: Set RB Offset at {RBOffset}");
@@ -563,14 +563,14 @@ namespace _5GAutoTool
         }
 
         // TODO: Load Narrow-band Blocking Signal 
-        public void NarrowbandBlockingSignal(string freqSet, string RBOffset)
+        public void NarrowbandBlockingSignal(string freqSet, string RBOffset, string BW)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{BW}mhz\\NAB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file NAB_DFT-s-OFDM_1RB.scp");
+                Log("LOG: N5182B open file NAB_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))

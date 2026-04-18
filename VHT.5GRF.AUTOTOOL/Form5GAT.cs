@@ -499,8 +499,13 @@ namespace _5GAutoTool
                 RRU.ChannelBWBottom = 3600e6; // kenh n78;
                 RRU.ChannelBWTop = 3800e6; // kenh n78; tam thoi
             }
+            else if (RRU.SetFrequencyValue >= 2300e6 & RRU.SetFrequencyValue <= 2400e6)
+            {
+                RRU.ChannelBWBottom = 2300e6; // kenh n40;
+                RRU.ChannelBWTop = 2400e6; // kenh n40; tam thoi
+            }
 
-            channelBWLower = RRU.ChannelBWBottom;
+                channelBWLower = RRU.ChannelBWBottom;
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = RruSerial;
             //Collecting List of Testing Port

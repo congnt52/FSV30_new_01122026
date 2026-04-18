@@ -624,7 +624,7 @@ public class VSG:IInstrument
             }
         }
         // Load test vector inband blocking
-        public void SetIBBWaveform(string powerSet, string freqSet)
+        public void SetIBBWaveform(string powerSet, string freqSet, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
@@ -648,14 +648,14 @@ public class VSG:IInstrument
                 smw200a.RFOnOff(2, 1);
             }
         }
-        public void SetIBBWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetIBBWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.InbandBlockingSignal(freqSet, RBOffset);
+                N5182b.InbandBlockingSignal(freqSet, RBOffset, BW);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
                 N5182b.MODOnOff(1);
@@ -672,14 +672,14 @@ public class VSG:IInstrument
                 smw200a.RFOnOff(2, 1);
             }
         }
-        public void SetNBBLowerWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetNBBLowerWaveform(string powerSet, string freqSet, string RBOffset,string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
+                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset, BW);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -697,14 +697,14 @@ public class VSG:IInstrument
                 //smw200a.RFOnOff(2, 1);
             }
         }
-        public void SetNBBUpperWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetNBBUpperWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
+                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset, BW);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
@@ -723,14 +723,14 @@ public class VSG:IInstrument
             }
         }
 
-        public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset)
+        public void SetNBBWaveform(string powerSet, string freqSet, string RBOffset, string BW)
         {
             if (instrumentVSG == "N5182B")
             {
                 //N5182b.MODOnOff(0);
                 //N5182b.RFOnOff(0);
                 //System.Threading.Thread.Sleep(500);
-                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset);
+                N5182b.NarrowbandBlockingSignal(freqSet, RBOffset, BW);
                 N5182b.SetFreq(freqSet);
                 N5182b.SetPower(powerSet);
                 System.Threading.Thread.Sleep(500);
