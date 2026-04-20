@@ -77,7 +77,9 @@ namespace _5GAutoTool
             }
             else
             {
-                isPower = isPowerStr;
+                double _isATT = vsg2.AttenuatorLevel;
+                Log($"{vsg2.Alias}: Expected Power Level={_isPower}dBm, ATT_Port{setPort} Level={_isATT}dB");
+                isPower = isPowerStr + _isATT;
             }
 
             //doc gia tri suy hao cua VSGs
@@ -244,7 +246,7 @@ namespace _5GAutoTool
             string path = $@"{mainForm.isCSVFilePathRX}/ISRX{setPort}.csv";
             double isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
             Log($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
-            Log($"{vsg2.Alias}: CSV Path:{vsg2.AttenuatorCSVpath}");
+            Log($"{vsg2.Alias}: CSV Path:{path}");
             //setup IS 
             //vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
             //vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
@@ -253,7 +255,7 @@ namespace _5GAutoTool
             if (runningMode)
             {
                 //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
-                L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
+                L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
