@@ -1367,6 +1367,7 @@ namespace _5GAutoTool
             {
                 m9410a.TakeScreenshot(filePathVSA);
             }
+            SingleSweepOnOff(1);
         }
         public void SingleSweepOnOff(int onOff)
         {
