@@ -1444,98 +1444,117 @@ namespace _5GAutoTool
                             else if (testcaseInTesting.Text == "Transmitter intermodulation (ACLR)")
                             {
                                 mode = "NRTM_11";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                double protectVal = -50.0; //Gioi han bao ve 
+                                GeneralDataSetupTX(rruCSVFilePathIMDTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 string strLimit = ReadValueByHeader(testcaseInTesting.Parameters, "Limit");
+
+                                //6 khoang offset cua nhieu
+                                string strPwr_Offset1 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O1");
+                                string strPwr_Offset2 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O2");
+                                string strPwr_Offset3 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O3");
+                                string strPwr_Offset4 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O4");
+                                string strPwr_Offset5 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O5");
+                                string strPwr_Offset6 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O6");
+                                
+
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
+                                double.TryParse(strLimMin, out protectVal);
 
-                                //MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
+                                double.TryParse(strPwr_Offset1, out double pwrOffset1);
+                                double.TryParse(strPwr_Offset2, out double pwrOffset2);
+                                double.TryParse(strPwr_Offset3, out double pwrOffset3);
+                                double.TryParse(strPwr_Offset4, out double pwrOffset4);
+                                double.TryParse(strPwr_Offset5, out double pwrOffset5);
+                                double.TryParse(strPwr_Offset6, out double pwrOffset6);
 
-                                //BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //for (int i1 = 0; i1 < 6; i1++)
-                                //{
-                                //    if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
-                                //    {
-                                //        MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                //        BBU.StopProcess();
-                                //        clearFlag = true;
-                                //        if (measurementBackgroundWorker.IsBusy == true)
-                                //        {
-                                //            measurementBackgroundWorker.CancelAsync();
-                                //        }
-                                //        timerProcess.Stop();
-                                //        btnConnect_Enable();
-                                //        lblStatusProgress_TextChanged("Đã dừng");
-                                //    }
-                                //}
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-25", measClause[i, 7], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
+                                MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
 
-                                //imdACLR[0] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
+                                BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                for (int i1 = 0; i1 < 6; i1++)
+                                {
+                                    if (protectVal < pwrOffset1)
+                                    {
+                                        MessageBox.Show($"Công suất {pwrOffset1} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        BBU.StopProcess();
+                                        clearFlag = true;
+                                        if (measurementBackgroundWorker.IsBusy == true)
+                                        {
+                                            measurementBackgroundWorker.CancelAsync();
+                                        }
+                                        timerProcess.Stop();
+                                        btnConnect_Enable();
+                                        lblStatusProgress_TextChanged("Đã dừng");
+                                    }
+                                }
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-25", pwrOffset1.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
 
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "25", measClause[i, 12], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
+                                imdACLR[0] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //imdACLR[1] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "25", pwrOffset6.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
 
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-15", measClause[i, 8], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
+                                imdACLR[1] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //imdACLR[2] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-15", pwrOffset2.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
 
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "15", measClause[i, 11], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
+                                imdACLR[2] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //imdACLR[3] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "15", pwrOffset5.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
 
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-5", measClause[i, 9], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
+                                imdACLR[3] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //imdACLR[4] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "-5", pwrOffset3.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
 
-                                //Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "5", measClause[i, 10], out RS);
-                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
+                                imdACLR[4] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
 
-                                //imdACLR[5] = RS;
-                                //if (measurementBackgroundWorker.CancellationPending) return;
-                                //System.Threading.Thread.Sleep(1);
-                                //BBU.CHG_RRU_POWER(1000);
+                                Measurement.IMDACLR5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setBandwidth, "5", pwrOffset4.ToString(), out RS);
+                                TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
 
-                                //RS = 100;
-                                //for (int x = 0; x < 6; x++)
-                                //{
-                                //    if (imdACLR[x] < RS)
-                                //    {
-                                //        RS = imdACLR[x];
-                                //    }
-                                //}
-                                //Console.WriteLine("Kết quả cuối cùng  " + RS);
-                                //if (RS < limitMin)
-                                //{
-                                //    BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //    PassFail = fail;
-                                //    reTest = true;
-                                //}
-                                //else
-                                //{
-                                //    PassFail = pass;
-                                //}
-                                //result = Math.Round(RS, 1).ToString();
+                                imdACLR[5] = RS;
+                                if (measurementBackgroundWorker.CancellationPending) return;
+                                System.Threading.Thread.Sleep(1);
+                                BBU.CHG_RRU_POWER(1000);
+
+                                RS = 100;
+                                for (int x = 0; x < 6; x++)
+                                {
+                                    if (imdACLR[x] < RS)
+                                    {
+                                        RS = imdACLR[x];
+                                    }
+                                }
+                                Console.WriteLine("Kết quả cuối cùng  " + RS);
+                                if (RS < limitMin)
+                                {
+                                    BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                    PassFail = fail;
+                                    reTest = true;
+                                }
+                                else
+                                {
+                                    PassFail = pass;
+                                }
+                                result = Math.Round(RS, 1).ToString();
 
                             }
                             #endregion
@@ -1545,120 +1564,120 @@ namespace _5GAutoTool
                             else if (testcaseInTesting.Text == "Transmitter intermodulation (SEM)")
                             {
                                 mode = "NRTM_11";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                GeneralDataSetupTX(rruCSVFilePathIMDTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                double protectVal = -50.0; //Gioi han bao ve 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                                string strLimit = ReadValueByHeader(testcaseInTesting.Parameters, "Limit");
+
+                                //6 khoang offset cua nhieu
+                                string strPwr_Offset1 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O1");
+                                string strPwr_Offset2 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O2");
+                                string strPwr_Offset3 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O3");
+                                string strPwr_Offset4 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O4");
+                                string strPwr_Offset5 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O5");
+                                string strPwr_Offset6 = ReadValueByHeader(testcaseInTesting.Parameters, "IMD O6");
+
+
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
+                                double.TryParse(strLimMin, out protectVal);
 
-                                //                    #region IMD SEM
-                                //                    else if (measClause[i, 0] == "+ Transmitter intermodulation (SEM)")
-                                //                    {
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                double.TryParse(strPwr_Offset1, out double pwrOffset1);
+                                double.TryParse(strPwr_Offset2, out double pwrOffset2);
+                                double.TryParse(strPwr_Offset3, out double pwrOffset3);
+                                double.TryParse(strPwr_Offset4, out double pwrOffset4);
+                                double.TryParse(strPwr_Offset5, out double pwrOffset5);
+                                double.TryParse(strPwr_Offset6, out double pwrOffset6);
 
-                                //                        MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
+                                BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                for (int i1 = 0; i1 < 6; i1++)
+                                    {
+                                        if (protectVal < pwrOffset1)
+                                        {
+                                            MessageBox.Show($"Công suất {pwrOffset1} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                            BBU.StopProcess();
+                                            clearFlag = true;
+                                            if (measurementBackgroundWorker.IsBusy == true)
+                                            {
+                                                measurementBackgroundWorker.CancelAsync();
+                                            }
+                                            timerProcess.Stop();
+                                            btnConnect_Enable();
+                                            lblStatusProgress_TextChanged("Đã dừng");
+                                        }
+                                    }
+                                Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "-25", pwrOffset1.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -25", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[0] = double.Parse(Result[0]);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 2], out limitMin);
+                                    Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "25", pwrOffset6.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +25", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[1] = double.Parse(Result[0]);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
-                                //                        BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                        for (int i1 = 0; i1 < 6; i1++)
-                                //                        {
-                                //                            if (double.Parse(measClause[i, 6]) < double.Parse(measClause[i, i1 + 7]))
-                                //                            {
-                                //                                MessageBox.Show($"Công suất {measClause[i, i1 + 7]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                //                                BBU.StopProcess();
-                                //                                clearFlag = true;
-                                //                                if (measurementBackgroundWorker.IsBusy == true)
-                                //                                {
-                                //                                    measurementBackgroundWorker.CancelAsync();
-                                //                                }
-                                //                                timerProcess.Stop();
-                                //                                btnConnect_Enable();
-                                //                                lblStatusProgress_TextChanged("Đã dừng");
-                                //                            }
-                                //                        }
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-25", measClause[i, 7], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -25", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[0] = double.Parse(Result[0]);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                    Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "-15", pwrOffset2.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -15", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[2] = double.Parse(Result[0]);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "25", measClause[i, 12], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +25", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[1] = double.Parse(Result[0]);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                    Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "15", pwrOffset5.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +15", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[3] = double.Parse(Result[0]);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
 
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-15", measClause[i, 8], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -15", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[2] = double.Parse(Result[0]);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
+                                    Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "-5", pwrOffset3.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET -5", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[4] = double.Parse(Result[0]);
+                                    if (measurementBackgroundWorker.CancellationPending) return;
+                                    System.Threading.Thread.Sleep(1);
+                                    Measurement.IMDSEM5G(VSA, VSG1, BBU, testingPort, mode, attSetVal.ToString(), setFrequency, setPower, setBandwidth, "5", pwrOffset4.ToString(), out Result[0]);
+                                    //==============19.2.2024 save screen shot =====================
+                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, $"P{testingPort}_OFFSET +5", setFrequency);
+                                    //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                                    imdSEM[5] = double.Parse(Result[0]);
+                                    BBU.CHG_RRU_POWER(1000);
+                                    RS = -100;
+                                    for (int x = 0; x < 6; x++)
+                                    {
+                                        if (imdSEM[x] > RS)
+                                        {
+                                            RS = imdSEM[x];
+                                        }
+                                    }
+                                    Console.WriteLine("Kết quả cuối cùng  " + RS);
 
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "15", measClause[i, 11], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +15", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[3] = double.Parse(Result[0]);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "-5", measClause[i, 9], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET -5", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[4] = double.Parse(Result[0]);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        Measurement.IMDSEM5G(VSA, VSG1, BBU, (j + 1), mode, arrAttDL[j], setFrequency, setPower, setBandwidth, "5", measClause[i, 10], out Result[0]);
-                                //                        //==============19.2.2024 save screen shot =====================
-                                //                        //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], $"P{j + 1}_OFFSET +5", setFrequency);
-                                //                        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-                                //                        imdSEM[5] = double.Parse(Result[0]);
-                                //                        BBU.CHG_RRU_POWER(1000);
-                                //                        RS = -100;
-                                //                        for (int x = 0; x < 6; x++)
-                                //                        {
-                                //                            if (imdSEM[x] > RS)
-                                //                            {
-                                //                                RS = imdSEM[x];
-                                //                            }
-                                //                        }
-                                //                        Console.WriteLine("Kết quả cuối cùng  " + RS);
-
-                                //                        if (RS <= limitMax)
-                                //                        {
-                                //                            PassFail = pass;
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            PassFail = fail;
-                                //                            reTest = true;
-                                //                        }
-                                //                        result = Math.Round(RS, 1).ToString();
-                                //                    }
-                                //                    #endregion
-
-
-
-
-
-                            }
+                                    if (RS <= limitMax)
+                                    {
+                                        PassFail = pass;
+                                    }
+                                    else
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    result = Math.Round(RS, 1).ToString();
+                                }                                
+                            
                             #endregion
 
                             #region IMD-TSE     
@@ -2595,6 +2614,8 @@ namespace _5GAutoTool
                                 string IS1RBOffsetR = ReadValueByHeader(testcaseInTesting.Parameters, "IS1RBOffsetR");
                                 string deltaFoobMHz = ReadValueByHeader(testcaseInTesting.Parameters, "deltaFoobMHz");
 
+                                string SweepStep = ReadValueByHeader(testcaseInTesting.Parameters, "SweepStep(MHz)");
+
                                 string strWSTrigDelay = ReadValueByHeader(testcaseInTesting.Parameters, "TriggerDelay(ms)");
                                 double.TryParse(strWSTrigDelay, out double wsTrigDelay);
                                 VSG1.SetTriggerDelay(wsTrigDelay * 1e-3);
@@ -2611,12 +2632,12 @@ namespace _5GAutoTool
                                 string wsPower = strWSPwr;
                                 string isPower = strISPwr;
                                 string offset = isOffsetR;
-                                string isFreqUpper = Convert.ToString(2690e6 + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
-                                string isFreqLower = Convert.ToString(2500e6 - (double.Parse(offset) * 1e6));
+                                string isFreqUpper = Convert.ToString(RRU.ChannelBWTop + (double.Parse(offset) * 1e6)); // band n41 2496 – 2690
+                                string isFreqLower = Convert.ToString(RRU.ChannelBWBottom - (double.Parse(offset) * 1e6));
 
 
                                 double isFreq = 1e6; //OOBB - CW start at 1MHz
-                                double stepOOBB = 1e6; //step sweep CW signal _1MHz 
+                                double stepOOBB = double.Parse(SweepStep) * 1e6; //step sweep CW signal _1MHz 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);

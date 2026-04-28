@@ -54,8 +54,9 @@ namespace _5GAutoTool
                     sameOffset = offSet;
                 }
 
-                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                
                 vsa.SetParameter(setFreq, setAtt);
+                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
 
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);

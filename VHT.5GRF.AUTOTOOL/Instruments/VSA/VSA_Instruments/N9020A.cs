@@ -144,6 +144,23 @@ namespace _5GAutoTool
                 Log("Set center frequency: " + freq);
 
                 SendCommand("DISP:EVM:WIND3:X:RLEV " + freq);
+                SendCommand("DISP:SEM:WIND:TRAC:X:RLEV " + freq);
+                SendCommand("DISP:ACP:WIND:TRAC:X:RLEV " + freq);
+                Log("Set window center frequency: " + freq);
+            }
+            catch (Exception ex)
+            {
+                Log($"Set center frequency: {freq} => FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+        public void SetFreqforSEM(string freq)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                SendCommand("CCAR:REF " + freq + "Hz");
+                Log("Set center frequency: " + freq);                
+                SendCommand("DISP:SEM:WIND:X:RLEV " + freq);                
                 Log("Set window center frequency: " + freq);
             }
             catch (Exception ex)
@@ -218,6 +235,7 @@ namespace _5GAutoTool
                 Log("Set External Gain: " + att);
                 System.Threading.Thread.Sleep(200);
                 SendCommand("DISP:CHP:WIND:TRAC:Y:RLEV 50 dBm");
+                SendCommand("DISP:ACP:WIND:TRAC:Y:RLEV 50 dBm");
                 Log("Set Reference Level Offset: 50 dBm");
             }
             catch (Exception ex)

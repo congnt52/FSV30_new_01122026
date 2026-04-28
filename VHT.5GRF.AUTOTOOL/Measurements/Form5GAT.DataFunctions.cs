@@ -1372,7 +1372,7 @@ namespace _5GAutoTool
             string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6)}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}_{passfail.ToUpper()}.png";
             vsa.TakeScreenshot(screenShotFilePath);
             System.Threading.Thread.Sleep(3000);
-            //vsa.SingleSweepOnOff(1); //change to Continous Sweep
+            vsa.SingleSweepOnOff(1); //change to Continous Sweep
         }
         // 22.3.2024 - VSA Store CSV trace
         public void SaveCSVdata(VSA vsa, string testCase, string specName, string port, string freq)
