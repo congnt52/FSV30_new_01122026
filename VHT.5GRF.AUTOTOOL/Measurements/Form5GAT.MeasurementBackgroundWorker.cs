@@ -1854,73 +1854,63 @@ namespace _5GAutoTool
                             {
                                 mode = "NRTM_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                double protectVal = -50.0; //Gioi han bao ve 
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
-                                double.TryParse(strLimMax, out limitMax);
-                                double.TryParse(strLimMin, out limitMin);
+                                string strLimit = ReadValueByHeader(testcaseInTesting.Parameters, "Limit");
 
-                                //                    else if (measClause[i, 0] == "+ Intra-system SEM")
-                                //                    {
-                                //                        double limitInterfer, limitInterferSetup;
-                                //                        mode = "NRTM_11";
-                                //                        GeneralDataSetupTX(rruCSVFilePathIMDTX, measClause[i, 0], j, mode);
-                                //                        if (measurementBackgroundWorker.CancellationPending) return;
-                                //                        System.Threading.Thread.Sleep(1);
-                                //                        BBU.TDDMODE("TX_ONLY");
-                                //                        MessageBox.Show("Đổi sang Port" + (j + 1), "Thông báo");
-                                //                        double.TryParse(measClause[i, 3], out limitMax);
-                                //                        double.TryParse(measClause[i, 6], out limitInterfer);
-                                //                        double.TryParse(measClause[i, 13], out limitInterferSetup);
-                                //                        if (limitInterfer < limitInterferSetup)
-                                //                        {
-                                //                            MessageBox.Show($"Công suất {measClause[i, 12]} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                //                            BBU.StopProcess();
-                                //                            clearFlag = true;
-                                //                            if (measurementBackgroundWorker.IsBusy == true)
-                                //                            {
-                                //                                measurementBackgroundWorker.CancelAsync();
-                                //                            }
-                                //                            timerProcess.Stop();
-                                //                            btnConnect_Enable();
-                                //                            lblStatusProgress_TextChanged("Đã dừng");
-                                //                        }
-                                //                        else
-                                //                        {
-                                //                            BBU.CHG_RRU_POWER(int.Parse(setPower));
-                                //                            Measurement.IntraSem(VSA, VSG1, BBU, mode, arrAttDL[j], port, setFrequency, setPower, setBandwidth, measClause[i, 13], out dbRS[0], out dbRS[1], out dbRS[2], ref RS);
-                                //                            //TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                //                            if (measurementBackgroundWorker.CancellationPending) return;
-                                //                            System.Threading.Thread.Sleep(1);
-                                //                            BBU.CHG_RRU_POWER(1000);
-                                //                            RS = Math.Round(dbRS[0], 1);
-                                //                            if (RS > limitMax)
-                                //                            {
-                                //                                PassFail = fail;
-                                //                                reTest = true;
-                                //                            }
-                                //                            else
-                                //                            {
-                                //                                PassFail = pass;
-                                //                            }
-                                //                            result = RS.ToString();
-                                //                            dataSEM[j, 0, 0] = PassFail;
-                                //                            dataSEM[j, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
-                                //                            dataSEM[j, 0, 2] = Math.Round(dbRS[1], 1).ToString();
-                                //                            dataSEM[j, 0, 3] = Math.Round(dbRS[2], 1).ToString();
-                                //                            dataSEM[j, 0, 4] = Math.Round(dbRS[3], 1).ToString();
-                                //                        }
+                                //khoang offset cua nhieu
+                                string strPwr_Offset1 = ReadValueByHeader(testcaseInTesting.Parameters, "INTRA");
+                                double.TryParse(strPwr_Offset1, out double pwrOffset1);
 
-                                //                    }
-                                //                    #endregion
+                                System.Threading.Thread.Sleep(1);
+                                BBU.TDDMODE("TX_ONLY");
+                                MessageBox.Show("Đổi sang Port" + testingPort, "Thông báo");
 
+                                if (protectVal < pwrOffset1)
+                                {
+                                    MessageBox.Show($"Công suất {pwrOffset1} vượt quá giá trị cho phép", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    BBU.StopProcess();
+                                    clearFlag = true;
+                                    if (measurementBackgroundWorker.IsBusy == true)
+                                    {
+                                        measurementBackgroundWorker.CancelAsync();
+                                    }
+                                        timerProcess.Stop();
+                                        btnConnect_Enable();
+                                        lblStatusProgress_TextChanged("Đã dừng");
+                                    }
+                                    else
+                                    {
+                                        BBU.CHG_RRU_POWER(int.Parse(setPower));
+                                        Measurement.IntraSem(VSA, VSG1, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, pwrOffset1.ToString(), out dbRS[0], out dbRS[1], out dbRS[2], ref RS);
+                                        TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-
-
-
-                            }
+                                        imdACLR[0] = RS;
+                                        if (measurementBackgroundWorker.CancellationPending) return;
+                                        System.Threading.Thread.Sleep(1);
+                                        BBU.CHG_RRU_POWER(1000);
+                                        RS = Math.Round(dbRS[0], 1);
+                                        if (RS > limitMax)
+                                        {
+                                            PassFail = fail;
+                                            reTest = true;
+                                        }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                        }
+                                        result = RS.ToString();
+                                        dataSEM[testingPort, 0, 0] = PassFail;
+                                        dataSEM[testingPort, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                        dataSEM[testingPort, 0, 2] = Math.Round(dbRS[1], 1).ToString();
+                                        dataSEM[testingPort, 0, 3] = Math.Round(dbRS[2], 1).ToString();
+                                        dataSEM[testingPort, 0, 4] = Math.Round(dbRS[3], 1).ToString();
+                                    }
+                                }
                             #endregion
 
                             #region Intra-ACLR  

@@ -73,7 +73,8 @@
             xeonD.KillHardcode();
             xeonD.GenerateNRTM(NRTM);
             oam.NRTM(NRTM, Bandwidth);
-            System.Threading.Thread.Sleep(1000);
+            Log("Please wait 10 seconds for DPD stable");
+            System.Threading.Thread.Sleep(10000);
         }
         public void Generate_TAE()
         {

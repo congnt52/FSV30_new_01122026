@@ -53,7 +53,7 @@
                 {
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
                     bbu.Generate_NRTM(NRTM, setBW);
-                    oldNRTM = NRTM;
+                    oldNRTM = NRTM;                                      
                 }
 
                 vsa.SetParameter(setFreq, setAtt);

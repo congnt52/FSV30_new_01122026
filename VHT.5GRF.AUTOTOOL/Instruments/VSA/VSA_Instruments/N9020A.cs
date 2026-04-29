@@ -369,7 +369,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString("READ:EVM?", true);                
-                System.Threading.Thread.Sleep(4000);
+                System.Threading.Thread.Sleep(2000);
                 object[] n9020A_EVM;
                 n9020A_EVM = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 string[] evmN9020A = new string[]
@@ -1054,13 +1054,13 @@ namespace _5GAutoTool
                 if (onOff == 0)
                 {
                     SendCommand("INIT:CONT OFF");
-                    System.Threading.Thread.Sleep(5000); //time for VSA change to Ready
+                    System.Threading.Thread.Sleep(200); //time for VSA change to Ready
                     Log("Changed to Single Sweep");
                 }
                 else if (onOff == 1)
                 {
                     SendCommand($"INIT:CONT ON");
-                    //System.Threading.Thread.Sleep(2000); //time for VSA change to Ready
+                    System.Threading.Thread.Sleep(200); //time for VSA change to Ready
                     Log("Changed to Continous Sweep");
                 }
                 else

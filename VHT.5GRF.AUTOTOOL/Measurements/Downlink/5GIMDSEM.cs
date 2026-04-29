@@ -77,7 +77,7 @@ namespace _5GAutoTool
             {
                 if (Mode != sameMode)
                 {
-                    vsa.LoadMeasurementSetup("SEM_100MHz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup("SEM_50MHz_TDD", setFreq);
                     bbu.Generate_NRTM(NRTM);
                     sameMode = Mode;
                 }
