@@ -52,11 +52,15 @@
                 if (NRTM != oldNRTM)
                 {
                     vsa.LoadMeasurementSetup(NRTM, setFreq);
+                    vsa.SetCenterFrequency(setFreq);                    
+                    vsa.SetWindowTraceX(setFreq, "EVM");
+                    vsa.SetWindowTraceY("30", "EVM");
                     bbu.Generate_NRTM(NRTM, setBW);
                     oldNRTM = NRTM;                                      
                 }
 
-                vsa.SetParameter(setFreq, setAtt);
+                //vsa.SetParameter(setFreq, setAtt);
+                vsa.SetExternaAttenuator(setAtt);
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.EVMFreqErrMeasurement(port, NRTM, out evm, out freqErrMeas); //Setup VSA do EVM 

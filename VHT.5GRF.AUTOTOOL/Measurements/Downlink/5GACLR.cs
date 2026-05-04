@@ -41,12 +41,16 @@
 
                 if (sameMode != Mode)
                 {
-                    vsa.LoadMeasurementSetup("ACLR_50Mhz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup($"ACLR_{setBW}Mhz_TDD", setFreq);
+                    vsa.SetCenterFrequency(setFreq);
+                    vsa.SetWindowTraceX(setFreq, "ACP");
+                    vsa.SetWindowTraceY("30", "ACP");
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 
-                vsa.SetParameter(setFreq, setAtt);
+                //vsa.SetParameter(setFreq, setAtt);
+                vsa.SetExternaAttenuator(setAtt);
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.ACLRPowerMeasurement(port, NRTM, out outpMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);

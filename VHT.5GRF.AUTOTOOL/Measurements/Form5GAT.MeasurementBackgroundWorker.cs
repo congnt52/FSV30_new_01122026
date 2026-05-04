@@ -1043,7 +1043,6 @@ namespace _5GAutoTool
                                 dataFreqErr[testingPort - 1, 5, 0] = PassFail;  // 4 Result
                                 dataFreqErr[testingPort - 1, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 5, 2] = result;     // 1 Reading Value
-
                             }
                             #endregion
                             #region DR
@@ -1079,7 +1078,6 @@ namespace _5GAutoTool
 
                             }
                             #endregion
-
                             #region TSE-G
                             //TODO: TX - Transmitter spurious emissions - General
                             if (testcaseInTesting.Text == "Transmitter spurious emissions - General")
@@ -1558,7 +1556,6 @@ namespace _5GAutoTool
 
                             }
                             #endregion
-
                             #region IMD-SEM  
                             //TODO: TX - Transmitter intermodulation (SEM)
                             else if (testcaseInTesting.Text == "Transmitter intermodulation (SEM)")
@@ -1679,7 +1676,6 @@ namespace _5GAutoTool
                                 }                                
                             
                             #endregion
-
                             #region IMD-TSE     
                             //TODO: TX - Transmitter intermodulation (SPUR)
                             else if (testcaseInTesting.Text == "Transmitter intermodulation (SPUR)")
@@ -1847,7 +1843,6 @@ namespace _5GAutoTool
 
                             }
                             #endregion
-
                             #region Intra-SEM 
                             //TODO: TX - Intra-system SEM
                             else if (testcaseInTesting.Text == "Intra-system SEM")
@@ -1912,7 +1907,6 @@ namespace _5GAutoTool
                                     }
                                 }
                             #endregion
-
                             #region Intra-ACLR  
                             //TODO: TX - Intra-system ACLR
                             else if (testcaseInTesting.Text == "Intra-system ACLR")

@@ -280,40 +280,7 @@ namespace _5GAutoTool
                     //add instrument list
                     AddInstrumenttoList();
                 }
-                //TODO: Code cu
-                //if (numberMeasClause != 0 && numberPortChecked != 0)
-                //{
-                //    if (clearFlag)
-                //    {
-                //        DialogResult deleteResult = MessageBox.Show("Xóa dữ liệu hiển thị trên màn hình ?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                //        if (deleteResult == DialogResult.Yes)
-                //        {
-                //            ClearResult();
-                //        }
-                //        clearFlag = false;
-                //    }
-                //    RruSerial = txtRRUSerial.Text;
-                //    if (measurementBackgroundWorker.IsBusy)
-                //    {
-                //        measurementBackgroundWorker.CancelAsync();
-                //        measurementBackgroundWorker.RunWorkerAsync();
-                //    }
-                //    else
-                //    {
-                //        measurementBackgroundWorker.RunWorkerAsync();
 
-                //    }
-                //    timerProcess.Start();
-                //    connectionCheckTimer.Start();
-                //    btnStop.Enabled = true;
-                //    prgLoad_ValueChange(numberPortChecked * numberMeasClause, 0);
-                //    //add instrument list
-                //    addInstrumenttoList();
-                //}
-                //else
-                //{
-                //    MessageBox.Show("Chưa chọn port hoặc chỉ tiêu cần đo", "Thông báo", MessageBoxButtons.OK);
-                //}
             }
             else
             {
@@ -508,25 +475,7 @@ namespace _5GAutoTool
                 channelBWLower = RRU.ChannelBWBottom;
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = RruSerial;
-            //Collecting List of Testing Port
-            //ProgressLabel($"Collecting List of Testing Port...");
-            //PopulateTestingPortList();
-            //====code cu =======
-            //testingPortList.Clear();
-            //for (int i = 0; i < setPort.Length; i++)
-            //{
-            //    string chkPortIndex = "chkPort" + (i + 1);
-            //    CheckBox checkbox = (CheckBox)this.Controls.Find(chkPortIndex, true)[0];
-            //    setPort[i] = checkbox.Checked;
-            //    if (checkbox.Checked)
-            //    {
-            //        numberPortChecked++;
-            //        //26.5.2024 - update cho phan redhat
-            //        testingPortList.Add(i + 1); //add port  (i + 1) to list of testing port
-            //    }
-            //}
-            //Log($"Testing Ports List: {string.Join(", ", testingPortList)}");
-            //Setup RF switches system
+
             ProgressLabel($"Setting RF switches system...");
             frmRFSwitch.RFSwitchSetup(out rfs1Ax, out rfs2Ax, out rfs3Ax);
         }

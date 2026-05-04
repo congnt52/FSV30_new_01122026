@@ -39,12 +39,15 @@ namespace _5GAutoTool
             {
                 if (Mode != sameMode)
                 {
-                    vsa.LoadMeasurementSetup("SEM_50MHz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup($"SEM_{setBW}MHz_TDD", setFreq);
+                    vsa.SetCenterFrequency(setFreq);
+                    vsa.SetWindowTraceX(setFreq, "SEM");
+                    vsa.SetWindowTraceY("30", "SEM");
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
 
-                vsa.SetParameter(setFreq, setAtt);
+                vsa.SetExternaAttenuator(setAtt);
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.SEMMeasurement(port, NRTM, out absP1, out absP2, out absP3, out semLimit);

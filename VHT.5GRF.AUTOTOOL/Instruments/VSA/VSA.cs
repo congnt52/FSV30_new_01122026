@@ -155,7 +155,7 @@ namespace _5GAutoTool
                     fsv3030.RLEVOFFS(att);
                     break;
                 case "N9020A":
-                    n9020a.SetFreqCent(freq);
+                    //n9020a.SetFreqCent(freq);
                     n9020a.SetAtt(att);
                     break;
                 case "FSW26":
@@ -177,6 +177,95 @@ namespace _5GAutoTool
                     break;
             }
         }
+
+        public void SetCenterFrequency(string Frequency)
+        {
+            switch (instrumentVSA)
+            {
+                case "FSV3030":
+                    Log("This function is not suppported!");
+                    break;
+                case "N9020A":
+                    n9020a.SetFreqCent(Frequency);
+                    break;
+                case "FSW26":
+                    break;
+                case "N9020B":
+                    break;
+                case "M9410A":
+                    break;
+                default:
+                    Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
+                    break;
+            }
+        }
+
+        public void SetExternaAttenuator(string Attenuator)
+        {
+            switch (instrumentVSA)
+            {
+                case "FSV3030":
+                    Log("This function is not suppported!");
+                    break;
+                case "N9020A":
+                    n9020a.SetAtt(Attenuator);
+                    break;
+                case "FSW26":
+                    break;
+                case "N9020B":
+                    break;
+                case "M9410A":
+                    break;
+                default:
+                    Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
+                    break;
+            }
+        }
+
+        public void SetWindowTraceX(string Frequency, string Mode)
+        {
+            switch (instrumentVSA)
+            {
+                case "FSV3030":
+                    Log("This function is not suppported!");
+                    break;
+                case "N9020A":
+                    n9020a.SetWindowTraceX(Frequency, Mode);                    
+                    break;
+                case "FSW26":
+                    break;
+                case "N9020B":
+                    break;
+                case "M9410A":
+                    break;
+                default:
+                    Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
+                    break;
+            }
+        }
+
+        public void SetWindowTraceY(string RefValue, string Mode)
+        {
+            switch (instrumentVSA)
+            {
+                case "FSV3030":
+                    Log("This function is not suppported!");
+                    break;
+                case "N9020A":
+                    n9020a.SetWindowTraceY(RefValue, Mode);
+                    break;
+                case "FSW26":
+                    break;
+                case "N9020B":
+                    break;
+                case "M9410A":
+                    break;
+                default:
+                    Log("VSA Set Reference level: FAIL! ", LogLevel.ERROR);
+                    break;
+            }
+        }
+
         public void AdjustTiming()
         {
             if (instrumentVSA == "FSW26")
@@ -206,47 +295,7 @@ namespace _5GAutoTool
         }
         /*.............................................Load Setup tham số các bai do...............................................*/
         public void LoadMeasurementSetup(string selectmeasurement, string Freq)
-        {
-            //string select = selectmeasurement.ToUpper();
-            //switch(instrumentVSA)
-            //{
-            //    case "FSV3030":
-            //        switch(select)
-            //        {
-            //            case "ACLR_100MHZ_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            case "ACLR_100MHz_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            case "ACLR_100MHz_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            case "ACLR_100MHz_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            case "ACLR_100MHz_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            case "ACLR_100MHz_TDD":
-            //                fsv3030.LoadACLRSetup("100", "TDD");
-            //                break;
-            //            default: //other case => load NRTM as select
-            //                fsv3030.LoadNRTMSetup(selectmeasurement);
-            //                break;
-            //        }
-            //        break;
-            //    case "FSW26":
-            //        break;
-            //    case "N9020A":
-            //        break;
-            //    case "N9020B":
-            //        break;
-            //    case "M9410A":
-            //        break;
-            //    default:
-            //        break;
-            //}
+        {            
             if (instrumentVSA == "FSV3030")
             {
                 if (selectmeasurement == "NRTM_33")

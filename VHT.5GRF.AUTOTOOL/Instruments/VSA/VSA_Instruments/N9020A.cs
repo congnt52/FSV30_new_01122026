@@ -142,11 +142,6 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 SendCommand("CCAR:REF " + freq + "Hz");
                 Log("Set center frequency: " + freq);
-
-                SendCommand("DISP:EVM:WIND3:X:RLEV " + freq);
-                SendCommand("DISP:SEM:WIND:TRAC:X:RLEV " + freq);
-                SendCommand("DISP:ACP:WIND:TRAC:X:RLEV " + freq);
-                Log("Set window center frequency: " + freq);
             }
             catch (Exception ex)
             {
@@ -233,14 +228,55 @@ namespace _5GAutoTool
                 string cmd = $"CORR:BTS:GAIN -{att} dB";
                 SendCommand(cmd);
                 Log("Set External Gain: " + att);
-                System.Threading.Thread.Sleep(200);
-                SendCommand("DISP:CHP:WIND:TRAC:Y:RLEV 50 dBm");
-                SendCommand("DISP:ACP:WIND:TRAC:Y:RLEV 50 dBm");
-                Log("Set Reference Level Offset: 50 dBm");
+                System.Threading.Thread.Sleep(100);
             }
             catch (Exception ex)
             {
                 Log("Set External Gain:  FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+        public void SetWindowTraceX(string sFrequency, string Mode)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                //DISP:EVM:WIND3:X:RLEV 2325000000
+                string cmd = $"DISP:{Mode}:WIND3:X:RLEV {sFrequency}";
+                SendCommand(cmd);                
+                Log($"Set Winddow traceX to {sFrequency} MHz");
+            }
+            catch (Exception ex)
+            {
+                Log("Set window trace X:  FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+
+        public void SetWindowTraceY(string sReferenceLevel, string Mode)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                string cmd = $"DISP:{Mode}:WIND:TRAC:Y:RLEV {sReferenceLevel} dBm";
+                SendCommand(cmd);
+                Log($"Set Winddow trace Y {sReferenceLevel}");
+            }
+            catch (Exception ex)
+            {
+                Log("Set window trace Y:  FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
+        public void SetWindowTraceY(string sRefLevel)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                string cmd = $"CORR:BTS:GAIN -{sRefLevel}";
+                SendCommand(cmd);
+                Log("Set Winddow traceX" + sRefLevel);
+            }
+            catch (Exception ex)
+            {
+                Log("Set window trace X:  FAIL! " + ex.Message, LogLevel.ERROR);
             }
         }
         public void AutoScale()
