@@ -155,7 +155,7 @@ namespace _5GAutoTool
                     fsv3030.RLEVOFFS(att);
                     break;
                 case "N9020A":
-                    //n9020a.SetFreqCent(freq);
+                    n9020a.SetFreqCent(freq);
                     n9020a.SetAtt(att);
                     break;
                 case "FSW26":

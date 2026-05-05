@@ -46,7 +46,10 @@ namespace _5GAutoTool
                 {
                     if (Mode != sameMode)
                     {
+                        // Generate Test Model in the first time
                         bbu.Generate_NRTM(NRTM, setBW);
+                        // Generate Interference signal in the first time
+                        vsg1.SetTXIMDWaveform(isPower, vsgFreq);
                     }
 
                     vsa.LoadIMDSetup(offSet, "ACLR", setFreq);
@@ -54,10 +57,13 @@ namespace _5GAutoTool
                     sameOffset = offSet;
                 }
 
+                vsa.SetCenterFrequency(setFreq);
+                vsa.SetWindowTraceX(setFreq, "ACP");
+                vsa.SetWindowTraceY("30", "ACP");
+                vsa.SetExternaAttenuator(setAtt);
+                //vsa.SetParameter(setFreq, setAtt);
+                vsg1.SetFreq(vsgFreq);
                 
-                vsa.SetParameter(setFreq, setAtt);
-                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
-
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.IMDACLRMeasurement(offSet, out IMDACLR, NRTM, port);
@@ -82,8 +88,11 @@ namespace _5GAutoTool
                     bbu.Generate_NRTM(NRTM);
                     sameMode = Mode;
                 }
-
-                vsa.SetParameter(setFreq, setAtt);
+                vsa.SetCenterFrequency(setFreq);
+                vsa.SetWindowTraceX(setFreq, "ACP");
+                vsa.SetWindowTraceY("30", "ACP");
+                vsa.SetExternaAttenuator(setAtt);
+                //vsa.SetParameter(setFreq, setAtt);
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.ACLRPowerMeasurement(port, NRTM, ref intraACLR, "INTRAACLR");

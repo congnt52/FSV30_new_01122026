@@ -237,11 +237,17 @@ namespace _5GAutoTool
         }
         public void SetWindowTraceX(string sFrequency, string Mode)
         {
+            string cmd = "";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //DISP:EVM:WIND3:X:RLEV 2325000000
-                string cmd = $"DISP:{Mode}:WIND3:X:RLEV {sFrequency}";
+                if (Mode == "EVM")
+                {
+                    cmd = $"DISP:{Mode}:WIND3:X:RLEV {sFrequency}";
+                }
+                cmd = $"DISP:{Mode}:WIND:X:RLEV {sFrequency}";
+
                 SendCommand(cmd);                
                 Log($"Set Winddow traceX to {sFrequency} MHz");
             }
