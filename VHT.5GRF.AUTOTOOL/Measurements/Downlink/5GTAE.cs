@@ -38,11 +38,13 @@ namespace _5GAutoTool
                 if (Mode != sameMode)
                 {
                     vsa.LoadMeasurementSetup("TAE_7D1S2U_100MHz", setFreq);
+                    vsa.SetCenterFrequency(setFreq);
+                    vsa.SetWindowTraceX(setFreq, "EVM");
+                    vsa.SetWindowTraceY("30", "EVM");                    
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }
-
-                vsa.SetParameter(setFreq, setAtt);
+                vsa.SetExternaAttenuator(setAtt);
                 vsa.AutoScale();
                 vsa.SingleSweepOnOff(0);
                 vsa.TAEMeasurement(setFreq, out tae);

@@ -47,17 +47,24 @@ namespace _5GAutoTool
                     if (Mode != sameMode)
                     {
                         bbu.Generate_NRTM(NRTM, setBW);
-                    }
-
-                    vsa.LoadIMDSetup(offSet, "SEM", setFreq);
+                        // Generate Interference signal in the first time
+                        vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                    }                    
                     sameMode = Mode;
                     sameOffset = offSet;
                 }
 
-                vsg1.SetTXIMDWaveform(isPower, vsgFreq);
-                vsa.SetParameter(setFreq, setAtt);
+                //vsg1.SetTXIMDWaveform(isPower, vsgFreq);
+                //vsa.SetParameter(setFreq, setAtt);
+                vsg1.SetFreq(vsgFreq);
+
+                vsa.LoadIMDSetup(offSet, "SEM", setFreq);
+                vsa.SetCenterFrequency(setFreq);
+                vsa.SetWindowTraceX(setFreq, "SEM");
+                vsa.SetWindowTraceY("30", "SEM");
+                vsa.SetExternaAttenuator(setAtt);      
                 vsa.AutoScale();
-                Thread.Sleep(2000);
+                Thread.Sleep(1000);
                 vsa.SingleSweepOnOff(0);
                 vsa.IMDSEMMeasurement(setAtt, setFreq, offSet, out semLimit, NRTM, port);
 

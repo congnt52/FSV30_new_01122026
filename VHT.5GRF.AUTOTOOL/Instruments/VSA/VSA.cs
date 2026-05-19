@@ -1307,7 +1307,7 @@ namespace _5GAutoTool
             }
             else if (instrumentVSA == "N9020A")
             {
-                n9020a.IMDACLR(offset, out imdACLR);
+                n9020a.IMDACLR(offset, out imdACLR, TM, port);
             }
             else if (instrumentVSA == "N9020B")
             {
