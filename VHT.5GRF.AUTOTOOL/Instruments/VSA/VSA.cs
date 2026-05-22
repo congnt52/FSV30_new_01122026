@@ -189,10 +189,12 @@ namespace _5GAutoTool
                     n9020a.SetFreqCent(Frequency);
                     break;
                 case "FSW26":
+                    
                     break;
                 case "N9020B":
                     break;
                 case "M9410A":
+                    m9410a.SetFreqCent(Frequency);
                     break;
                 default:
                     Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
@@ -215,6 +217,7 @@ namespace _5GAutoTool
                 case "N9020B":
                     break;
                 case "M9410A":
+                    m9410a.SetAtt(Attenuator);
                     break;
                 default:
                     Log("VSA Set Frequency: FAIL! ", LogLevel.ERROR);
