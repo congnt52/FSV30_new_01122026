@@ -43,7 +43,7 @@
                 {
                     vsa.LoadMeasurementSetup($"ACLR_{setBW}Mhz_TDD", setFreq);
                     vsa.SetCenterFrequency(setFreq);
-                    vsa.SetWindowTraceX(setFreq, "ACP");
+                    //vsa.SetWindowTraceX(setFreq, "ACP");
                     vsa.SetWindowTraceY("30", "ACP");
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;

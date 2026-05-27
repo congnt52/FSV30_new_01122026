@@ -246,7 +246,15 @@ namespace _5GAutoTool
                 {
                     cmd = $"DISP:{Mode}:WIND3:X:RLEV {sFrequency}";
                 }
-                cmd = $"DISP:{Mode}:WIND:X:RLEV {sFrequency}";
+                else if (Mode =="SEM")
+                {
+                    // DISP:SEM:WIND:TRAC:X:RLEV?
+                    cmd = $"DISP:{Mode}:WIND:TRAC:X:RLEV {sFrequency}";
+                }
+                else if (Mode == "ACP")
+                {
+                   cmd = $"DISP:{Mode}:WIND:X:RLEV {sFrequency}";
+                }
 
                 SendCommand(cmd);                
                 Log($"Set Winddow traceX to {sFrequency} MHz");
@@ -821,27 +829,47 @@ namespace _5GAutoTool
             }
         }
 
-        public void IMDACLR(string offset, out double aclr)
+        public void IMDACLR(string offset, out double aclr, string TM, int Port)
         {
             aclr = 0;
             double tmp, tmp1;
+            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
+            string power = "ERROR";
+            string aclrAdjLower = "ERROR";
+            string aclrAdjUpper = "ERROR";
+            string aclrAlt1Lower = "ERROR";
+            string aclrAlt1Upper = "ERROR";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
                 n9020a.WriteString("READ:ACP?", true);
-                object[] obj;
-                obj = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                if (offset == "-25" || offset == "-15" || offset == "-5")
-                {
-                    aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
-                    Log(obj[4] + "\n" + obj[14]);
-                }
-                else if (offset == "25" || offset == "15" || offset == "5")
-                {
-                    aclr = Math.Min(Math.Abs(double.Parse(obj[4].ToString())), Math.Abs(double.Parse(obj[14].ToString())));
-                    Log(obj[4] + "\n" + obj[14]);
-                }
+                object[] imdaclr;
+                imdaclr = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                power = imdaclr[1].ToString();
+                aclrAdjLower = imdaclr[4].ToString();
+                aclrAdjUpper = imdaclr[14].ToString();
+                aclrAlt1Lower = imdaclr[8].ToString();
+                aclrAlt1Upper = imdaclr[18].ToString();
+                string aclrAdjabsLower = imdaclr[5].ToString();
+                string aclrAdjabsUpper = imdaclr[15].ToString();
+                string aclrAdtabsLower = imdaclr[9].ToString();
+                string aclrAdtabsUpper = imdaclr[19].ToString();
+                Log("N9020A: ACLR measurement" + "\n"
+                                + "ADJ lower: " + aclrAdjLower + "\n"
+                                + "ADJ upper: " + aclrAdjUpper + "\n"
+                                + "ALT lower: " + aclrAlt1Lower + "\n"
+                                + "ALT upper: " + aclrAlt1Upper + "\n");
+                double imdtmp1 = Math.Max(double.Parse(aclrAdjLower), double.Parse(aclrAdjUpper));
+                double imdtmp2 = Math.Max(double.Parse(aclrAlt1Lower), double.Parse(aclrAlt1Upper));
+                double imdtmp3 = Math.Max(double.Parse(aclrAdjabsLower), double.Parse(aclrAdjabsUpper));
+                double imdtmp4 = Math.Max(double.Parse(aclrAdtabsLower), double.Parse(aclrAdtabsUpper));
+                aclr = Math.Min(Math.Abs(imdtmp1), Math.Abs(imdtmp2));
+
+                string[] result = new string[] { Math.Max(imdtmp1, imdtmp2).ToString(), Math.Max(imdtmp3, imdtmp4).ToString() };
+                object[] n9020a_aclr = new object[] { imdaclr[1], imdaclr[5], imdaclr[7], imdaclr[4], imdaclr[6], imdaclr[9],imdaclr[11], imdaclr[8], imdaclr[10] };
+
+                mainForm.DLCsvRecord(data, n9020a_aclr, result, "ACLR", TM, n9020a_aclr.Length, result.Length, Port);
             }
             catch (Exception)
             {

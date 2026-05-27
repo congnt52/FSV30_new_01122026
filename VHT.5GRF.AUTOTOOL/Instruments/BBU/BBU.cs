@@ -70,11 +70,11 @@
 
         public void Generate_NRTM(string NRTM, string Bandwidth)
         {
-            xeonD.KillHardcode();
-            xeonD.GenerateNRTM(NRTM);
+            //xeonD.KillHardcode();
+            //xeonD.GenerateNRTM(NRTM);
             oam.NRTM(NRTM, Bandwidth);
-            Log("Please wait 10 seconds for DPD stable");
-            System.Threading.Thread.Sleep(10000);
+            Log("Please wait 200 seconds for DPD stable");
+            System.Threading.Thread.Sleep(200000);
         }
         public void Generate_TAE()
         {

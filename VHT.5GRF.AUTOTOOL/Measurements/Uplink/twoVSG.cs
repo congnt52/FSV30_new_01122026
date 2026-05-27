@@ -197,7 +197,7 @@ namespace _5GAutoTool
                             Log($"[ {range[0]} MHz, {range[1]} MHz]");
                         }
                         //============
-                        oobMeasurementInSequence(bbu, vsg2, mode, setPort, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobMeasRange, oobExRange, out TP);
+                        oobMeasurementInSequence(bbu, vsg2, mode, setPort, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobMeasRange, oobExRange, Bandwidth, out TP);
                         break;
 
                     case "OOB1": //oob co-location
@@ -207,7 +207,7 @@ namespace _5GAutoTool
                             vsg1.OffSignal(2);
                         }
                         getISCoLocationRangeFromExcel();
-                        oobMeasurementInSequence(bbu, vsg2, mode, portIndex, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobCoISsweepRanges, null, out TP);
+                        oobMeasurementInSequence(bbu, vsg2, mode, portIndex, step, 800, wsFreq, wsPowerStr, WsRBOffset, isFreq, isPowerStr, IsRBOffset, oobCoISsweepRanges, null, Bandwidth, out TP);
                         break;
 
                     // Add cases for other modes
@@ -427,7 +427,7 @@ namespace _5GAutoTool
                 }
             }
         }
-        private void oobMeasurementInSequence(BBU bbu, VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq, string isPower, string IsRBOffset, List<string[]> measRanges, List<string[]> exceptRanges, out double TP)
+        private void oobMeasurementInSequence(BBU bbu, VSG vsg2, string mode, int setPort, double step, int timeSequence, string wsFreq, string wsPower, string WsRBOffset, string isFreq, string isPower, string IsRBOffset, List<string[]> measRanges, List<string[]> exceptRanges, string BW, out double TP)
         {
             TP = -1;
             vsg2.TypeOfSignal = "CW";
@@ -463,14 +463,14 @@ namespace _5GAutoTool
                 {
                     //Start RXSens_V2
                     //bbu.STR_RXSENS_V2();
-                    L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
+                    L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
                     //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                     if (!L1TestMacV2Start)
                     {
                         bbu.STOP_L1TESTMAC();
                         //waiting for 30s to restart L1TestMac again
                         countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                        L1TestMacV2Start = bbu.STR_RXSENS_V2(currPort.StreamIndex);
+                        L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
                     }
 
                     if (L1TestMacV2Start)
