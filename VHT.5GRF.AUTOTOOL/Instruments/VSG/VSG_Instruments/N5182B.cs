@@ -320,7 +320,13 @@ namespace _5GAutoTool
                     else
                     {
                         Log($"{Alias}: N5182B load file G-FRC-A2-5.scp");
-                        EnableAWGNSignal(true, "11.0", "18360000", "47880000");
+                        //doc tham so cau hinh cho AWWGN tu mainForm
+                        string awgnCarrierToNoiseRatio = mainForm.ReadValueByHeader(mainForm.CurrentTestcase.Parameters,"CNR");
+                        string awgnCarrierBw = mainForm.ReadValueByHeader(mainForm.CurrentTestcase.Parameters, "CarBw");
+                        string awgnNoiseBw = mainForm.ReadValueByHeader(mainForm.CurrentTestcase.Parameters, "FatNoiseBw");
+
+                        EnableAWGNSignal(true, awgnCarrierToNoiseRatio, awgnCarrierBw, awgnNoiseBw);
+
                         Log($"{Alias}: N5182B set FRC at frequency {freqSet} Hz");
                         api.SignalGenerator.Frequency = double.Parse(freqSet);
                         Log($"{Alias}: FRC at RB Offset {NRULSCHRBOffset}");
@@ -366,11 +372,11 @@ namespace _5GAutoTool
                 Log($"{Alias}: N5180B enables AWGN signal.");
                 api.NR5GWaveformSettings.AwgnEnabled = AwgnEnable;
                 Log($"{Alias}: N5182B setups carrier to noise ratio {CarriertoNoiseRatio} dB.");
-                api.NR5GWaveformSettings.CarrierToNoiseRatio = double.Parse(CarriertoNoiseRatio);
-                Log($"{Alias}: N5182B setups carrier bandwidth {CarrierBandwidth} Hz.");
-                api.NR5GWaveformSettings.CarrierBandwidth = double.Parse(CarrierBandwidth);
-                Log($"{Alias}: N5182B setups noise bandwidth {NoiseBandwidth} Hz.");
-                api.NR5GWaveformSettings.NoiseBandwidth = double.Parse(NoiseBandwidth);
+                api.NR5GWaveformSettings.CarrierToNoiseRatio = double.Parse(CarriertoNoiseRatio); 
+                Log($"{Alias}: N5182B setups carrier bandwidth {CarrierBandwidth} MHz.");
+                api.NR5GWaveformSettings.CarrierBandwidth = double.Parse(CarrierBandwidth)*1e6; //Chuyen MHz sang Hz
+                Log($"{Alias}: N5182B setups noise bandwidth {NoiseBandwidth} MHz.");
+                api.NR5GWaveformSettings.NoiseBandwidth = double.Parse(NoiseBandwidth) * 1e6; //Chuyen MHz sang Hz
             }
             catch (Exception)
             {

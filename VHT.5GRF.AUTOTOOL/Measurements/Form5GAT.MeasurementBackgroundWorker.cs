@@ -13,6 +13,7 @@ namespace _5GAutoTool
         //++++++++++++++++++ MEASUREMENT BACKGROUND WORKER +++++++++++++++++++++++++++++++++++++
         //TODO:measurementBackgroundWorker_DoWork
         #region measurementBackgroundWorker_DoWork
+        public TestcaseNode CurrentTestcase;
         public void measurementBackgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             ProgressLabel($"Staring Measurement Background Worker...");
@@ -117,6 +118,7 @@ namespace _5GAutoTool
                 LogDashedLine("-------------------------");
 
                 testcaseInTesting = TestcasePending[0];
+                CurrentTestcase = testcaseInTesting;
                 if (testcaseInTesting != null)
                 {
                     if (testingMode == "TX")

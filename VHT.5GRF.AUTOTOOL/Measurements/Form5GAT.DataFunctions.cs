@@ -381,7 +381,7 @@ namespace _5GAutoTool
             PrintTable(headers, rowData);
         }
         
-        private string ReadValueByHeader(DataTable dt, string headerName, int rowIndex = 0)
+        public string ReadValueByHeader(DataTable dt, string headerName, int rowIndex = 0)
         {
             string strVal = "";
 
