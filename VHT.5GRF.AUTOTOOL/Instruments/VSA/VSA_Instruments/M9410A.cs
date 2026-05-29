@@ -378,6 +378,23 @@ namespace _5GAutoTool
                 Log("M9410A load NRTM measurement: FAIL" + e.Message, LogLevel.ERROR);
             }
         }
+
+        public void LoadNRTMSetup(string NRTMxx, string Bw)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                string cmd = $":MMEM:LOAD:STAT 'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/NRTM/{Bw}/{NRTMxx}_7D1S2U.state'";
+                LoadCommand(cmd);
+                //AgVisa32.viPrintf(xApp, ":MMEM:LOAD:STAT " + "'C:/Users/Administrator/Documents/Keysight/Instrument/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "'\n");
+                //System.Threading.Thread.Sleep(10000);
+                //Log("M9410A load " + NRTMxx + " SUCCESSFULLY");
+            }
+            catch (Exception e)
+            {
+                Log("M9410A load NRTM measurement: FAIL" + e.Message, LogLevel.ERROR);
+            }
+        }
         string[] evmM9410a = new string[13];
         public void EVMFreqErr(int port, string NRTM, out string[] evm, out string freqErr)
         {

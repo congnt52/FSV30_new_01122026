@@ -255,17 +255,17 @@ namespace _5GAutoTool
             if (runningMode)
             {
                 //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
-                L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
+                L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
                 //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
                 if (!L1TestMacV3Start)
                 {
-                    bbu.STOP_L1TESTMAC_V3();
+                    bbu.STOP_L1TESTMAC();
                     //waiting for 30s to restart L1TestMac again
                     countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
                     L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
                 }
                 //start RxSen_V2 fail => Dung do
-                if (L1TestMacV3Start)
+                if (L1TestMacV2Start)
                 {
                     Log("Setting Measurement Environment...");
                     //waiting for 25s to restart L1TestMac again
@@ -402,8 +402,8 @@ namespace _5GAutoTool
 
                     //Ket thuc chay vong lap
                     timerSequence.Dispose();  //Stop timer
-                    bbu.STOP_L1TESTMAC_V3();
-                    L1TestMacV3Start = false;
+                    bbu.STOP_L1TESTMAC();
+                    L1TestMacV2Start = false;
                     vsg2.OnOffSignal(0);
                     //gan gia tri throughput nho nhat de in ra ngoai ListView
                     DashedLineLog("---");
@@ -421,8 +421,8 @@ namespace _5GAutoTool
 
                 else
                 {
-                    bbu.STOP_L1TESTMAC_V3();
-                    L1TestMacV3Start = false;
+                    bbu.STOP_L1TESTMAC();
+                    L1TestMacV2Start = false;
                     Log("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
                 }
             }

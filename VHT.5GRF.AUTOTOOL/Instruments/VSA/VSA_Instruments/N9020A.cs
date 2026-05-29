@@ -324,7 +324,8 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 n9020a.WriteString("READ:ACP?", true);
-                System.Threading.Thread.Sleep(2000);
+                //SendCommand("READ:ACP?");
+                System.Threading.Thread.Sleep(15000);
                 object[] aclr;
                 aclr = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
                 power = aclr[1].ToString();
@@ -400,6 +401,21 @@ namespace _5GAutoTool
                 System.Threading.Thread.Sleep(1000);
                 SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
                 //SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
+                Log("Load NRTM measurement: " + NRTMxx);
+            }
+            catch
+            {
+                Log("Load NRTM measurement: FAIL", LogLevel.ERROR);
+            }
+        }
+
+        public void LoadNRTMSetup(string NRTMxx, string Bw)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1000);
+                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + Bw + "/"+ NRTMxx + "_7D1S2U" + ".state" + "\"");                
                 Log("Load NRTM measurement: " + NRTMxx);
             }
             catch
@@ -701,10 +717,12 @@ namespace _5GAutoTool
             try
             {
                 n9020a.WriteString("READ:SEM?", true);
-                System.Threading.Thread.Sleep(10000);
+                //SendCommand("READ:SEM?");
+                System.Threading.Thread.Sleep(5000);
                 object[] n9020a_SEM;
                 #region Convertdata
                 n9020a_SEM = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+
                 string limit1 = n9020a_SEM[70].ToString();  //Minimum margin from limit line on the negative offset A
                 string limit2 = n9020a_SEM[71].ToString();  //Minimum margin from limit line on the positive offset A
                 string limit3 = n9020a_SEM[72].ToString();  //Minimum margin from limit line on the negative offset B

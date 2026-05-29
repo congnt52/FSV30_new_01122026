@@ -33,7 +33,7 @@
             aclrAlt1Lower = "ERROR";
             aclrAlt1Upper = "ERROR";
             outpMeas = "ERROR";
-            Mode = "ACLR_" + NRTM + "_" + setBW + "Mhz_TDD";
+            Mode = "ACLR";
             try
             {
                 System.Threading.Thread.Sleep(1000);
@@ -41,7 +41,7 @@
 
                 if (sameMode != Mode)
                 {
-                    vsa.LoadMeasurementSetup($"ACLR_{setBW}Mhz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup(Mode, setFreq, setBW);
                     vsa.SetCenterFrequency(setFreq);
                     //vsa.SetWindowTraceX(setFreq, "ACP");
                     vsa.SetWindowTraceY("30", "ACP");
