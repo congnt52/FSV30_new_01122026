@@ -195,7 +195,7 @@ namespace _5GAutoTool
                 // Support Slot S
                 //fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D1S2U/" + NRTMxx + "_7D1S2U" + "'", true);
                 // Unsupport slot S
-                fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D0S2U/" + NRTMxx + "_7D1S2U" + "'", true);
+                fsw.WriteString($"MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D0S2U/" + NRTMxx + "_7D1S2U" + "'", true);
                 Log("FSW26 load NRTM measurement: " + NRTMxx);
             }
             catch
@@ -203,6 +203,26 @@ namespace _5GAutoTool
                 Log("FSW26 Load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
+
+        public void LoadNRTMSetup(string NRTMxx, string Bw)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsw.WriteString("INST:DEL '5G NR'");
+                // Support Slot S
+                //fsw.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/7D1S2U/" + NRTMxx + "_7D1S2U" + "'", true);
+                // Unsupport slot S
+                fsw.WriteString($"MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/{Bw}/7D0S2U/" + NRTMxx + "_7D1S2U" + "'", true);
+                Log("FSW26 load NRTM measurement: " + NRTMxx);
+            }
+            catch
+            {
+                Log("FSW26 Load NRTM measurement: FAIL", LogLevel.ERROR);
+            }
+        }
+
         public void OFDMPower(out string power)
         {
             power = "ERROR";

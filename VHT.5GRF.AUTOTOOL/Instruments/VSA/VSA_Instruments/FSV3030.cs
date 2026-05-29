@@ -194,6 +194,22 @@ namespace _5GAutoTool
                 Log("FSV3030 Load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
+
+        public void LoadNRTMSetup(string NRTMxx, string Bw)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
+                System.Threading.Thread.Sleep(1);
+                fsv.WriteString("INST:DEL '5G NR'");
+                fsv.WriteString($"MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/NRTM/{Bw}/7D1S2U/" + NRTMxx + "_7D1S2U'", true);
+                Log("FSV3030 load NRTM measurement: " + NRTMxx);
+            }
+            catch
+            {
+                Log("FSV3030 Load NRTM measurement: FAIL", LogLevel.ERROR);
+            }
+        }
         public void OFDMPower(out string power)
         {
             power = "ERROR";

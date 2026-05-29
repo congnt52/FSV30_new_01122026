@@ -32,12 +32,12 @@ namespace _5GAutoTool
         public void OBWMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out string obwMeas)
         {
             obwMeas = "ERROR";
-            Mode = "OBW_" + setBW + "MHz_TDD";
+            Mode = "OBW";
             try
             {
                 if (Mode != sameMode)
                 {
-                    vsa.LoadMeasurementSetup(Mode, setFreq);
+                    vsa.LoadMeasurementSetup(Mode, setFreq, setBW);
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;
                 }

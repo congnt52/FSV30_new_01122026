@@ -39,7 +39,7 @@ namespace _5GAutoTool
             {
                 if (Mode != sameMode)
                 {
-                    vsa.LoadMeasurementSetup($"SEM_{setBW}MHz_TDD", setFreq);
+                    vsa.LoadMeasurementSetup($"SEM", setFreq, setBW);
                     vsa.SetCenterFrequency(setFreq);
                     vsa.SetWindowTraceX(setFreq, "SEM");
                     vsa.SetWindowTraceY("30", "SEM");

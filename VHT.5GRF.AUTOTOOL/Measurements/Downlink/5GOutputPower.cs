@@ -39,7 +39,7 @@ namespace _5GAutoTool
             {
                 if (NRTM != oldNRTM)
                 {
-                    vsa.LoadMeasurementSetup(NRTM, setFreq);
+                    vsa.LoadMeasurementSetup(NRTM, setFreq, setBW);
                     vsa.SetCenterFrequency(setFreq);
                     vsa.SetWindowTraceX(setFreq, "EVM");
                     vsa.SetWindowTraceY("30", "EVM");
