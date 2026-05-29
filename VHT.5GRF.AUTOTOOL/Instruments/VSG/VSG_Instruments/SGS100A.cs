@@ -107,7 +107,7 @@ namespace _5GAutoTool
                 if(tmp!=currFreq)
                 {
                     //send command to setup frequency value and get response
-                    sgs100a.WriteString($":SOUR:FREQ:CW {freqSet}; *OPC?", true);
+                    sgs100a.WriteString($":SOUR:FREQ:CW {freqSet}", true);
                     double response = sgs100a.ReadNumber();
 
                     if (response == 1)
@@ -135,7 +135,7 @@ namespace _5GAutoTool
                 if (tmp != currPowerLevel)
                 {
                     //send command to setup frequency value and get response
-                    sgs100a.WriteString($":SOUR:POW:LEV:IMM:AMPL {setPower}; *OPC?", true);
+                    sgs100a.WriteString($":SOUR:POW:LEV:IMM:AMPL {setPower}", true);
                     double response = sgs100a.ReadNumber();
 
                     if (response == 1)
@@ -159,7 +159,7 @@ namespace _5GAutoTool
         {
             try
             {
-                sgs100a.WriteString($":OUTP:STAT {ON_OFF}; *OPC?", true);
+                sgs100a.WriteString($":OUTP:STAT {ON_OFF}", true);
                 double response = sgs100a.ReadNumber();
                 if (response == 1)
                 {

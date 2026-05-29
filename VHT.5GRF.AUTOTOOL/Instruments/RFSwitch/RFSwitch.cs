@@ -49,7 +49,7 @@ namespace _5GAutoTool
             try
             {
                 rfs = new Telnet(ip, port);
-                ShowInfoCommand();
+                //ShowInfoCommand();
                 rfs.WriteLine(":MN?");
                 Log($"[RFS] [Querry] SEND::MN?");
                 string s = rfs.Read();
@@ -67,7 +67,19 @@ namespace _5GAutoTool
                     Model = s.IndexOf("MN=ZTVX-8-18-S") > 0 ? "ZTVX-8-18-S" : Model;
                     Name = $"ZTVX-IP:{IpAddress}";
                 }
-                else if (s.Contains("MN=RC")) //MOdel RC
+                else if (s.Contains("MN=RC-1SPDT")) //MOdel RC-1SPDT-A18
+                {
+                    flagcon = true;
+                    Log($"[RFSwitch] IP:{ip} is connected successfully", LogLevel.SUCCESS);
+
+
+                    Status = "Connected";
+                    IpAddress = ip;
+                    Port = port;
+                    Model = s.IndexOf("MN=RC-1SPDT-A18") > 0 ? "MN=RC-1SPDT-A18" : Model;
+                    Name = $"RC-IP:{IpAddress}";
+                }
+                else if (s.Contains("MN=RC-2SPDT")) //Model RC-2SPDT-A18
                 {
                     flagcon = true;
                     Log($"[RFSwitch] IP:{ip} is connected successfully", LogLevel.SUCCESS);
@@ -83,6 +95,11 @@ namespace _5GAutoTool
                 {
                     Log($"[RFSwitch] IP:{ip} is no connection", LogLevel.ERROR);
                 }
+
+                rfs.WriteLine("SN?");
+                Serial = rfs.Read();
+
+                ShowInfoCommand();
             }
             catch (Exception ex)
             {
@@ -105,7 +122,29 @@ namespace _5GAutoTool
                                 string port = (portN == "N1" || portN == "0") ? "0" : "1"; //port A1->0, A2->1
                                 rfs.WriteLine($"SET{sw}={port}");
                                 Respond = (rfs.Read().Trim() == "1") ? "1 - Success" : rfs.Read().Trim();
-                                Log($"[RFS][{IpAddress}]: switched port  {portA} : {portN}");
+                                Log($"[RFS][{IpAddress}]: switched port  {sw} : {port}");
+                                CurrentNodeA = portA;
+                                CurrentNodeN = portN;
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log($"[RFS][{IpAddress}]: switch port FAIL!" + ex.Message, LogLevel.ERROR);
+                        }
+                    }
+                    break;
+
+                case "MN=RC-1SPDT-A18":
+                    {
+                        try
+                        {
+                            if (rfs != null)
+                            {
+                                string sw = (portA == "A1" || portA == "A") ? "A" : "B"; //model 2SPDT only has SwitchA and SwitchB
+                                string port = (portN == "N1" || portN == "0") ? "0" : "1"; //port A1->0, A2->1
+                                rfs.WriteLine($"SET{sw}={port}");
+                                Respond = (rfs.Read().Trim() == "1") ? "1 - Success" : rfs.Read().Trim();
+                                Log($"[RFS][{IpAddress}]: switched port  {sw} : {port}");
                                 CurrentNodeA = portA;
                                 CurrentNodeN = portN;
                             }
@@ -143,8 +182,10 @@ namespace _5GAutoTool
         public void ShowInfoCommand()
         {
             Log($"RF Switch information: {Name}");
-            Log($"Model:{Model}\tS/N:{Serial}\tManufacturer:{Manufacturer}");
-            Log($"IP:{IpAddress}\tStatus:{Status}");
+            Log($"Model: {Model}");
+            Log($"Serial Number: {Serial}");
+            Log($"Manufacturer: {Manufacturer}");
+            Log($"IP: {IpAddress} \t Status:{Status}");
             Log($"Current Path: {CurrentNodeA} - {CurrentNodeN}");
         }
     }

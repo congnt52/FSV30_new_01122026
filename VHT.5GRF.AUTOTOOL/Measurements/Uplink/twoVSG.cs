@@ -524,6 +524,7 @@ namespace _5GAutoTool
                                 TP = (minTP <= 100 && minTP >= 0) ? minTP : -1; //minTP out of range 100 ==> TP=0;
                                 break;
                             }
+                            Log($"Measurement Frequency Range: {sweepRange[0]}: {sweepRange[1]} MHz - {sweepRange[2]} MHz");
                             while (sFreqChange <= sweepTo)
                             {
                                 if (flagStep)
@@ -841,9 +842,8 @@ namespace _5GAutoTool
             ////debugging
             //foreach (var xRange in sourceRange)
             //{
-            //    Console.WriteLine($"read sourceRange: [{xRange[0]}, {xRange[1]}, {xRange[2]}]");
+            //    Log($"read sourceRange: [{xRange[0]}, {xRange[1]}, {xRange[2]}]");
             //}
-            //Console.WriteLine("end round \n");
         }
 
         private static void CWFrequencyLoop(object state)
