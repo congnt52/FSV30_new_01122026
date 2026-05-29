@@ -151,11 +151,11 @@ namespace _5GAutoTool
                         {
                             if (double.Parse(wsFreq) < double.Parse(isFreq)) //Nhieu ben phai
                             {
-                                vsg2.SetNBBUpperWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
+                                vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                             }
                             else
                             {
-                                vsg2.SetNBBLowerWaveform(isPower, isFreq, IsRBOffset, Bandwidth); //nhieu ben trai
+                                vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset, Bandwidth); //nhieu ben trai
                             }
                         }
                         //vsg2.SetNBBWaveform(isPower, isFreq, IsRBOffset);

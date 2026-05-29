@@ -42,8 +42,7 @@
                 if (sameMode != Mode)
                 {
                     vsa.LoadMeasurementSetup(Mode, setFreq, setBW);
-                    vsa.SetCenterFrequency(setFreq);
-                    //vsa.SetWindowTraceX(setFreq, "ACP");
+                    vsa.SetCenterFrequency(setFreq);                    
                     vsa.SetWindowTraceY("30", "ACP");
                     bbu.Generate_NRTM(NRTM, setBW);
                     sameMode = Mode;

@@ -48,7 +48,7 @@ namespace _5GAutoTool
                 //Address related explanation please refer to M941x's programmer's guide.
                 AgVisa32.viOpenDefaultRM(out rm);
                 Log(rm.ToString());
-                AgVisa32.viOpen(rm, "TCPIP0::localhost::hislip" + int.Parse(hislipaddr) + "::INSTR", 0, 0, out xApp);
+                AgVisa32.viOpen(rm, $"TCPIP0::localhost::hislip" + int.Parse(hislipaddr) + "::INSTR", 0, 0, out xApp);
                 AgVisa32.viPrintf(xApp, ":SYST:ERR:VERB ON;\n");
                 AgVisa32.viPrintf(xApp, Cmd + "\n");
                 AgVisa32.viRead(xApp, out queryResult, 1024);

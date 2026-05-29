@@ -39,11 +39,11 @@ namespace _5GAutoTool
             Manufacturer = "ERROR";
             Model = "ERROR";
             Serial = "ERROR";
-            string ConnectCmd = "TCPIP0::localhost::hislip" + int.Parse(IP) + "::INSTR";
+            string ConnectCmd = $"TCPIP0::{IP}::hislip4::INSTR";
             api.New();
             try
             {
-                m9410a.IO = (Ivi.Visa.Interop.IMessage)rm.Open("TCPIP0::localhost::hislip" + int.Parse(IP) + "::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
+                m9410a.IO = (Ivi.Visa.Interop.IMessage)rm.Open($"TCPIP0::{IP}::hislip4::INSTR", Ivi.Visa.Interop.AccessMode.NO_LOCK, 5, " ");
                 //System.Threading.Thread.Sleep(3000);
                 m9410a.WriteString(Cmd, true);
                 //System.Threading.Thread.Sleep(1000);
@@ -164,9 +164,9 @@ namespace _5GAutoTool
         }
 
         // TODO: Load G-FRC-A1-5 reference signal at freqSet Hz and RBOffset
-        public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset)
+        public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A1-5.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\G-FRC-A1-5.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -239,9 +239,9 @@ namespace _5GAutoTool
             }
         }
 
-        public void LoadGRFA25(string freqSet, string NRULSCHRBOffset)
+        public void LoadGRFA25(string freqSet, string NRULSCHRBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\G-FRC-A2-5.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\G-FRC-A2-5.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -336,9 +336,9 @@ namespace _5GAutoTool
             }
         }
         // TODO: Load ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB at RB Offset
-        public void SetICSInterferenceSignal(string freqSet, string RBOffset)
+        public void SetICSInterferenceSignal(string freqSet, string RBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\ICS_DFT-s-OFDM_50RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\ICS_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -368,9 +368,9 @@ namespace _5GAutoTool
         }
 
         // TODO: Load Intefering signal 5G NR in ACS at freqSet Hz
-        public void SetACSInterferenceSignal(string freqSet)
+        public void SetACSInterferenceSignal(string freqSet, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\ACS_DFT-s-OFDM_100RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\ACS_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -397,9 +397,9 @@ namespace _5GAutoTool
             }
         }
         // TODO: Load Intefering signal In-band blocking OFDM 100RB - SCS 15Khz
-        public void InbandBlockingSignal(string freqSet)
+        public void InbandBlockingSignal(string freqSet, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM_100RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\INB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -416,36 +416,6 @@ namespace _5GAutoTool
                     Log("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
                     Log($"LOG: Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    api.Generate();
-                    api.Download();
-                }
-            }
-            catch (Exception)
-            {
-                Log("ERROR: N5182B load file fail");
-            }
-        }
-        public void InbandBlockingSignal(string freqSet, string RBOffset)
-        {
-            string positionCmd = "C:\\test3gpp\\waveforms\\INB_DFT-s-OFDM_100RB.scp";
-            try
-            {
-                if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file INB_DFT-s-OFDM_100RB.scp");
-                api.OpenSetupFile(positionCmd);
-                string err = api.ReadError();
-                if (!String.IsNullOrEmpty(err))
-                {
-                    Log($"ERROR: {err}");
-                }
-                else
-                {
-                    Log("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
-                    api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    Log($"LOG: Set RB Offset at {RBOffset}");
-                    SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
                 }
@@ -457,9 +427,9 @@ namespace _5GAutoTool
         }
 
         // TODO: Load Narrow-band Blocking Signal 
-        public void NarrowbandBlockingSignal(string freqSet, string RBOffset)
+        public void NarrowbandBlockingSignal(string freqSet, string RBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\NAB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -488,9 +458,9 @@ namespace _5GAutoTool
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
-        public void NarrowbandUpperBlockingSignal()
+        public void NarrowbandUpperBlockingSignal(string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\NAB_DFT-s-OFDM_1RB.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -534,14 +504,14 @@ namespace _5GAutoTool
         }
 
         // TODO: Phát tín hiệu General IMD
-        public void GeneralIMDSignal()
+        public void GeneralIMDSignal(string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_GEN_DFT-s-OFDM_50RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_GEN_DFT-s-OFDM_50RB.scp");
+                Log("LOG: N5182B open file IMD_GEN_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -550,7 +520,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_GEN_DFT-s-OFDM_50RB.scp");
+                    Log("LOG: N5182B load file IMD_GEN_DFT-s-OFDM.scp");
                     api.Generate();
                     api.Download();
                 }
@@ -563,9 +533,9 @@ namespace _5GAutoTool
         }
 
         // phát tín hiệu Narrowband IMD upper edger
-        public void NarrowBandUpperIMDSignal()
+        public void NarrowBandUpperIMDSignal(string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;

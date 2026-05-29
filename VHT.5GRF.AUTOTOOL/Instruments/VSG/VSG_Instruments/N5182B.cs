@@ -537,7 +537,7 @@ namespace _5GAutoTool
                 Log("ERROR: N5182B load file fail", LogLevel.ERROR);
             }
         }
-        public void InbandBlockingSignal(string freqSet, string RBOffset, string BW)
+        public void InbandBlockingSignal(string freqSet, string BW)
         {
             string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{BW}mhz\\INB_DFT-s-OFDM.scp";
             try
@@ -556,8 +556,6 @@ namespace _5GAutoTool
                     Log("LOG: N5182B load file INB_DFT-s-OFDM.scp");
                     Log($"LOG: Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    Log($"LOG: Set RB Offset at {RBOffset}");
-                    SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
                 }
@@ -656,14 +654,14 @@ namespace _5GAutoTool
         }
 
         // TODO: Phát tín hiệu General IMD
-        public void GeneralIMDSignal()
+        public void GeneralIMDSignal(string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_GEN_DFT-s-OFDM_50RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_GEN_DFT-s-OFDM_50RB.scp");
+                Log("LOG: N5182B open file IMD_GEN_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -672,7 +670,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_GEN_DFT-s-OFDM_50RB.scp");
+                    Log("LOG: N5182B load file IMD_GEN_DFT-s-OFDM.scp");
                     api.Generate();
                     api.Download();
                 }
@@ -685,9 +683,9 @@ namespace _5GAutoTool
         }
 
         // phát tín hiệu Narrowband IMD upper edger
-        public void NarrowBandUpperIMDSignal(string RBOffset)
+        public void NarrowBandUpperIMDSignal(string RBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -720,9 +718,9 @@ namespace _5GAutoTool
         }
 
         // phát tín hiệu Narrowband IMD lower edger
-        public void NarrowBandLowerIMDSignal(string RBOffset)
+        public void NarrowBandLowerIMDSignal(string RBOffset, string Bw)
         {
-            string positionCmd = "C:\\test3gpp\\waveforms\\IMD_NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -731,7 +729,7 @@ namespace _5GAutoTool
                 //N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                Log("LOG: N5182B open file IMD_NAB_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -740,7 +738,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                    Log("LOG: N5182B load file IMD_NAB_DFT-s-OFDM.scp");
                     SetRBOffset(RBOffset);
                     Log($"LOG: Set RB Offset at {RBOffset}");
                     api.Generate();

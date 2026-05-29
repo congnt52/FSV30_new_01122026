@@ -72,19 +72,19 @@ namespace _5GAutoTool
                 vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset, Bandwidth);
                 if (mode == "GenIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetGeneralIMDWaveformLower(isPower, isFreq);
+                    vsg2.SetGeneralIMDWaveformLower(isPower, isFreq, Bandwidth);
                 }
                 else if (mode == "GenIMD" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetGeneralIMDWaveformUpper(isPower, isFreq);
+                    vsg2.SetGeneralIMDWaveformUpper(isPower, isFreq, Bandwidth);
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) > double.Parse(wsFreq))
                 {
-                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq, IsRBOffset);
+                    vsg2.SetNBUpperIMDWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                 }
                 else if (mode == "NBIMD" && double.Parse(isFreq) < double.Parse(wsFreq))
                 {
-                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset);
+                    vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                 }
                 vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);

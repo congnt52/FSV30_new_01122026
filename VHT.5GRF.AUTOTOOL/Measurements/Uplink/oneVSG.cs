@@ -125,7 +125,7 @@ namespace _5GAutoTool
             double attVal = vsg.ReadATTfromCSVFile(path, freq);
             Log($"[{vsg.Alias}] Set ATT_Port{port} = {attVal} dB at frequency = {freq / 1e6}MHz");
             double currentPowerLevel = initLevel + attVal;
-            vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString());
+            vsg.SetPsenWaveform(currentPowerLevel.ToString(), freq.ToString(), Bandwidth);
 
             double limLow = currentPowerLevel - 5.0;
             double limHigh = currentPowerLevel + 5.0;
