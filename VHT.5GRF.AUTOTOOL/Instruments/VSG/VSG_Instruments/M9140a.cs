@@ -166,12 +166,12 @@ namespace _5GAutoTool
         // TODO: Load G-FRC-A1-5 reference signal at freqSet Hz and RBOffset
         public void LoadGFR1A15(string freqSet, string NRULSCHRBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\G-FRC-A1-5.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\G-FRC-A1-5.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file G-FRC-A1-5.scp");
+                Log("LOG: M9410a open file G-FRC-A1-5.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -180,7 +180,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log($"LOG: N5182B load file FRC at frequency {freqSet} Hz");
+                    Log($"LOG: M9410a load file FRC at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     Log($"LOG: FRC at RBoffset {NRULSCHRBOffset}");
                     SetRBOffset(NRULSCHRBOffset);
@@ -190,7 +190,7 @@ namespace _5GAutoTool
             }
             catch
             {
-                Log("ERROR: N5182B can not load file");
+                Log("ERROR: M9410a can not load file");
             }
         }
         // TODO: Tín hiệu nhiêu AWGN signal
@@ -201,12 +201,12 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 m9410a.WriteString(":RAD:ARB:WAV " + "\"" + "FRC-A2-5-51rb_DDDSU.wfm" + "\"");
-                Log("N5182B: Load file: FRC-A2-5-51rb_DDDSU.wfm");
+                Log("M9410a: Load file: FRC-A2-5-51rb_DDDSU.wfm");
                 m9410a.WriteString(":SOUR:RAD:ARB:STAT ON");
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
@@ -217,7 +217,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file G-FRC-A2-5.scp");
+                Log("LOG: M9410a open file G-FRC-A2-5.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -226,7 +226,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file G-FRC-A2-5.scp");
+                    Log("LOG: M9410a load file G-FRC-A2-5.scp");
                     EnableAWGNSignal(true, "11.0", "18360000", "98280000");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
@@ -235,18 +235,18 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
         public void LoadGRFA25(string freqSet, string NRULSCHRBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\G-FRC-A2-5.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\G-FRC-A2-5.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file G-FRC-A2-5.scp");
+                Log("LOG: M9410a open file G-FRC-A2-5.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -255,9 +255,9 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file G-FRC-A2-5.scp");
+                    Log("LOG: M9410a load file G-FRC-A2-5.scp");
                     EnableAWGNSignal(true, "10.0", "18360000", "98280000");
-                    Log($"LOG: N5182B set FRC at frequency {freqSet} Hz");
+                    Log($"LOG: M9410a set FRC at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     Log($"LOG: FRC at RB Offset {NRULSCHRBOffset}");
                     SetRBOffset(NRULSCHRBOffset);
@@ -267,7 +267,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
         //TODO: Set RBOffset for 5G NR Signal
@@ -277,7 +277,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log($"LOG: N5182B setup RB offset {NRULSCHRBOffset} for ULSCH channel");
+                Log($"LOG: M9410a setup RB offset {NRULSCHRBOffset} for ULSCH channel");
                 api.NR5GWaveformSettings.NRCarriers[0].Uplink.ULSCH[0].RBOffset = int.Parse(NRULSCHRBOffset);
             }
             catch (Exception)
@@ -293,18 +293,18 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5180B enables AWGN signal.");
+                Log("LOG: M9410a enables AWGN signal.");
                 api.NR5GWaveformSettings.AwgnEnabled = AwgnEnable;
-                Log($"LOG: N5182B setups carrier to noise ratio {CarriertoNoiseRatio} dB.");
+                Log($"LOG: M9410a setups carrier to noise ratio {CarriertoNoiseRatio} dB.");
                 api.NR5GWaveformSettings.CarrierToNoiseRatio = double.Parse(CarriertoNoiseRatio);
-                Log($"LOG: N5182B setups carrier bandwidth {CarrierBandwidth} Hz.");
+                Log($"LOG: M9410a setups carrier bandwidth {CarrierBandwidth} Hz.");
                 api.NR5GWaveformSettings.CarrierBandwidth = double.Parse(CarrierBandwidth);
-                Log($"LOG: N5182B setups noise bandwidth {NoiseBandwidth} Hz.");
+                Log($"LOG: M9410a setups noise bandwidth {NoiseBandwidth} Hz.");
                 api.NR5GWaveformSettings.NoiseBandwidth = double.Parse(NoiseBandwidth);
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B setups AWGN fail");
+                Log("ERROR: M9410a setups AWGN fail");
                 throw;
             }
         }
@@ -316,7 +316,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
+                Log("LOG: M9410a open file ICS_DFT-s-OFDM_50RB.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -325,25 +325,25 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ICS_DFT-s-OFDM_50RB.scp");
+                    Log("LOG: M9410a load file ICS_DFT-s-OFDM_50RB.scp");
                     api.Generate();
                     api.Download();
                 }
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
         // TODO: Load ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB at RB Offset
         public void SetICSInterferenceSignal(string freqSet, string RBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\ICS_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\ICS_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
+                Log("LOG: M9410a open file ICS_DFT-s-OFDM_50RB.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -352,7 +352,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ICS_DFT-s-OFDM_50RB.scp");
+                    Log("LOG: M9410a load file ICS_DFT-s-OFDM_50RB.scp");
                     Log($"LOG: Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     Log($"LOG: Intefering signal at RBoffset {RBOffset}");
@@ -363,19 +363,19 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
         // TODO: Load Intefering signal 5G NR in ACS at freqSet Hz
         public void SetACSInterferenceSignal(string freqSet, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\ACS_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\ACS_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file ACS_DFT-s-OFDM_100RB.scp");
+                Log("LOG: M9410a open file ACS_DFT-s-OFDM_100RB.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -384,7 +384,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ACS_DFT-s-OFDM_100RB.scp");
+                    Log("LOG: M9410a load file ACS_DFT-s-OFDM_100RB.scp");
                     Log($"LOG: Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
@@ -393,13 +393,13 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
         // TODO: Load Intefering signal In-band blocking OFDM 100RB - SCS 15Khz
         public void InbandBlockingSignal(string freqSet, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\INB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\INB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -422,14 +422,14 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
         // TODO: Load Narrow-band Blocking Signal 
         public void NarrowbandBlockingSignal(string freqSet, string RBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\NAB_DFT-s-OFDM.scp";
+            string positionCmd = $" C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\NAB_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -454,13 +454,13 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
         // NarrowBand Blocking Signal Upper edger OFDM 1RB 15kHz QPSK upper edge
         public void NarrowbandUpperBlockingSignal(string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\NAB_DFT-s-OFDM_1RB.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\NAB_DFT-s-OFDM_1RB.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -484,7 +484,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
         // TODO: Phat song sin
@@ -499,14 +499,14 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
         // TODO: Phát tín hiệu General IMD
         public void GeneralIMDSignal(string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -527,7 +527,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
 
         }
@@ -535,7 +535,7 @@ namespace _5GAutoTool
         // phát tín hiệu Narrowband IMD upper edger
         public void NarrowBandUpperIMDSignal(string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -561,7 +561,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
 
         }
@@ -595,7 +595,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
         }
 
@@ -652,7 +652,7 @@ namespace _5GAutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail");
+                Log("ERROR: M9410a load file fail");
             }
 
         }

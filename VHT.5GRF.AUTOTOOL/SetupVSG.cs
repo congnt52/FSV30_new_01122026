@@ -85,7 +85,7 @@ namespace _5GAutoTool
                 if(connectionSTT1 != "VSG1_Connected")
                 {
                     this.mainForm.VSG1Connection(IP1, Cmd1, instrument1, out manufacturer1, out model1, out serial1);
-                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B"|| model1 == "M9410A")
+                    if (model1 == "CMW" || manufacturer1 == "Agilent Technologies" || manufacturer1 == "Rohde&Schwarz" || model1 == "N5182B"|| model1 == "E4438C")
                     {
                         connectionSTT1 = "VSG1_Connected";
                         lblMfrName1.Text = manufacturer1;

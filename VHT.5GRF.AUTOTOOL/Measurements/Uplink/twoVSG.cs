@@ -86,8 +86,6 @@ namespace _5GAutoTool
             //vsg1.ReadATTfromCSVdir();
             //vsg2.ReadAttennuatorVSGfromCSV();
 
-
-
             L1TestMacV2Start = false;
             L1TestMacV3Start = false;
 
@@ -101,7 +99,7 @@ namespace _5GAutoTool
                 //Generate wanted signal_Chung cho tất cả các bài
                 //vsg1.SetPsenWaveform(wsPower, wsFreq);
                 vsg1.SetPsenWaveform(wsPower, wsFreq, WsRBOffset, Bandwidth);
-                vsg1.OnOffSignal(1);
+                //vsg1.OnOffSignal(1);
                 //vsg2.OnOffSignal(1);
                 //Generate inferrence signal
                 switch (mode)
@@ -247,23 +245,11 @@ namespace _5GAutoTool
             double isATT = vsg2.ReadATTfromCSVFile(path, sFreqChange);
             Log($"{vsg2.Alias}: Set ATT_Port{setPort}={isATT} dB at f={sFreqChange / 1e6}MHz");
             Log($"{vsg2.Alias}: CSV Path:{path}");
-            //setup IS 
-            //vsg2.TypeOfSignal = "DFT-s-OFDM_100RBs";
-            //vsg2.SetIBBWaveform((double.Parse(isPower)+isATT).ToString("N3"), isFreq, IsRBOffset);
 
             bool runningMode = true; // mode 
             if (runningMode)
             {
-                //L1TestMacV3Start = bbu.STR_RXSENS_V3(setPort);  //sua thanh V3 sau khi update OAM
                 L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
-                //01.4.2024 - neu start RxSen_V2 fail => chay STP_RXSEN roi cho khoang 30s roi chay lai 1 lan nua, neu khong duoc thi thoat
-                if (!L1TestMacV3Start)
-                {
-                    bbu.STOP_L1TESTMAC();
-                    //waiting for 30s to restart L1TestMac again
-                    countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                    L1TestMacV3Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
-                }
                 //start RxSen_V2 fail => Dung do
                 if (L1TestMacV2Start)
                 {
@@ -274,8 +260,7 @@ namespace _5GAutoTool
                     {
                         if (mainForm.measurementBackgroundWorker.CancellationPending)
                         {
-                            TP = (minTP <= 100 && minTP >= 0) ? minTP : -1; //minTP out of range 100 ==> TP=-1;
-                            //bbu.STOP_L1TESTMAC_V3(); //sua sau khi update OAM
+                            TP = (minTP <= 100 && minTP >= 0) ? minTP : -1; //minTP out of range 100 ==> TP=-1;                            
                             break;
                         }
                         System.Threading.Thread.Sleep(1);

@@ -1776,11 +1776,7 @@ namespace _5GAutoTool
         }
 
         public void RXSENS_V2(out string TP)
-        {
-            //test
-            TP = "99.1 99.2 99.3 99. 99.5 99.6 99.7 99.8";
-            return;
-            
+        {                        
             TP = "";
             try
             {
@@ -1898,8 +1894,6 @@ namespace _5GAutoTool
         // Syntax: STR RXSENS_V2: DUId=1, AntennaPort=1, RBOffset=0, bandwidth=50;
         public bool STR_RXSENS_V2(string Bandwidth, string RBOffset, int AntPort)
         {
-            //tesst 
-            return true;
             bool isSuccess = false;
 
             try

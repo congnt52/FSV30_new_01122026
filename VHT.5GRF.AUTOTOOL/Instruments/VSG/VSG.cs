@@ -310,13 +310,14 @@ public class VSG:IInstrument
             }
             else if (instrumentVSG == "M9410A")
             {
-                m9410a.RFOnOff(0);
+                //m9410a.RFOnOff(0);
                 System.Threading.Thread.Sleep(2000);
                 m9410a.SetFreq(freqSet);
                 System.Threading.Thread.Sleep(2000);
                 m9410a.SetPower(powerSet);
                 System.Threading.Thread.Sleep(2000);
                 m9410a.RFOnOff(1);
+                m9410a.MODOnOff(1);
             }
         }
         /// <summary>
@@ -462,8 +463,7 @@ public class VSG:IInstrument
                 smw200a.RFOnOff(1, 1);
             }
             else if (instrumentVSG == "M9410A")
-            {
-                string filename = "FRC-A1-5-51rb_7d1s2u_oran.state";
+            {                
                 m9410a.LoadGFR1A15(freqSet, RBOffset, BW);
                 m9410a.SetFreq(freqSet);
                 m9410a.SetPower(powerSet);
@@ -821,8 +821,6 @@ public class VSG:IInstrument
                 //smw200a.CWSignal(freqSet);
             }
         }
-
-
         public void SetGeneralIMDWaveformLower(string powerSet, string freqSet, string Bw)
         {
             if(instrumentVSG == "N5182B")
@@ -1060,6 +1058,10 @@ public class VSG:IInstrument
             else if (instrumentVSG == "SGS100A")
             {
                 sgs100a.RFOnOff(OnOff);
+            }
+            else if (instrumentVSG == "M9410A")
+            {
+                m9410a.RFOnOff(1);
             }
         }
 
