@@ -656,7 +656,7 @@ namespace _5GAutoTool
         // TODO: Phát tín hiệu General IMD
         public void GeneralIMDSignal(string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_GEN_DFT-s-OFDM.scp";
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -685,7 +685,7 @@ namespace _5GAutoTool
         // phát tín hiệu Narrowband IMD upper edger
         public void NarrowBandUpperIMDSignal(string RBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
@@ -720,7 +720,7 @@ namespace _5GAutoTool
         // phát tín hiệu Narrowband IMD lower edger
         public void NarrowBandLowerIMDSignal(string RBOffset, string Bw)
         {
-            string positionCmd = $"C:\\test3gpp\\waveforms\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
+            string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
                 //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
