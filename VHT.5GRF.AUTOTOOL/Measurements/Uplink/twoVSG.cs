@@ -251,6 +251,15 @@ namespace _5GAutoTool
             {
                 L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
                 //start RxSen_V2 fail => Dung do
+
+                if (!L1TestMacV2Start)
+                {
+                    bbu.STOP_L1TESTMAC();
+                    //waiting for 30s to restart L1TestMac again
+                    countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
+                    L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
+                }
+
                 if (L1TestMacV2Start)
                 {
                     Log("Setting Measurement Environment...");
@@ -408,7 +417,7 @@ namespace _5GAutoTool
                 {
                     bbu.STOP_L1TESTMAC();
                     L1TestMacV2Start = false;
-                    Log("Start RXSENS_V3 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
+                    Log("Start RXSENS_V2 Fail! Wait for a while before next measurement!", LogLevel.ERROR);
                 }
             }
         }
@@ -847,7 +856,8 @@ namespace _5GAutoTool
             while (DateTime.Now <= delay)
             {
                 remainingTime = delay - DateTime.Now;
-                Console.Write($"\r{message} in {remainingTime.ToString("ss")}s...");
+                //Console.Write($"\r{message} in {remainingTime.ToString("ss")}s...");
+                Log($"\r{message} in {remainingTime.ToString("ss")}s...");
                 System.Threading.Thread.Sleep(10);
             }
         }

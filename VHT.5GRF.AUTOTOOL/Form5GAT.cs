@@ -1058,7 +1058,7 @@ namespace _5GAutoTool
                     default:
                         Log("ERROR: (RFSwitches) Port Number is out of range!", LogLevel.ERROR);
                         break;
-                }
+                }  
             }
             //he 1 switch
             else if (rfSwitch1.Status == "Connected")
