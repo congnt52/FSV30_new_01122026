@@ -975,7 +975,7 @@ namespace _5GAutoTool
                 if (!fileExists)
                 {
                     // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
-                    string[] header = new string[8] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "MODE", "PORT", "TEST MODEL" };
+                    string[] header = new string[9] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "BANDWIDTH(MHz)", "MODE", "PORT", "TEST MODEL" };
 
                     for (int i = 0; i < 8; i++)
                     {

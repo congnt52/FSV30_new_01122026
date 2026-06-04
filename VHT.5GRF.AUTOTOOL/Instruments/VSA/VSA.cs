@@ -1682,8 +1682,7 @@ namespace _5GAutoTool
             else if (instrumentVSA == "M9410A")
             {
                 m9410a.TakeScreenshot(filePathVSA);
-            }
-            SingleSweepOnOff(1);
+            }            
         }
         public void SingleSweepOnOff(int onOff)
         {

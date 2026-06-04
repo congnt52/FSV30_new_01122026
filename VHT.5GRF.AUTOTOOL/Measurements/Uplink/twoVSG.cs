@@ -252,13 +252,13 @@ namespace _5GAutoTool
                 L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, setPort);
                 //start RxSen_V2 fail => Dung do
 
-                if (!L1TestMacV2Start)
-                {
-                    bbu.STOP_L1TESTMAC();
-                    //waiting for 30s to restart L1TestMac again
-                    countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
-                    L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
-                }
+                //if (!L1TestMacV2Start)
+                //{
+                //    bbu.STOP_L1TESTMAC();
+                //    //waiting for 30s to restart L1TestMac again
+                //    countdownTimerInSecond(30, "Waiting for L1TestMac restart again");
+                //    L1TestMacV2Start = bbu.STR_RXSENS_V2(BW, WsRBOffset, currPort.StreamIndex);
+                //}
 
                 if (L1TestMacV2Start)
                 {

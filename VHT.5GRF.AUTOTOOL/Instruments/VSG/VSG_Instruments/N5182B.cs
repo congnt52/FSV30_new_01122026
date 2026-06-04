@@ -179,7 +179,7 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(100);
-                    Log($"Loaded file G-FRC-A1-5.scp {positionCmd}");
+                    Log($"[WS] Loaded file G-FRC-A1-5.scp {positionCmd}");
                     api.OpenSetupFile(positionCmd);
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
@@ -188,7 +188,7 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Log($"Load file FRC at frequency {freqSet} Hz");
+                        Log($"LOGLoad file FRC at frequency {freqSet} Hz");
                         api.SignalGenerator.Frequency = double.Parse(freqSet);
                         Log($"LOG: FRC at RBoffset {NRULSCHRBOffset}");
                         SetRBOffset(NRULSCHRBOffset);
@@ -222,7 +222,7 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(100);
-                    Log($"Loaded file G-FRC-A1-5.scp {positionCmd}");
+                    Log($"LOG:[WS] Loaded file G-FRC-A1-5.scp {positionCmd}");
                     api.OpenSetupFile(positionCmd);
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
@@ -231,15 +231,15 @@ namespace _5GAutoTool
                     }
                     else
                     {
-                        Log($"Load file FRC at frequency {freqSet} Hz");
+                        Log($"LOG:[WS] Load file FRC at frequency {freqSet} Hz");
                         api.SignalGenerator.Frequency = double.Parse(freqSet);
-                        Log($"LOG: FRC at RBoffset {NRULSCHRBOffset}");
+                        Log($"LOG:[WS] FRC at RBoffset {NRULSCHRBOffset}");
                         SetRBOffset(NRULSCHRBOffset);
                         api.Generate();
                         api.Download();
                         currLoadPath = positionCmd;
                         OffsetPosition = NRULSCHRBOffset;
-                        Log($"Load file FRC at frequency {freqSet} Hz");
+                        Log($"LOG:[WS] Load file FRC at frequency {freqSet} Hz");
                         currFreq = freqSet;
 
                     }
@@ -263,7 +263,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "FRC-A2-5-51rb_DDDSU.wfm" + "\"");
-                Log("N5182B: Load file: FRC-A2-5-51rb_DDDSU.wfm");
+                Log("lOG:[IS] N5182B: Load file: FRC-A2-5-51rb_DDDSU.wfm");
                 N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
             }
             catch (Exception)
@@ -310,7 +310,7 @@ namespace _5GAutoTool
                 {
                     if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                     System.Threading.Thread.Sleep(100);
-                    Log($"Loaded file G-FRC-A2-5.scp {positionCmd}");
+                    Log($"LOG:[WS] Loaded file G-FRC-A2-5.scp {positionCmd}");
                     api.OpenSetupFile(positionCmd);
                     string err = api.ReadError();
                     if (!String.IsNullOrEmpty(err))
@@ -384,33 +384,6 @@ namespace _5GAutoTool
                 throw;
             }
         }
-        // TODO: Tín hiệu nhiêu ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB
-        //public void SetICSInterferenceSignal()
-        //{
-        //    string positionCmd = "C:\\test3gpp\\waveforms\\ICS_DFT-s-OFDM_50RB.scp";
-        //    try
-        //    {
-        //        if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-        //        System.Threading.Thread.Sleep(100);
-        //        Log("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
-        //        api.OpenSetupFile(positionCmd);
-        //        string err = api.ReadError();
-        //        if (!String.IsNullOrEmpty(err))
-        //        {
-        //            Log($"ERROR: {err}");
-        //        }
-        //        else
-        //        {
-        //            Log("LOG: N5182B load file ICS_DFT-s-OFDM_50RB.scp");
-        //            api.Generate();
-        //            api.Download();
-        //        }
-        //    }
-        //    catch (Exception)
-        //    {
-        //        Log("ERROR: N5182B load file fail");
-        //    }
-        //}
         // TODO: Load ICS DFT-s-OFDM NR signal, SCS 30 kHz,50 RB at RB Offset
         public void SetICSInterferenceSignal(string freqSet, string RBOffset)
         {
@@ -421,7 +394,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 Log($"Loaded file ICS_DFT-s-OFDM.scp {positionCmd}");
-                Log("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
+                Log("LOG:[IS] N5182B open file ICS_DFT-s-OFDM_50RB.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -430,10 +403,10 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ICS_DFT-s-OFDM.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file ICS_DFT-s-OFDM.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    Log($"LOG: Intefering signal at RBoffset {RBOffset}");
+                    Log($"LOG:[IS] Intefering signal at RBoffset {RBOffset}");
                     SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
@@ -453,7 +426,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 Log($"Loaded file ICS-DFT-s-OFDM.scp {positionCmd}");
-                Log("LOG: N5182B open file ICS_DFT-s-OFDM_50RB.scp");
+                Log("LOG:[IS] N5182B open file ICS_DFT-s-OFDM_50RB.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -462,10 +435,10 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ICS_DFT-s-OFDM.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file ICS_DFT-s-OFDM.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    Log($"LOG: Intefering signal at RBoffset {RBOffset}");
+                    Log($"LOG:[IS] Intefering signal at RBoffset {RBOffset}");
                     SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
@@ -486,7 +459,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 Log($"Loaded file ACS_DFT-s-OFDM.scp {positionCmd}");
-                Log("LOG: N5182B open file ACS_DFT-s-OFDM.scp");
+                Log("LOG:[IS] N5182B open file ACS_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -495,8 +468,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file ACS_DFT-s-OFDM_100RB.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file ACS_DFT-s-OFDM_100RB.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
@@ -516,7 +489,7 @@ namespace _5GAutoTool
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
                 Log($"Loaded file INB_DFT-s-OFDM.scp {positionCmd}");
-                Log("LOG: N5182B open file INB_DFT-s-OFDM.scp");
+                Log("LOG:[IS] N5182B open file INB_DFT-s-OFDM.scp");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -525,8 +498,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file INB_DFT-s-OFDM_100RB.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file INB_DFT-s-OFDM_100RB.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
@@ -544,7 +517,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file INB_DFT-s-OFDM_100RB.scp");
+                Log($"LOG:[IS] N5182B open file INB_DFT-s-OFDM_100RB.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -553,8 +526,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file INB_DFT-s-OFDM.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file INB_DFT-s-OFDM.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
                     api.Generate();
                     api.Download();
@@ -574,7 +547,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file NAB_DFT-s-OFDM.scp");
+                Log($"LOG:[IS] N5182B open file NAB_DFT-s-OFDM.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -583,10 +556,10 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file NAB_DFT-s-OFDM_1RB.scp");
-                    Log($"LOG: Intefering signal at frequency {freqSet} Hz");
+                    Log("LOG:[IS] N5182B load file NAB_DFT-s-OFDM_1RB.scp");
+                    Log($"LOG:[IS] Intefering signal at frequency {freqSet} Hz");
                     api.SignalGenerator.Frequency = double.Parse(freqSet);
-                    Log($"LOG: Set RB Offset at {RBOffset}");                    
+                    Log($"LOG:[IS] Set RB Offset at {RBOffset}");                    
                     SetRBOffset(RBOffset);
                     api.Generate();
                     api.Download();
@@ -605,7 +578,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file NAB_DFT-s-OFDM_1RB.scp");
+                Log($"LOG:[IS] N5182B open file NAB_DFT-s-OFDM_1RB.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -614,8 +587,8 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file NAB_DFT-s-OFDM_1RB.scp");
-                    Log("LOG: Set RB Offset at 0");
+                    Log("LOG:[IS] N5182B load file NAB_DFT-s-OFDM_1RB.scp");
+                    Log("LOG:[IS] Set RB Offset at 0");
                     // Set RB Offset at 1
                     SetRBOffset("0");
                     api.Generate();
@@ -642,7 +615,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load CW_signal successful");
+                    Log("LOG:[IS] N5182B load CW_signal successful");
                     api.Generate();
                     api.Download();
                 }
@@ -661,7 +634,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_GEN_DFT-s-OFDM.scp");
+                Log($"LOG:[IS] N5182B open file IMD_GEN_DFT-s-OFDM.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -670,7 +643,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_GEN_DFT-s-OFDM.scp");
+                    Log("LOG:[IS] N5182B load file IMD_GEN_DFT-s-OFDM.scp");
                     api.Generate();
                     api.Download();
                 }
@@ -687,14 +660,10 @@ namespace _5GAutoTool
         {
             string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
-            {
-                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                //N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm" + "\"");
-                //Log("N5182B: Load file: IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_upper_edge.wfm");
-                //N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
+            {                
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                Log($"LOG: [IS] N5182B open file IMD_NAB_DFT-s-OFDM_1RB.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -703,16 +672,16 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
+                    Log("LOG: [IS] N5182B load file IMD_NAB_DFT-s-OFDM_1RB.scp");
                     SetRBOffset(RBOffset);
-                    Log($"LOG: Set RB Offset at {RBOffset}");
+                    Log($"LOG: [IS] Set RB Offset at {RBOffset}");
                     api.Generate();
                     api.Download();
                 }
             }
             catch (Exception)
             {
-                Log("ERROR: N5182B load file fail", LogLevel.ERROR);
+                Log("ERROR: [IS] N5182B load file fail", LogLevel.ERROR);
             }
 
         }
@@ -723,13 +692,9 @@ namespace _5GAutoTool
             string positionCmd = $"C:\\test3gpp\\waveforms\\nr5g\\{Bw}mhz\\IMD_NAB_DFT-s-OFDM.scp";
             try
             {
-                //if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                //N5182b.WriteString(":RAD:ARB:WAV " + "\"" + "IMD_Nar_DFT-s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm" + "\"");
-                //Log("N5182B: Load file: IMD_Nar_DFT -s-OFDM_1rb_30kHz_QPSK_lower_edge.wfm");
-                //N5182b.WriteString(":SOUR:RAD:ARB:STAT ON");
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(100);
-                Log("LOG: N5182B open file IMD_NAB_DFT-s-OFDM.scp");
+                Log($"LOG: [IS] N5182B open file IMD_NAB_DFT-s-OFDM.scp {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -738,9 +703,9 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file IMD_NAB_DFT-s-OFDM.scp");
+                    Log("LOG: [IS] N5182B load file IMD_NAB_DFT-s-OFDM.scp");
                     SetRBOffset(RBOffset);
-                    Log($"LOG: Set RB Offset at {RBOffset}");
+                    Log($"LOG: [IS] Set RB Offset at {RBOffset}");
                     api.Generate();
                     api.Download();
                 }
@@ -758,7 +723,7 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                Log($"LOG: N5182B set TX IMD NRTM1.1 10 MHz");
+                Log($"LOG: [IS] N5182B set TX IMD NRTM1.1 10 MHz {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))
@@ -767,7 +732,7 @@ namespace _5GAutoTool
                 }
                 else
                 {
-                    Log("LOG: N5182B load file NRTM11_10MHz_FDD.scp");
+                    Log("LOG: [IS] N5182B load file NRTM11_10MHz_FDD.scp");
                     api.Generate();
                     api.Download();
                 }
@@ -785,7 +750,7 @@ namespace _5GAutoTool
             try
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
-                Log($"LOG: N5182B load NR_TM1.1 signal");
+                Log($"LOG: N5182B load NR_TM1.1 signal {positionCmd}");
                 api.OpenSetupFile(positionCmd);
                 string err = api.ReadError();
                 if (!String.IsNullOrEmpty(err))

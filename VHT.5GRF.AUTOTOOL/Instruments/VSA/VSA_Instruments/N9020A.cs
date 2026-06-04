@@ -106,25 +106,25 @@ namespace _5GAutoTool
             try
             {
                 cmd = cmd.Trim();
-                n9020a.WriteString("*CLS", true);
-                Log($"[ClearErrors] SEND: *CLS");
+                //n9020a.WriteString("*CLS", true);
+                //Log($"[ClearErrors] SEND: *CLS");
 
-                if(!cmd.Contains("*OPC?") && !cmd.Contains("?"))
-                {
-                    cmd += ";*OPC?";                    
-                }
+                //if(!cmd.Contains("*OPC?") && !cmd.Contains("?"))
+                //{
+                //    cmd += ";*OPC?";                    
+                //}
                 n9020a.WriteString(cmd, true);
                 Log($"[Querry] SEND: {cmd}");
 
-                object[] tmp;
-                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                Log($"[Querry] RECV: {string.Join(",",tmp)}");
+                //object[] tmp;
+                //tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                //Log($"[Querry] RECV: {string.Join(",", tmp)}");
 
-                n9020a.WriteString("*ESR?", true);
-                Log($"[CheckErrors] SEND: *ESR?");
-                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
-                Log($"[CheckErrors] RECV: {string.Join(",", tmp)}");
-                //if(error != "0")
+                //n9020a.WriteString("*ESR?", true);
+                //Log($"[CheckErrors] SEND: *ESR?");
+                //tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                //Log($"[CheckErrors] RECV: {string.Join(",", tmp)}");
+                //if (error != "0")
                 //{
                 //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
                 //}
@@ -135,6 +135,39 @@ namespace _5GAutoTool
             }
         }
 
+        public void SendCommandOPC(string cmd)
+        {
+            try
+            {
+                cmd = cmd.Trim();
+                n9020a.WriteString("*CLS", true);
+                Log($"[ClearErrors] SEND: *CLS");
+
+                if (!cmd.Contains("*OPC?") && !cmd.Contains("?"))
+                {
+                    cmd += ";*OPC?";
+                }
+                n9020a.WriteString(cmd, true);
+                Log($"[Querry] SEND: {cmd}");
+
+                object[] tmp;
+                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[Querry] RECV: {string.Join(",", tmp)}");
+
+                n9020a.WriteString("*ESR?", true);
+                Log($"[CheckErrors] SEND: *ESR?");
+                tmp = (object[])n9020a.ReadList(Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any, ",");
+                Log($"[CheckErrors] RECV: {string.Join(",", tmp)}");
+                //if(error != "0")
+                //{
+                //    Log($"[N9020A]: [CheckErrors] Error Message: ", LogLevel.ERROR);
+                //}
+            }
+            catch (Exception ex)
+            {
+                Log($"Send command:{cmd} FAIL! " + ex.Message, LogLevel.ERROR);
+            }
+        }
         public void SetFreqCent(string freq)
         {
             try
@@ -304,7 +337,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 //System.Threading.Thread.Sleep(1000);
-                SendCommand($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\ACLR\ACLR_{BW}Mhz_{TDDFDD}.state'");
+                SendCommandOPC($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\ACLR\ACLR_{BW}Mhz_{TDDFDD}.state'");
                 Log("Load ACLR Measurement State: ACLR_" + BW + "_" + TDDFDD);
             }
             catch (Exception e)
@@ -363,7 +396,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(3000);
-                SendCommand($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'");
+                SendCommandOPC($@":MMEM:LOAD:STAT 'D:\Users\Instrument\Documents\NR5G\state\OBW\OBW_{BW}Mhz.state'");
                 Log("load OBW measurement: OBW_" + BW + "Mhz");
             }
             catch
@@ -399,7 +432,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
                 //SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + NRTMxx + "_7D1S2U" + ".state" + "\"");
                 Log("Load NRTM measurement: " + NRTMxx);
             }
@@ -415,7 +448,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + Bw + "/"+ NRTMxx + "_7D1S2U" + ".state" + "\"");                
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/NRTM/" + Bw + "/"+ NRTMxx + "_7D1S2U" + ".state" + "\"");                
                 Log("Load NRTM measurement: " + NRTMxx);
             }
             catch
@@ -592,7 +625,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OSTP_POWER.state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/OSTP_POWER.state" + "\"");
                 Log("Chanel Power measurement: ");
             }
             catch
@@ -607,7 +640,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/ONOFFPOWER/TransmitONOFFpower.state" + "\"");
                 Log("ONOFF Power measurement: ");
             }
             catch
@@ -696,7 +729,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/SEM/SEM_" + BW + "Mhz.state" + "\"");
                 Log("Load SEM measurement: SEM_" + BW + "_" + TDDFDD);
             }
             catch
@@ -838,7 +871,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1000);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state" + "\"");
                 Log("D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_ACLR/IMD_ACLR_" + offset + "MHz.state");
             }
             catch
@@ -901,7 +934,7 @@ namespace _5GAutoTool
             {
                 if (mainForm.measurementBackgroundWorker.CancellationPending) return;
                 System.Threading.Thread.Sleep(1);
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state" + "\"");
                 Log("Load File: " + "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_SEM/IMD_SEM_OFF" + offset + "MHz.state");
             }
             catch
@@ -973,7 +1006,7 @@ namespace _5GAutoTool
                         filename = "D:/Users/Instrument/Documents/NR5G/state/IMD/IMD_TSE/IMD_TSE_AC_COUPLE_n78_DL_1H";
                     }
                 }
-                SendCommand(":MMEM:LOAD:STAT " + "\"" + filename + "\"");
+                SendCommandOPC(":MMEM:LOAD:STAT " + "\"" + filename + "\"");
                 Log("Load: " + filename);
             }
             catch

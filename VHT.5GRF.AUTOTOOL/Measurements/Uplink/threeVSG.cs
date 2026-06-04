@@ -86,7 +86,7 @@ namespace _5GAutoTool
                 {
                     vsg2.SetNBLowerIMDWaveform(isPower, isFreq, IsRBOffset, Bandwidth);
                 }
-                vsg1.setParameter(1, wsPower, wsFreq);
+                //vsg1.setParameter(1, wsPower, wsFreq);
                 vsg2.setParameter(2, isPower, isFreq);
                 vsg3.SetCWWaveform(cwPower, cwFreq);
                 //bbu.NEW_RXSENS(out throughput);
