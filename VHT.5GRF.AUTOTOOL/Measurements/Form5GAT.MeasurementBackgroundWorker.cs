@@ -5,17 +5,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using _5GAutoTool.Reports;
 
 namespace _5GAutoTool
 {
     public partial class Form5GAT
     {
-        //++++++++++++++++++ MEASUREMENT BACKGROUND WORKER +++++++++++++++++++++++++++++++++++++
-        //TODO:measurementBackgroundWorker_DoWork
         #region measurementBackgroundWorker_DoWork
         public TestcaseNode CurrentTestcase;
+        private ReportManager _reportManager;
+        private ReportEngine _reportEngine;
+
+
+        //====================================
+        // HÀM ĐO CHÍNH
+        //====================================
         public void measurementBackgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            // TODO: Tạo mới report manager khi bắt đầu đo - 07.06.2026
+            _reportManager.Clear();
+            ReportEngine engine = new ReportEngine(@"H:\Report");
+
             ProgressLabel($"Staring Measurement Background Worker...");
             // in put
             string PassFail = fail;
@@ -100,7 +110,11 @@ namespace _5GAutoTool
             //10.1.2024 - clear Chart
             //chart1.Series.Clear(); //tam thoi comment lai
             enRecordLog = true; //start writing log to file
-            PrintMeasurementInfo();
+
+            //TODO: bắt đầu report - 07.06.2026
+            _reportManager.BeginReport(RruSerial, RruType, setFrequency, setBandwidth, setPower, testCase);
+            _reportEngine.CreateReportFolder(_reportManager.Report.Summary.SerialNumber, _reportManager.Report.Summary.StartTime);
+
             ProgressLabel($"Measurement Start!");
             LogDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
             //TODO: ========= 18.9.2024 - Background worker define new loop ===========
@@ -5710,9 +5724,5 @@ namespace _5GAutoTool
         }
         #endregion
 
-        private void PrintMeasurementInfo()
-        {
-
-        }
     }
 }

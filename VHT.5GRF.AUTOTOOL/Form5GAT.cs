@@ -825,6 +825,7 @@ namespace _5GAutoTool
             frmCreateATTFile.ShowDialog();
         }
 
+
         private void Form5GAT_Load(object sender, EventArgs e)
         {
             this.FormBorderStyle = FormBorderStyle.Sizable;
@@ -839,6 +840,16 @@ namespace _5GAutoTool
             lvwLog.Columns.Add("Source");
             lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
             log.setInstance(log);
+            if (lvwLog == null)
+            {
+                MessageBox.Show("lvwLog is null");
+            }
+
+            if (log == null)
+            {
+                MessageBox.Show("log is null");
+            }
+
             log.CreateLogViews(lvwLog);
 
             //Edit Log Tab
