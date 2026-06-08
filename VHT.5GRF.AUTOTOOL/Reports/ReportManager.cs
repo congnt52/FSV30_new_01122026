@@ -59,16 +59,16 @@ namespace _5GAutoTool.Reports
             _report.TestCases.Add(_currentTestCase);
         }
 
-        public void AddResult(Dictionary<string, string> values)
+        public void AddResult(TestRow testRow)
         {
             if (_currentTestCase == null)
                 throw new Exception("BeginTestCase chưa được gọi.");
 
-            _currentTestCase.Rows.Add(new TestRow{Values = values});
+            _currentTestCase.Rows.Add(testRow);
 
             string result;
 
-            if (values.TryGetValue("PASS/FAIL", out result))
+            if (testRow.Values.TryGetValue("PASS/FAIL", out result))
             {
                 if (string.Equals(result, "PASS", StringComparison.OrdinalIgnoreCase))
                 {
