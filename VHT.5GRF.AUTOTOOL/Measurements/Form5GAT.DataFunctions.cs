@@ -442,24 +442,6 @@ namespace _5GAutoTool
                 }
             }
         }
-        //==========================================================================
-        void trvTestCases_AfterCheck(object sender, TreeViewEventArgs e)
-        {
-            //interaction check/uncheck
-            if (e.Action != TreeViewAction.Unknown)
-            {
-                NodeCheckChange(e.Node);
-                if (e.Node.Nodes.Count > 0)
-                {
-                    this.CheckAllChildNodes(e.Node, e.Node.Checked);
-                }
-                SelectParents(e.Node, e.Node.Checked);
-
-                //UpdateToTreeView();
-                UpdateNodeStatusToTreeView(e.Node);
-                //ShowTestcaseNodesProperties();
-            }
-        }
 
         //
         //CheckAllChildNodes
@@ -1069,6 +1051,8 @@ namespace _5GAutoTool
                     item.SubItems.Add(fail);
                     item.BackColor = Color.Red;
                 }
+                item.ForeColor = Color.White;  //chữ trắng
+
                 item.SubItems.Add(note);  //tactTime
                 lvwResult.Items[lvwResult.Items.Count - 1].EnsureVisible();
                 System.Windows.Forms.Application.DoEvents();

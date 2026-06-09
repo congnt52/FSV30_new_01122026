@@ -825,6 +825,23 @@ namespace _5GAutoTool
             frmCreateATTFile.ShowDialog();
         }
 
+        void trvTestCases_AfterCheck(object sender, TreeViewEventArgs e)
+        {
+            //interaction check/uncheck
+            if (e.Action != TreeViewAction.Unknown)
+            {
+                NodeCheckChange(e.Node);
+                if (e.Node.Nodes.Count > 0)
+                {
+                    this.CheckAllChildNodes(e.Node, e.Node.Checked);
+                }
+                SelectParents(e.Node, e.Node.Checked);
+
+                //UpdateToTreeView();
+                UpdateNodeStatusToTreeView(e.Node);
+                //ShowTestcaseNodesProperties();
+            }
+        }
 
         private void Form5GAT_Load(object sender, EventArgs e)
         {

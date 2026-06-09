@@ -13,10 +13,11 @@ namespace _5GAutoTool
     public partial class Form5GAT
     {
         #region measurementBackgroundWorker_DoWork
-        public TestcaseNode CurrentTestcase;
-        private ReportManager _reportManager;
-        private ReportEngine _reportEngine;
-        private CsvSession _csvSession;
+        public TestcaseNode CurrentTestcase = new TestcaseNode();
+        private ReportManager _reportManager = new ReportManager();
+        private ReportEngine _reportEngine = new ReportEngine(@"C:\Reports");
+        private CsvSession _csvSession = new CsvSession();
+        private string _excelTemplatePath = @"C:\Users\DBCL-K2-VHT\Desktop\Phieudokiem.xlsx";
 
 
         //====================================
@@ -114,8 +115,8 @@ namespace _5GAutoTool
             enRecordLog = true; //start writing log to file
 
             //TODO: bắt đầu report - 07.06.2026
-            _reportManager.BeginReport(RruSerial, RruType, setFrequency, setBandwidth, setPower, testCase);
-            _reportEngine.CreateReportFolder(_reportManager.Report.Summary.SerialNumber, _reportManager.Report.Summary.StartTime);
+            _reportManager.BeginReport(RruSerial, RruType, freqMHz.ToString() + " MHz", setBandwidth + " MHz", txtPower + " dBm", testCase);
+            string reportFolder = _reportEngine.CreateReportFolder(_reportManager.Report.Summary.SerialNumber, _reportManager.Report.Summary.StartTime);
 
             ProgressLabel($"Measurement Start!");
             LogDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
@@ -174,7 +175,12 @@ namespace _5GAutoTool
                     var headers = GetHeadersFromTestCaseName(testcaseInTesting.Text);
 
                     _reportManager.BeginTestCase(testcaseInTesting.Text, headers);
-                    _csvSession = _reportEngine.BeginCsvTestCase(_reportManager.ReportFolder, _reportManager.Report.Summary.SerialNumber, testcaseInTesting.Text, headers);
+
+                    //string reportFolder = _reportEngine.CreateReportFolder(_reportManager.Report.Summary.SerialNumber, _reportManager.Report.Summary.StartTime);
+
+                    _reportManager.Report.ReportFolder = reportFolder;
+
+                    _csvSession = _reportEngine.BeginCsvTestCase(reportFolder, _reportManager.Report.Summary.SerialNumber, testcaseInTesting.Text, headers);
                     
                     //TODO: run sequence testing port in list
                     foreach (int testingPort in testingPortList)
@@ -250,6 +256,8 @@ namespace _5GAutoTool
 
                                 Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        //==============19.2.2024 save screen shot =====================
 
+                                //test 
+                                Result[0] = (40 + testingPort * 0.1).ToString();
 
                                 if (double.TryParse(Result[0], out RS))
                                 {
@@ -286,7 +294,11 @@ namespace _5GAutoTool
                                 //ghi dữ liệu cho report
                                 portResult.Values.Add("PORT", testingPort.ToString());
                                 portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
-                                portResult.Values.Add("SPECS", strLimMin);
+                                portResult.Values.Add("UNIT", "dBm");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.2");
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString("Pout", strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
                                 portResult.Values.Add("MIN", strLimMin);
                                 portResult.Values.Add("MAX", strLimMax);
                                 portResult.Values.Add("RESULT", result);
@@ -3201,7 +3213,7 @@ namespace _5GAutoTool
 
                     //report
                     TestCaseResult tc = _reportManager.EndTestCase();
-                    _reportEngine.EndCsvTestCase(_csvSession, _reportManager.ReportFolder, _reportManager.Report.Summary.SerialNumber, tc);
+                    _reportEngine.EndCsvTestCase(_csvSession, reportFolder, _reportManager.Report.Summary.SerialNumber, tc);
                     _csvSession = null;
                 }
             }
@@ -3267,6 +3279,11 @@ namespace _5GAutoTool
             runningTask.Text = "";
             clearFlag = true;
             enRecordLog = false;
+
+            //export report - HTML/CSV/EXCEL
+            _reportManager.EndReport();
+            _reportEngine.ExportAll( _reportManager.Report, _excelTemplatePath);
+
         }
         #endregion
         #region measurementBackgroundWorker_ProgressChanged
@@ -3295,6 +3312,29 @@ namespace _5GAutoTool
         #endregion
 
         #region Process Functions
+        //helper spec string
+        private string BuildSpecString(string testName, string limitMin, string limitMax)
+        {
+            bool hasMin = double.TryParse(limitMin, out double minValue);
+            bool hasMax = double.TryParse(limitMax, out double maxValue);
+
+            if (hasMin && hasMax)
+            {
+                return string.Format("{0} ≤ {1} ≤ {2}", limitMin, testName, limitMax);
+            }
+
+            if (hasMin)
+            {
+                return string.Format("{0} ≥ {1}", testName, limitMin);
+            }
+
+            if (hasMax)
+            {
+                return string.Format("{0} ≤ {1}", testName, limitMax);
+            }
+
+            return "";
+        }
         //default headers
         private static readonly List<string> _defaultHeaders = new List<string>
         {

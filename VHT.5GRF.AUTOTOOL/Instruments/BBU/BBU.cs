@@ -74,7 +74,7 @@
             //xeonD.GenerateNRTM(NRTM);
             oam.NRTM(NRTM, Bandwidth);
             Log("Please wait 120 seconds for DPD stable");
-            System.Threading.Thread.Sleep(120000);
+            System.Threading.Thread.Sleep(120000); 
         }
         public void Generate_TAE()
         {

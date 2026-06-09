@@ -9,7 +9,7 @@ namespace _5GAutoTool.Reports
 {
     public class ReportManager
     {
-        public string ReportFolder { get; private set; }
+        //public string ReportFolder { get; private set; }
 
         private Report _report = new Report();
 
@@ -101,43 +101,36 @@ namespace _5GAutoTool.Reports
             _currentTestCase = null;
         }
 
-        public string GetReportFileName(string extension)
-        {
-            return string.Format(
-                "{0}_{1}_{2}_{3}.{4}",
-                _report.Summary.SerialNumber,
-                _report.Summary.StartTime.ToString("yyyyMMdd-HHmmss"),
-                _report.Summary.EndTime.ToString("yyyyMMdd-HHmmss"),
-                _report.Summary.OverallResult,
-                extension.TrimStart('.'));
-        }
+        //public string GetReportFileName(string extension)
+        //{
+        //    return string.Format(
+        //        "{0}_{1}_{2}_{3}.{4}",
+        //        _report.Summary.SerialNumber,
+        //        _report.Summary.StartTime.ToString("yyyyMMdd-HHmmss"),
+        //        _report.Summary.EndTime.ToString("yyyyMMdd-HHmmss"),
+        //        _report.Summary.OverallResult,
+        //        extension.TrimStart('.'));
+        //}
 
-        public string GetTestCaseFileName(TestCaseResult tc, string extension)
-        {
-            string safeName = tc.Name;
+        //public string GetTestCaseFileName(TestCaseResult tc, string extension)
+        //{
+        //    string safeName = tc.Name;
 
-            foreach (char c in Path.GetInvalidFileNameChars())
-            {
-                safeName = safeName.Replace(c, '_');
-            }
+        //    foreach (char c in Path.GetInvalidFileNameChars())
+        //    {
+        //        safeName = safeName.Replace(c, '_');
+        //    }
 
-            return string.Format(
-                "{0}_{1}_{2}_{3}_{4}.{5}",
-                _report.Summary.SerialNumber,
-                safeName,
-                tc.StartTime.ToString("yyyyMMdd_HHmmss"),
-                tc.EndTime.ToString("yyyyMMdd_HHmmss"),
-                tc.Verdict,
-                extension.TrimStart('.'));
-        }
+        //    return string.Format(
+        //        "{0}_{1}_{2}_{3}_{4}.{5}",
+        //        _report.Summary.SerialNumber,
+        //        safeName,
+        //        tc.StartTime.ToString("yyyyMMdd_HHmmss"),
+        //        tc.EndTime.ToString("yyyyMMdd_HHmmss"),
+        //        tc.Verdict,
+        //        extension.TrimStart('.'));
+        //}
 
-        public void SetReportFolder(string reportFolder)
-        {
-            if (string.IsNullOrWhiteSpace(reportFolder))
-                throw new ArgumentException(nameof(reportFolder));
-
-            ReportFolder = reportFolder;
-        }
     }
     //==========================================
     // CÁC MODEL HỖ TRỢ CHO BÁO CÁO
@@ -149,6 +142,8 @@ namespace _5GAutoTool.Reports
 
         public List<TestCaseResult> TestCases { get; set; }
             = new List<TestCaseResult>();
+
+        public string ReportFolder { get; set; }
     }
 
     public class ReportSummary
