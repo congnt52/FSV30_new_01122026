@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using ClosedXML.Excel;
+using System.Windows.Forms;
 
 namespace _5GAutoTool.Reports
 {
@@ -72,7 +73,7 @@ namespace _5GAutoTool.Reports
             return name.Replace(" ", "_");
         }
 
-        public void ExportAll(Report report, string excelTemplatePath)
+        public void ExportAll(Report report, string excelTemplatePath, ListView lvwLog)
         {
             // Tạo tên cho file
             string filename = BuildReportFileName(report);
@@ -82,6 +83,8 @@ namespace _5GAutoTool.Reports
             //ExportCsv(report.ReportFolder, filename + ".csv", report);
 
             ExportExcel(excelTemplatePath, report.ReportFolder, filename + ".xlsx", report);
+
+            ExportLogTxt(report.ReportFolder, filename + ".txt", lvwLog);
         }
         public string BuildReportFileName(Report report)
         {
@@ -232,8 +235,10 @@ namespace _5GAutoTool.Reports
                 //html.Append($@"<h2 onclick=""toggleContent('tc_{counter}')"">{tc.Name}<span class='{verdictClass}'>[{tc.Verdict}]</span></h2>");
                 //==== Đoạn này hiện Pass=..., Fail = ...
                 int totalPF = tc.numPass + tc.numFail;
+                string passConv = (tc.numPass > 0)? $"Pass = {tc.numPass}/{totalPF} " : "";
+                string failConv = (tc.numFail > 0) ? $"Fail = {tc.numFail}/{totalPF} " : "";
 
-                html.Append($@"<h2 onclick=""toggleContent('tc_{counter}')"">{tc.Name} <span class='pass-text'>Pass = {tc.numPass}/{totalPF}</span> <span class='fail-text'>Fail = {tc.numFail}/{totalPF}</span></h2>");
+                html.Append($@"<h2 onclick=""toggleContent('tc_{counter}')"">{tc.Name} <span class='pass-text'>{passConv}</span> <span class='fail-text'>{failConv}</span></h2>");
                 //------------------------------------
                 // CHUẨN BỊ DỮ LIỆU CHART
                 //------------------------------------
@@ -259,115 +264,7 @@ namespace _5GAutoTool.Reports
                     "RESULT"
                 };
 
-                bool firstDataset = true;
-
-                //        foreach (string column in chartColumns)
-                //        {
-                //            List<double> values = new List<double>();
-
-                //            bool validColumn = true;
-
-                //            foreach (var row in tc.Rows)
-                //            {
-                //                string text = "";
-
-                //                if (row.Values.ContainsKey(column))
-                //                    text = row.Values[column];
-
-                //                double number;
-
-                //                if (!TryExtractNumber(text, out number))
-                //                {
-                //                    validColumn = false;
-                //                    break;
-                //                }
-
-                //                values.Add(number);
-                //            }
-
-                //            // LOW LIMIT hoặc HIGH LIMIT = "-"
-                //            // => bỏ dataset
-                //            if (!validColumn)
-                //                continue;
-
-                //            if (!firstDataset)
-                //                datasets.Append(",");
-
-                //            datasets.Append($@"
-                //{{
-                //    label:'{column}',
-                //    data:{JsonConvert.SerializeObject(values)},
-                //    fill:false,
-                //    tension:0.1
-                //}}");
-
-                //            firstDataset = false;
-                //        }
-
-                //        //------------------------------------
-                //        // CONTAINER (CHART + TABLE)
-                //        //------------------------------------
-
-                //        html.Append(
-                //            $"<div id='tc_{counter}'>");
-
-                //        //------------------------------------
-                //        // CHART
-                //        //------------------------------------
-
-                //        if (datasets.Length > 0)
-                //        {
-                //            string labelsJson =
-                //                JsonConvert.SerializeObject(labels);
-
-                //            html.Append($@"
-                //        <div style='width:900px;height:250px;margin-bottom:10px;'>
-                //            <canvas id='chart_{counter}'></canvas>
-                //        </div>
-
-                //        <script>
-
-                //        new Chart(
-                //            document.getElementById('chart_{counter}'),
-                //            {{
-                //                type:'line',
-
-                //                data:
-                //                {{
-                //                    labels:{labelsJson},
-
-                //                    datasets:[
-                //                        {datasets}
-                //                    ]
-                //                }},
-
-                //                options:
-                //                {{
-                //                    responsive:true,
-                //                    maintainAspectRatio:false,
-
-                //                    plugins:
-                //                    {{
-                //                        title:
-                //                        {{
-                //                            display:true,
-                //                            text:'{tc.Name}'
-                //                        }}
-                //                    }},
-
-                //                    scales:
-                //                    {{
-                //                        y:
-                //                        {{
-                //                            beginAtZero:false
-                //                        }}
-                //                    }}
-                //                }}
-                //            }}
-                //        );
-
-                //        </script>");
-                //        }
+               
                 List<string> chartDatasets = new List<string>();
 
                 // ===================================================
@@ -821,8 +718,8 @@ namespace _5GAutoTool.Reports
             ctx["dut_freq"] = report.Summary.OperatingFrequency;
             ctx["sys_testplan_name"] = report.Summary.StationName;
             ctx["sys_tester"] = report.Summary.Operator;
-            ctx["sys_testplan_start_time"] = report.Summary.StartTime.ToString("dd/MM/yyyy HH:mm:ss");
-            ctx["sys_testplan_stop_time"] = report.Summary.EndTime.ToString("dd/MM/yyyy HH:mm:ss");
+            ctx["sys_testplan_start_time"] = "'" + report.Summary.StartTime.ToString("dd/MM/yyyy HH:mm:ss");
+            ctx["sys_testplan_stop_time"] = "'" + report.Summary.EndTime.ToString("dd/MM/yyyy HH:mm:ss");
             //ctx["sys_tact_time"] = string.Format("{0:hh\\:mm\\:ss}", report.Summary.EndTime);
             ctx["overall_result"] = report.Summary.OverallResult;
 
@@ -905,10 +802,12 @@ namespace _5GAutoTool.Reports
 
                     SetValue(ws, currentRow, colMap, "<tc_name>", GetValue(row.Values, "CLAUSE"));
                     SetValue(ws, currentRow, colMap, "<tc_unit>", GetValue(row.Values, "UNIT"));
+                    SetValue(ws, currentRow, colMap, "<tc_config>", GetValue(row.Values, "CONFIG"));
+                    SetValue(ws, currentRow, colMap, "<tc_param>", GetValue(row.Values, "PARAM"));
                     SetValue(ws, currentRow, colMap, "<tc_specs>", GetValue(row.Values, "SPECS"));
-                    SetValue(ws, currentRow, colMap, "<tc_min>", GetValue(row.Values, "MIN"));
-                    SetValue(ws, currentRow, colMap, "<tc_max>", GetValue(row.Values, "MAX"));
-                    SetValue(ws, currentRow, colMap, "<port>", GetValue(row.Values, "PORT"));
+                    //SetValue(ws, currentRow, colMap, "<tc_min>", GetValue(row.Values, "MIN"));
+                    //SetValue(ws, currentRow, colMap, "<tc_max>", GetValue(row.Values, "MAX"));
+                    SetValue(ws, currentRow, colMap, "<port>", "PORT " + GetValue(row.Values, "PORT"));
                     SetValue(ws, currentRow, colMap, "<meas>", GetValue(row.Values, "RESULT"));
                     SetValue(ws, currentRow, colMap, "<tc_description>", GetValue(row.Values, "DESC"));
 
@@ -954,7 +853,41 @@ namespace _5GAutoTool.Reports
             ws.Row(targetRow).Height = ws.Row(sourceRow).Height;
         }
         #endregion
+
+        #region HÀM XUẤT LOG ĐO
+        // =========================================================================
+        // HÀM XUẤT TXT
+        // =========================================================================
+        public void ExportLogTxt(string folder, string fileName, ListView log)
+        {
+            try
+            {
+                string outputFile = Path.Combine(folder, fileName);
+
+                using (StreamWriter writer = new StreamWriter(outputFile))
+                {
+
+                    foreach (ListViewItem item in log.Items)
+                    {
+                        writer.Write(item.Text);
+                        for (int i = 1; i < log.Columns.Count; i++)
+                        {
+                            writer.Write("\t" + item.SubItems[i].Text);
+                        }
+                        writer.WriteLine();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Lỗi khi xuất log: " + ex.Message);
+            }
+
+        }
+
+        #endregion
     }
+
     //=========================================================================
     // CÁC LỚP HỖ TRỢ
     //=========================================================================

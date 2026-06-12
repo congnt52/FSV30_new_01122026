@@ -1,12 +1,15 @@
-﻿using System;
+﻿using _5GAutoTool.Reports;
+using DocumentFormat.OpenXml.Drawing.Charts;
+using DocumentFormat.OpenXml.Vml;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using _5GAutoTool.Reports;
-using DocumentFormat.OpenXml.Drawing.Charts;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Rebar;
 
 namespace _5GAutoTool
 {
@@ -17,7 +20,7 @@ namespace _5GAutoTool
         private ReportManager _reportManager = new ReportManager();
         private ReportEngine _reportEngine = new ReportEngine(@"C:\Reports");
         private CsvSession _csvSession = new CsvSession();
-        private string _excelTemplatePath = @"C:\Users\DBCL-K2-VHT\Desktop\Phieudokiem.xlsx";
+        private string _excelTemplatePath = @"C:\test3gpp\OQC\32T32R10W\templates\Phieudokiem.xlsx";
 
 
         //====================================
@@ -25,9 +28,9 @@ namespace _5GAutoTool
         //====================================
         public void measurementBackgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
+            
             // TODO: Tạo mới report manager khi bắt đầu đo - 07.06.2026
             _reportManager.Clear();
-            ReportEngine engine = new ReportEngine(@"H:\Report");
 
             ProgressLabel($"Staring Measurement Background Worker...");
             // in put
@@ -46,7 +49,7 @@ namespace _5GAutoTool
             double? nRS;
             string mode = "";
             string NRTM = "";
-            string note = "";
+            string shortName = "";
             int rruPower = int.Parse(setPower);
             double attSetVal = 0;
 
@@ -115,11 +118,12 @@ namespace _5GAutoTool
             enRecordLog = true; //start writing log to file
 
             //TODO: bắt đầu report - 07.06.2026
-            _reportManager.BeginReport(RruSerial, RruType, freqMHz.ToString() + " MHz", setBandwidth + " MHz", txtPower + " dBm", testCase);
+            _reportManager.BeginReport(RruSerial, RruType, freqMHz.ToString() + " MHz", setBandwidth + " MHz", txtPower.Text + " dBm", testCase);
             string reportFolder = _reportEngine.CreateReportFolder(_reportManager.Report.Summary.SerialNumber, _reportManager.Report.Summary.StartTime);
 
             ProgressLabel($"Measurement Start!");
             LogDashedLine($"=============== MEASUREMENT START: {DateTime.Now.ToString("f")} ===============");
+            
             //TODO: ========= 18.9.2024 - Background worker define new loop ===========
             TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
             while (TestcasePending.Count > 0)
@@ -190,9 +194,12 @@ namespace _5GAutoTool
 
                         //khai báo dữ liệu report cho từng port
                         TestRow portResult = new TestRow();
+                        DateTime startTime = DateTime.Now;
 
                         while (timeout < loopTime)
                         {
+                            portResult.Clear();
+
                             ProgressLabel($"Measuring Port:{testingPort}");
                             reTest = false;                            
                             #region TXcalib
@@ -245,6 +252,7 @@ namespace _5GAutoTool
                             if (testcaseInTesting.Text == "Base station output power")
                             {
                                 mode = "NRTM_11";
+                                shortName = "Pout";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -254,10 +262,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        //==============19.2.2024 save screen shot =====================
-
-                                //test 
-                                Result[0] = (40 + testingPort * 0.1).ToString();
+                                Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        
 
                                 if (double.TryParse(Result[0], out RS))
                                 {
@@ -280,8 +285,9 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataPout[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataPout[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataPout[testingPort - 1, 1] = testTime;  // 3 Testing Time
                                 dataPout[testingPort - 1, 2] = result;     // 1 Reading Value
 
                                 // take screenshots and change to continous sweep
@@ -296,13 +302,19 @@ namespace _5GAutoTool
                                 portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
                                 portResult.Values.Add("UNIT", "dBm");
                                 portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.2");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "Pout");
+
                                 // Kiểm tra nếu có limitMin và limitMax
-                                string specString = BuildSpecString("Pout", strLimMin, strLimMax);
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
                                 portResult.Values.Add("SPECS", specString);
+
                                 portResult.Values.Add("MIN", strLimMin);
                                 portResult.Values.Add("MAX", strLimMax);
+                                
                                 portResult.Values.Add("RESULT", result);
                                 portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -316,12 +328,12 @@ namespace _5GAutoTool
                                 if (measurementBackgroundWorker.CancellationPending) return;
                                 System.Threading.Thread.Sleep(1);
                                 string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
                                 double.TryParse(strLimMax, out limitMax);
                                 limitMin = 0;
 
                                 Measurement.OBW5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, out Result[0]);
                                 //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-
 
                                 double tmp;
                                 bool isSuccess = double.TryParse(Result[0], out tmp);
@@ -347,10 +359,30 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataOBW[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataOBW[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataOBW[testingPort - 1, 1] = testTime;  // 3 Testing Time
                                 dataOBW[testingPort - 1, 2] = result;     // 1 Reading Value
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "MHz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.2");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "OBW");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", "");
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region ACLR1.1
@@ -379,6 +411,7 @@ namespace _5GAutoTool
                                     double tmp6 = Math.Max(tmp3, tmp4);
                                     RS = Math.Abs(Math.Max(tmp5, tmp6));
                                     RS = Math.Round(RS, 1);
+
                                     if (RS < limitMin)
                                     {
                                         //BBU.CHG_RRU_POWER(int.Parse(setPower));
@@ -403,10 +436,31 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataACLR[testingPort - 1, 0, 0] = PassFail;  // 4 Result
-                                dataACLR[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataACLR[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
                                 dataACLR[testingPort - 1, 0, 2] = result;     // 1 Reading Value
 
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dBc");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.3");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "ACLR");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region ACLR1.2
@@ -436,6 +490,7 @@ namespace _5GAutoTool
                                     double tmp6 = Math.Max(tmp3, tmp4);
                                     RS = Math.Abs(Math.Max(tmp5, tmp6));
                                     RS = Math.Round(RS, 1);
+
                                     if (RS < limitMin)
                                     {
                                         //BBU.CHG_RRU_POWER(int.Parse(setPower));
@@ -460,9 +515,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataACLR[testingPort - 1, 1, 0] = PassFail;  // 4 Result
-                                dataACLR[testingPort - 1, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataACLR[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
                                 dataACLR[testingPort - 1, 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dBc");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.3");
+                                portResult.Values.Add("CONFIG", "NRTM1.2");
+                                portResult.Values.Add("PARAM", "ACLR");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -496,12 +571,35 @@ namespace _5GAutoTool
 
                                 }
                                 result = RS.ToString();
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataSEM[testingPort - 1, 0, 0] = PassFail;
-                                dataSEM[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataSEM[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
                                 dataSEM[testingPort - 1, 0, 2] = Math.Round(dbRS[1], 1).ToString();
                                 dataSEM[testingPort - 1, 0, 3] = Math.Round(dbRS[2], 1).ToString();
                                 dataSEM[testingPort - 1, 0, 4] = Math.Round(dbRS[3], 1).ToString();
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dB");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.4");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "ΔOBUE");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RANGE_1", dataSEM[testingPort - 1, 0, 2]);
+                                portResult.Values.Add("RANGE_2", dataSEM[testingPort - 1, 0, 3]);
+                                portResult.Values.Add("RANGE_3", dataSEM[testingPort - 1, 0, 4]);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region OBUE-1.2
@@ -535,11 +633,35 @@ namespace _5GAutoTool
 
                                 }
                                 result = RS.ToString();
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataSEM[testingPort - 1, 1, 0] = PassFail;
-                                dataSEM[testingPort - 1, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
-                                dataSEM[testingPort - 1, 1, 2] = dbRS[1].ToString();
-                                dataSEM[testingPort - 1, 1, 3] = dbRS[2].ToString();
-                                dataSEM[testingPort - 1, 1, 4] = dbRS[3].ToString();
+                                dataSEM[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
+                                dataSEM[testingPort - 1, 1, 2] = Math.Round(dbRS[1], 1).ToString();
+                                dataSEM[testingPort - 1, 1, 3] = Math.Round(dbRS[2], 1).ToString();
+                                dataSEM[testingPort - 1, 1, 4] = Math.Round(dbRS[3], 1).ToString();
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dB");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.4");
+                                portResult.Values.Add("CONFIG", "NRTM1.2");
+                                portResult.Values.Add("PARAM", "ΔOBUE");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RANGE_1", dataSEM[testingPort - 1, 0, 2]);
+                                portResult.Values.Add("RANGE_2", dataSEM[testingPort - 1, 0, 3]);
+                                portResult.Values.Add("RANGE_3", dataSEM[testingPort - 1, 0, 4]);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region EVM-2.0
@@ -560,6 +682,7 @@ namespace _5GAutoTool
                                 //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
                                 dataFreqErr[testingPort - 1, 0, 2] = Result[0];
+
                                 bool isSuccess = double.TryParse(evm[2], out RS); //evm[3] giá trị EVM 256QAM
                                 if (isSuccess)
                                 {
@@ -582,9 +705,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataEVM[testingPort - 1, 0, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 0, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM2.0");
+                                portResult.Values.Add("PARAM", "64QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region EVM-2.0a
@@ -629,9 +772,30 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
+
                                 dataEVM[testingPort - 1, 1, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM2.0a");
+                                portResult.Values.Add("PARAM", "256QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region EVM-3.1
@@ -674,10 +838,30 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
+
                                 dataEVM[testingPort - 1, 2, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 2, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 2, 2] = result;     // 1 Reading Value
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM3.1");
+                                portResult.Values.Add("PARAM", "64QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region EVM-3.1a
@@ -720,9 +904,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataEVM[testingPort - 1, 3, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 3, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 3, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM3.1a");
+                                portResult.Values.Add("PARAM", "256QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -765,9 +969,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataEVM[testingPort - 1, 4, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 4, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 4, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM3.2");
+                                portResult.Values.Add("PARAM", "16QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
 
                             #endregion
@@ -810,10 +1034,30 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
+
                                 dataEVM[testingPort - 1, 5, 0] = PassFail;  // 4 Result
-                                dataEVM[testingPort - 1, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataEVM[testingPort - 1, 5, 1] = testTime;  // 3 Testing Time
                                 dataEVM[testingPort - 1, 5, 2] = result;     // 1 Reading Value
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "%");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.3");
+                                portResult.Values.Add("CONFIG", "NRTM3.3");
+                                portResult.Values.Add("PARAM", "QPSK");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
 
@@ -857,10 +1101,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 0, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 0, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 0, 2] = result;     // 1 Reading Value
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM2.0");
+                                portResult.Values.Add("PARAM", "64QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region FRQERR-2.0a
@@ -902,9 +1165,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 1, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM2.0a");
+                                portResult.Values.Add("PARAM", "256QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -949,9 +1232,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 2, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 2, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 2, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 2, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM3.1");
+                                portResult.Values.Add("PARAM", "64QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -996,9 +1299,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 3, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 3, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 3, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 3, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM3.1a");
+                                portResult.Values.Add("PARAM", "256QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -1043,9 +1366,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 4, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 4, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 4, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 4, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM3.2");
+                                portResult.Values.Add("PARAM", "16QAM");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -1090,9 +1433,30 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataFreqErr[testingPort - 1, 5, 0] = PassFail;  // 4 Result
-                                dataFreqErr[testingPort - 1, 5, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataFreqErr[testingPort - 1, 5, 1] = testTime;  // 3 Testing Time
                                 dataFreqErr[testingPort - 1, 5, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "Hz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.2");
+                                portResult.Values.Add("CONFIG", "NRTM3.3");
+                                portResult.Values.Add("PARAM", "QPSK");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region DR
@@ -1121,10 +1485,34 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
+
                                 result = RS.ToString();
                                 dataTotalDR[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataTotalDR[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataTotalDR[testingPort - 1, 1] = testTime;  // 3 Testing Time
                                 dataTotalDR[testingPort - 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dB");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.3");
+                                portResult.Values.Add("CONFIG", "NRTM3.1a/2.0a");
+                                portResult.Values.Add("PARAM", "Dyn");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("PWR_MAX", OFDM[testingPort - 1, 1].ToString());
+                                portResult.Values.Add("PWR_MIN", OFDM[testingPort - 1, 0].ToString());
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -1404,9 +1792,31 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
+
                                 dataOnOffPower[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataOnOffPower[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataOnOffPower[testingPort - 1, 1] = testTime; // 3 Testing Time
                                 dataOnOffPower[testingPort - 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "dBm/MHz");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.4.1");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "OFF_Level");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region Trancient Period                            
@@ -1433,9 +1843,29 @@ namespace _5GAutoTool
                                     reTest = true;
                                 }
                                 result = RS.ToString();
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataTransient[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataTransient[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataTransient[testingPort - 1, 1] = testTime;  // 3 Testing Time
                                 dataTransient[testingPort - 1, 2] = result;     // 1 Reading Value
+
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "us");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.4.2");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "T_period");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
 
                             }
                             #endregion
@@ -1481,10 +1911,29 @@ namespace _5GAutoTool
                                     PassFail = fail;
                                     reTest = true;
                                 }
+                                string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataTAE[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataTAE[testingPort - 1, 1] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
+                                dataTAE[testingPort - 1, 1] = testTime;  // 3 Testing Time
                                 dataTAE[testingPort - 1, 2] = result;     // 1 Reading Value
 
+                                //ghi dữ liệu cho report
+                                portResult.Values.Add("PORT", testingPort.ToString());
+                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                portResult.Values.Add("UNIT", "ns");
+                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.5.4");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
+                                portResult.Values.Add("PARAM", "TAE");
+
+                                // Kiểm tra nếu có limitMin và limitMax
+                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                portResult.Values.Add("SPECS", specString);
+
+                                portResult.Values.Add("MIN", strLimMin);
+                                portResult.Values.Add("MAX", strLimMax);
+
+                                portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("PASS/FAIL", PassFail);
+                                portResult.Values.Add("TEST TIME", testTime);
                             }
                             #endregion
                             #region IMD-ACLR   
@@ -2066,7 +2515,7 @@ namespace _5GAutoTool
                                 dataCalibRx[testingPort - 1, 2] = strLimMax; // 2 Max limit
                                 dataCalibRx[testingPort - 1, 3] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                 dataCalibRx[testingPort - 1, 4] = PassFail;  // 4 Result
-                                ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strLimMin, strLimMax, result, strLimMin, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
+                                ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strLimMin, strLimMax, result, strLimMin, mode, PassFail, Math.Ceiling((DateTime.Now - startTime).TotalSeconds).ToString());
                             }
 
                             #endregion
@@ -3186,12 +3635,14 @@ namespace _5GAutoTool
                         string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                         string strMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                         string strMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                        TimeSpan tactTime = DateTime.Now - startTime;
                         if (testcaseInTesting.Text != "RX Power Calibration")
                         {
-                            ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
+                            ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, tactTime.ToString(@"hh\:mm\:ss"));
                         }
 
-                        //add to report
+                        //add to report                        
+                        portResult.Values.Add("TACT TIME", tactTime.ToString(@"hh\:mm\:ss"));
                         _reportManager.AddResult(portResult);
                         _reportEngine.AppendCsvRow(_csvSession, _reportManager.CurrentTestCase.Headers, portResult.Values);
 
@@ -3250,14 +3701,19 @@ namespace _5GAutoTool
             if (e.Cancelled)
             {
                 Log("Measurement Canceled!", LogLevel.WARN);
+                lblPassFail.Text = "STOP";
+                lblPassFail.ForeColor = Color.Blue;
             }
             else if (e.Error != null)
             {
                 Log($"An Error occured: {e.Error.Message}", LogLevel.ERROR);
+                lblPassFail.Text = "ERROR";
+                lblPassFail.ForeColor = Color.Red;
             }
             else
             {
                 Log("Measurement Completed!", LogLevel.SUCCESS);
+
             }
 
             //dung phat 
@@ -3269,11 +3725,10 @@ namespace _5GAutoTool
             endingTime = lblRuntime.Text;
             lblStatusProgress_TextChanged("Đang lưu File kết quả");
             timerProcess.Stop();
-            ExporttoHtml();
-            ExportListView();
-            ExportLogToTxt();
-            txtSerial_TextChanged("");
-            btnConnect_Enable();
+            //ExporttoHtml();
+            //ExportListView();
+            //ExportLogToTxt();
+            
 
             lblStatusProgress_TextChanged("Quá trình đo đã kết thúc");
             runningTask.Text = "";
@@ -3282,8 +3737,16 @@ namespace _5GAutoTool
 
             //export report - HTML/CSV/EXCEL
             _reportManager.EndReport();
-            _reportEngine.ExportAll( _reportManager.Report, _excelTemplatePath);
+            _reportEngine.ExportAll( _reportManager.Report, _excelTemplatePath, lvwLog);
+            CaptureResultWindow(_reportManager.Report.ReportFolder, txtRRUSerial.Text);
 
+            lblPassFail.Text = (_reportManager.Report.Summary.OverallResult == "PASS") ? "PASS" : "FAIL";
+            lblPassFail.ForeColor = (lblPassFail.Text == "PASS")? Color.Green : Color.Red;
+
+
+            //UE
+            txtSerial_TextChanged("");
+            btnConnect_Enable();
         }
         #endregion
         #region measurementBackgroundWorker_ProgressChanged
@@ -3340,10 +3803,14 @@ namespace _5GAutoTool
         {
             "PORT", 
             "CLAUSE", 
+            "UNIT",
+            "CONFIG",
+            "PARAM",
             "SPECS", 
-            "MIN", 
-            "MAX", 
+            //"MIN", 
+            //"MAX", 
             "RESULT", 
+            "TEST TIME",
             "PASS/FAIL", 
             "TACT TIME"
         };
@@ -3353,10 +3820,21 @@ namespace _5GAutoTool
         {
             // Khai báo header cho từng testcase riêng
             {
-                "BASE STATION OUTPUT POWER",
-                new List<string>{"PORT", "CLAUSE", "SPECS", "MIN", "MAX", "RESULT", "PASS/FAIL", "TACT TIME"}
+                // Operating Band Unwanted Emissions TM1.1
+                "OPERATING BAND UNWANTED EMISSIONS TM1.1",
+                new List<string>{"PORT", "CLAUSE", "SPECS", "MIN", "MAX", "RANGE_1", "RANGE_1", "RANGE_3", "TEST TIME", "RESULT", "PASS/FAIL", "TACT TIME"}
             },
-            
+            {
+                // Operating Band Unwanted Emissions TM1.2
+                "OPERATING BAND UNWANTED EMISSIONS TM1.2",
+                new List<string>{"PORT", "CLAUSE", "SPECS", "MIN", "MAX", "RANGE_1", "RANGE_1", "RANGE_3", "TEST TIME", "RESULT", "PASS/FAIL", "TACT TIME"}
+            },
+            {
+                // Total power dynamic range
+                "TOTAL POWER DYNAMIC RANGE",
+                new List<string>{"PORT", "CLAUSE", "SPECS", "MIN", "MAX", "PWR_MAX", "PWR_MIN", "TEST TIME", "RESULT", "PASS/FAIL", "TACT TIME"}
+            },
+
         };
 
         private List<string> GetHeadersFromTestCaseName(string testCaseName)

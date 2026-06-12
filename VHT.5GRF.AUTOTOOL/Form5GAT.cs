@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -226,6 +227,19 @@ namespace _5GAutoTool
         bool ruConflag = false;
         private void btnStart_Click(object sender, EventArgs e)
         {
+            lblPassFail.Text = "RUNNING";
+
+            if (clearFlag)
+            {                
+                DialogResult deleteResult = MessageBox.Show("Xóa dữ liệu hiển thị trên màn hình ?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (deleteResult == DialogResult.Yes)
+                {
+                    ClearResult();
+                    ClearLogView();
+                }
+                clearFlag = false;
+            }
+
             //Reading device information
             ProgressLabel("Reading Measurement Parameter...");
             RruSerial = txtRRUSerial.Text;
@@ -251,16 +265,7 @@ namespace _5GAutoTool
 
                 TestcasePending = GetTestcasesByStatus(TestcaseNodes, TestcaseStatus.Pending);
                 if (TestcasePending.Count > 0 && testingPortList.Count >= 0)
-                {
-                    if (clearFlag)
-                    {
-                        DialogResult deleteResult = MessageBox.Show("Xóa dữ liệu hiển thị trên màn hình ?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                        if (deleteResult == DialogResult.Yes)
-                        {
-                            ClearResult();
-                        }
-                        clearFlag = false;
-                    }
+                {                    
                     RruSerial = txtRRUSerial.Text;
                     if (measurementBackgroundWorker.IsBusy)
                     {
@@ -455,24 +460,28 @@ namespace _5GAutoTool
             double.TryParse(txtPower.Text, out RRU.SetPowerLevel);
             double.TryParse(setBandwidth, out RRU.SetBandWidth);
 
-            //20.2.2024 - bandwidth edges - depend on setFrequency => n41 or n78 (tam thoi, do chua co cai dat tu giao dien)
-            if (RRU.SetFrequencyValue >= 2496e6 & RRU.SetFrequencyValue <= 2690e6)
-            {
-                RRU.ChannelBWBottom = 2500e6; // kenh n41;
-                RRU.ChannelBWTop = 2690e6; // kenh n41; tam thoi
-            }
-            else if (RRU.SetFrequencyValue >= 3600e6 & RRU.SetFrequencyValue <= 3800e6)
-            {
-                RRU.ChannelBWBottom = 3600e6; // kenh n78;
-                RRU.ChannelBWTop = 3800e6; // kenh n78; tam thoi
-            }
-            else if (RRU.SetFrequencyValue >= 2300e6 & RRU.SetFrequencyValue <= 2400e6)
-            {
-                RRU.ChannelBWBottom = 2300e6; // kenh n40;
-                RRU.ChannelBWTop = 2400e6; // kenh n40; tam thoi
-            }
+            ////20.2.2024 - bandwidth edges - depend on setFrequency => n41 or n78 (tam thoi, do chua co cai dat tu giao dien)
+            //if (RRU.SetFrequencyValue >= 2496e6 & RRU.SetFrequencyValue <= 2690e6)
+            //{
+            //    RRU.ChannelBWBottom = 2500e6; // kenh n41;
+            //    RRU.ChannelBWTop = 2690e6; // kenh n41; tam thoi
+            //}
+            //else if (RRU.SetFrequencyValue >= 3600e6 & RRU.SetFrequencyValue <= 3800e6)
+            //{
+            //    RRU.ChannelBWBottom = 3600e6; // kenh n78;
+            //    RRU.ChannelBWTop = 3800e6; // kenh n78; tam thoi
+            //}
+            //else if (RRU.SetFrequencyValue >= 2300e6 & RRU.SetFrequencyValue <= 2400e6)
+            //{
+            //    RRU.ChannelBWBottom = 2300e6; // kenh n40;
+            //    RRU.ChannelBWTop = 2400e6; // kenh n40; tam thoi
+            //}
 
-                channelBWLower = RRU.ChannelBWBottom;
+            //12/06/2026 - Thêm cài đặt Operating band từ MainForm
+            double.TryParse(txtOperatingFreqFrom.Text, out RRU.ChannelBWBottom);
+            double.TryParse(txtOperatingFreqTo.Text, out RRU.ChannelBWTop);
+
+            channelBWLower = RRU.ChannelBWBottom;
             channelBWUpper = RRU.ChannelBWTop;
             RRU.Serial = RruSerial;
 
@@ -516,6 +525,7 @@ namespace _5GAutoTool
             string filename = directionPathTemplate + "OQC_DL_SETUP_3GPP.xlsx";
             clTmp.Text = "NRTM";
             testingMode = "TX";
+            testCase = "Downlink";
             OpenFileData(filename);
         }
         private void tsmUL_Click(object sender, EventArgs e)
@@ -523,6 +533,7 @@ namespace _5GAutoTool
             string filename = directionPathTemplate + "OQC_UL_SETUP_3GPP.xlsx";
             clTmp.Text = "ThroughPut";
             testingMode = "RX";
+            testCase = "Uplink";
             portMappingFromExcel(portMappingFile);
             OpenFileData(filename);
         }
@@ -847,15 +858,7 @@ namespace _5GAutoTool
         {
             this.FormBorderStyle = FormBorderStyle.Sizable;
             //log view
-            lvwLog.Clear();
-            lvwLog.View = System.Windows.Forms.View.Details;
-            lvwLog.HeaderStyle = ColumnHeaderStyle.None;
-            lvwLog.Columns.Add("Timestamp");
-            lvwLog.Columns.Add("Level");
-            lvwLog.Columns.Add("Device");
-            lvwLog.Columns.Add("Message");
-            lvwLog.Columns.Add("Source");
-            lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+            ClearLogView();
             log.setInstance(log);
             if (lvwLog == null)
             {
@@ -903,6 +906,31 @@ namespace _5GAutoTool
             {
                 Console.WriteLine(ex.Message);
             }
+        }
+
+        private void ClearLogView()
+        {
+            lvwLog.Clear();
+            lvwLog.View = System.Windows.Forms.View.Details;
+            lvwLog.HeaderStyle = ColumnHeaderStyle.None;
+            lvwLog.Columns.Add("Timestamp");
+            lvwLog.Columns.Add("Level");
+            lvwLog.Columns.Add("Device");
+            lvwLog.Columns.Add("Message");
+            lvwLog.Columns.Add("Source");
+            lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
+        }
+
+        //capture window screenshot
+        public void CaptureResultWindow(string folder, string serial)
+        {
+            string filename = System.IO.Path.Combine(folder, $"{serial.Trim()}.png");
+            Bitmap bitmap = new Bitmap(this.Width, this.Height);
+
+            this.DrawToBitmap(bitmap, new Rectangle(0, 0, this.Width, this.Height));
+
+            // Save the bitmap as a PNG file
+            bitmap.Save(filename, ImageFormat.Png);
         }
 
         private void tabLogs_DrawItem(object sender, DrawItemEventArgs e)

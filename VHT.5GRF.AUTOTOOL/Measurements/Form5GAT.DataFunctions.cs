@@ -1,22 +1,23 @@
-﻿using CsvHelper.Configuration;
+﻿using _5GAutoTool.Measurements;
 using CsvHelper;
+using CsvHelper.Configuration;
+using Keysight.SignalStudio.N7631;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms.DataVisualization.Charting;
-using System.Data;
 using System.Windows.Forms;
-using Excel = Microsoft.Office.Interop.Excel;
-using System.Runtime.InteropServices;
-using System.Drawing;
-using _5GAutoTool.Measurements;
+using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml.Linq;
-using System.Runtime.InteropServices.ComTypes;
-using Keysight.SignalStudio.N7631;
+using Excel = Microsoft.Office.Interop.Excel;
 
 namespace _5GAutoTool
 {
@@ -1371,7 +1372,6 @@ namespace _5GAutoTool
             log.PrintTable(headers, data);
         }
 
-
         #endregion
 
         ////================= Read ATT from CSV Files ==================
@@ -1456,8 +1456,7 @@ namespace _5GAutoTool
             if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return; }
             System.Threading.Thread.Sleep(1);
             ProgressLabel($"Setting up environment:{clause}: Port{testingPort}...");
-            //tactTime
-            timeStep = DateTime.Now;
+
             //update data RRU
             RRU.Testcase = TestCase.TX;
             testCase = "Downlink";
@@ -1493,8 +1492,7 @@ namespace _5GAutoTool
         {
             if (measurementBackgroundWorker.CancellationPending) { attSetVal = 0; return attSetVal; }
             attSetVal = 0;
-            //tactTime
-            timeStep = DateTime.Now;
+
             //update data RRU
             RRU.Testcase = TestCase.RX;
             testCase = "Uplink";

@@ -196,6 +196,11 @@ namespace _5GAutoTool.Reports
     {
         public Dictionary<string, string> Values { get; set; }
             = new Dictionary<string, string>();
+
+        public void Clear()
+        {
+            Values.Clear();
+        }
     }
 
     public class ChartSeries

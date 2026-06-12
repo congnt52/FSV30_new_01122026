@@ -30,9 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form5GAT));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.menuStripControl = new System.Windows.Forms.MenuStrip();
             this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tmsDL = new System.Windows.Forms.ToolStripMenuItem();
@@ -54,6 +54,7 @@
             this.txtRRUSerial = new System.Windows.Forms.TextBox();
             this.label26 = new System.Windows.Forms.Label();
             this.grpControl = new System.Windows.Forms.GroupBox();
+            this.lblPassFail = new System.Windows.Forms.Label();
             this.lblStatusProgress = new System.Windows.Forms.Label();
             this.lblRuntime = new System.Windows.Forms.Label();
             this.picLogoVHT = new System.Windows.Forms.PictureBox();
@@ -152,6 +153,11 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblProgressVal = new System.Windows.Forms.Label();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.txtOperatingFreqFrom = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtOperatingFreqTo = new System.Windows.Forms.TextBox();
             this.menuStripControl.SuspendLayout();
             this.grpControl.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogoVHT)).BeginInit();
@@ -190,7 +196,7 @@
             this.menuStripControl.Location = new System.Drawing.Point(0, 0);
             this.menuStripControl.Name = "menuStripControl";
             this.menuStripControl.Padding = new System.Windows.Forms.Padding(10, 4, 0, 4);
-            this.menuStripControl.Size = new System.Drawing.Size(2421, 44);
+            this.menuStripControl.Size = new System.Drawing.Size(2754, 44);
             this.menuStripControl.TabIndex = 0;
             this.menuStripControl.Text = "menuStrip1";
             // 
@@ -351,6 +357,7 @@
             // 
             this.grpControl.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpControl.Controls.Add(this.lblPassFail);
             this.grpControl.Controls.Add(this.lblStatusProgress);
             this.grpControl.Controls.Add(this.lblRuntime);
             this.grpControl.Controls.Add(this.picLogoVHT);
@@ -362,10 +369,21 @@
             this.grpControl.Margin = new System.Windows.Forms.Padding(6);
             this.grpControl.Name = "grpControl";
             this.grpControl.Padding = new System.Windows.Forms.Padding(6);
-            this.grpControl.Size = new System.Drawing.Size(588, 444);
+            this.grpControl.Size = new System.Drawing.Size(588, 488);
             this.grpControl.TabIndex = 11;
             this.grpControl.TabStop = false;
             this.grpControl.Text = "OQC STATION";
+            // 
+            // lblPassFail
+            // 
+            this.lblPassFail.AutoSize = true;
+            this.lblPassFail.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPassFail.ForeColor = System.Drawing.Color.Blue;
+            this.lblPassFail.Location = new System.Drawing.Point(209, 316);
+            this.lblPassFail.Name = "lblPassFail";
+            this.lblPassFail.Size = new System.Drawing.Size(156, 55);
+            this.lblPassFail.TabIndex = 16;
+            this.lblPassFail.Text = "STOP";
             // 
             // lblStatusProgress
             // 
@@ -374,7 +392,7 @@
             this.lblStatusProgress.AutoSize = true;
             this.lblStatusProgress.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblStatusProgress.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
-            this.lblStatusProgress.Location = new System.Drawing.Point(12, 406);
+            this.lblStatusProgress.Location = new System.Drawing.Point(16, 442);
             this.lblStatusProgress.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblStatusProgress.Name = "lblStatusProgress";
             this.lblStatusProgress.Size = new System.Drawing.Size(59, 30);
@@ -388,7 +406,7 @@
             this.lblRuntime.AutoSize = true;
             this.lblRuntime.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRuntime.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblRuntime.Location = new System.Drawing.Point(157, 316);
+            this.lblRuntime.Location = new System.Drawing.Point(187, 392);
             this.lblRuntime.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblRuntime.Name = "lblRuntime";
             this.lblRuntime.Size = new System.Drawing.Size(191, 37);
@@ -483,7 +501,7 @@
             this.tabControl1.Margin = new System.Windows.Forms.Padding(6);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(603, 406);
+            this.tabControl1.Size = new System.Drawing.Size(713, 406);
             this.tabControl1.TabIndex = 30;
             // 
             // tabPage1
@@ -493,7 +511,7 @@
             this.tabPage1.Margin = new System.Windows.Forms.Padding(6);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(6);
-            this.tabPage1.Size = new System.Drawing.Size(587, 348);
+            this.tabPage1.Size = new System.Drawing.Size(697, 348);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "RESULT VIEW";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -518,7 +536,7 @@
             this.lvwResult.Location = new System.Drawing.Point(6, 6);
             this.lvwResult.Margin = new System.Windows.Forms.Padding(8);
             this.lvwResult.Name = "lvwResult";
-            this.lvwResult.Size = new System.Drawing.Size(575, 336);
+            this.lvwResult.Size = new System.Drawing.Size(685, 336);
             this.lvwResult.TabIndex = 7;
             this.lvwResult.UseCompatibleStateImageBehavior = false;
             this.lvwResult.View = System.Windows.Forms.View.Details;
@@ -589,18 +607,18 @@
             this.chart1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            chartArea1.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            this.chart1.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chart1.Legends.Add(legend2);
             this.chart1.Location = new System.Drawing.Point(20, 12);
             this.chart1.Margin = new System.Windows.Forms.Padding(6);
             this.chart1.Name = "chart1";
             this.chart1.Size = new System.Drawing.Size(6363, 3727);
             this.chart1.TabIndex = 0;
             this.chart1.Text = "chart1";
-            title1.Name = "Power";
-            this.chart1.Titles.Add(title1);
+            title2.Name = "Power";
+            this.chart1.Titles.Add(title2);
             // 
             // tabPage3
             // 
@@ -635,7 +653,7 @@
             this.tabLogs.Margin = new System.Windows.Forms.Padding(6);
             this.tabLogs.Name = "tabLogs";
             this.tabLogs.SelectedIndex = 0;
-            this.tabLogs.Size = new System.Drawing.Size(1208, 406);
+            this.tabLogs.Size = new System.Drawing.Size(1431, 406);
             this.tabLogs.TabIndex = 1;
             // 
             // tabPage4
@@ -645,7 +663,7 @@
             this.tabPage4.Margin = new System.Windows.Forms.Padding(6);
             this.tabPage4.Name = "tabPage4";
             this.tabPage4.Padding = new System.Windows.Forms.Padding(6);
-            this.tabPage4.Size = new System.Drawing.Size(1192, 348);
+            this.tabPage4.Size = new System.Drawing.Size(1415, 348);
             this.tabPage4.TabIndex = 0;
             this.tabPage4.Text = "LOG";
             this.tabPage4.UseVisualStyleBackColor = true;
@@ -657,7 +675,7 @@
             this.lvwLog.Location = new System.Drawing.Point(6, 6);
             this.lvwLog.Margin = new System.Windows.Forms.Padding(6);
             this.lvwLog.Name = "lvwLog";
-            this.lvwLog.Size = new System.Drawing.Size(1180, 336);
+            this.lvwLog.Size = new System.Drawing.Size(1403, 336);
             this.lvwLog.TabIndex = 0;
             this.lvwLog.UseCompatibleStateImageBehavior = false;
             // 
@@ -666,6 +684,7 @@
             this.runningTask.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.runningTask.AutoSize = true;
+            this.tableLayoutPanel2.SetColumnSpan(this.runningTask, 2);
             this.runningTask.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.runningTask.ForeColor = System.Drawing.Color.Black;
             this.runningTask.Location = new System.Drawing.Point(6, 912);
@@ -674,7 +693,7 @@
             this.runningTask.Size = new System.Drawing.Size(61, 60);
             this.runningTask.TabIndex = 15;
             this.runningTask.Text = "N/A";
-            this.runningTask.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.runningTask.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // proLoad
             // 
@@ -684,7 +703,7 @@
             this.proLoad.Location = new System.Drawing.Point(6, 10);
             this.proLoad.Margin = new System.Windows.Forms.Padding(6);
             this.proLoad.Name = "proLoad";
-            this.proLoad.Size = new System.Drawing.Size(1734, 32);
+            this.proLoad.Size = new System.Drawing.Size(758, 34);
             this.proLoad.TabIndex = 12;
             // 
             // tableLayoutPanel2
@@ -709,7 +728,7 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 500F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(2421, 972);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(2754, 972);
             this.tableLayoutPanel2.TabIndex = 33;
             // 
             // grpConfig
@@ -724,13 +743,18 @@
             this.grpConfig.Margin = new System.Windows.Forms.Padding(6);
             this.grpConfig.Name = "grpConfig";
             this.grpConfig.Padding = new System.Windows.Forms.Padding(6);
-            this.grpConfig.Size = new System.Drawing.Size(1809, 488);
+            this.grpConfig.Size = new System.Drawing.Size(2142, 488);
             this.grpConfig.TabIndex = 7;
             this.grpConfig.TabStop = false;
             this.grpConfig.Text = "CONFIGURATION";
             // 
             // groupBox6
             // 
+            this.groupBox6.Controls.Add(this.txtOperatingFreqTo);
+            this.groupBox6.Controls.Add(this.txtOperatingFreqFrom);
+            this.groupBox6.Controls.Add(this.label1);
+            this.groupBox6.Controls.Add(this.label4);
+            this.groupBox6.Controls.Add(this.label2);
             this.groupBox6.Controls.Add(this.label11);
             this.groupBox6.Controls.Add(this.cbbRruType);
             this.groupBox6.Controls.Add(this.textBandwidth);
@@ -748,7 +772,7 @@
             this.groupBox6.Margin = new System.Windows.Forms.Padding(6);
             this.groupBox6.Name = "groupBox6";
             this.groupBox6.Padding = new System.Windows.Forms.Padding(6);
-            this.groupBox6.Size = new System.Drawing.Size(652, 330);
+            this.groupBox6.Size = new System.Drawing.Size(749, 426);
             this.groupBox6.TabIndex = 30;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "RRU Config";
@@ -757,7 +781,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(568, 194);
+            this.label11.Location = new System.Drawing.Point(666, 194);
             this.label11.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(75, 37);
@@ -770,7 +794,7 @@
             this.cbbRruType.Items.AddRange(new object[] {
             "32T32R",
             "8T8R"});
-            this.cbbRruType.Location = new System.Drawing.Point(188, 50);
+            this.cbbRruType.Location = new System.Drawing.Point(286, 52);
             this.cbbRruType.Margin = new System.Windows.Forms.Padding(6);
             this.cbbRruType.Name = "cbbRruType";
             this.cbbRruType.Size = new System.Drawing.Size(172, 44);
@@ -780,7 +804,7 @@
             // textBandwidth
             // 
             this.textBandwidth.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBandwidth.Location = new System.Drawing.Point(188, 258);
+            this.textBandwidth.Location = new System.Drawing.Point(286, 260);
             this.textBandwidth.Margin = new System.Windows.Forms.Padding(6);
             this.textBandwidth.Name = "textBandwidth";
             this.textBandwidth.Size = new System.Drawing.Size(130, 44);
@@ -813,7 +837,7 @@
             // txtPWR
             // 
             this.txtPWR.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPWR.Location = new System.Drawing.Point(426, 190);
+            this.txtPWR.Location = new System.Drawing.Point(524, 190);
             this.txtPWR.Margin = new System.Windows.Forms.Padding(6);
             this.txtPWR.Name = "txtPWR";
             this.txtPWR.Size = new System.Drawing.Size(126, 44);
@@ -824,7 +848,7 @@
             // txtFrequency
             // 
             this.txtFrequency.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFrequency.Location = new System.Drawing.Point(188, 114);
+            this.txtFrequency.Location = new System.Drawing.Point(286, 114);
             this.txtFrequency.Margin = new System.Windows.Forms.Padding(6);
             this.txtFrequency.Name = "txtFrequency";
             this.txtFrequency.Size = new System.Drawing.Size(130, 44);
@@ -835,7 +859,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(334, 194);
+            this.label10.Location = new System.Drawing.Point(434, 194);
             this.label10.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(83, 37);
@@ -846,7 +870,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(10, 118);
+            this.label3.Location = new System.Drawing.Point(12, 118);
             this.label3.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(176, 37);
@@ -856,7 +880,7 @@
             // txtPower
             // 
             this.txtPower.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPower.Location = new System.Drawing.Point(188, 186);
+            this.txtPower.Location = new System.Drawing.Point(286, 190);
             this.txtPower.Margin = new System.Windows.Forms.Padding(6);
             this.txtPower.Name = "txtPower";
             this.txtPower.Size = new System.Drawing.Size(130, 44);
@@ -867,7 +891,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(336, 118);
+            this.label6.Location = new System.Drawing.Point(434, 118);
             this.label6.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(82, 37);
@@ -878,7 +902,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(10, 194);
+            this.label9.Location = new System.Drawing.Point(12, 194);
             this.label9.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(107, 37);
@@ -889,7 +913,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(334, 270);
+            this.label8.Location = new System.Drawing.Point(434, 264);
             this.label8.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(82, 37);
@@ -909,11 +933,11 @@
             this.groupBox3.Controls.Add(this.label13);
             this.groupBox3.Controls.Add(this.txtOOB1);
             this.groupBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox3.Location = new System.Drawing.Point(1538, 46);
+            this.groupBox3.Location = new System.Drawing.Point(1635, 46);
             this.groupBox3.Margin = new System.Windows.Forms.Padding(6);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Padding = new System.Windows.Forms.Padding(6);
-            this.groupBox3.Size = new System.Drawing.Size(588, 330);
+            this.groupBox3.Size = new System.Drawing.Size(588, 426);
             this.groupBox3.TabIndex = 29;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Out of band Blocking";
@@ -1071,7 +1095,7 @@
             this.groupBox5.Margin = new System.Windows.Forms.Padding(6);
             this.groupBox5.Name = "groupBox5";
             this.groupBox5.Padding = new System.Windows.Forms.Padding(6);
-            this.groupBox5.Size = new System.Drawing.Size(850, 330);
+            this.groupBox5.Size = new System.Drawing.Size(850, 426);
             this.groupBox5.TabIndex = 10;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Measuring Port";
@@ -1462,7 +1486,7 @@
             // 
             this.realTimeClockLabel1.AutoSize = true;
             this.realTimeClockLabel1.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.realTimeClockLabel1.Location = new System.Drawing.Point(1976, 912);
+            this.realTimeClockLabel1.Location = new System.Drawing.Point(2308, 912);
             this.realTimeClockLabel1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.realTimeClockLabel1.Name = "realTimeClockLabel1";
             this.realTimeClockLabel1.Size = new System.Drawing.Size(174, 51);
@@ -1501,14 +1525,12 @@
             // 
             // panel1
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Controls.Add(this.lblProgressVal);
             this.panel1.Controls.Add(this.proLoad);
-            this.panel1.Location = new System.Drawing.Point(1288, 915);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(1454, 915);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(679, 54);
+            this.panel1.Size = new System.Drawing.Size(845, 54);
             this.panel1.TabIndex = 16;
             // 
             // lblProgressVal
@@ -1519,7 +1541,7 @@
             this.lblProgressVal.BackColor = System.Drawing.Color.Transparent;
             this.lblProgressVal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProgressVal.ForeColor = System.Drawing.Color.Black;
-            this.lblProgressVal.Location = new System.Drawing.Point(1760, 12);
+            this.lblProgressVal.Location = new System.Drawing.Point(766, 12);
             this.lblProgressVal.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.lblProgressVal.Name = "lblProgressVal";
             this.lblProgressVal.Size = new System.Drawing.Size(55, 32);
@@ -1541,9 +1563,62 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.Controls.Add(this.tabLogs);
-            this.splitContainer1.Size = new System.Drawing.Size(1815, 406);
-            this.splitContainer1.SplitterDistance = 603;
+            this.splitContainer1.Size = new System.Drawing.Size(2148, 406);
+            this.splitContainer1.SplitterDistance = 713;
             this.splitContainer1.TabIndex = 37;
+            // 
+            // txtOperatingFreqFrom
+            // 
+            this.txtOperatingFreqFrom.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtOperatingFreqFrom.Location = new System.Drawing.Point(286, 342);
+            this.txtOperatingFreqFrom.Margin = new System.Windows.Forms.Padding(6);
+            this.txtOperatingFreqFrom.Name = "txtOperatingFreqFrom";
+            this.txtOperatingFreqFrom.Size = new System.Drawing.Size(130, 44);
+            this.txtOperatingFreqFrom.TabIndex = 30;
+            this.txtOperatingFreqFrom.Text = "2500";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(12, 346);
+            this.label1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(242, 37);
+            this.label1.TabIndex = 29;
+            this.label1.Text = "Operating Freq.";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(666, 346);
+            this.label2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(82, 37);
+            this.label2.TabIndex = 31;
+            this.label2.Text = "MHz";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(457, 346);
+            this.label4.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(36, 37);
+            this.label4.TabIndex = 31;
+            this.label4.Text = " -";
+            // 
+            // txtOperatingFreqTo
+            // 
+            this.txtOperatingFreqTo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtOperatingFreqTo.Location = new System.Drawing.Point(522, 342);
+            this.txtOperatingFreqTo.Margin = new System.Windows.Forms.Padding(6);
+            this.txtOperatingFreqTo.Name = "txtOperatingFreqTo";
+            this.txtOperatingFreqTo.Size = new System.Drawing.Size(130, 44);
+            this.txtOperatingFreqTo.TabIndex = 30;
+            this.txtOperatingFreqTo.Text = "2690";
             // 
             // Form5GAT
             // 
@@ -1551,7 +1626,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(2421, 1016);
+            this.ClientSize = new System.Drawing.Size(2754, 1016);
             this.Controls.Add(this.tableLayoutPanel2);
             this.Controls.Add(this.menuStripControl);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -1721,6 +1796,12 @@
         private System.Windows.Forms.CheckBox chkPort2;
         private System.Windows.Forms.CheckBox chkPort1;
         private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.Label lblPassFail;
+        private System.Windows.Forms.TextBox txtOperatingFreqTo;
+        private System.Windows.Forms.TextBox txtOperatingFreqFrom;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label2;
     }
 }
 
