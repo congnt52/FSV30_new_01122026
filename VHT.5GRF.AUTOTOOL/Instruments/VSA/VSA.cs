@@ -189,7 +189,7 @@ namespace _5GAutoTool
                     n9020a.SetFreqCent(Frequency);
                     break;
                 case "FSW26":
-                    
+                    fsw26.FreqCent(Frequency);                    
                     break;
                 case "N9020B":
                     break;
@@ -213,6 +213,7 @@ namespace _5GAutoTool
                     n9020a.SetAtt(Attenuator);
                     break;
                 case "FSW26":
+                    fsw26.RLEVOFFS(Attenuator);
                     break;
                 case "N9020B":
                     break;
