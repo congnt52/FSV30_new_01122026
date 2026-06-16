@@ -3737,7 +3737,7 @@ namespace _5GAutoTool
 
             //export report - HTML/CSV/EXCEL
             _reportManager.EndReport();
-            _reportEngine.ExportAll( _reportManager.Report, _excelTemplatePath, lvwLog);
+            _reportEngine.ExportAll( _reportManager.Report, _excelTemplatePath, lvwLog, lvwResult);
             CaptureResultWindow(_reportManager.Report.ReportFolder, txtRRUSerial.Text);
 
             lblPassFail.Text = (_reportManager.Report.Summary.OverallResult == "PASS") ? "PASS" : "FAIL";

@@ -1,14 +1,16 @@
-﻿using Newtonsoft.Json;
+﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition.Primitives;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using ClosedXML.Excel;
 using System.Windows.Forms;
 
 namespace _5GAutoTool.Reports
@@ -45,7 +47,7 @@ namespace _5GAutoTool.Reports
         /// </summary>
         public string CreateReportFolder(string serial, DateTime startTime)
         {
-            
+
             string dateFolder = startTime.ToString("ddMMyyyy");
 
             string baseFolder = Path.Combine(_rootReportFolder, dateFolder, serial);
@@ -73,28 +75,71 @@ namespace _5GAutoTool.Reports
             return name.Replace(" ", "_");
         }
 
-        public void ExportAll(Report report, string excelTemplatePath, ListView lvwLog)
+        public void ExportAll(Report report, string excelTemplatePath, ListView lvwLog, ListView lvwResult)
         {
             // Tạo tên cho file
             string filename = BuildReportFileName(report);
+            try
+            {
+                ExportHtml(report.ReportFolder, filename + ".html", report);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Export to HTML got an error! + {ex.Message}");
+            }
 
-            ExportHtml(report.ReportFolder, filename + ".html", report);
+            //try
+            //{
+            //    ExportCsv(report.ReportFolder, filename + ".csv", report);
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine($"Export to CSV got an error! + {ex.Message}");
+            //}
 
-            //ExportCsv(report.ReportFolder, filename + ".csv", report);
+            try
+            {
+                ExportExcel(excelTemplatePath, report.ReportFolder, filename + ".xlsx", report);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Export to EXCEL got an error! + {ex.Message}");
+            }
 
-            ExportExcel(excelTemplatePath, report.ReportFolder, filename + ".xlsx", report);
+            try
+            {
+                ExportLogTxt(report.ReportFolder, filename + ".txt", lvwLog);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Export to TXT got an error! + {ex.Message}");
+            }
 
-            ExportLogTxt(report.ReportFolder, filename + ".txt", lvwLog);
+            try
+            {
+                ExportListViewResult(report.ReportFolder, filename + ".xlsx", lvwResult);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Export ListView got an error! + {ex.Message}");
+            }
+
         }
         public string BuildReportFileName(Report report)
         {
             return string.Format(
-                "{0}_{1}_{2}_{3}",
+                "{0}_{1}_{2}",
                 report.Summary.SerialNumber,
-                report.Summary.StartTime.ToString("yyyyMMdd-HHmmss"),
                 report.Summary.EndTime.ToString("yyyyMMdd-HHmmss"),
                 report.Summary.OverallResult
                 );
+            //return string.Format(
+            //    "{0}_{1}_{2}_{3}",
+            //    report.Summary.SerialNumber,
+            //    report.Summary.StartTime.ToString("yyyyMMdd-HHmmss"),
+            //    report.Summary.EndTime.ToString("yyyyMMdd-HHmmss"),
+            //    report.Summary.OverallResult
+            //    );
         }
 
         #endregion
@@ -105,14 +150,31 @@ namespace _5GAutoTool.Reports
         // =========================================================================
         public void ExportHtml(string reportFolder, string fileName, Report report)
         {
+            string chartScript = @"<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>";
+
+            try
+            {
+                string chartJsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "chart.umd.min.js");
+
+                if (File.Exists(chartJsPath))
+                {
+                    chartScript = $@"<script>{File.ReadAllText(chartJsPath)}</script>";
+                }
+            }
+            catch
+            {
+
+            }
+
             StringBuilder html = new StringBuilder();
 
             html.Append(@"
             <!DOCTYPE html>
             <html>
             <head>
-            <meta charset='UTF-8'>
-            <script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+            <meta charset='UTF-8'>");
+            html.AppendLine(chartScript);
+            html.Append(@"
             <style>
             body {
                 font-family: Arial, sans-serif;
@@ -192,7 +254,7 @@ namespace _5GAutoTool.Reports
 
             var s = report.Summary;
 
-            html.Append($"<h2>THÔNG TIN ĐO KIỂM: {s.SerialNumber}</h2>");
+            html.Append($"<h2 id = 'top' >THÔNG TIN ĐO KIỂM: {s.SerialNumber}</h2>");
 
             html.Append("<table class='info-table'>");
 
@@ -200,7 +262,7 @@ namespace _5GAutoTool.Reports
             html.Append($"<tr><th>Product Type</th><td>{s.ProductType}</td></tr>");
             html.Append($"<tr><th>Operating Frequency</th><td>{s.OperatingFrequency}</td></tr>");
             html.Append($"<tr><th>Bandwidth</th><td>{s.Bandwidth}</td></tr>");
-            html.Append($"<tr><th>Power</th><td>{s.DeclarePower}</td></tr>");            
+            html.Append($"<tr><th>Power</th><td>{s.DeclarePower}</td></tr>");
             html.Append($"<tr><th>Station</th><td>{s.StationName}</td></tr>");
             html.Append($"<tr><th>Start Time</th><td>{s.StartTime:yyyy-MM-dd HH:mm:ss}</td></tr>");
             html.Append($"<tr><th>End Time</th><td>{s.EndTime:yyyy-MM-dd HH:mm:ss}</td></tr>");
@@ -216,9 +278,15 @@ namespace _5GAutoTool.Reports
 
             html.Append("</table>");
 
-            //------------------------------------
-            // TEST CASES
-            //------------------------------------
+            //--------------------------------------------
+            // TÓM TẮT KẾT QUẢ ĐO
+            //--------------------------------------------
+            html.Append(BuildSummaryTable(report));
+
+            //--------------------------------------------
+            // KẾT QUẢ ĐO KIỂM CHI TIẾT THEO TỪNG TESTCASE
+            //--------------------------------------------
+            html.Append($"<h2>KẾT QUẢ ĐO KIỂM CHI TIẾT: </h2>");
 
             int counter = 0;
 
@@ -235,7 +303,7 @@ namespace _5GAutoTool.Reports
                 //html.Append($@"<h2 onclick=""toggleContent('tc_{counter}')"">{tc.Name}<span class='{verdictClass}'>[{tc.Verdict}]</span></h2>");
                 //==== Đoạn này hiện Pass=..., Fail = ...
                 int totalPF = tc.numPass + tc.numFail;
-                string passConv = (tc.numPass > 0)? $"Pass = {tc.numPass}/{totalPF} " : "";
+                string passConv = (tc.numPass > 0) ? $"Pass = {tc.numPass}/{totalPF} " : "";
                 string failConv = (tc.numFail > 0) ? $"Fail = {tc.numFail}/{totalPF} " : "";
 
                 html.Append($@"<h2 onclick=""toggleContent('tc_{counter}')"">{tc.Name} <span class='pass-text'>{passConv}</span> <span class='fail-text'>{failConv}</span></h2>");
@@ -264,7 +332,7 @@ namespace _5GAutoTool.Reports
                     "RESULT"
                 };
 
-               
+
                 List<string> chartDatasets = new List<string>();
 
                 // ===================================================
@@ -518,6 +586,7 @@ namespace _5GAutoTool.Reports
                 //------------------------------------
 
                 html.Append("</div>");
+                html.Append(@"<div style='text-align:right;margin-top:5px;'><a href='#summary'>↑ Back to Summary</a></div>");
             }
 
             html.Append(@"</body></html>");
@@ -525,6 +594,100 @@ namespace _5GAutoTool.Reports
             string filePath = Path.Combine(reportFolder, fileName);
 
             File.WriteAllText(filePath, html.ToString(), Encoding.UTF8);
+        }
+
+        // CÁC FUNCTION PHỤ TRỢ
+        private string BuildSummaryTable(Report report)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.Append(@"<h2 id='summary'>TÓM TẮT KẾT QUẢ</h2>
+
+                <table border='1'
+                       cellspacing='0'
+                       cellpadding='5'
+                       style='border-collapse:collapse;
+                              width:100%;'>
+
+                <tr style='background:#D9EAD3'>
+                    <th>STT</th>
+                    <th>SPECIFICATION NAME</th>
+                    <th>TOTAL</th>
+                    <th>PASS</th>
+                    <th>FAIL</th>
+                    <th>RESULT L/H</th>
+                    <th>VERDICT</th>
+                </tr>
+            ");
+
+            int index = 1;
+
+            foreach (var tc in report.TestCases)
+            {
+                string range = GetMeasurementRange(tc);
+
+                string color = tc.Verdict == "PASS" ? "green" : "red";
+
+                sb.Append($@"
+                    <tr>
+                    <td>{index}</td>
+
+                    <td>
+                    <a href='#tc_{index}'>
+                    {tc.Name}
+                    </a>
+                    </td>
+
+                    <td>{tc.Rows.Count}</td>
+
+                    <td>{tc.numPass}</td>
+
+                    <td>{tc.numFail}</td>
+
+                    <td>{range}</td>
+
+                    <td style='color:{color};
+                               font-weight:bold'>
+                        {tc.Verdict}
+                    </td>
+                </tr>");
+
+                index++;
+            }
+
+            sb.Append("</table><br/>");
+
+            return sb.ToString();
+        }
+
+        private string GetMeasurementRange(TestCaseResult tc)
+        {
+            List<double> values = new List<double>();
+
+            foreach (var row in tc.Rows)
+            {
+                string result;
+
+                if (!row.Values.TryGetValue("RESULT", out result))
+                {
+                    continue;
+                }
+
+                double value;
+
+                if (TryExtractNumber(result, out value))
+                {
+                    values.Add(value);
+                }
+            }
+
+            if (values.Count == 0)
+                return "-";
+
+            return string.Format(
+                "{0:F2} ~ {1:F2}",
+                values.Min(),
+                values.Max());
         }
         #endregion
 
@@ -568,7 +731,7 @@ namespace _5GAutoTool.Reports
                         row.Values.TryGetValue(header, out value);
 
                         value = value ?? "";
-                        value = value.Replace("\"","\"\"");
+                        value = value.Replace("\"", "\"\"");
 
                         values.Add($"\"{value}\"");
                     }
@@ -583,7 +746,7 @@ namespace _5GAutoTool.Reports
 
             File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
         }
-        
+
         // Hàm hỗ trợ
         public CsvSession BeginCsvTestCase(string reportFolder, string serial, string testCaseName, List<string> headers)
         {
@@ -599,7 +762,7 @@ namespace _5GAutoTool.Reports
 
             writer.Flush();
 
-            return new CsvSession {TempFilePath = filePath, Writer = writer };
+            return new CsvSession { TempFilePath = filePath, Writer = writer };
         }
 
         public void AppendCsvRow(CsvSession session, List<string> headers, Dictionary<string, string> values)
@@ -657,6 +820,13 @@ namespace _5GAutoTool.Reports
         // =========================================================================
         public void ExportExcel(string templateFile, string reportFolder, string filename, Report report)
         {
+            //Kiểm tra đường dẫn templateFile
+            if (!File.Exists(templateFile))
+            {
+                MessageBox.Show($"File: {templateFile} not exist!");
+                return;
+            }
+
             using (var wb = new XLWorkbook(templateFile))
             {
                 var ws = wb.Worksheet(1);
@@ -885,6 +1055,75 @@ namespace _5GAutoTool.Reports
 
         }
 
+        #endregion
+
+        #region XUẤT LISTVIEW
+        public void ExportListViewResult(string folder, string filename, ListView result)
+        {
+            try
+            {
+                if (!Directory.Exists(folder))
+                    Directory.CreateDirectory(folder);
+
+                if (!filename.EndsWith(".xlsx"))
+                    filename += ".xlsx";
+
+                string filePath = Path.Combine(folder, filename);
+
+                using (var workbook = new XLWorkbook())
+                {
+                    var ws = workbook.Worksheets.Add("Result");
+
+                    // Header
+                    for (int col = 0; col < result.Columns.Count; col++)
+                    {
+                        ws.Cell(1, col + 1).Value = result.Columns[col].Text;
+                    }
+
+                    // Data
+                    for (int row = 0; row < result.Items.Count; row++)
+                    {
+                        ListViewItem item = result.Items[row];
+
+                        for (int col = 0; col < result.Columns.Count; col++)
+                        {
+                            string value = col < item.SubItems.Count ? item.SubItems[col].Text : "";
+
+                            ws.Cell(row + 2, col + 1).Value = value;
+                        }
+                    }
+
+                    // Format Header
+                    var headerRange = ws.Range(
+                        1,
+                        1,
+                        1,
+                        result.Columns.Count);
+
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.Fill.BackgroundColor = XLColor.LightGray;
+
+                    // Border
+                    var dataRange = ws.Range(
+                        1,
+                        1,
+                        result.Items.Count + 1,
+                        result.Columns.Count);
+
+                    dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+                    dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+                    // AutoFit
+                    ws.Columns().AdjustToContents();
+
+                    workbook.SaveAs(filePath);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Export ListviewResult Fail! " + ex.Message);
+            }
+        }
         #endregion
     }
 

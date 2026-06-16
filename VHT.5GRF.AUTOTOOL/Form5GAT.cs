@@ -921,6 +921,23 @@ namespace _5GAutoTool
             lvwLog.AutoResizeColumns(ColumnHeaderAutoResizeStyle.ColumnContent);
         }
 
+        private void exelReportTemplateToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dlg = new OpenFileDialog())
+            {
+                dlg.Title = "Select Excel Template";
+
+                dlg.Filter = "Excel Template (*.xlsx)|*.xlsx|All Files (*.*)|*.*";
+
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    _excelTemplatePath = dlg.FileName;
+
+                    MessageBox.Show("Template selected:\n" + _excelTemplatePath, "Report Template", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
         //capture window screenshot
         public void CaptureResultWindow(string folder, string serial)
         {

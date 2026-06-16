@@ -549,6 +549,9 @@
     <None Include="VHT.5G.AUTOTOOL_TemporaryKey.pfx" />
     <None Include="Views\Shared\Skeleton.Master" />
     <None Include="Views\Shared\_Skeleton.cshtml" />
+    <Content Include="Xml\Phieudokiem.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -818,6 +821,9 @@
     <Content Include="Images\developpers_icons_icons_pack_120568\Red Ball.png" />
     <Content Include="Images\download.jpg" />
     <Content Include="Images\download_1.ico" />
+    <Content Include="Ultis\chart.umd.min.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Xml\Downlink.xml" />
     <Content Include="Xml\Uplink.xml" />
     <EmbeddedResource Include="Images\Failed.png">
