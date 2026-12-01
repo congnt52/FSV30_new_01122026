@@ -44,6 +44,7 @@ namespace _5GAutoTool
             double limitMin = 0;
             double limitMax = 0;
             string result = "";
+            string powerMeas = "";
             double tp = 0;
             double RS = 0;
             double? nRS;
@@ -85,7 +86,7 @@ namespace _5GAutoTool
             string[,] OFDM = new string[32, 6];
             string[,] Transient = new string[32, 6];
             string[] noise = new string[32];
-            int loopTime = 3;
+            int loopTime = 1;
             int timeout = 0;
 
             List<string> failedTestcases = new List<string>();  //create a List to store Failed Testcase
@@ -148,7 +149,7 @@ namespace _5GAutoTool
                     }
                     if (testingMode == "RX")
                     {
-                        BBU.TDDMODE("RX_ONLY");
+                      //  BBU.TDDMODE("RX_ONLY");
                     }
                     //change node to Run Status
                     testcaseInTesting.Status = TestcaseStatus.Running;
@@ -389,7 +390,7 @@ namespace _5GAutoTool
                             //TODO: TX - Adjacent channel leakage power TM1.1
                             if (testcaseInTesting.Text == "Adjacent channel leakage power TM1.1")
                             {
-                                mode = "NRTM_11";
+                                mode = "ACLR_11";
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -399,7 +400,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                Measurement.ACLRPower5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                                Measurement.ACLRPower5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
 
                                 if (double.TryParse(aclrAdjLower, out double tmp))
                                 {
@@ -417,16 +418,27 @@ namespace _5GAutoTool
                                         //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                         PassFail = fail;
                                         reTest = true;
-                                        if (timeout == loopTime - 1)
-                                        {
-                                            //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                        }
+                                        //if (timeout == loopTime - 1)
+                                        //{
+                                        //   // TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                        //}
                                     }
                                     else
                                     {
-                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         PassFail = pass;
+                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                        
 
+                                    }
+                                    if (timeout == loopTime - 1)
+                                    {
+                                        TakeScreenshotVSA(
+                                            VSA,
+                                            "TX",
+                                            testcaseInTesting.Text,
+                                            "P" + testingPort,
+                                            setFrequency
+                                        );
                                     }
                                     result = RS.ToString();
                                 }
@@ -434,7 +446,7 @@ namespace _5GAutoTool
                                 {
                                     result = error;
                                     PassFail = fail;
-                                    reTest = true;
+                                  //  reTest = true;
                                 }
 
                                 string testTime = DateTime.Now.ToString("hh:mm:ss");
@@ -459,6 +471,7 @@ namespace _5GAutoTool
                                 portResult.Values.Add("MAX", strLimMax);
 
                                 portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("POWER ACLR", powerMeas);
                                 portResult.Values.Add("PASS/FAIL", PassFail);
                                 portResult.Values.Add("TEST TIME", testTime);
                             }
@@ -467,7 +480,8 @@ namespace _5GAutoTool
                             //TODO: TX - Adjacent channel leakage power TM1.2
                             if (testcaseInTesting.Text == "Adjacent channel leakage power TM1.2")
                             {
-                                mode = "NRTM_12";
+                                mode = "ACLR_12";
+                              
                                 GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
                                 if (measurementBackgroundWorker.CancellationPending) return;
@@ -477,8 +491,7 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-
-                                Measurement.ACLRPower5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[1], out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+                                Measurement.ACLRPower5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
 
                                 if (double.TryParse(aclrAdjLower, out double tmp))
                                 {
@@ -496,16 +509,27 @@ namespace _5GAutoTool
                                         //BBU.CHG_RRU_POWER(int.Parse(setPower));
                                         PassFail = fail;
                                         reTest = true;
-                                        if (timeout == loopTime - 1)
-                                        {
-                                            //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                        }
+                                        //if (timeout == loopTime - 1)
+                                        //{
+                                        //   // TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                        //}
                                     }
                                     else
                                     {
-                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
                                         PassFail = pass;
+                                        //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
+
+                                    }
+                                    if (timeout == loopTime - 1)
+                                    {
+                                        TakeScreenshotVSA(
+                                            VSA,
+                                            "TX",
+                                            testcaseInTesting.Text,
+                                            "P" + testingPort,
+                                            setFrequency
+                                        );
                                     }
                                     result = RS.ToString();
                                 }
@@ -513,19 +537,21 @@ namespace _5GAutoTool
                                 {
                                     result = error;
                                     PassFail = fail;
-                                    reTest = true;
+                                    //  reTest = true;
                                 }
+
                                 string testTime = DateTime.Now.ToString("hh:mm:ss");
-                                dataACLR[testingPort - 1, 1, 0] = PassFail;  // 4 Result
-                                dataACLR[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
-                                dataACLR[testingPort - 1, 1, 2] = result;     // 1 Reading Value
+                                dataACLR[testingPort - 1, 0, 0] = PassFail;  // 4 Result
+                                dataACLR[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
+                                dataACLR[testingPort - 1, 0, 2] = result;     // 1 Reading Value
+
 
                                 //ghi dữ liệu cho report
                                 portResult.Values.Add("PORT", testingPort.ToString());
                                 portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
                                 portResult.Values.Add("UNIT", "dBc");
                                 portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.6.3");
-                                portResult.Values.Add("CONFIG", "NRTM1.2");
+                                portResult.Values.Add("CONFIG", "NRTM1.1");
                                 portResult.Values.Add("PARAM", "ACLR");
 
                                 // Kiểm tra nếu có limitMin và limitMax
@@ -536,6 +562,7 @@ namespace _5GAutoTool
                                 portResult.Values.Add("MAX", strLimMax);
 
                                 portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("POWER ACLR",powerMeas );
                                 portResult.Values.Add("PASS/FAIL", PassFail);
                                 portResult.Values.Add("TEST TIME", testTime);
 
@@ -2515,7 +2542,7 @@ namespace _5GAutoTool
                                 dataCalibRx[testingPort - 1, 2] = strLimMax; // 2 Max limit
                                 dataCalibRx[testingPort - 1, 3] = DateTime.Now.ToString("hh:mm:ss");  // 3 Testing Time
                                 dataCalibRx[testingPort - 1, 4] = PassFail;  // 4 Result
-                                ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strLimMin, strLimMax, result, strLimMin, mode, PassFail, Math.Ceiling((DateTime.Now - startTime).TotalSeconds).ToString());
+                                ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strLimMin, strLimMax, result, strLimMin, strWSPwr, mode, PassFail, Math.Ceiling((DateTime.Now - startTime).TotalSeconds).ToString());
                             }
 
                             #endregion
@@ -3590,7 +3617,7 @@ namespace _5GAutoTool
                                     failedPorts.Add(testingPort);
                                     if (testCase == "Downlink")
                                     {
-                                        TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                     //   TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
                                     }
                                     //ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Failed);
                                     ////add result to list view
@@ -3617,14 +3644,14 @@ namespace _5GAutoTool
                                 timeout = 0;
                                 if (testCase == "Downlink" && !testcaseInTesting.Text.Contains("Frequency error")) //TODO: tam thoi ngat phan Frequency error 
                                 {
-                                    TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                                  //  TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
                                 }
                                 //ChangeTestcaseNodeStatus(testcaseInTesting.Text, TestcaseStatus.Passed);
                                 ////add result to list view
                                 //string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                                 //string strMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                                 //string strMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                                //ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
+                           //     ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, Math.Ceiling((DateTime.Now - timeStep).TotalSeconds).ToString());
                                 break;
 
                             }
@@ -3635,10 +3662,21 @@ namespace _5GAutoTool
                         string strSpec = ReadValueByHeader(testcaseInTesting.Parameters, "Spec");
                         string strMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
                         string strMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                        
                         TimeSpan tactTime = DateTime.Now - startTime;
                         if (testcaseInTesting.Text != "RX Power Calibration")
                         {
-                            ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, PassFail, tactTime.ToString(@"hh\:mm\:ss"));
+                            if (double.TryParse(
+                                    powerMeas,
+                                    System.Globalization.NumberStyles.Float,
+                                    System.Globalization.CultureInfo.InvariantCulture,
+                                    out double parsedPowerMeas))
+                            {
+                                powerMeas = parsedPowerMeas.ToString(
+                                    "F2",
+                                    System.Globalization.CultureInfo.InvariantCulture);
+                            }
+                            ListViewShow("PORT" + testingPort, testcaseInTesting.Text, strSpec, strMin, result, strMax, mode, powerMeas , PassFail, tactTime.ToString(@"hh\:mm\:ss"));
                         }
 
                         //add to report                        
@@ -3810,6 +3848,7 @@ namespace _5GAutoTool
             //"MIN", 
             //"MAX", 
             "RESULT", 
+            "POWER ACLR",
             "TEST TIME",
             "PASS/FAIL", 
             "TACT TIME"

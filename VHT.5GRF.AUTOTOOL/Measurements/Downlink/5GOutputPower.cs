@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.VariantTypes;
+using System;
 
 namespace _5GAutoTool
 {
@@ -32,17 +33,18 @@ namespace _5GAutoTool
         //==============
 
 
-        public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string TXPower)
+        public void OutputPowerMeasurement(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW,  out string TXPower)
         {
             TXPower = "ERROR";
+           // pw = "ERROR";
             try
             {
                 if (NRTM != oldNRTM)
                 {
                     vsa.LoadMeasurementSetup(NRTM, setFreq, setBW);
                     vsa.SetCenterFrequency(setFreq);
-                    vsa.SetWindowTraceX(setFreq, "EVM");
-                    vsa.SetWindowTraceY("30", "EVM");
+                   // vsa.SetWindowTraceX(setFreq, "EVM");
+                  //  vsa.SetWindowTraceY("30", "EVM");
                     bbu.Generate_NRTM(NRTM, setBW);
                     oldNRTM = NRTM;
                 }

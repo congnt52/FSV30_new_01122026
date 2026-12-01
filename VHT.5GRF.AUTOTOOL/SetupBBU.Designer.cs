@@ -67,12 +67,11 @@
             "192.168.120.186",
             "192.168.120.187",
             "192.168.120.3"});
-            this.cboIP.Location = new System.Drawing.Point(212, 74);
-            this.cboIP.Margin = new System.Windows.Forms.Padding(4);
+            this.cboIP.Location = new System.Drawing.Point(159, 60);
             this.cboIP.Name = "cboIP";
-            this.cboIP.Size = new System.Drawing.Size(385, 24);
+            this.cboIP.Size = new System.Drawing.Size(290, 21);
             this.cboIP.TabIndex = 73;
-            this.cboIP.Text = "192.168.120.195";
+            this.cboIP.Text = "192.168.120.186";
             this.cboIP.SelectedIndexChanged += new System.EventHandler(this.CboIP_SelectedIndexChanged);
             // 
             // grpVSA
@@ -87,11 +86,9 @@
             this.grpVSA.Controls.Add(this.lblManufacturer);
             this.grpVSA.Controls.Add(this.picBBU);
             this.grpVSA.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.grpVSA.Location = new System.Drawing.Point(645, 16);
-            this.grpVSA.Margin = new System.Windows.Forms.Padding(4);
+            this.grpVSA.Location = new System.Drawing.Point(484, 13);
             this.grpVSA.Name = "grpVSA";
-            this.grpVSA.Padding = new System.Windows.Forms.Padding(4);
-            this.grpVSA.Size = new System.Drawing.Size(515, 327);
+            this.grpVSA.Size = new System.Drawing.Size(386, 266);
             this.grpVSA.TabIndex = 71;
             this.grpVSA.TabStop = false;
             this.grpVSA.Enter += new System.EventHandler(this.GrpVSA_Enter);
@@ -101,10 +98,9 @@
             this.lblStatus.AutoSize = true;
             this.lblStatus.ForeColor = System.Drawing.Color.Red;
             this.lblStatus.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblStatus.Location = new System.Drawing.Point(265, 224);
-            this.lblStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblStatus.Location = new System.Drawing.Point(199, 182);
             this.lblStatus.Name = "lblStatus";
-            this.lblStatus.Size = new System.Drawing.Size(121, 25);
+            this.lblStatus.Size = new System.Drawing.Size(98, 20);
             this.lblStatus.TabIndex = 7;
             this.lblStatus.Text = "Not Connect";
             // 
@@ -112,10 +108,9 @@
             // 
             this.lblConnStatus.AutoSize = true;
             this.lblConnStatus.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblConnStatus.Location = new System.Drawing.Point(97, 224);
-            this.lblConnStatus.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConnStatus.Location = new System.Drawing.Point(73, 182);
             this.lblConnStatus.Name = "lblConnStatus";
-            this.lblConnStatus.Size = new System.Drawing.Size(74, 25);
+            this.lblConnStatus.Size = new System.Drawing.Size(60, 20);
             this.lblConnStatus.TabIndex = 7;
             this.lblConnStatus.Text = "Status:";
             // 
@@ -123,10 +118,9 @@
             // 
             this.lbSearialNumber.AutoSize = true;
             this.lbSearialNumber.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lbSearialNumber.Location = new System.Drawing.Point(265, 186);
-            this.lbSearialNumber.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbSearialNumber.Location = new System.Drawing.Point(199, 151);
             this.lbSearialNumber.Name = "lbSearialNumber";
-            this.lbSearialNumber.Size = new System.Drawing.Size(52, 25);
+            this.lbSearialNumber.Size = new System.Drawing.Size(39, 20);
             this.lbSearialNumber.TabIndex = 7;
             this.lbSearialNumber.Text = "*****";
             // 
@@ -134,10 +128,9 @@
             // 
             this.lblSerial.AutoSize = true;
             this.lblSerial.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblSerial.Location = new System.Drawing.Point(97, 186);
-            this.lblSerial.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSerial.Location = new System.Drawing.Point(73, 151);
             this.lblSerial.Name = "lblSerial";
-            this.lblSerial.Size = new System.Drawing.Size(142, 25);
+            this.lblSerial.Size = new System.Drawing.Size(113, 20);
             this.lblSerial.TabIndex = 7;
             this.lblSerial.Text = "Serial Number:";
             // 
@@ -145,10 +138,9 @@
             // 
             this.lblModel.AutoSize = true;
             this.lblModel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblModel.Location = new System.Drawing.Point(265, 148);
-            this.lblModel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblModel.Location = new System.Drawing.Point(199, 120);
             this.lblModel.Name = "lblModel";
-            this.lblModel.Size = new System.Drawing.Size(52, 25);
+            this.lblModel.Size = new System.Drawing.Size(39, 20);
             this.lblModel.TabIndex = 7;
             this.lblModel.Text = "*****";
             // 
@@ -156,10 +148,9 @@
             // 
             this.lblModelText.AutoSize = true;
             this.lblModelText.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblModelText.Location = new System.Drawing.Point(97, 148);
-            this.lblModelText.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblModelText.Location = new System.Drawing.Point(73, 120);
             this.lblModelText.Name = "lblModelText";
-            this.lblModelText.Size = new System.Drawing.Size(72, 25);
+            this.lblModelText.Size = new System.Drawing.Size(56, 20);
             this.lblModelText.TabIndex = 7;
             this.lblModelText.Text = "Model:";
             // 
@@ -167,10 +158,9 @@
             // 
             this.lblMfrName.AutoSize = true;
             this.lblMfrName.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblMfrName.Location = new System.Drawing.Point(265, 111);
-            this.lblMfrName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMfrName.Location = new System.Drawing.Point(199, 90);
             this.lblMfrName.Name = "lblMfrName";
-            this.lblMfrName.Size = new System.Drawing.Size(52, 25);
+            this.lblMfrName.Size = new System.Drawing.Size(39, 20);
             this.lblMfrName.TabIndex = 7;
             this.lblMfrName.Text = "*****";
             // 
@@ -178,10 +168,9 @@
             // 
             this.lblManufacturer.AutoSize = true;
             this.lblManufacturer.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblManufacturer.Location = new System.Drawing.Point(97, 111);
-            this.lblManufacturer.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblManufacturer.Location = new System.Drawing.Point(73, 90);
             this.lblManufacturer.Name = "lblManufacturer";
-            this.lblManufacturer.Size = new System.Drawing.Size(133, 25);
+            this.lblManufacturer.Size = new System.Drawing.Size(108, 20);
             this.lblManufacturer.TabIndex = 7;
             this.lblManufacturer.Text = "Manufacturer:";
             // 
@@ -190,20 +179,18 @@
             this.picBBU.Image = ((System.Drawing.Image)(resources.GetObject("picBBU.Image")));
             this.picBBU.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.picBBU.InitialImage = ((System.Drawing.Image)(resources.GetObject("picBBU.InitialImage")));
-            this.picBBU.Location = new System.Drawing.Point(103, 31);
-            this.picBBU.Margin = new System.Windows.Forms.Padding(4);
+            this.picBBU.Location = new System.Drawing.Point(77, 25);
             this.picBBU.Name = "picBBU";
-            this.picBBU.Size = new System.Drawing.Size(340, 59);
+            this.picBBU.Size = new System.Drawing.Size(255, 48);
             this.picBBU.TabIndex = 6;
             this.picBBU.TabStop = false;
             // 
             // btnOk
             // 
             this.btnOk.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnOk.Location = new System.Drawing.Point(495, 297);
-            this.btnOk.Margin = new System.Windows.Forms.Padding(4);
+            this.btnOk.Location = new System.Drawing.Point(371, 241);
             this.btnOk.Name = "btnOk";
-            this.btnOk.Size = new System.Drawing.Size(104, 48);
+            this.btnOk.Size = new System.Drawing.Size(78, 39);
             this.btnOk.TabIndex = 70;
             this.btnOk.Text = "CLOSE";
             this.btnOk.UseVisualStyleBackColor = true;
@@ -212,10 +199,10 @@
             // btnConnect
             // 
             this.btnConnect.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnConnect.Location = new System.Drawing.Point(212, 297);
-            this.btnConnect.Margin = new System.Windows.Forms.Padding(5);
+            this.btnConnect.Location = new System.Drawing.Point(159, 241);
+            this.btnConnect.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnConnect.Name = "btnConnect";
-            this.btnConnect.Size = new System.Drawing.Size(108, 47);
+            this.btnConnect.Size = new System.Drawing.Size(81, 38);
             this.btnConnect.TabIndex = 69;
             this.btnConnect.Text = "CONNECT";
             this.btnConnect.UseVisualStyleBackColor = true;
@@ -224,20 +211,20 @@
             // txtBBURespond
             // 
             this.txtBBURespond.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.txtBBURespond.Location = new System.Drawing.Point(212, 247);
-            this.txtBBURespond.Margin = new System.Windows.Forms.Padding(5);
+            this.txtBBURespond.Location = new System.Drawing.Point(159, 201);
+            this.txtBBURespond.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBBURespond.Name = "txtBBURespond";
-            this.txtBBURespond.Size = new System.Drawing.Size(385, 26);
+            this.txtBBURespond.Size = new System.Drawing.Size(290, 22);
             this.txtBBURespond.TabIndex = 66;
             this.txtBBURespond.TextChanged += new System.EventHandler(this.TxtBBURespond_TextChanged);
             // 
             // txtPass
             // 
             this.txtPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.txtPass.Location = new System.Drawing.Point(495, 191);
-            this.txtPass.Margin = new System.Windows.Forms.Padding(5);
+            this.txtPass.Location = new System.Drawing.Point(371, 155);
+            this.txtPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtPass.Name = "txtPass";
-            this.txtPass.Size = new System.Drawing.Size(103, 26);
+            this.txtPass.Size = new System.Drawing.Size(78, 22);
             this.txtPass.TabIndex = 67;
             this.txtPass.Text = "root";
             this.txtPass.TextChanged += new System.EventHandler(this.TxtPass_TextChanged);
@@ -245,10 +232,10 @@
             // txtUser
             // 
             this.txtUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
-            this.txtUser.Location = new System.Drawing.Point(212, 192);
-            this.txtUser.Margin = new System.Windows.Forms.Padding(5);
+            this.txtUser.Location = new System.Drawing.Point(159, 156);
+            this.txtUser.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtUser.Name = "txtUser";
-            this.txtUser.Size = new System.Drawing.Size(107, 26);
+            this.txtUser.Size = new System.Drawing.Size(81, 22);
             this.txtUser.TabIndex = 68;
             this.txtUser.Text = "root";
             this.txtUser.TextChanged += new System.EventHandler(this.TxtUser_TextChanged);
@@ -259,10 +246,10 @@
             this.lblResponse.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblResponse.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblResponse.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblResponse.Location = new System.Drawing.Point(31, 247);
-            this.lblResponse.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblResponse.Location = new System.Drawing.Point(23, 201);
+            this.lblResponse.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblResponse.Name = "lblResponse";
-            this.lblResponse.Size = new System.Drawing.Size(117, 29);
+            this.lblResponse.Size = new System.Drawing.Size(92, 24);
             this.lblResponse.TabIndex = 57;
             this.lblResponse.Text = "Respond:";
             this.lblResponse.Click += new System.EventHandler(this.LblResponse_Click);
@@ -273,10 +260,10 @@
             this.lblPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblPassword.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblPassword.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblPassword.Location = new System.Drawing.Point(369, 192);
-            this.lblPassword.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblPassword.Location = new System.Drawing.Point(277, 156);
+            this.lblPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(72, 29);
+            this.lblPassword.Size = new System.Drawing.Size(55, 24);
             this.lblPassword.TabIndex = 60;
             this.lblPassword.Text = "Pass:";
             this.lblPassword.Click += new System.EventHandler(this.LblPassword_Click);
@@ -287,10 +274,10 @@
             this.lblConnPort.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblConnPort.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblConnPort.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblConnPort.Location = new System.Drawing.Point(369, 129);
-            this.lblConnPort.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblConnPort.Location = new System.Drawing.Point(277, 105);
+            this.lblConnPort.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConnPort.Name = "lblConnPort";
-            this.lblConnPort.Size = new System.Drawing.Size(57, 29);
+            this.lblConnPort.Size = new System.Drawing.Size(43, 24);
             this.lblConnPort.TabIndex = 61;
             this.lblConnPort.Text = "Port";
             this.lblConnPort.Click += new System.EventHandler(this.LblConnPort_Click);
@@ -301,10 +288,10 @@
             this.lblUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblUser.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblUser.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblUser.Location = new System.Drawing.Point(31, 188);
-            this.lblUser.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblUser.Location = new System.Drawing.Point(23, 153);
+            this.lblUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(70, 29);
+            this.lblUser.Size = new System.Drawing.Size(54, 24);
             this.lblUser.TabIndex = 59;
             this.lblUser.Text = "User:";
             this.lblUser.Click += new System.EventHandler(this.LblUser_Click);
@@ -315,10 +302,10 @@
             this.lblInterface.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblInterface.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblInterface.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblInterface.Location = new System.Drawing.Point(31, 129);
-            this.lblInterface.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblInterface.Location = new System.Drawing.Point(23, 105);
+            this.lblInterface.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblInterface.Name = "lblInterface";
-            this.lblInterface.Size = new System.Drawing.Size(111, 29);
+            this.lblInterface.Size = new System.Drawing.Size(86, 24);
             this.lblInterface.TabIndex = 58;
             this.lblInterface.Text = "Interface:";
             this.lblInterface.Click += new System.EventHandler(this.LblInterface_Click);
@@ -330,10 +317,9 @@
             "OAM",
             "SSH",
             "Telnet"});
-            this.cboInterface.Location = new System.Drawing.Point(212, 129);
-            this.cboInterface.Margin = new System.Windows.Forms.Padding(4);
+            this.cboInterface.Location = new System.Drawing.Point(159, 105);
             this.cboInterface.Name = "cboInterface";
-            this.cboInterface.Size = new System.Drawing.Size(107, 24);
+            this.cboInterface.Size = new System.Drawing.Size(81, 21);
             this.cboInterface.TabIndex = 72;
             this.cboInterface.Text = "SSH";
             this.cboInterface.SelectedIndexChanged += new System.EventHandler(this.CboInterface_SelectedIndexChanged);
@@ -345,10 +331,10 @@
             this.cboPort.Items.AddRange(new object[] {
             "23",
             "22"});
-            this.cboPort.Location = new System.Drawing.Point(495, 129);
-            this.cboPort.Margin = new System.Windows.Forms.Padding(5);
+            this.cboPort.Location = new System.Drawing.Point(371, 105);
+            this.cboPort.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboPort.Name = "cboPort";
-            this.cboPort.Size = new System.Drawing.Size(103, 28);
+            this.cboPort.Size = new System.Drawing.Size(78, 24);
             this.cboPort.TabIndex = 64;
             this.cboPort.Text = "1970";
             this.cboPort.SelectedIndexChanged += new System.EventHandler(this.CboPort_SelectedIndexChanged);
@@ -361,10 +347,10 @@
             "XEON Gold",
             "DL380",
             "XEON D"});
-            this.cboBBUList.Location = new System.Drawing.Point(212, 16);
-            this.cboBBUList.Margin = new System.Windows.Forms.Padding(5);
+            this.cboBBUList.Location = new System.Drawing.Point(159, 13);
+            this.cboBBUList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cboBBUList.Name = "cboBBUList";
-            this.cboBBUList.Size = new System.Drawing.Size(385, 28);
+            this.cboBBUList.Size = new System.Drawing.Size(290, 24);
             this.cboBBUList.TabIndex = 65;
             this.cboBBUList.Text = "XEON D";
             this.cboBBUList.SelectedIndexChanged += new System.EventHandler(this.CboBBUList_SelectedIndexChanged);
@@ -376,10 +362,10 @@
             this.lblAddress.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblAddress.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblAddress.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblAddress.Location = new System.Drawing.Point(31, 74);
-            this.lblAddress.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblAddress.Location = new System.Drawing.Point(23, 60);
+            this.lblAddress.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAddress.Name = "lblAddress";
-            this.lblAddress.Size = new System.Drawing.Size(134, 29);
+            this.lblAddress.Size = new System.Drawing.Size(103, 24);
             this.lblAddress.TabIndex = 62;
             this.lblAddress.Text = "IP address:";
             this.lblAddress.Click += new System.EventHandler(this.LblAddress_Click);
@@ -390,10 +376,10 @@
             this.lblBBUName.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
             this.lblBBUName.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblBBUName.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.lblBBUName.Location = new System.Drawing.Point(31, 16);
-            this.lblBBUName.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblBBUName.Location = new System.Drawing.Point(23, 13);
+            this.lblBBUName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBBUName.Name = "lblBBUName";
-            this.lblBBUName.Size = new System.Drawing.Size(142, 29);
+            this.lblBBUName.Size = new System.Drawing.Size(109, 24);
             this.lblBBUName.TabIndex = 63;
             this.lblBBUName.Text = "BBU Select:";
             this.lblBBUName.Click += new System.EventHandler(this.LblBBUName_Click);
@@ -401,10 +387,10 @@
             // btnDisconnect
             // 
             this.btnDisconnect.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnDisconnect.Location = new System.Drawing.Point(345, 297);
-            this.btnDisconnect.Margin = new System.Windows.Forms.Padding(5);
+            this.btnDisconnect.Location = new System.Drawing.Point(259, 241);
+            this.btnDisconnect.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDisconnect.Name = "btnDisconnect";
-            this.btnDisconnect.Size = new System.Drawing.Size(121, 47);
+            this.btnDisconnect.Size = new System.Drawing.Size(91, 38);
             this.btnDisconnect.TabIndex = 82;
             this.btnDisconnect.Text = "DISCONNECT";
             this.btnDisconnect.UseVisualStyleBackColor = true;
@@ -412,9 +398,9 @@
             // 
             // SetupBBU
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1172, 358);
+            this.ClientSize = new System.Drawing.Size(879, 291);
             this.Controls.Add(this.btnDisconnect);
             this.Controls.Add(this.cboIP);
             this.Controls.Add(this.grpVSA);
@@ -433,7 +419,6 @@
             this.Controls.Add(this.cboBBUList);
             this.Controls.Add(this.lblAddress);
             this.Controls.Add(this.lblBBUName);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "SetupBBU";
             this.grpVSA.ResumeLayout(false);
             this.grpVSA.PerformLayout();

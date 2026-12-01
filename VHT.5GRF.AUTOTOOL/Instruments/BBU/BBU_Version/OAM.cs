@@ -550,8 +550,12 @@ namespace _5GAutoTool
                 case "NRTM_32":
                     TM = "TM3.2";
                     break;
-                case "NRTM_33":
-                    TM = "TM3.3";
+                case "ACLR_11":
+                    TM = "TM1.1";
+                    break;
+                case "ACLR_12":
+                    TM = "TM1.2";
+
                     break;
             }
             try

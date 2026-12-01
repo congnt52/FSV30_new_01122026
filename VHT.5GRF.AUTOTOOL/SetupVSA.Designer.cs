@@ -66,12 +66,13 @@
             "10.61.61.201",
             "192.168.185.212",
             "192.168.185.212",
-            "10.0.0.110"});
+            "10.0.0.110",
+            "192.168.48.156"});
             this.cboIP.Location = new System.Drawing.Point(247, 86);
             this.cboIP.Name = "cboIP";
             this.cboIP.Size = new System.Drawing.Size(307, 24);
             this.cboIP.TabIndex = 40;
-            this.cboIP.Text = "10.0.0.112";
+            this.cboIP.Text = "192.168.48.156";
             // 
             // grpVSA
             // 
@@ -303,13 +304,14 @@
             "N9020B",
             "FSW26",
             "FSV3030",
-            "M9410A"});
+            "M9410A",
+            "FSV-30"});
             this.cboVSAList.Location = new System.Drawing.Point(247, 31);
             this.cboVSAList.Margin = new System.Windows.Forms.Padding(4);
             this.cboVSAList.Name = "cboVSAList";
             this.cboVSAList.Size = new System.Drawing.Size(307, 24);
             this.cboVSAList.TabIndex = 31;
-            this.cboVSAList.Text = "FSW26";
+            this.cboVSAList.Text = "FSV-30";
             this.cboVSAList.SelectedIndexChanged += new System.EventHandler(this.cboInstrument_TextChanged);
             // 
             // lblAddress

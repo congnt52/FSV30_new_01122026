@@ -142,6 +142,9 @@ namespace _5GAutoTool
         {
             switch(cboVSAList.Text)
             {
+                case "FSV30":
+                    cboIP.Text = "192.168.48.156";
+                    break;
                 case "FSV3030":
                     cboIP.Text = "192.168.185.212";
                     break;

@@ -1024,7 +1024,7 @@ namespace _5GAutoTool
             }
         }
 
-        public void ListViewShow(string switchRF, string Clause, string Spec, string limitMin, string result, string limitMax, string NRTM, string PassFail, string note)
+        public void ListViewShow(string switchRF, string Clause, string Spec, string limitMin, string result, string limitMax,string powMeas, string NRTM, string PassFail, string note)
         {
             count++;
             System.Threading.Thread.Sleep(100);
@@ -1038,6 +1038,7 @@ namespace _5GAutoTool
                 item.SubItems.Add(limitMin);
                 item.SubItems.Add(result);
                 item.SubItems.Add(limitMax);
+                item.SubItems.Add(powMeas);
                 item.SubItems.Add(NRTM);
                 //item.SubItems.Add(note);
                 lvwresult.Items.Add(item);
@@ -1352,12 +1353,62 @@ namespace _5GAutoTool
         }
 
         //19.2.2024 - VSA Screen Shot
-        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq, string passfail="")
+        //private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq, string passfail="")
+        //{
+        //    //string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6)}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}_{passfail.ToUpper()}.png";
+        //    string screenShotFilePath = Path.Combine(
+        //        @"C:\Screenshots",
+        //        DateTime.Now.ToString("ddMMyyyy"),
+        //        DateTime.Now.ToString("HHmmss"),
+        //        RruSerial,
+        //        testCase,
+        //        specName,
+        //        $"{double.Parse(freq) / 1e6}MHz",
+        //        $"{port}.png"
+        //    );
+
+        //    Directory.CreateDirectory(
+        //        Path.GetDirectoryName(screenShotFilePath)
+        //    );
+        //    //string screenShotFilePath = @"C:\R_S\instr\user\Screenshot111.png";
+        //    vsa.TakeScreenshot(screenShotFilePath);
+        //    System.Threading.Thread.Sleep(5000);
+        //    vsa.SingleSweepOnOff(1); //change to Continous Sweep
+        //}
+
+        private void TakeScreenshotVSA(VSA vsa, string testCase, string specName, string port, string freq, string passfail = "")
         {
-            string screenShotFilePath = $"C:\\Screenshots\\{DateTime.Now.ToString("ddMMyyyy")}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq)/1e6)}MHz\\{port}_{DateTime.Now.ToString("HHmmss")}_{passfail.ToUpper()}.png";
-            vsa.TakeScreenshot(screenShotFilePath);
-            System.Threading.Thread.Sleep(3000);
-            vsa.SingleSweepOnOff(1); //change to Continous Sweep
+            try
+            {
+                string screenShotFilePath =
+    $"C:\\Screenshots\\{DateTime.Now:ddMMyyyy}\\{RruSerial}\\{testCase}\\{specName}\\{(double.Parse(freq) / 1e6)}MHz\\{port}.png";
+
+                // Lấy thư mục chứa file ảnh
+                string directoryPath = Path.GetDirectoryName(screenShotFilePath);
+
+                // Tạo folder trên FSV30
+                vsa.CreateDirectoryOnFSV(directoryPath);
+
+                // Chụp màn hình
+                
+                //string dir = $"C:\\Screenshots\\{DateTime.Now:ddMMyyyy}\\{RruSerial}\\{testCase}\\{Sanitize(specName)}\\{double.Parse(freq) / 1e6}MHz";
+                //vsa.MakeDir(dir);   // nếu MakeDir chỉ tạo 1 cấp thì tạo lần lượt từng cấp
+                //string file = $"{dir}\\{port}_{DateTime.Now:HHmmss}_.png";
+                //Log($"Screenshot: {file}");
+                vsa.TakeScreenshot(screenShotFilePath);
+                System.Threading.Thread.Sleep(3000);
+                vsa.SingleSweepOnOff(1);
+            }
+            catch (Exception ex)
+            {
+                Log($"Screenshot FAIL: {ex.Message}", LogLevel.ERROR);
+            }
+        }
+
+        private static string Sanitize(string s)
+        {
+            foreach (char c in System.IO.Path.GetInvalidFileNameChars()) s = s.Replace(c, '_');
+            return s.Trim();
         }
         // 22.3.2024 - VSA Store CSV trace
         public void SaveCSVdata(VSA vsa, string testCase, string specName, string port, string freq)

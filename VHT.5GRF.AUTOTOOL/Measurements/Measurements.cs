@@ -52,7 +52,7 @@ namespace _5GAutoTool
         threeVSG meas5GthreeVSG;
         public void Output5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string Power)
         {
-            meas5GOutputPower.OutputPowerMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out Power);
+            meas5GOutputPower.OutputPowerMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW,  out Power);
 
         }
         public void EVMFreqErr5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string[] evm, out string freqErr)
@@ -60,10 +60,10 @@ namespace _5GAutoTool
             meas5GEVMFreqErr.EVMFreqErrMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out evm, out freqErr);
         }
 
-        public void ACLRPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string powerMeas,
+        public void ACLRPower5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setPower, string setBW, out string powMeas, 
             out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
-            meas5GACRLPower.ACLRMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out powerMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
+            meas5GACRLPower.ACLRMeasurement(vsa, bbu, NRTM, setAtt, port, setFreq, setPower, setBW, out powMeas, out aclrAdjLower, out aclrAdjUpper, out aclrAlt1Lower, out aclrAlt1Upper);
         }
 
         public void OBW5G(VSA vsa, BBU bbu, string NRTM, string setAtt, int port, string setFreq, string setBW, out string obwMeas)
