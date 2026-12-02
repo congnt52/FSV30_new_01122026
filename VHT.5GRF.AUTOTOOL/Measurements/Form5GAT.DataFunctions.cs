@@ -19,6 +19,8 @@ using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml.Linq;
 using Excel = Microsoft.Office.Interop.Excel;
 
+
+
 namespace _5GAutoTool
 {
     public partial class Form5GAT
@@ -172,6 +174,146 @@ namespace _5GAutoTool
                 UpdateFromTreeView(child);
             }
 
+        }
+
+        public void SaveSEMDetailCsv(
+            int port,
+            string TM,
+            object[] semData,
+            double worstDelta,
+            string passFail)
+        {
+            const int fieldsPerRange = 11;
+
+            if (semData == null ||
+                semData.Length == 0 ||
+                semData.Length % fieldsPerRange != 0)
+            {
+                throw new Exception("Invalid SEM CSV data");
+            }
+
+            int rangeCount = semData.Length / fieldsPerRange;
+
+            CultureInfo ci = CultureInfo.InvariantCulture;
+
+            DateTime now = DateTime.Now;
+
+            string directoryPath =
+                @"C:\test3gpp\OQC\32T32R10W\logs\csv\" +
+                now.ToString("ddMMyyyy");
+
+            Directory.CreateDirectory(directoryPath);
+
+            string filepath = Path.Combine(
+    directoryPath,
+    $"{RruSerial.Trim()}_SEM_Detail_{csvSessionTime}.csv");
+
+            bool writeHeader =
+                !File.Exists(filepath) ||
+                new FileInfo(filepath).Length == 0;
+
+            using (StreamWriter sw = new StreamWriter(
+                filepath, true, Encoding.UTF8))
+            {
+                // 1. Ghi header
+                if (writeHeader)
+                {
+                    sw.WriteLine(
+                        "DATE," +
+                        "TIME," +
+                        "SERIAL," +
+                        "CONFIG POWER," +
+                        "CENTER FREQ(MHz)," +
+                        "TEST MODEL," +
+                        "PORT," +
+                        "RANGE," +
+                        "RANGE LOW(MHz)," +
+                        "RANGE UP(MHz)," +
+                        "RBW(kHz)," +
+                        "FREQUENCY(GHz)," +
+                        "POWER ABS(dBm)," +
+                        "POWER REL(dB)," +
+                        "DELTA LIMIT(dB)," +
+                        "WORST POWER RAW," +
+                        "WORST LIMIT RAW," +
+                        "WORST FREQ RAW," +
+                        "TX POWER CALC(dBm)," +
+                        "WORST DELTA(dB)," +
+                        "PASS/FAIL");
+                }
+
+                // 2. Ghi kết quả từng range
+                for (int i = 0; i < rangeCount; i++)
+                {
+                    int idx = i * fieldsPerRange;
+
+                    double rangeLow = Convert.ToDouble(
+                        semData[idx + 1], ci) / 1e6;
+
+                    double rangeUp = Convert.ToDouble(
+                        semData[idx + 2], ci) / 1e6;
+
+                    double rbw = Convert.ToDouble(
+                        semData[idx + 3], ci) / 1e3;
+
+                    double frequency = Convert.ToDouble(
+                        semData[idx + 4], ci) / 1e9;
+
+                    double powerAbs = Convert.ToDouble(
+                        semData[idx + 5], ci);
+
+                    double powerRel = Convert.ToDouble(
+                        semData[idx + 6], ci);
+
+                    double deltaLimit = Convert.ToDouble(
+                        semData[idx + 7], ci);
+
+                    // Tx Power = Absolute Power - Relative Power
+                    double txPower = powerAbs - powerRel;
+
+                    List<string> row = new List<string>()
+            {
+                now.ToString("dd/MM/yyyy"),
+                now.ToString("HH:mm:ss"),
+                RruSerial.Trim(),
+                txtPower.Text,
+                txtFrequency.Text,
+                TM,
+                port.ToString(ci),
+                (i + 1).ToString(ci),
+
+                rangeLow.ToString("F3", ci),
+                rangeUp.ToString("F3", ci),
+                rbw.ToString("F3", ci),
+                frequency.ToString("F6", ci),
+
+                powerAbs.ToString("F2", ci),
+                powerRel.ToString("F2", ci),
+                deltaLimit.ToString("F2", ci),
+
+                Convert.ToString(semData[idx + 8], ci),
+                Convert.ToString(semData[idx + 9], ci),
+                Convert.ToString(semData[idx + 10], ci),
+
+                txPower.ToString("F2", ci),
+                worstDelta.ToString("F2", ci),
+                passFail
+            };
+
+                    // Escape dữ liệu đúng chuẩn CSV
+                    for (int j = 0; j < row.Count; j++)
+                    {
+                        row[j] = "\"" +
+                            (row[j] ?? "").Replace("\"", "\"\"") +
+                            "\"";
+                    }
+
+                    sw.WriteLine(string.Join(",", row));
+                }
+            }
+
+            Log($"SEM CSV saved: P{port}, {TM}, " +
+                $"{rangeCount} ranges");
         }
 
         public void ShowNodeProperties(TestcaseNode tcs)
@@ -951,7 +1093,9 @@ namespace _5GAutoTool
             string directoryPath = @"C:\test3gpp\OQC\32T32R10W\logs\csv\" + "\\" + time;
             DirectoryInfo directory = new DirectoryInfo(directoryPath);
             directory.Create();
-            string filepath = directoryPath + "\\" + RruSerial + "_" + mode + ".csv";
+            //string filepath = directoryPath + "\\" + RruSerial + "_" + mode + ".csv";
+            string filepath = directoryPath + "\\" +
+    RruSerial + "_" + mode + ".csv";
             bool fileExists = File.Exists(filepath);
             using (StreamWriter sw = new StreamWriter(filepath, true))
             {
@@ -960,10 +1104,14 @@ namespace _5GAutoTool
                     // Ghi các tên cột vào tệp nếu tệp chưa tồn tại
                     string[] header = new string[9] { "DATE", "TIME", "TYPE OF RRU", "CONFIG POWER", "FREQUENCY(MHz)", "BANDWIDTH(MHz)", "MODE", "PORT", "TEST MODEL" };
 
-                    for (int i = 0; i < 8; i++)
+                    //for (int i = 0; i < 8; i++)
+                    //{
+                    //    sw.Write(header[i] + ",");
+
+                    //}
+                    for (int i = 0; i < header.Length; i++)
                     {
                         sw.Write(header[i] + ",");
-
                     }
                     for (int i = 0; i < (nvalue + nresult); i++)
                     {
@@ -978,6 +1126,7 @@ namespace _5GAutoTool
                     sw.Write("Pluto" + ",");
                     sw.Write(txtPower.Text + ",");
                     sw.Write(txtFrequency.Text + ",");
+                    sw.Write(setBandwidth + ",");
                     sw.Write(mode + ",");
                     sw.Write(port.ToString() + ",");
                     sw.Write(TM + ",");

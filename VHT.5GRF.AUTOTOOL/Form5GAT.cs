@@ -37,7 +37,7 @@ namespace _5GAutoTool
             VSG1 = new VSG(this);
             VSG2 = new VSG(this);
             VSG3 = new VSG(this);
-            PS = new PowerSensor(this);
+            //PS = new PowerSensor(this);
             rfSwitch1 = new RFSwitch(this);
             rfSwitch2 = new RFSwitch(this);
             rfSwitch3 = new RFSwitch(this);
@@ -87,7 +87,7 @@ namespace _5GAutoTool
         public RRU RRU;
         public VSA VSA;
         public VSG VSG1, VSG2, VSG3;
-        public PowerSensor PS;
+       // public PowerSensor PS;
         Measurements1 Measurement;
         public RFSwitch rfSwitch1, rfSwitch2, rfSwitch3;
         public string ProcessInfo;
@@ -123,7 +123,7 @@ namespace _5GAutoTool
         bool[] setPort = new bool[32];   //kiểm tra lại khai báo mảng này
         List<int> testingPortList;
         string fileReport = "";
-
+        private string csvSessionTime = "";
         string[] getSN = new string[6];
         string[] readSN = new string[6];
         Result getresult;

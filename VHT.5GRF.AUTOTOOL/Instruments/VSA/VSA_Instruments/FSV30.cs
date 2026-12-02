@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace _5GAutoTool
 {
@@ -22,6 +23,7 @@ namespace _5GAutoTool
         /// Log Adapter
         /// </summary>
         LogAdapter log = LogAdapter.Instance;
+        public string SEMTxPower { get; private set; } = "ERROR";
         public void Log(string text, LogLevel logLevel = LogLevel.INFO)
         {
             log.Log(text, logLevel, Name, "FSV30");
@@ -146,6 +148,125 @@ namespace _5GAutoTool
                 Log("FSV30 Load NRTM measurement: FAIL", LogLevel.ERROR);
             }
         }
+        private void CheckSpurError()
+        {
+            fsv.WriteString("SYST:ERR?", true);
+
+            string response = fsv.ReadString().Trim();
+
+            if (!response.StartsWith("0,") &&
+                !response.StartsWith("+0,"))
+            {
+                throw new Exception(
+                    "FSV30 SCPI Error: " + response);
+            }
+        }
+
+        public void SpurMeas(int port, out double?[] spur)
+        {
+            spur = new double?[20];
+
+            // Code đo Spurious ở bước 4.4
+        }
+
+        public void LoadSpurSetup(
+            string mode, string Freq, string RBW)
+        {
+            try
+            {
+                if (mainForm.measurementBackgroundWorker
+                    .CancellationPending)
+                    return;
+
+                string folder =
+                    @"C:\R_S\Instr\user\NR5G\Viettel_N40_50MHz\";
+
+                string filename;
+
+                switch (mode)
+                {
+                    case "General":
+                        filename = "TX-SPUR-GEN-BOT.dfl";
+                        break;
+
+                    default:
+                        throw new Exception(
+                            "Unsupported Spur mode: " + mode);
+                }
+
+                string path = folder + filename;
+
+                fsv.WriteString("ABOR", true);
+                fsv.WriteString("*CLS", true);
+
+                // Recall file DFL
+                fsv.WriteString(
+                    $"MMEM:LOAD:STAT 1,'{path}'", true);
+
+                fsv.WriteString("*OPC?", true);
+
+                if (fsv.ReadString().Trim() != "1")
+                {
+                    throw new Exception(
+                        "Recall setup incomplete");
+                }
+
+                CheckSpurError();
+
+                // Stop continuous measurement
+                fsv.WriteString("ABOR", true);
+                fsv.WriteString("INIT:CONT OFF", true);
+
+                // Enable result table
+                fsv.WriteString("CALC:PSE:AUTO ON", true);
+
+                // One peak per range
+                fsv.WriteString("CALC:PSE:SUBR 1", true);
+
+                CheckSpurError();
+
+                Log("FSV30 Recall Spurious: " + filename);
+            }
+            catch (Exception ex)
+            {
+                Log("FSV30 LoadSpurSetup FAIL: " +
+                    ex.Message, LogLevel.ERROR);
+
+                throw;
+            }
+        }
+
+
+        private double ParseSpurValue(string value)
+        {
+            double result;
+
+            if (!double.TryParse(
+                value.Trim(),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out result))
+            {
+                throw new Exception(
+                    "Invalid Spur value: " + value);
+            }
+
+            if (double.IsNaN(result) ||
+                double.IsInfinity(result) ||
+                Math.Abs(result) >= 1e30)
+            {
+                throw new Exception(
+                    "Invalid Spur measurement: " + value);
+            }
+
+            return result;
+        }
+
+        private bool SpurNear(double actual, double expected)
+        {
+            return Math.Abs(actual - expected)
+                <= Math.Max(1.0, Math.Abs(expected) * 0.000001);
+        }
 
         public void LoadNRTMSetup(string NRTMxx, string Bw)
         {
@@ -164,12 +285,218 @@ namespace _5GAutoTool
             }
         }
 
+        //public void LoadSEMSetup(string BW, string TDDFDD)
+        //{
+        //    fsv.WriteString("INST:DEL '5G NR'");
+        //    //fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/SEM/SEM_" + BW + "MHz_" + TDDFDD + "'", true);
+        //    fsv.WriteString("MMEM:LOAD:STAT 1,'C:\\R_S\\Instr\\user\\NR5G\\Viettel_N40_50MHz\\SEM.dfl'", true);
+        //    Log("FSV30 load SEM measurement: SEM_" + BW + "_" + TDDFDD);
+        //}
+
         public void LoadSEMSetup(string BW, string TDDFDD)
         {
-            fsv.WriteString("INST:DEL '5G NR'");
-            fsv.WriteString("MMEM:LOAD:STAT 1,'C:/R_S/Instr/user/NR5G/SEM/SEM_" + BW + "MHz_" + TDDFDD + "'", true);
-            Log("FSV30 load SEM measurement: SEM_" + BW + "_" + TDDFDD);
+            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                return;
+
+            int oldTimeout = fsv.IO.Timeout;
+
+            try
+            {
+                if (BW != "50")
+                    throw new Exception("SEM setup only supports 50MHz");
+
+                fsv.IO.Timeout = 60000;
+
+                fsv.WriteString("ABOR", true);
+
+                fsv.WriteString(
+                    @"MMEM:LOAD:STAT 1,'C:\R_S\Instr\user\NR5G\Viettel_N40_50MHz\SEM.dfl'",
+                    true);
+
+                fsv.WriteString("*OPC?", true);
+
+                if (fsv.ReadString().Trim() != "1")
+                    throw new Exception("SEM setup loading not completed");
+
+                Log("FSV30: Load SEM.dfl successfully",
+                    LogLevel.SUCCESS);
+            }
+            catch (Exception ex)
+            {
+                Log("FSV30 Load SEM setup: FAIL! " + ex.Message,
+                    LogLevel.ERROR);
+
+                throw;
+            }
+            finally
+            {
+                fsv.IO.Timeout = oldTimeout;
+            }
         }
+
+
+        public void SEMMeas(
+            int port,
+            string TM,
+            out double absPwr1,
+            out double absPwr2,
+            out double absPwr3,
+            out double semLimit)
+        {
+            absPwr1 = double.NaN;
+            absPwr2 = double.NaN;
+            absPwr3 = double.NaN;
+            semLimit = double.NaN;
+            SEMTxPower = "ERROR";
+            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                return;
+
+            int oldTimeout = fsv.IO.Timeout;
+
+            try
+            {
+                fsv.IO.Timeout = 60000;
+
+                // 1. Chạy một phép đo mới
+                fsv.WriteString("ABOR", true);
+                fsv.WriteString("INIT:CONT OFF", true);
+                fsv.WriteString("INIT;*OPC?", true);
+
+                string opc = fsv.ReadString().Trim();
+
+                if (opc != "1")
+                    throw new Exception("SEM sweep not completed");
+
+                // 2. Đọc kết quả SEM
+                fsv.WriteString("TRAC:DATA? LIST", true);
+
+                object[] semData = (object[])fsv.ReadList(
+                    Ivi.Visa.Interop.IEEEASCIIType.ASCIIType_Any,
+                    ",");
+
+                if (semData == null || semData.Length == 0)
+                    throw new Exception("SEM result is empty");
+
+                // 3. Log dữ liệu để kiểm tra firmware FSV30
+                Log("SEM Raw Count = " + semData.Length);
+
+                Log("SEM Raw Data = " +
+                    string.Join(", ", semData.Select(x =>
+                        Convert.ToString(x, CultureInfo.InvariantCulture))));
+
+                // Giả định setup có 6 ranges, 11 fields/range.
+                // Cần đối chiếu với kết quả thực tế trên máy.
+                const int fieldsPerRange = 11;
+                const int expectedRanges = 6;
+
+                if (semData.Length != expectedRanges * fieldsPerRange)
+                {
+                    throw new Exception(
+                        "Unexpected SEM result format: " +
+                        semData.Length + " fields");
+                }
+
+                double[] limits = new double[expectedRanges];
+                double[] powers = new double[expectedRanges];
+
+                // 4. Đọc Delta Limit và Absolute Power
+                for (int i = 0; i < expectedRanges; i++)
+                {
+                    int index = i * fieldsPerRange;
+
+                    powers[i] = Convert.ToDouble(
+                        semData[index + 5],
+                        CultureInfo.InvariantCulture);
+
+                    limits[i] = Convert.ToDouble(
+                        semData[index + 7],
+                        CultureInfo.InvariantCulture);
+
+                    if (double.IsNaN(powers[i]) ||
+                        double.IsInfinity(powers[i]) ||
+                        Math.Abs(powers[i]) >= 1e30 ||
+                        double.IsNaN(limits[i]) ||
+                        double.IsInfinity(limits[i]) ||
+                        Math.Abs(limits[i]) >= 1e30)
+                    {
+                        throw new Exception(
+                            "Invalid SEM data at range " + (i + 1));
+                    }
+
+                    Log($"SEM Range {i + 1}: " +
+                        $"Power = {powers[i]:F2} dBm, " +
+                        $"Delta Limit = {limits[i]:F2} dB");
+                }
+
+                double worstDelta = limits.Max();
+
+                // 5. Kiểm tra kết quả PASS/FAIL của máy
+                fsv.WriteString("CALC:LIM:FAIL?", true);
+                string limitCheck = fsv.ReadString().Trim();
+
+                if (limitCheck != "0" && limitCheck != "1")
+                    throw new Exception("Invalid SEM limit check");
+
+                // Đối chiếu dấu Delta Limit với trạng thái máy
+                if ((worstDelta > 0) != (limitCheck == "1"))
+                {
+                    throw new Exception(
+                        "SEM Delta Limit and instrument status mismatch");
+                }
+
+                // Cách ghép range giống code FSW26 cũ
+                absPwr1 = Math.Max(powers[2], powers[3]);
+                absPwr2 = Math.Max(powers[1], powers[4]);
+                absPwr3 = Math.Max(powers[0], powers[5]);
+
+                semLimit = worstDelta;
+                // Tính Tx Power từ kết quả SEM
+                double txPower = powers[0] -
+                    Convert.ToDouble(
+                        semData[6],
+                        CultureInfo.InvariantCulture);
+
+                SEMTxPower = txPower.ToString(
+                    "F2", CultureInfo.InvariantCulture);
+
+                Log($"FSV30 SEM TX Power = {SEMTxPower} dBm");
+                try
+                {
+                    mainForm.SaveSEMDetailCsv(
+                        port,
+                        TM,
+                        semData,
+                        semLimit,
+                        limitCheck == "0" ? "PASS" : "FAIL");
+                }
+                catch (Exception csvEx)
+                {
+                    Log("Save SEM CSV: FAIL! " + csvEx.Message,
+                        LogLevel.ERROR);
+
+                    SEMTxPower = "ERROR";
+                }
+
+                Log($"FSV30 SEM Port {port}, {TM}: " +
+                    $"Worst Delta = {semLimit:F2} dB, " +
+                    $"Result = {(limitCheck == "0" ? "PASS" : "FAIL")}");
+            }
+            catch (Exception ex)
+            {
+                absPwr1 = double.NaN;
+                absPwr2 = double.NaN;
+                absPwr3 = double.NaN;
+                semLimit = double.NaN;
+
+                Log("FSV30 SEM measurement: ERROR! " +
+                    ex.Message, LogLevel.ERROR);
+            }
+            finally
+            {
+                fsv.IO.Timeout = oldTimeout;
+            }
+        }
+
         public void FreqCent(string freq)
         {
             try
@@ -305,9 +632,151 @@ namespace _5GAutoTool
             }
         }
 
+        public void LoadOutputPowerSetup(string BW)
+        {
+            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                return;
+
+            int oldTimeout = fsv.IO.Timeout;
+
+            try
+            {
+                if (BW != "50")
+                    throw new Exception(
+                        "POWER setup only supports 50MHz");
+
+                fsv.IO.Timeout = 60000;
+
+                fsv.WriteString("ABOR", true);
+
+                fsv.WriteString(
+                    @"MMEM:LOAD:STAT 1,'C:\R_S\Instr\user\NR5G\Viettel_N40_50MHz\POWER_50MHz.dfl'",
+                    true);
+
+                fsv.WriteString("*OPC?", true);
+
+                if (fsv.ReadString().Trim() != "1")
+                    throw new Exception("POWER setup not completed");
+
+                fsv.WriteString("INIT:CONT OFF", true);
+
+                Log("FSV30: Recall POWER 50MHz.dfl successfully",
+                    LogLevel.SUCCESS);
+            }
+            catch (Exception ex)
+            {
+                Log("FSV30 Load Output Power: ERROR! " +
+                    ex.Message, LogLevel.ERROR);
+
+                throw;
+            }
+            finally
+            {
+                fsv.IO.Timeout = oldTimeout;
+            }
+        }
+
+
+        public void TXPower(int port, BBU bbu, out string power)
+        {
+            power = "ERROR";
+
+            if (mainForm.measurementBackgroundWorker.CancellationPending)
+                return;
+
+            int oldTimeout = fsv.IO.Timeout;
+            CultureInfo ci = CultureInfo.InvariantCulture;
+
+            try
+            {
+                fsv.IO.Timeout = 60000;
+
+                // Dừng sweep cũ
+                fsv.WriteString("ABOR", true);
+
+                // Chuyển sang Single Sweep
+                fsv.WriteString("INIT:CONT OFF", true);
+
+                // Đảm bảo đo đủ 10 sweep
+                fsv.WriteString("SWE:COUN 10", true);
+
+                // Bắt đầu phép đo mới và chờ hoàn thành
+                fsv.WriteString("INIT;*OPC?", true);
+
+                string opc = fsv.ReadString().Trim();
+
+                if (opc != "1")
+                    throw new Exception("Power sweep not completed");
+
+                if (mainForm.measurementBackgroundWorker.CancellationPending)
+                    return;
+
+                // Đọc kết quả Channel Power
+                fsv.WriteString(
+                    "CALC:MARK:FUNC:POW:RES? CPOW", true);
+
+                string rawPower = fsv.ReadString().Trim();
+
+                Log("FSV30 Power Raw = " + rawPower);
+
+                double txPower;
+
+                if (!double.TryParse(
+                        rawPower,
+                        NumberStyles.Float,
+                        ci,
+                        out txPower))
+                {
+                    throw new Exception(
+                        "Invalid Channel Power: " + rawPower);
+                }
+
+                if (double.IsNaN(txPower) ||
+                    double.IsInfinity(txPower) ||
+                    Math.Abs(txPower) >= 1e30)
+                {
+                    throw new Exception("Invalid TX Power value");
+                }
+
+                // Giữ độ chính xác gốc để đánh giá PASS/FAIL
+                power = txPower.ToString("G17", ci);
+
+                Log("========== FSV30 OUTPUT POWER ==========\n" +
+                    "Port       : P" + port + "\n" +
+                    "TX Power   : " + txPower.ToString("F2", ci) +
+                    " dBm\n" +
+                    "========================================");
+            }
+            catch (Exception ex)
+            {
+                power = "ERROR";
+
+                Log("FSV30 TX Power: FAIL! " +
+                    ex.Message, LogLevel.ERROR);
+            }
+            finally
+            {
+                fsv.IO.Timeout = oldTimeout;
+            }
+        }
+
         public void ACLRPower(int port, string TM, out string powMeas,out string power, out string aclrAdjLower, out string aclrAdjUpper, out string aclrAlt1Lower, out string aclrAlt1Upper)
         {
-            string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
+            //string[] data = new string[] { "TXPOWER", "LOWER ABS ADJ", "UPPER ABS ADJ", "LOWER ADJ", "UPPER ADJ", "LOWER ABS ALT", "UPPER ABS ALT", "LOWER ALT", "UPPER ALT", "ACLR", "Worst Abs Power" };
+            string[] data = new string[]
+{
+    "TXPOWER",
+    "LOWER ABS ADJ",
+    "UPPER ABS ADJ",
+    "LOWER ADJ",
+    "UPPER ADJ",
+    "LOWER ABS ALT",
+    "UPPER ABS ALT",
+    "LOWER ALT",
+    "UPPER ALT",
+    "ACLR",
+    "Worst Abs Power"
+};
             power = "ERROR";
             aclrAdjLower = "ERROR";
             aclrAdjUpper = "ERROR";
@@ -359,15 +828,48 @@ namespace _5GAutoTool
             "========================================"
         );
                 //string[] result = new string[] { Math.Max(tmp1, tmp2).ToString(), Math.Max(tmp3, tmp4).ToString() };
-                string[] result =
-        {
-            worstAclr.ToString(System.Globalization.CultureInfo.InvariantCulture)
-        };
-                string[] power_result =
-        {
-            power.ToString(System.Globalization.CultureInfo.InvariantCulture)
-        };
-                mainForm.DLCsvRecord(data, fsv30_aclr, power_result, "ACLR", TM, fsv30_aclr.Length, result.Length, port);
+                //        string[] result =
+                //{
+                //    worstAclr.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                //};
+                //        string[] power_result =
+                //{
+                //    power.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                //};
+                //        mainForm.DLCsvRecord(data, fsv30_aclr, power_result, "ACLR", TM, fsv30_aclr.Length, result.Length, port);
+
+
+                CultureInfo ci = CultureInfo.InvariantCulture;
+
+                // 5 giá trị đo thực tế từ FSV30
+                object[] csvValues = new object[]
+                {
+    Convert.ToDouble(fsv30_aclr[0], ci).ToString("F2", ci),
+    adjLower.ToString("F2", ci),
+    adjUpper.ToString("F2", ci),
+    altLower.ToString("F2", ci),
+    altUpper.ToString("F2", ci)
+                };
+
+                // 3 giá trị tính toán
+                string[] result = new string[]
+                {
+    worstAdj.ToString("F2", ci),
+    worstAlt.ToString("F2", ci),
+    Math.Abs(worstAclr).ToString("F2", ci)
+                };
+
+                // Lưu kết quả CSV
+                mainForm.DLCsvRecord(
+                    data,
+                    csvValues,
+                    result,
+                    "ACLR",
+                    TM,
+                    csvValues.Length,
+                    result.Length,
+                    port);
+
             }
             catch (Exception ex)
             {

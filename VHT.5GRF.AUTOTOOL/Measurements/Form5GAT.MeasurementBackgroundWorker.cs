@@ -28,7 +28,7 @@ namespace _5GAutoTool
         //====================================
         public void measurementBackgroundWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            
+            csvSessionTime = DateTime.Now.ToString("HHmmssfff");
             // TODO: Tạo mới report manager khi bắt đầu đo - 07.06.2026
             _reportManager.Clear();
 
@@ -202,7 +202,7 @@ namespace _5GAutoTool
                             portResult.Clear();
 
                             ProgressLabel($"Measuring Port:{testingPort}");
-                            reTest = false;                            
+                            reTest = false;
                             #region TXcalib
                             //if (testcaseInTesting.Text.Contains("TX Calibration"))
                             //{
@@ -249,25 +249,83 @@ namespace _5GAutoTool
                             //}
                             #endregion
                             #region Pout
-                            //TODO: TX - Base station output power                            
+
+                            #region Pout
+
+                            // TX - Base station output power
                             if (testcaseInTesting.Text == "Base station output power")
                             {
                                 mode = "NRTM_11";
                                 shortName = "Pout";
-                                GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
 
-                                if (measurementBackgroundWorker.CancellationPending) return;
-                                System.Threading.Thread.Sleep(1);
-                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
-                                double.TryParse(strLimMax, out limitMax);
-                                double.TryParse(strLimMin, out limitMin);
+                                powerMeas = "ERROR";
 
-                                Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        
+                                GeneralDataSetupTX(
+                                    rruCSVFilePathTX,
+                                    testcaseInTesting.Text,
+                                    testingPort,
+                                    mode,
+                                    out attSetVal);
 
-                                if (double.TryParse(Result[0], out RS))
+                                if (measurementBackgroundWorker.CancellationPending)
                                 {
-                                    RS = Math.Round(RS, 1);
+                                    e.Cancel = true;
+                                    return;
+                                }
+
+                                string strLimMax = ReadValueByHeader(
+                                    testcaseInTesting.Parameters, "Max");
+
+                                string strLimMin = ReadValueByHeader(
+                                    testcaseInTesting.Parameters, "Min");
+
+                                bool validMax = double.TryParse(
+                                    strLimMax, out limitMax);
+
+                                bool validMin = double.TryParse(
+                                    strLimMin, out limitMin);
+
+                                // Thực hiện đo Output Power
+                                Measurement.Output5G(
+                                    VSA,
+                                    BBU,
+                                    mode,
+                                    attSetVal.ToString(),
+                                    testingPort,
+                                    setFrequency,
+                                    setPower,
+                                    setBandwidth,
+                                    out Result[0]);
+
+                                if (measurementBackgroundWorker.CancellationPending)
+                                {
+                                    e.Cancel = true;
+                                    return;
+                                }
+
+                                // Đọc giá trị đo
+                                bool validPower = double.TryParse(
+                                    Result[0],
+                                    System.Globalization.NumberStyles.Float,
+                                    System.Globalization.CultureInfo.InvariantCulture,
+                                    out RS);
+
+                                // Kiểm tra dữ liệu và limit
+                                if (validPower &&
+                                    validMin &&
+                                    validMax &&
+                                    limitMin <= limitMax &&
+                                    !double.IsNaN(RS) &&
+                                    !double.IsInfinity(RS))
+                                {
+                                    // Hiển thị 2 số sau dấu phẩy
+                                    result = RS.ToString(
+                                        "F2",
+                                        System.Globalization.CultureInfo.InvariantCulture);
+
+                                    powerMeas = result;
+
+                                    // Đánh giá bằng giá trị thực
                                     if (RS < limitMin || RS > limitMax)
                                     {
                                         PassFail = fail;
@@ -276,48 +334,140 @@ namespace _5GAutoTool
                                     else
                                     {
                                         PassFail = pass;
-
                                     }
-                                    result = RS.ToString();
+
+                                    // Chụp ảnh khi PASS hoặc lần đo cuối
+                                    if (PassFail == pass ||
+                                        timeout == loopTime - 1)
+                                    {
+                                        TakeScreenshotVSA(
+                                            VSA,
+                                            "TX",
+                                            testcaseInTesting.Text,
+                                            "P" + testingPort,
+                                            setFrequency);
+                                    }
                                 }
                                 else
                                 {
                                     result = error;
+                                    powerMeas = "ERROR";
+
                                     PassFail = fail;
                                     reTest = true;
+
+                                    Log("Invalid Output Power result or limit",
+                                        LogLevel.ERROR);
                                 }
-                                string testTime = DateTime.Now.ToString("hh:mm:ss");
-                                dataPout[testingPort - 1, 0] = PassFail;  // 4 Result
-                                dataPout[testingPort - 1, 1] = testTime;  // 3 Testing Time
-                                dataPout[testingPort - 1, 2] = result;     // 1 Reading Value
 
-                                // take screenshots and change to continous sweep
-                                //if (PassFail == pass || timeout==(loopTime-1))
-                                //{
-                                //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
-                                //    //VSA.SingleSweepOnOff(1); //change to Continous Sweep
-                                //}
+                                string testTime = DateTime.Now.ToString("HH:mm:ss");
 
-                                //ghi dữ liệu cho report
-                                portResult.Values.Add("PORT", testingPort.ToString());
-                                portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                                // Lưu dữ liệu Pout
+                                dataPout[testingPort - 1, 0] = PassFail;
+                                dataPout[testingPort - 1, 1] = testTime;
+                                dataPout[testingPort - 1, 2] = result;
+
+                                // Dữ liệu report
+                                portResult.Values.Add(
+                                    "PORT", testingPort.ToString());
+
+                                portResult.Values.Add(
+                                    "CLAUSE", testcaseInTesting.Text);
+
                                 portResult.Values.Add("UNIT", "dBm");
-                                portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.2");
+
+                                portResult.Values.Add(
+                                    "DESC", "TS38.141-1 Chapter 6.2");
+
                                 portResult.Values.Add("CONFIG", "NRTM1.1");
                                 portResult.Values.Add("PARAM", "Pout");
 
-                                // Kiểm tra nếu có limitMin và limitMax
-                                string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                                string specString = BuildSpecString(
+                                    portResult.Values["PARAM"],
+                                    strLimMin,
+                                    strLimMax);
+
                                 portResult.Values.Add("SPECS", specString);
 
                                 portResult.Values.Add("MIN", strLimMin);
                                 portResult.Values.Add("MAX", strLimMax);
-                                
+
                                 portResult.Values.Add("RESULT", result);
                                 portResult.Values.Add("PASS/FAIL", PassFail);
-                                portResult.Values.Add("TEST TIME", testTime);
-
                             }
+
+                            #endregion
+
+                            //TODO: TX - Base station output power                            
+                            //if (testcaseInTesting.Text == "Base station output power")
+                            //{
+                            //    mode = "NRTM_11";
+                            //    shortName = "Pout";
+                            //    GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+
+                            //    if (measurementBackgroundWorker.CancellationPending) return;
+                            //    System.Threading.Thread.Sleep(1);
+                            //    string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                            //    string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                            //    double.TryParse(strLimMax, out limitMax);
+                            //    double.TryParse(strLimMin, out limitMin);
+
+                            //    Measurement.Output5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out Result[0]); //arrAttDL duoc update tu ham doc csv                                                                                                                                                        
+
+                            //    if (double.TryParse(Result[0], out RS))
+                            //    {
+                            //        RS = Math.Round(RS, 1);
+                            //        if (RS < limitMin || RS > limitMax)
+                            //        {
+                            //            PassFail = fail;
+                            //            reTest = true;
+                            //        }
+                            //        else
+                            //        {
+                            //            PassFail = pass;
+
+                            //        }
+                            //        result = RS.ToString();
+                            //    }
+                            //    else
+                            //    {
+                            //        result = error;
+                            //        PassFail = fail;
+                            //        reTest = true;
+                            //    }
+                            //    string testTime = DateTime.Now.ToString("hh:mm:ss");
+                            //    dataPout[testingPort - 1, 0] = PassFail;  // 4 Result
+                            //    dataPout[testingPort - 1, 1] = testTime;  // 3 Testing Time
+                            //    dataPout[testingPort - 1, 2] = result;     // 1 Reading Value
+
+                            //    // take screenshots and change to continous sweep
+                            //    //if (PassFail == pass || timeout==(loopTime-1))
+                            //    //{
+                            //    //    //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency, PassFail);
+                            //    //    //VSA.SingleSweepOnOff(1); //change to Continous Sweep
+                            //    //}
+
+                            //    //ghi dữ liệu cho report
+                            //    portResult.Values.Add("PORT", testingPort.ToString());
+                            //    portResult.Values.Add("CLAUSE", testcaseInTesting.Text);
+                            //    portResult.Values.Add("UNIT", "dBm");
+                            //    portResult.Values.Add("DESC", "TS38.141-1 Chapter 6.2");
+                            //    portResult.Values.Add("CONFIG", "NRTM1.1");
+                            //    portResult.Values.Add("PARAM", "Pout");
+
+                            //    // Kiểm tra nếu có limitMin và limitMax
+                            //    string specString = BuildSpecString(portResult.Values["PARAM"], strLimMin, strLimMax);
+                            //    portResult.Values.Add("SPECS", specString);
+
+                            //    portResult.Values.Add("MIN", strLimMin);
+                            //    portResult.Values.Add("MAX", strLimMax);
+
+                            //    portResult.Values.Add("RESULT", result);
+                            //    portResult.Values.Add("PASS/FAIL", PassFail);
+                            //    portResult.Values.Add("TEST TIME", testTime);
+
+                            //}
+
                             #endregion
                             #region OCB
                             //TODO: TX - Occupied bandwidth 
@@ -411,7 +561,7 @@ namespace _5GAutoTool
                                     double tmp5 = Math.Max(tmp1, tmp2);
                                     double tmp6 = Math.Max(tmp3, tmp4);
                                     RS = Math.Abs(Math.Max(tmp5, tmp6));
-                                    RS = Math.Round(RS, 1);
+                                    RS = Math.Round(RS, 2);
 
                                     if (RS < limitMin)
                                     {
@@ -440,7 +590,7 @@ namespace _5GAutoTool
                                             setFrequency
                                         );
                                     }
-                                    result = RS.ToString();
+                                    result = RS.ToString("F2");
                                 }
                                 else
                                 {
@@ -502,7 +652,7 @@ namespace _5GAutoTool
                                     double tmp5 = Math.Max(tmp1, tmp2);
                                     double tmp6 = Math.Max(tmp3, tmp4);
                                     RS = Math.Abs(Math.Max(tmp5, tmp6));
-                                    RS = Math.Round(RS, 1);
+                                    RS = Math.Round(RS, 2);
 
                                     if (RS < limitMin)
                                     {
@@ -531,7 +681,7 @@ namespace _5GAutoTool
                                             setFrequency
                                         );
                                     }
-                                    result = RS.ToString();
+                                    result = RS.ToString("F2");
                                 }
                                 else
                                 {
@@ -582,28 +732,99 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-                                RS = Math.Round(dbRS[0], 1);
-                                if (RS > limitMax)
+                                //RS = Math.Round(dbRS[0], 2);
+                                //if (RS > limitMax)
+                                //{
+                                //    PassFail = fail;
+                                //    reTest = true;
+                                //}
+                                //else
+                                //{
+                                //    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                //    PassFail = pass;
+
+                                //}
+                                //result = RS.ToString("F2");
+
+                                Measurement.SEM5G(
+                                    VSA,
+                                    BBU,
+                                    mode,
+                                    attSetVal.ToString(),
+                                    testingPort,
+                                    setFrequency,
+                                    setPower,
+                                    setBandwidth,
+                                    out dbRS[1],
+                                    out dbRS[2],
+                                    out dbRS[3],
+                                    out dbRS[0]);
+                                powerMeas = "ERROR";
+
+                                if (!double.IsNaN(dbRS[0]) &&
+                                    !double.IsInfinity(dbRS[0]))
                                 {
+                                    powerMeas = VSA.SEMTxPower;
+                                }
+                                if (measurementBackgroundWorker.CancellationPending)
+                                    return;
+
+                                RS = dbRS[0];
+
+                                // Kiểm tra lỗi dữ liệu hoặc cấu hình limit
+                                if (double.IsNaN(RS) ||
+                                    double.IsInfinity(RS) ||
+                                    !double.TryParse(strLimMax, out limitMax))
+                                {
+                                    result = error;
                                     PassFail = fail;
                                     reTest = true;
                                 }
                                 else
                                 {
-                                    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                    PassFail = pass;
+                                    // So sánh giá trị thực, không làm tròn
+                                    if (RS > limitMax)
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    else
+                                    {
+                                        PassFail = pass;
+                                    }
 
+                                    // Hiển thị 2 số sau dấu phẩy
+                                    result = RS.ToString("F2");
+
+                                    // Chỉ chụp ảnh ở lần đo cuối như ACLR
+                                    if (timeout == loopTime - 1)
+                                    {
+                                        TakeScreenshotVSA(
+                                            VSA,
+                                            "TX",
+                                            testcaseInTesting.Text,
+                                            "P" + testingPort,
+                                            setFrequency);
+                                    }
                                 }
-                                result = RS.ToString();
+
                                 string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataSEM[testingPort - 1, 0, 0] = PassFail;
                                 dataSEM[testingPort - 1, 0, 1] = testTime;  // 3 Testing Time
-                                dataSEM[testingPort - 1, 0, 2] = Math.Round(dbRS[1], 1).ToString();
-                                dataSEM[testingPort - 1, 0, 3] = Math.Round(dbRS[2], 1).ToString();
-                                dataSEM[testingPort - 1, 0, 4] = Math.Round(dbRS[3], 1).ToString();
+                                //dataSEM[testingPort - 1, 0, 2] = Math.Round(dbRS[1], 1).ToString();
+                                //dataSEM[testingPort - 1, 0, 3] = Math.Round(dbRS[2], 1).ToString();
+                                //dataSEM[testingPort - 1, 0, 4] = Math.Round(dbRS[3], 1).ToString();
+                                dataSEM[testingPort - 1, 0, 2] =
+    double.IsNaN(dbRS[1]) ? error : dbRS[1].ToString("F2");
+
+                                dataSEM[testingPort - 1, 0, 3] =
+                                    double.IsNaN(dbRS[2]) ? error : dbRS[2].ToString("F2");
+
+                                dataSEM[testingPort - 1, 0, 4] =
+                                    double.IsNaN(dbRS[3]) ? error : dbRS[3].ToString("F2");
 
                                 //ghi dữ liệu cho report
                                 portResult.Values.Add("PORT", testingPort.ToString());
@@ -625,6 +846,7 @@ namespace _5GAutoTool
                                 portResult.Values.Add("RANGE_3", dataSEM[testingPort - 1, 0, 4]);
 
                                 portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("POWER SEM", powerMeas);
                                 portResult.Values.Add("PASS/FAIL", PassFail);
                                 portResult.Values.Add("TEST TIME", testTime);
                             }
@@ -643,29 +865,100 @@ namespace _5GAutoTool
                                 double.TryParse(strLimMax, out limitMax);
                                 double.TryParse(strLimMin, out limitMin);
 
-                                Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
-                                //TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                //Measurement.SEM5G(VSA, BBU, mode, attSetVal.ToString(), testingPort, setFrequency, setPower, setBandwidth, out dbRS[1], out dbRS[2], out dbRS[3], out dbRS[0]);
+                                ////TakeScreenshotVSA(VSA, "TX", testcaseInTesting.Text, "P" + testingPort, setFrequency);
 
-                                RS = Math.Round(dbRS[0], 1);
-                                if (RS > limitMax)
+                                //RS = Math.Round(dbRS[0], 2);
+                                //if (RS > limitMax)
+                                //{
+                                //    PassFail = fail;
+                                //    reTest = true;
+                                //}
+                                //else
+                                //{
+                                //    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
+                                //    PassFail = pass;
+                                //    //update TestcaseNode status
+
+                                //}
+                                //result = RS.ToString("F2");
+
+                                Measurement.SEM5G(
+                                    VSA,
+                                    BBU,
+                                    mode,
+                                    attSetVal.ToString(),
+                                    testingPort,
+                                    setFrequency,
+                                    setPower,
+                                    setBandwidth,
+                                    out dbRS[1],
+                                    out dbRS[2],
+                                    out dbRS[3],
+                                    out dbRS[0]);
+                                powerMeas = "ERROR";
+
+                                if (!double.IsNaN(dbRS[0]) &&
+                                    !double.IsInfinity(dbRS[0]))
                                 {
+                                    powerMeas = VSA.SEMTxPower;
+                                }
+                                if (measurementBackgroundWorker.CancellationPending)
+                                    return;
+
+                                RS = dbRS[0];
+
+                                // Kiểm tra lỗi dữ liệu hoặc cấu hình limit
+                                if (double.IsNaN(RS) ||
+                                    double.IsInfinity(RS) ||
+                                    !double.TryParse(strLimMax, out limitMax))
+                                {
+                                    result = error;
                                     PassFail = fail;
                                     reTest = true;
                                 }
                                 else
                                 {
-                                    ////TakeScreenshotVSA(VSA, "TX", measClause[i, 0], "P" + (j + 1), setFrequency);
-                                    PassFail = pass;
-                                    //update TestcaseNode status
+                                    // So sánh giá trị thực, không làm tròn
+                                    if (RS > limitMax)
+                                    {
+                                        PassFail = fail;
+                                        reTest = true;
+                                    }
+                                    else
+                                    {
+                                        PassFail = pass;
+                                    }
 
+                                    // Hiển thị 2 số sau dấu phẩy
+                                    result = RS.ToString("F2");
+
+                                    // Chỉ chụp ảnh ở lần đo cuối như ACLR
+                                    if (timeout == loopTime - 1)
+                                    {
+                                        TakeScreenshotVSA(
+                                            VSA,
+                                            "TX",
+                                            testcaseInTesting.Text,
+                                            "P" + testingPort,
+                                            setFrequency);
+                                    }
                                 }
-                                result = RS.ToString();
+
                                 string testTime = DateTime.Now.ToString("hh:mm:ss");
                                 dataSEM[testingPort - 1, 1, 0] = PassFail;
                                 dataSEM[testingPort - 1, 1, 1] = testTime;  // 3 Testing Time
-                                dataSEM[testingPort - 1, 1, 2] = Math.Round(dbRS[1], 1).ToString();
-                                dataSEM[testingPort - 1, 1, 3] = Math.Round(dbRS[2], 1).ToString();
-                                dataSEM[testingPort - 1, 1, 4] = Math.Round(dbRS[3], 1).ToString();
+                                //dataSEM[testingPort - 1, 1, 2] = Math.Round(dbRS[1], 1).ToString();
+                                //dataSEM[testingPort - 1, 1, 3] = Math.Round(dbRS[2], 1).ToString();
+                                //dataSEM[testingPort - 1, 1, 4] = Math.Round(dbRS[3], 1).ToString();
+                                dataSEM[testingPort - 1, 1, 2] =
+    double.IsNaN(dbRS[1]) ? error : dbRS[1].ToString("F2");
+
+                                dataSEM[testingPort - 1, 1, 3] =
+                                    double.IsNaN(dbRS[2]) ? error : dbRS[2].ToString("F2");
+
+                                dataSEM[testingPort - 1, 1, 4] =
+                                    double.IsNaN(dbRS[3]) ? error : dbRS[3].ToString("F2");
 
                                 //ghi dữ liệu cho report
                                 portResult.Values.Add("PORT", testingPort.ToString());
@@ -682,11 +975,20 @@ namespace _5GAutoTool
                                 portResult.Values.Add("MIN", strLimMin);
                                 portResult.Values.Add("MAX", strLimMax);
 
-                                portResult.Values.Add("RANGE_1", dataSEM[testingPort - 1, 0, 2]);
-                                portResult.Values.Add("RANGE_2", dataSEM[testingPort - 1, 0, 3]);
-                                portResult.Values.Add("RANGE_3", dataSEM[testingPort - 1, 0, 4]);
+                                //portResult.Values.Add("RANGE_1", dataSEM[testingPort - 1, 0, 2]);
+                                //portResult.Values.Add("RANGE_2", dataSEM[testingPort - 1, 0, 3]);
+                                //portResult.Values.Add("RANGE_3", dataSEM[testingPort - 1, 0, 4]);
+                                portResult.Values.Add("RANGE_1",
+    dataSEM[testingPort - 1, 1, 2]);
+
+                                portResult.Values.Add("RANGE_2",
+                                    dataSEM[testingPort - 1, 1, 3]);
+
+                                portResult.Values.Add("RANGE_3",
+                                    dataSEM[testingPort - 1, 1, 4]);
 
                                 portResult.Values.Add("RESULT", result);
+                                portResult.Values.Add("POWER SEM", powerMeas);
                                 portResult.Values.Add("PASS/FAIL", PassFail);
                                 portResult.Values.Add("TEST TIME", testTime);
                             }
@@ -1545,44 +1847,262 @@ namespace _5GAutoTool
                             #endregion
                             #region TSE-G
                             //TODO: TX - Transmitter spurious emissions - General
-                            if (testcaseInTesting.Text == "Transmitter spurious emissions - General")
+                            if (testcaseInTesting.Text.Contains(
+     "Transmitter spurious emissions") &&
+     testcaseInTesting.Text.Contains("General"))
                             {
-                                mode = "NRTM_11";
-                                //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+                                Log("========== START TSE GENERAL ==========");
 
-                                if (measurementBackgroundWorker.CancellationPending) return;
-                                System.Threading.Thread.Sleep(1);
-                                string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
-                                string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
-                                double.TryParse(strLimMax, out limitMax);
-                                double.TryParse(strLimMin, out limitMin);
-                                PassFail = pass;
+                                // Giữ nguyên code đo bên dưới
+                                 mode = "NRTM_11";
+                                shortName = "TSE";
 
-                                MessageBox.Show("Đổi sang Port" + testingPort);
-                                if (measurementBackgroundWorker.CancellationPending) return;
-                                System.Threading.Thread.Sleep(1);
+                                PassFail = fail;
+                                result = error;
+                                reTest = true;
 
-                                BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+                                // TSE limit is Delta Limit = 0 dB
+                                string strLimMax = "0";
+                                string strLimMin = "";
 
-                                Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, "", out tseRS);
-                                SaveCSVdata(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
-                                //TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                                limitMax = 0;
 
-                                BBU.CHG_RRU_POWER(1000);
+                                if (measurementBackgroundWorker
+                                    .CancellationPending)
+                                    return;
 
-                                for (int i2 = 0; i2 < tseRS.Length; i2++)
+                                // Keep manual Port switching
+                                MessageBox.Show("Đổi sang Port " + testingPort);
+
+                                if (measurementBackgroundWorker
+                                    .CancellationPending)
+                                    return;
+
+                                try
                                 {
-                                    if (tseRS[i2] != null)
+                                    // Set RRU output power
+                                    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+
+                                    Measurement.Spur5G(
+                                        VSA,
+                                        BBU,
+                                        "General",
+                                        mode,
+                                        attSetVal.ToString(),
+                                        testingPort,
+                                        setFrequency,
+                                        setBandwidth,
+                                        "",
+                                        out tseRS);
+
+                                    if (measurementBackgroundWorker
+                                        .CancellationPending)
+                                        return;
+
+                                    double worstDelta =
+                                        double.NegativeInfinity;
+
+                                    int validRanges = 0;
+
+                                    // Clear old result
+                                    for (int i2 = 0;
+                                         i2 < TSE.GetLength(1);
+                                         i2++)
                                     {
-                                        TSE[0, i2] = tseRS[i2];
-                                        if (TSE[0, i2] > 0)
+                                        TSE[0, i2] = null;
+                                    }
+
+                                    if (tseRS != null)
+                                    {
+                                        for (int i2 = 0;
+                                             i2 < tseRS.Length;
+                                             i2++)
                                         {
+                                            if (!tseRS[i2].HasValue)
+                                                continue;
+
+                                            double delta = tseRS[i2].Value;
+
+                                            if (double.IsNaN(delta) ||
+                                                double.IsInfinity(delta) ||
+                                                Math.Abs(delta) >= 1e30)
+                                            {
+                                                continue;
+                                            }
+
+                                            validRanges++;
+
+                                            if (i2 < TSE.GetLength(1))
+                                                TSE[0, i2] = delta;
+
+                                            worstDelta = Math.Max(
+                                                worstDelta, delta);
+                                        }
+                                    }
+
+                                    bool validResult;
+
+                                    if (VSA.IsFSV30)
+                                    {
+                                        validResult = validRanges == 5;
+                                    }
+                                    else
+                                    {
+                                        validResult = validRanges > 0;
+                                    }
+
+                                    if (!validResult)
+                                    {
+                                        result = error;
+                                        PassFail = fail;
+                                        reTest = true;
+
+                                        Log("TSE: Result invalid or incomplete",
+                                            LogLevel.ERROR);
+                                    }
+                                    else
+                                    {
+                                        RS = worstDelta;
+
+                                        result = RS.ToString(
+                                            "F2",
+                                            System.Globalization
+                                                .CultureInfo.InvariantCulture);
+
+                                        // Evaluate unrounded value
+                                        if (RS > limitMax)
+                                        {
+                                            PassFail = fail;
                                             reTest = true;
                                         }
-                                        else { reTest = false; }
+                                        else
+                                        {
+                                            PassFail = pass;
+                                            reTest = false;
+                                        }
+
+                                        Log($"TSE General Port {testingPort}: "
+                                            + $"Delta={result} dB, "
+                                            + PassFail);
+
+                                        // Keep old CSV trace for other VSA
+                                        if (!VSA.IsFSV30)
+                                        {
+                                            SaveCSVdata(
+                                                VSA,
+                                                "General",
+                                                testcaseInTesting.Text,
+                                                "P" + testingPort,
+                                                setFrequency);
+                                        }
+
+                                        // Capture only final attempt
+                                        if (timeout == loopTime - 1)
+                                        {
+                                            TakeScreenshotVSA(
+                                                VSA,
+                                                "TX",
+                                                testcaseInTesting.Text,
+                                                "P" + testingPort,
+                                                setFrequency);
+                                        }
                                     }
                                 }
+                                catch (Exception ex)
+                                {
+                                    result = error;
+                                    PassFail = fail;
+                                    reTest = true;
+
+                                    Log("TSE General FAIL: " +
+                                        ex.Message, LogLevel.ERROR);
+                                }
+                                finally
+                                {
+                                    // Restore low RRU power
+                                    BBU.CHG_RRU_POWER(1000);
+                                }
+
+                                string testTime =
+                                    DateTime.Now.ToString("HH:mm:ss");
+
+                                // Update report
+                                portResult.Values.Add(
+                                    "PORT", testingPort.ToString());
+
+                                portResult.Values.Add(
+                                    "CLAUSE", testcaseInTesting.Text);
+
+                                portResult.Values.Add(
+                                    "UNIT", "dB");
+
+                                portResult.Values.Add(
+                                    "DESC", "TS38.141-1 Chapter 6.6.5");
+
+                                portResult.Values.Add(
+                                    "CONFIG", "NRTM1.1");
+
+                                portResult.Values.Add(
+                                    "PARAM", "TSE General");
+
+                                portResult.Values.Add(
+                                    "SPECS", "Delta Limit <= 0 dB");
+
+                                portResult.Values.Add(
+                                    "MIN", strLimMin);
+
+                                portResult.Values.Add(
+                                    "MAX", strLimMax);
+
+                                portResult.Values.Add(
+                                    "RESULT", result);
+
+                                portResult.Values.Add(
+                                    "PASS/FAIL", PassFail);
+
+                                portResult.Values.Add(
+                                    "TEST TIME", testTime);
                             }
+
+
+                            //if (testcaseInTesting.Text == "Transmitter spurious emissions - General")
+                            //{
+                            //    mode = "NRTM_11";
+                            //    //GeneralDataSetupTX(rruCSVFilePathTX, testcaseInTesting.Text, testingPort, mode, out attSetVal);
+
+                            //    if (measurementBackgroundWorker.CancellationPending) return;
+                            //    System.Threading.Thread.Sleep(1);
+                            //    string strLimMax = ReadValueByHeader(testcaseInTesting.Parameters, "Max");
+                            //    string strLimMin = ReadValueByHeader(testcaseInTesting.Parameters, "Min");
+                            //    double.TryParse(strLimMax, out limitMax);
+                            //    double.TryParse(strLimMin, out limitMin);
+                            //    PassFail = pass;
+
+                            //    MessageBox.Show("Đổi sang Port" + testingPort);
+                            //    if (measurementBackgroundWorker.CancellationPending) return;
+                            //    System.Threading.Thread.Sleep(1);
+
+                            //    BBU.CHG_RRU_POWER(int.Parse(txtPWR.Text));
+
+                            //    Measurement.Spur5G(VSA, BBU, "General", mode, attSetVal.ToString(), testingPort, setFrequency, setBandwidth, "", out tseRS);
+                            //    SaveCSVdata(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+                            //    //TakeScreenshotVSA(VSA, "General", testcaseInTesting.Text, "P" + testingPort, setFrequency);
+
+                            //    BBU.CHG_RRU_POWER(1000);
+
+                            //    for (int i2 = 0; i2 < tseRS.Length; i2++)
+                            //    {
+                            //        if (tseRS[i2] != null)
+                            //        {
+                            //            TSE[0, i2] = tseRS[i2];
+                            //            if (TSE[0, i2] > 0)
+                            //            {
+                            //                reTest = true;
+                            //            }
+                            //            else { reTest = false; }
+                            //        }
+                            //    }
+                            //}
 
 
                             //lblStatusProgress_TextChanged(testcaseInTesting.Text + " :Port " + testingPort);

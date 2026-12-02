@@ -10,11 +10,22 @@ namespace _5GAutoTool
             mainForm = mMainForm;
         }
         string Mode = "", sameMode = "", RBW = "", NRTMcheck = "";
+        string lastFreq = "";
+        string lastBW = "";
+        //public void Reset()
+        //{
+        //    sameMode = "";
+        //    RBW = "";
+        //    NRTMcheck = "";
+        //}
+
         public void Reset()
         {
             sameMode = "";
             RBW = "";
             NRTMcheck = "";
+            lastFreq = "";
+            lastBW = "";
         }
         double?[] tmp = new double?[20];
 
@@ -33,9 +44,118 @@ namespace _5GAutoTool
         //==============
         public void SpurMeasurement(VSA vsa, BBU bbu, string mode, string NRTM, string setAtt, int port, string setFreq, string setBW, string setRBW, out double?[] spur)
         {
-            spur = tmp;
+            spur = new double?[20];
             try
             {
+
+                if (vsa.IsFSV30)
+                {
+                    if (mode != "General")
+                    {
+                        throw new Exception(
+                            "FSV30 Spur mode not implemented: " + mode);
+                    }
+
+                    if (mainForm.measurementBackgroundWorker
+                        .CancellationPending)
+                        return;
+
+                    bool needSetup =
+                        mode != sameMode ||
+                        setRBW != RBW ||
+                        setFreq != lastFreq ||
+                        setBW != lastBW;
+
+                    bool needNRTM =
+                        NRTM != NRTMcheck ||
+                        setFreq != lastFreq ||
+                        setBW != lastBW;
+
+                    if (needSetup)
+                    {
+                        Log("FSV30 Load Spurious General");
+
+                        vsa.LoadSpurSetup(
+                            mode, setFreq, setRBW);
+                    }
+
+                    if (mainForm.measurementBackgroundWorker
+                        .CancellationPending)
+                    {
+                        Reset();
+                        return;
+                    }
+
+                    if (needNRTM)
+                    {
+                        Log("Generate NRTM: " + NRTM);
+
+                        bbu.Generate_NRTM(NRTM, setBW);
+                    }
+
+                    if (mainForm.measurementBackgroundWorker
+                        .CancellationPending)
+                    {
+                        Reset();
+                        return;
+                    }
+
+                    System.Threading.Thread.Sleep(1000);
+
+                    Log($"5GSpur: Start measurement Port {port}");
+
+                    vsa.SpurMeasurement(
+                        port, setAtt, setFreq, out spur);
+
+                    int validCount = 0;
+
+                    if (spur != null)
+                    {
+                        foreach (double? value in spur)
+                        {
+                            if (value.HasValue)
+                                validCount++;
+                        }
+                    }
+
+                    Log($"5GSpur: Received {validCount} valid ranges");
+
+                    bool valid = spur != null;
+
+                    if (valid)
+                    {
+                        int count = 0;
+
+                        foreach (double? value in spur)
+                        {
+                            if (value.HasValue)
+                                count++;
+                        }
+
+                        valid = count == 5;
+                    }
+
+                    if (!valid)
+                    {
+                        Reset();
+
+                        spur = new double?[20];
+
+                        Log("FSV30 Spurious result incomplete",
+                            LogLevel.ERROR);
+
+                        return;
+                    }
+
+                    sameMode = mode;
+                    RBW = setRBW;
+                    NRTMcheck = NRTM;
+                    lastFreq = setFreq;
+                    lastBW = setBW;
+
+                    return;
+                }
+
                 if (mode == "Rx-Spurious")
                 {
                     vsa.LoadMeasurementSetup("Spur_100MHz_TDD", setFreq, mode, setRBW);
@@ -77,7 +197,12 @@ namespace _5GAutoTool
             }
             catch (Exception ex)
             {
-                Log("Spurious measurement: FAIL! " + ex.Message, LogLevel.ERROR);
+                Reset();
+
+                spur = new double?[20];
+
+                Log("Spurious measurement FAIL: " +
+                    ex.Message, LogLevel.ERROR);
             }
         }
     }
