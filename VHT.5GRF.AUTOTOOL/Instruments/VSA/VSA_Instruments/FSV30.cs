@@ -162,12 +162,341 @@ namespace _5GAutoTool
             }
         }
 
+
         public void SpurMeas(int port, out double?[] spur)
         {
             spur = new double?[20];
 
-            // Code đo Spurious ở bước 4.4
+            int oldTimeout = fsv.IO.Timeout;
+
+            try
+            {
+                if (mainForm.measurementBackgroundWorker
+                    .CancellationPending)
+                    return;
+
+                // Timeout riêng cho bài Spurious: 5 phút
+                fsv.IO.Timeout = 300000;
+
+                Log($"FSV30: Start Spurious Port {port}");
+
+                // Dừng phép đo cũ
+                fsv.WriteString("ABOR", true);
+                fsv.WriteString("*CLS", true);
+
+                // Single sweep
+                fsv.WriteString("INIT:CONT OFF", true);
+
+                // Enable List Evaluation
+                fsv.WriteString("CALC:PSE:AUTO ON", true);
+                fsv.WriteString("CALC:PSE:SUBR 1", true);
+
+                CheckSpurError();
+
+                // Bắt đầu phép đo
+                Log("FSV30: Waiting for Spurious sweep");
+
+                fsv.WriteString("INIT;*OPC?", true);
+
+                string opc = fsv.ReadString().Trim();
+
+                if (opc != "1" && opc != "+1")
+                {
+                    throw new Exception(
+                        "Spurious sweep incomplete: " + opc);
+                }
+
+                Log("FSV30: Spurious sweep completed");
+
+                CheckSpurError();
+
+                if (mainForm.measurementBackgroundWorker
+                    .CancellationPending)
+                    return;
+
+                // Đọc bảng kết quả
+                fsv.WriteString("FORM ASC", true);
+                fsv.WriteString("TRAC:DATA? SPUR", true);
+
+                string raw = fsv.ReadString().Trim();
+
+                Log("FSV30 SPUR RAW: " + raw);
+
+                CheckSpurError();
+
+                if (string.IsNullOrWhiteSpace(raw))
+                {
+                    throw new Exception(
+                        "Spurious result is empty");
+                }
+
+                string[] values = raw.Split(',');
+
+                Log($"FSV30 SPUR DATA COUNT: {values.Length}");
+
+                const int expectedRanges = 5;
+
+                double[] expectedLow =
+                {
+            9000,
+            150000,
+            30000000,
+            1000000000,
+            2440000000
+        };
+
+                double[] expectedUp =
+                {
+            150000,
+            30000000,
+            1000000000,
+            2260000000,
+            12750000000
+        };
+
+                double[] expectedRbw =
+                {
+            1000,
+            10000,
+            100000,
+            1000000,
+            1000000
+        };
+
+                int stride;
+
+                if (values.Length == expectedRanges * 6)
+                {
+                    stride = 6;
+                }
+                else if (values.Length == expectedRanges * 11)
+                {
+                    stride = 11;
+                }
+                else
+                {
+                    throw new Exception(
+                        "Unexpected Spurious data count: "
+                        + values.Length);
+                }
+
+                string[] data =
+                {
+            "RANGE",
+            "RANGE LOW (Hz)",
+            "RANGE UP (Hz)",
+            "RBW (Hz)",
+            "FREQUENCY (Hz)",
+            "POWER ABS (dBm)",
+            "LIMIT (dBm)",
+            "DELTA LIMIT (dB)",
+            "PASS/FAIL"
+        };
+
+                List<object[]> csvRows =
+                    new List<object[]>();
+
+                double?[] measured = new double?[20];
+
+                double worstDelta =
+                    double.NegativeInfinity;
+
+                for (int i = 0; i < expectedRanges; i++)
+                {
+                    int index = i * stride;
+
+                    double rangeLow;
+                    double rangeUp;
+                    double rbw;
+                    double frequency;
+                    double powerAbs;
+                    double deltaLimit;
+
+                    if (stride == 6)
+                    {
+                        rangeLow =
+                            ParseSpurValue(values[index]);
+
+                        rangeUp =
+                            ParseSpurValue(values[index + 1]);
+
+                        rbw =
+                            ParseSpurValue(values[index + 2]);
+
+                        frequency =
+                            ParseSpurValue(values[index + 3]);
+
+                        powerAbs =
+                            ParseSpurValue(values[index + 4]);
+
+                        deltaLimit =
+                            ParseSpurValue(values[index + 5]);
+                    }
+                    else
+                    {
+                        rangeLow =
+                            ParseSpurValue(values[index + 1]);
+
+                        rangeUp =
+                            ParseSpurValue(values[index + 2]);
+
+                        rbw =
+                            ParseSpurValue(values[index + 3]);
+
+                        frequency =
+                            ParseSpurValue(values[index + 4]);
+
+                        powerAbs =
+                            ParseSpurValue(values[index + 5]);
+
+                        deltaLimit =
+                            ParseSpurValue(values[index + 7]);
+                    }
+
+                    // Kiểm tra cấu hình từng range
+                    if (!SpurNear(rangeLow, expectedLow[i]) ||
+                        !SpurNear(rangeUp, expectedUp[i]) ||
+                        !SpurNear(rbw, expectedRbw[i]))
+                    {
+                        throw new Exception(
+                            $"Invalid configuration at Range {i + 1}");
+                    }
+
+                    if (frequency < rangeLow ||
+                        frequency > rangeUp)
+                    {
+                        throw new Exception(
+                            $"Invalid frequency at Range {i + 1}");
+                    }
+
+                    // Tính limit thực tế
+                    double limit = powerAbs - deltaLimit;
+
+                    // Kiểm tra limit theo DFL hiện tại
+                    if (Math.Abs(limit - (-13.0)) > 0.05)
+                    {
+                        throw new Exception(
+                            $"Unexpected limit at Range {i + 1}: "
+                            + limit.ToString("F2"));
+                    }
+
+                    measured[i] = deltaLimit;
+
+                    worstDelta = Math.Max(
+                        worstDelta, deltaLimit);
+
+                    string passFail =
+                        deltaLimit > 0 ? "FAIL" : "PASS";
+
+                    object[] row =
+                    {
+                i + 1,
+
+                rangeLow.ToString(
+                    "G17", CultureInfo.InvariantCulture),
+
+                rangeUp.ToString(
+                    "G17", CultureInfo.InvariantCulture),
+
+                rbw.ToString(
+                    "G17", CultureInfo.InvariantCulture),
+
+                frequency.ToString(
+                    "G17", CultureInfo.InvariantCulture),
+
+                powerAbs.ToString(
+                    "F2", CultureInfo.InvariantCulture),
+
+                limit.ToString(
+                    "F2", CultureInfo.InvariantCulture),
+
+                deltaLimit.ToString(
+                    "F2", CultureInfo.InvariantCulture),
+
+                passFail
+            };
+
+                    csvRows.Add(row);
+
+                    Log($"Spur Range {i + 1}: " +
+                        $"Freq={frequency} Hz, " +
+                        $"Power={powerAbs:F2} dBm, " +
+                        $"Delta={deltaLimit:F2} dB, " +
+                        passFail);
+                }
+
+                // Đối chiếu Limit Check của máy đo
+                fsv.WriteString("CALC:LIM:FAIL?", true);
+
+                string limitStatus =
+                    fsv.ReadString().Trim();
+
+                CheckSpurError();
+
+                bool machineFail;
+
+                if (limitStatus == "0" ||
+                    limitStatus == "+0")
+                {
+                    machineFail = false;
+                }
+                else if (limitStatus == "1" ||
+                         limitStatus == "+1")
+                {
+                    machineFail = true;
+                }
+                else
+                {
+                    throw new Exception(
+                        "Invalid Limit Check: " + limitStatus);
+                }
+
+                if (machineFail != (worstDelta > 0))
+                {
+                    throw new Exception(
+                        "Spurious Delta and Limit Check mismatch");
+                }
+
+                if (mainForm.measurementBackgroundWorker
+                    .CancellationPending)
+                    return;
+
+                // Xuất CSV đầy đủ 5 range
+                foreach (object[] row in csvRows)
+                {
+                    mainForm.DLCsvRecord(
+                        data,
+                        row,
+                        null,
+                        "Spurious_General",
+                        "NRTM_11",
+                        row.Length,
+                        0,
+                        port);
+                }
+
+                // Trả kết quả về BackgroundWorker
+                spur = measured;
+
+                Log($"FSV30 Spurious Port {port}: " +
+                    $"Worst Delta = {worstDelta:F2} dB");
+            }
+            catch (Exception ex)
+            {
+                spur = new double?[20];
+
+                Log("FSV30 Spurious Measurement FAIL: "
+                    + ex.Message, LogLevel.ERROR);
+
+                throw;
+            }
+            finally
+            {
+                // Khôi phục timeout ban đầu
+                fsv.IO.Timeout = oldTimeout;
+            }
         }
+
 
         public void LoadSpurSetup(
             string mode, string Freq, string RBW)
